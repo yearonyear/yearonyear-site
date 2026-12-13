@@ -7,12 +7,15 @@
 })(this, function () {
   'use strict';
 
-  var INFL = 0.05;     // only used to turn loan interest into today's rupees
+  var INFL = 0.05;     // turns fixed rupee amounts (EMIs, loans, repayments, level premiums) into today's rupees
   var BANK = -0.02;    // a savings account earns a little less than prices rise
   var SAFE = 0.005;    // safe deposits after stopping work, if chosen
   var HOUSE = 0.01;    // homes: a little ahead of prices
-  var CARD = 0.45;     // credit card interest a year (3.75% a month)
-  var RETS = [-0.2, -0.1, -0.03, 0.03, 0.06, 0.08, 0.1, 0.13, 0.17, 0.24]; // made-up yearly returns, after rising prices
+  var CARD_M = 0.0375 * 1.18; // card interest 3.75% a month plus 18% tax on it, added to the balance each month
+  var CARD = Math.pow(1 + CARD_M, 12) - 1; // about 68% a year in practice
+  /* made-up yearly returns after rising prices: about 4% a year on average, swinging about 12%.
+     Roughly a mix of shares and deposits, before tax and fees. */
+  var RETS = [-0.2, -0.1, -0.03, 0.03, 0.06, 0.08, 0.1, 0.13, 0.17, 0.24];
   var END = 100, DECISIONS = 6;
 
   function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -98,7 +101,7 @@
   function bad(t) { return { t: t, bad: true }; }
   function chipCash(s, amt) { var p = planCash(s, amt);
     if (p.loan > 0) return [bad(short(p.loan) + ' personal loan at 14%')];
-    if (p.card > 0) return [bad(short(p.card) + ' on the card at 45%')];
+    if (p.card > 0) return [bad(short(p.card) + ' on the card at 45% plus tax')];
     if (p.pot > 0) return [short(amt) + (p.bank > 0 ? ', partly from investments' : ' from investments')];
     return [amt > 0 ? short(amt) + ' from savings' : 'Nothing to pay']; }
   function chipLoan(s, amt, rate, yrs) { var p = planLoan(s, amt); if (p.loan > 0) return [bad('EMI ' + inr(rnd(emiFor(p.loan, rate, yrs), 100)) + ' for ' + yrs + ' years')]; return [short(amt) + ' from savings']; }
@@ -181,14 +184,14 @@
     text: function () { return 'A cousin\'s finance company pays 2% a month. Relatives say it has paid on time for years.'; },
     opts: [
       { lb: 'Put in', input: { def: scheme, max: pot },
-        chip: function (s, v) { return chipCash(s, v).concat(['2% a month is 27% a year']); },
+        chip: function (s, v) { return chipCash(s, v).concat(['2% a month is 24% a year']); },
         apply: function (s, v) { if (!(v > 0)) return 'You put in nothing after all.'; payCash(s, v); var yrs = 2 + Math.floor(roll(s.seed, 'schemeYrs') * 3), back = roll(s.seed, 'schemeBack') < 0.4 ? 0.2 : 0;
-          s.income.push({ from: s.age, to: s.age + yrs, amt: v * 0.02 }); s.lost += v * (1 - back);
-          if (back) s.lumps.push({ age: s.age + yrs, amt: -v * back, text: '' });
+          s.income.push({ from: s.age, to: s.age + yrs, amt: v * 0.02, fixed: true }); s.lost += v * (1 - back);
+          if (back) s.lumps.push({ age: s.age + yrs, amt: -v * back / Math.pow(1 + INFL, yrs), text: '' });
           note(s, s.age + yrs, 'The cousin\'s company shut. ' + (back ? 'You got back ' + short(v * back) + ' of ' + short(v) + '.' : short(v) + ' gone.'));
           calm(s, 4); return 'The first payment arrives on time.'; } },
       { lb: 'A little, for family peace', chip: function (s) { return [short(scheme(s) * 0.15) + ' at risk']; },
-        apply: function (s) { var v = scheme(s) * 0.15; payCash(s, v); s.income.push({ from: s.age, to: s.age + 2, amt: v * 0.02 }); s.lost += v; note(s, s.age + 2, 'The cousin\'s company shut. Your small amount is gone.'); return 'Family is happy.'; } },
+        apply: function (s) { var v = scheme(s) * 0.15; payCash(s, v); s.income.push({ from: s.age, to: s.age + 2, amt: v * 0.02, fixed: true }); s.lost += v; note(s, s.age + 2, 'The cousin\'s company shut. Your small amount is gone.'); return 'Family is happy.'; } },
       { lb: 'Say no, politely', chip: function () { return ['Some relatives take offence']; },
         apply: function (s) { calm(s, -6); note(s, s.age + 3, 'The cousin\'s company shut. Relatives lost money.'); return 'An awkward family dinner.'; } }
     ] });
@@ -223,20 +226,21 @@
     ] });
 
   function tenure(s) { return clamp(s.inp.stop - s.age, 5, 20); }
+  function ltv(price) { return price * 0.8 > 7500000 ? 0.75 : 0.8; } // RBI: loans above 75 lakh, at most 75% of the price
   function flat(s) { // what a bank would lend on: EMIs up to 40% of pay, until you stop work
     var room = Math.max(0, s.lastPay * 0.4 - emiNow(s)), n = tenure(s) * 12, r = 0.085 / 12, maxLoan = room * (1 - Math.pow(1 + r, -n)) / r;
-    return clamp(rnd(Math.min(s.lastPay * 12 * 6, maxLoan / 0.8), 100000), 1500000, 30000000); }
+    return clamp(rnd(Math.min(s.lastPay * 12 * 6, maxLoan / (maxLoan > 7500000 ? 0.75 : 0.8)), 100000), 1500000, 30000000); }
   function rentOf(s) { return flat(s) * 0.025 / 12; }
   function buy(s, price, rent) {
-    var down = price * 0.27, from = Math.min(down, pot(s)); payCash(s, from);
+    var lv = ltv(price), down = price * (1.07 - lv), from = Math.min(down, pot(s)); payCash(s, from);
     if (down > from) addLoan(s, 'Family loan for the down payment', down - from, 0, 5);
-    addLoan(s, 'Home loan', price * 0.8, 0.085, tenure(s)); s.house += price; s.rent += rent;
+    addLoan(s, 'Home loan', price * lv, 0.085, tenure(s)); s.house += price; s.rent += rent;
   }
-  function homeEmi(s, p) { return 'EMI ' + inr(rnd(emiFor(p * 0.8, 0.085, tenure(s)), 500)) + ' for ' + tenure(s) + ' years'; }
+  function homeEmi(s, p) { return 'EMI ' + inr(rnd(emiFor(p * ltv(p), 0.085, tenure(s)), 500)) + ' for ' + tenure(s) + ' years'; }
   card({ id: 'home', cat: 'big', kick: 'A home', win: [26, 55],
-    text: function (s) { return 'You love a 2BHK at ' + short(flat(s)) + '. The bank lends 80%, fees add 7%. Rent now is ' + inr(rnd(rentOf(s), 500)) + ' a month.'; },
+    text: function (s) { return 'You love a 2BHK at ' + short(flat(s)) + '. The bank lends ' + Math.round(ltv(flat(s)) * 100) + '%, fees add 7%. Rent now is ' + inr(rnd(rentOf(s), 500)) + ' a month.'; },
     opts: [
-      { lb: 'Buy it', chip: function (s) { var p = flat(s), d = p * 0.27, f = Math.min(d, pot(s)); return [d > f + 1000 ? bad(short(d - f) + ' of the down payment from family') : short(d) + ' down from savings', bad(homeEmi(s, p))]; },
+      { lb: 'Buy it', chip: function (s) { var p = flat(s), d = p * (1.07 - ltv(p)), f = Math.min(d, pot(s)); return [d > f + 1000 ? bad(short(d - f) + ' of the down payment from family') : short(d) + ' down from savings', bad(homeEmi(s, p))]; },
         apply: function (s) { buy(s, flat(s), rentOf(s)); calm(s, 8); return 'Keys in hand. Your parents are thrilled.'; } },
       { lb: 'A smaller one, further out', chip: function (s) { return [homeEmi(s, flat(s) * 0.65)]; },
         apply: function (s) { buy(s, flat(s) * 0.65, rentOf(s)); calm(s, 3); return 'Smaller, further, yours.'; } },
@@ -327,7 +331,7 @@
 
   function side(s) { return clamp(rnd(s.lastPay * 5, 10000), 150000, 2500000); }
   function sideGo(s, f) { var v = side(s) * f; payCash(s, v);
-    if (roll(s.seed, 'side') < 0.35) { var m = s.lastPay * 0.35 * f; s.income.push({ from: s.age + 1, to: Math.max(s.inp.stop, s.age + 6), amt: m }); note(s, s.age + 2, 'The cloud kitchen works. It adds ' + inr(rnd(m, 500)) + ' a month.'); }
+    if (roll(s.seed, 'side') < 0.35) { var m = s.lastPay * 0.15 * f; s.income.push({ from: s.age + 1, to: Math.max(s.inp.stop, s.age + 6), amt: m }); note(s, s.age + 2, 'The cloud kitchen works. It adds ' + inr(rnd(m, 500)) + ' a month.'); }
     else { s.lost += v; note(s, s.age + 2, 'The cloud kitchen closed. ' + short(v) + ' gone.'); } }
   card({ id: 'side', cat: 'other', kick: 'An idea', win: [23, 60],
     text: function (s) { return 'A friend wants to start a cloud kitchen with you. Your share is ' + short(side(s)) + '. Most close within a few years.'; },
@@ -339,7 +343,7 @@
 
   function lend(s) { return clamp(rnd(s.lastPay * 3, 5000), 50000, 1500000); }
   function lendOut(s, v) { if (!(v > 0)) return; var r = roll(s.seed, 'friend'), back = r < 0.45 ? 1 : r < 0.75 ? 0.5 : 0; payCash(s, v); s.lost += v * (1 - back);
-    if (back > 0) s.lumps.push({ age: s.age + (back === 1 ? 2 : 3), amt: -v * back, text: back === 1 ? 'Your friend paid back all ' + short(v) + '.' : 'Your friend paid back half, ' + short(v * 0.5) + '.' });
+    if (back > 0) s.lumps.push({ age: s.age + (back === 1 ? 2 : 3), amt: -v * back / Math.pow(1 + INFL, back === 1 ? 2 : 3), text: back === 1 ? 'Your friend paid back all ' + short(v) + '.' : 'Your friend paid back half, ' + short(v * 0.5) + '.' });
     else note(s, s.age + 3, 'Your friend never repaid the ' + short(v) + '.'); }
   card({ id: 'friend', cat: 'other', kick: 'A favour', win: [18, 72],
     text: function (s) { return 'Your closest friend needs ' + short(lend(s)) + ' to save their shop. They promise it back in two years.'; },
@@ -400,14 +404,22 @@
       if (L.text) note(s, age, L.text);
     });
     if (s.officeOnly && !w) { s.health = 0; s.officeOnly = false; }
+    /* loans: pay each month what is due, never more, and count it in today's rupees */
+    var emiY = 0;
+    s.loans.forEach(function (l) { var f = Math.pow(1 + INFL, l.k);
+      for (var m = 0; m < 12 && l.bal > 0; m++) { var due = l.bal * (1 + l.rate / 12), p = Math.min(l.emi, due); l.bal = due - p; emiY += p / f; }
+      l.k++; });
+    s.loans = s.loans.filter(function (l) { return l.bal > 1; });
+    var bank0 = s.bank, pot0 = s.pot, card0 = s.card;
     var gap = w ? Math.min(12, s.gap[age] || 0) : 0, cut = s.cut[age] || 1;
     var income = w ? s.pay * (12 - gap) : 0;
-    s.income.forEach(function (x) { if (age >= x.from && age < x.to) income += x.amt * 12; });
+    s.income.forEach(function (x) { if (age >= x.from && age < x.to) income += x.amt * 12 / (x.fixed ? Math.pow(1 + INFL, age - x.from) : 1); });
     var base = w ? s.spend : s.spend * 0.8, spendM = base - s.rent;
     s.extras.forEach(function (x) { if (age >= x.from && age < x.to) spendM += x.amt; });
     spendM = Math.max(base * 0.35, spendM);
     var spendY = spendM * (12 - gap) + spendM * gap * cut;
-    var otherY = (s.premium ? prem(age) * s.premium : 0) + (w && s.inp.life > 0 ? s.inp.life * 0.0012 : 0) + emiNow(s) * 12;
+    /* a term plan's premium stays the same in rupees, so it shrinks in today's rupees */
+    var otherY = (s.premium ? prem(age) * s.premium : 0) + (w && s.inp.life > 0 ? s.inp.life * 0.0012 / Math.pow(1 + INFL, t) : 0) + emiY;
     var invY = w && s.pause <= 0 ? s.save * (12 - gap) : 0;
     var flow = income - spendY - otherY;
     if (flow >= invY) { s.pot += invY; s.bank += flow - invY; }
@@ -415,23 +427,28 @@
     else {
       var need = -flow, b = Math.min(need, Math.max(0, s.bank)); s.bank -= b; need -= b;
       var p = Math.min(need, s.pot); s.pot -= p; need -= p;
-      if (need > 0) { if (w) s.card += need; else s.short += need; }
+      if (need > 0) { if (w) { var cc = Math.min(need, Math.max(0, s.lastPay * 3 - s.card)); s.card += cc; addLoan(s, 'Personal loan', need - cc, 0.14, 5); } else { if (s.short <= 0) s.ranOut = age + clamp(1 - need / -flow, 0, 1); s.short += need; } }
     }
-    if (s.card > 0) { var c = Math.min(s.card, Math.max(0, s.bank - spendM * 3)); s.card -= c; s.bank -= c; }
-    if (s.card > 0 && !w) { var c2 = Math.min(s.card, s.pot); s.card -= c2; s.pot -= c2; }
-    s.bank *= 1 + BANK; s.pot *= 1 + (s.safe ? SAFE : s.mkt[t] || 0); s.house *= 1 + HOUSE;
-    s.card *= (1 + CARD) / (1 + INFL);
-    s.loans.forEach(function (l) { for (var m = 0; m < 12 && l.bal > 0; m++) l.bal = l.bal * (1 + l.rate / 12) - l.emi; l.k++; });
-    s.loans = s.loans.filter(function (l) { return l.bal > 1; });
+    /* card debt costs far more than savings earn, so clear it first: from the bank above a month's spending, then from investments */
+    if (s.card > 0) { var c = Math.min(s.card, Math.max(0, s.bank - spendM)); s.card -= c; s.bank -= c; }
+    if (s.card > 0) { var c2 = Math.min(s.card, s.pot); s.card -= c2; s.pot -= c2; }
+    /* money already there grows all year; money added or taken out during the year, about half a year */
+    function grow(now, start, g) { return Math.max(0, start * g + (now - start) * Math.sqrt(g)); }
+    s.bank = grow(s.bank, bank0, 1 + BANK);
+    s.pot = grow(s.pot, pot0, 1 + (s.safe ? SAFE : s.mkt[t] || 0)); s.house *= 1 + HOUSE;
+    s.card = grow(s.card, card0, (1 + CARD) / (1 + INFL));
     var cap = Math.max(s.lastPay, s.spend) * 24;
-    if (s.card > cap) { s.card = cap * 0.5; if (!s.defaulted) note(s, age, 'Card debt grew past what you could repay. The bank settled, and your credit record took a hit.'); s.defaulted = true; calm(s, -15); }
+    var unsec = s.card; s.loans.forEach(function (l) { if (l.name === 'Personal loan') unsec += l.bal / Math.pow(1 + INFL, l.k); });
+    if (unsec > cap) { /* lenders settle for about half, paid over 3 years, and the credit record takes the hit */
+      s.card = 0; s.loans = s.loans.filter(function (l) { return l.name !== 'Personal loan'; }); addLoan(s, 'Settled debts', unsec * 0.5, 0, 3);
+      if (!s.defaulted) note(s, age, 'Debts grew past what you could repay. Lenders settled for about half, and your credit record took a hit.'); s.defaulted = true; calm(s, -15); }
     if (s.card > 0) calm(s, -3);
     if (s.bank >= s.spend * 6) calm(s, 1); else if (s.bank < s.spend) calm(s, -1);
     s.peace += (60 - s.peace) * 0.04;
     if (w) { s.lastPay = s.pay; s.pay *= 1 + s.inp.raise / 100; s.spend *= 1 + s.inp.raise / 200; }
     if (s.pause > 0) s.pause--;
     s.age++;
-    if (!working(s) && s.runOut == null && s.short > 0) s.runOut = s.age;
+    if (!working(s) && s.runOut == null && s.short > 0) s.runOut = Math.round(s.ranOut != null ? s.ranOut : s.age);
     s.hist.push({ age: s.age, money: liquid(s), net: net(s) });
   }
 
@@ -478,7 +495,7 @@
   function archetype(inp, o) {
     var s = o.s;
     if (s.lost > Math.max(inp.pay * 8, Math.abs(o.money) * 0.15)) return ['Trusting, and it cost you', 'Your biggest losses came from people and promises, not markets.'];
-    if (s.defaulted) return ['Borrowed time', 'Card interest at 45% a year did more damage than any one choice.'];
+    if (s.defaulted) return ['Borrowed time', 'Card and loan interest did more damage than any one choice.'];
     if (o.lastsTo < 78) return ['Running short too soon', 'You lived well while working. The later years pay for it.'];
     if (o.lastsTo >= END) return ['Your money outlives you', 'You built more than you will spend.'];
     if (s.house > 0) return ['Settled and steady', 'A home of your own, and money that mostly lasts.'];

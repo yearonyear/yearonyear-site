@@ -18,6 +18,7 @@ button{background:var(--green);color:#fff;border-color:var(--green);cursor:point
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:10px 0 18px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.kpi b{display:block;font:2rem Georgia,serif;color:var(--green)}.kpi span{color:var(--muted);font-size:.85rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.card.wide{grid-column:1/-1}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow:auto}
 table{width:100%;border-collapse:collapse;font-size:.9rem}td{padding:6px 4px;border-bottom:1px solid #f0ead8;vertical-align:top}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar{height:8px;background:var(--s1);border-radius:4px;margin-top:4px}
@@ -65,6 +66,18 @@ function render(){
    '<div class="kpi"><b>'+(starts?Math.round(ends/starts*100)+'%':'-')+'</b><span>Games finished</span></div></div>';
   h+=chart(data.daily);
   h+='<div class="grid" style="margin-top:14px">'+table(data.pages,'Pages')+table(data.referrers,'Where visitors came from')+table(data.sections,'Sections people reached','Each visit counted once per section')+table(data.scroll,'How far people scrolled')+table(data.timeOnPage,'Time on a page')+table(data.devices,'Devices')+table(data.countries,'Countries')+table(data.campaigns,'Campaign links (utm)')+table(data.events,'Everything people did')+'</div>';
+  var NM={hero_calc:'Lifetime earnings box',puzzle_answer:'Puzzle guesses',puzzle_own:'Puzzles: own numbers',sim_draw:'Surprise check',sim_scam:'Scam card',game_setup:'Game: numbers entered',game_end:'Game: end'};
+  var nu=data.numbers||{},nn=Object.keys(nu);
+  function n0(x){return typeof x==='number'?x.toLocaleString('en-IN'):'-'}
+  if(nn.length){h+='<h2 style="margin-top:24px">Numbers people typed</h2><p class="muted">Middle half means half of all entries fall between these two numbers.</p><div class="grid">';
+    nn.forEach(function(n){var r='';Object.keys(nu[n]).forEach(function(k){var v=nu[n][k];r+='<tr><td>'+esc(k)+'</td><td class="n">'+n0(v.count)+'</td><td class="n">'+n0(v.median)+'</td><td class="n">'+n0(v.p25)+' to '+n0(v.p75)+'</td><td class="n">'+n0(v.min)+' to '+n0(v.max)+'</td></tr>'});
+      h+='<div class="card wide"><h3>'+esc(NM[n]||n)+'</h3><table><tr><th>Field</th><th class="n">Entries</th><th class="n">Median</th><th class="n">Middle half</th><th class="n">Range</th></tr>'+r+'</table></div>'});h+='</div>'}
+  var rows=data.rows||[];
+  if(rows.length){var cols=[];rows.forEach(function(r){Object.keys(r).forEach(function(k){if(cols.indexOf(k)<0)cols.push(k)})});
+    h+='<h2 style="margin-top:24px">Latest entries</h2><p><button class="alt" id="csv">Download all '+rows.length+' entries (CSV, opens in Excel)</button></p><div class="card wide" style="overflow:auto"><table><tr>'+cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr>'+
+      rows.slice(0,40).map(function(r){return '<tr>'+cols.map(function(c){return '<td>'+esc(r[c]==null?'':String(r[c]))+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+    setTimeout(function(){var b=document.getElementById('csv');if(b)b.onclick=function(){var q=function(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+      var csv=cols.join(',')+'\n'+rows.map(function(r){return cols.map(function(c){return q(r[c])}).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='yearonyear-entries-'+data.to+'.csv';a.click()}},0)}
   var p=data.props||{},names=Object.keys(p).sort();
   if(names.length){h+='<h2 style="margin-top:24px">Detail by action</h2><div class="grid">';
     names.forEach(function(n){Object.keys(p[n]).forEach(function(k){h+=table(p[n][k],n+' : '+k)})});h+='</div>'}

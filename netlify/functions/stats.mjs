@@ -17,7 +17,8 @@ export async function summarise(records, days) {
   for (const d of days) daily[d] = { day: d, visitors: new Set(), views: 0 };
   const pages = {}, refs = {}, countries = {}, devices = {}, utm = {}, langs = {};
   const sections = {}, depth = {}, stay = {}, evCount = {}, evProps = {};
-  const sessions = {};
+  const sessions = {}, nums = {}, rows = [];
+  const INPUT_EVENTS = new Set(['hero_calc', 'puzzle_answer', 'puzzle_own', 'sim_draw', 'sim_scam', 'game_setup', 'game_end']);
   for (const r of records) {
     const d = (r.t || '').slice(0, 10);
     const dd = daily[d];
@@ -41,7 +42,11 @@ export async function summarise(records, days) {
       }
       if (e.p && e.n !== 'pageview' && e.n !== 'section' && e.n !== 'scroll') {
         const ep = evProps[e.n] || (evProps[e.n] = {});
-        for (const [k, v] of Object.entries(e.p)) inc(ep[k] || (ep[k] = {}), String(v));
+        for (const [k, v] of Object.entries(e.p)) {
+          if (typeof v === 'number') { const ne = nums[e.n] || (nums[e.n] = {}); (ne[k] || (ne[k] = [])).push(v); }
+          else inc(ep[k] || (ep[k] = {}), String(v));
+        }
+        if (INPUT_EVENTS.has(e.n) && rows.length < 5000) rows.push({ t: r.t, vid: r.vid, event: e.n, ...e.p });
       }
     }
   }
@@ -51,7 +56,18 @@ export async function summarise(records, days) {
     props[n] = {};
     for (const [k, m] of Object.entries(kv)) props[n][k] = top(m, 25);
   }
+  const numbers = {};
+  for (const [n, kv] of Object.entries(nums)) {
+    numbers[n] = {};
+    for (const [k, arr] of Object.entries(kv)) {
+      arr.sort((a, b) => a - b);
+      const q = f => arr[Math.min(arr.length - 1, Math.floor(f * (arr.length - 1) + 0.5))];
+      numbers[n][k] = { count: arr.length, min: arr[0], p25: q(0.25), median: q(0.5), p75: q(0.75), max: arr[arr.length - 1] };
+    }
+  }
+  rows.sort((a, b) => (a.t < b.t ? 1 : -1));
   return {
+    numbers, rows,
     from: days[0], to: days[days.length - 1],
     totals: {
       visitorDays: dailyOut.reduce((a, b) => a + b.visitors, 0),

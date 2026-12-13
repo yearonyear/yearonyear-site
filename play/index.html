@@ -304,6 +304,7 @@ a{color:var(--green2)}
   $('example').addEventListener('click', function () { usedExample = true; $('setupErr').textContent = ''; setup(G.defaults(G.EXAMPLE), false); });
   function setup(o, detail) {
     var b = G.bands(o); b.used_example = usedExample; b.added_detail = !!detail;
+    ['age', 'pay', 'save', 'savings', 'loan', 'emi', 'health', 'life', 'stop'].forEach(function (k) { if (typeof o[k] === 'number') b[k] = o[k]; });
     T('game_setup', b); begin(o, newSeed());
   }
 
@@ -477,7 +478,7 @@ a{color:var(--green2)}
       el.addEventListener('input', function () { END_IN[z.k] = +el.value; $('o_' + z.k).textContent = z.f(+el.value); if (!slid[z.k]) { slid[z.k] = 1; T('game_slider', { field: z.k }); } relive(false); });
       el.addEventListener('change', function () { relive(true); });
     });
-    T('game_end', { archetype: slug(arch[0]), net_band: G.netBand(o.money), lasts_to: o.lastsTo >= G.END ? '100+' : String(o.lastsTo), cards: dec.length, seconds: Math.round((Date.now() - t0) / 1000) });
+    T('game_end', { archetype: slug(arch[0]), net_band: G.netBand(o.money), money_at_stop: Math.round(o.money / 1000) * 1000, lasts_to: o.lastsTo >= G.END ? '100+' : String(o.lastsTo), cards: dec.length, seconds: Math.round((Date.now() - t0) / 1000) });
     $('eSame').addEventListener('click', function () { T('game_replay', { mode: 'same_luck' }); begin(Object.assign({}, END_IN), seed); });
     $('eNew').addEventListener('click', function () { T('game_replay', { mode: 'new_luck' }); begin(Object.assign({}, END_IN), newSeed()); });
     $('eNums').addEventListener('click', function () { T('game_replay', { mode: 'change_numbers' }); fill(END_IN); $('end').hidden = true; $('setup').hidden = false; window.scrollTo(0, 0); focusEl($('fAge')); });
@@ -486,7 +487,7 @@ a{color:var(--green2)}
   function leftLine(x) {
     var left = x.pay - x.save - x.spend - x.emi, el = $('eLeft');
     el.className = 'lo' + (left < 0 ? ' neg' : '');
-    el.textContent = left >= 0 ? G.inr(left) + ' spare a month, kept in the bank.' : G.inr(-left) + ' short a month, on the card at 45%.';
+    el.textContent = left >= 0 ? G.inr(left) + ' spare a month, kept in the bank.' : G.inr(-left) + ' short a month, on the card at 45% plus tax.';
   }
   function momHtml(m) {
     return m.map(function (x) {

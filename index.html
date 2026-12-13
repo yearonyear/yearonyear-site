@@ -347,6 +347,21 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .fade{animation:fadeUp .45s var(--ease) both}
 @media (prefers-reduced-motion: reduce){.fade{animation:none}}
+.hook .fields.f3{grid-template-columns:.8fr 1.4fr .8fr}
+.money.pct input{padding-left:14px}
+.money.pct span{padding:0 14px 0 4px}
+.hsay{margin:10px 0 6px;padding:0;list-style:none;display:grid;gap:8px}
+.hsay li{background:#fbf8ef;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.93rem;line-height:1.5}
+.hsay b{color:var(--green)}
+.hero .wa{margin:16px 0 0;font-size:.95rem}
+.hero .wa a{font-weight:700}
+.contact .sm{font-size:.85rem;color:var(--muted)}
+#puz{scroll-margin-top:84px}
+.scam .say{background:#fff;border-left:4px solid #b4442f;border-radius:8px;padding:12px 14px;margin:10px 0 14px;font-size:.98rem}
+.scam .opts{margin-bottom:6px}
+.flags{margin:8px 0 0;padding-left:18px;font-size:.92rem}
+.flags li{margin:3px 0}
+@media(max-width:520px){.hook .fields.f3{grid-template-columns:1fr 1fr}.hook .fields.f3>div:nth-child(2){grid-column:1/-1;order:-1}}
 </style>
 <script src="/js/track.js" defer></script>
 </head>
@@ -367,17 +382,19 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 <h1>School taught us algebra. <em>Nobody taught us money.</em></h1>
 <p>Year on Year explains everyday money in plain words: saving, loans, credit cards, insurance, investing and scams. Try a puzzle, see how a bad month would hit you, or play your life forward with your own numbers. It's free, and there's nothing to sign up for.</p>
 <a class="btn" href="#guess" data-track="hero_puzzles">Try the puzzle most people get wrong</a><a class="btn alt" href="/play/" data-track="hero_game">Play Life in Rupees</a>
-<p class="who"><i></i>Made in Hyderabad by two retired Air Force pilots</p>
+<p class="wa"><a href="https://chat.whatsapp.com/E9TbHKom80sGqCtiqYQUb0" target="_blank" rel="noopener" data-track="wa_hero">Join our WhatsApp group</a> for a new money puzzle every week.</p>
 </div>
 <div class="hook" aria-live="polite">
-<h2>How much will you earn in your life?</h2>
-<div class="fields">
+<h2>How much will you earn in your working life?</h2>
+<div class="fields f3">
 <div><label for="hAge">Your age</label><input class="nb" id="hAge" inputmode="numeric" value="28" autocomplete="off"></div>
 <div><label for="hPay">Monthly take-home pay</label><div class="money"><span>&#8377;</span><input class="nb" id="hPay" inputmode="numeric" value="50,000" autocomplete="off"></div></div>
+<div><label for="hRaise">Yearly raise</label><div class="money pct"><input class="nb" id="hRaise" inputmode="decimal" value="8" autocomplete="off"><span>%</span></div></div>
 </div>
-<div class="big" id="hOut">&#8377;1.92 crore</div>
-<p id="hLine">That's roughly what you'll earn from now until 60, in today's money. Where it goes decides almost everything else.</p>
-<p class="sm">Simple arithmetic: monthly pay &times; 12 &times; years left until 60, assuming your pay only keeps up with prices. Nothing you type leaves this page.</p>
+<div class="big" id="hOut">&#8377;0</div>
+<p id="hLine"></p>
+<ul class="hsay" id="hSay"></ul>
+<p class="sm">Take-home pay &times; 12, rising by your raise every year, until 60. Aon's salary survey puts the average raise at Indian companies at about 9% (8.9% in 2025, <a href="https://www.aon.com/apac/in-the-press/asia-newsroom/2026/aon-survey-projects-slight-uptick-in-salaries-in-india-2026" target="_blank" rel="noopener">source</a>), though many jobs give less. "Today's prices" assumes prices rise 5% a year.</p>
 </div>
 </div></div>
 
@@ -461,36 +478,14 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 <div class="card person reveal"><div class="badge"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"><polyline points="28,30 60,58 92,30" stroke="#e3c47e"/><polyline points="28,54 60,82 92,54" stroke="#fff"/><line x1="60" y1="82" x2="60" y2="104" stroke="#fff"/></g></svg></div><div><span class="rank">Founder</span><h3>Wing Commander Abhishek Vishnoi (Retd)</h3><p>Helicopter pilot, Indian Air Force. Now a full-time trader.</p></div></div>
 <div class="card person reveal"><div class="badge"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"><polyline points="28,30 60,58 92,30" stroke="#e3c47e"/><polyline points="28,54 60,82 92,54" stroke="#fff"/><line x1="60" y1="82" x2="60" y2="104" stroke="#fff"/></g></svg></div><div><span class="rank">Co-founder</span><h3>Flight Lieutenant Divakar Dahiya (Retd)</h3><p>Helicopter pilot, Indian Air Force. Now a full-time trader.</p></div></div>
 </div>
-<p class="cred reveal">Both of us have passed the NISM Series V-A exam for mutual fund distributors.</p>
 </div></section>
-
-<section id="promise" class="alt-bg"><div class="wrap">
-<div class="eyebrow reveal">Our word on it</div>
-<h2 class="reveal">Things we will never do</h2>
-<div class="never">
-<div class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><p><b>Ask for an OTP, PIN or password</b>Not on a call, not by message, not for any reason.</p></div>
-<div class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><p><b>Promise you a return</b>Nobody honest can, so we won't.</p></div>
-<div class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><p><b>Send tips on WhatsApp or Telegram</b>No groups, no "today only" calls.</p></div>
-<div class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><p><b>Rush you</b>Any decision about your money can wait until you've slept on it.</p></div>
-</div>
-</div></section>
-
-<section id="faq"><div class="wrap">
-<div class="eyebrow reveal">Before you ask</div>
-<h2 class="reveal">Common questions</h2>
-<div class="faq reveal">
-<details><summary>Is this really free?</summary><p>Yes. The puzzles, the surprise check and the game are free, with nothing to buy and nothing to sign up for.</p></details>
-<details><summary>Are you financial advisers?</summary><p>No. We trade our own money full time, but we don't manage anyone else's, and we aren't registered with SEBI as investment advisers. What we share is general education, not advice for your situation.</p></details>
-<details><summary>Do you see the numbers I type?</summary><p>No. Your numbers stay in your browser. We count how many people use each part of the site, and for money amounts we only note a rough range, like "pay between &#8377;25,000 and &#8377;50,000". The <a href="/privacy/">privacy page</a> has the details.</p></details>
-<details><summary>Someone called saying they're from Year on Year. How do I check?</summary><p>We will never ask for an OTP, PIN, password or card details. If in doubt, end the call and write to us at <a href="mailto:info@yearonyear.in">info@yearonyear.in</a>. If you've already lost money to a scam, call the national cyber fraud helpline, 1930, as soon as you can.</p></details>
-<details><summary>Can I suggest a topic?</summary><p>Please do. Write to <a href="mailto:info@yearonyear.in">info@yearonyear.in</a>. What readers ask decides what we explain next.</p></details>
-</div></div></section>
 
 <section id="contact" class="alt-bg"><div class="wrap">
 <div class="eyebrow reveal">Stay in touch</div>
-<h2 class="reveal">Write to us</h2>
+<h2 class="reveal">Join us, or write to us</h2>
 <p class="lead reveal">Questions, corrections and topic ideas are all welcome.</p>
 <div class="contact">
+<div class="card reveal"><h3>WhatsApp group</h3><ul><li><a href="https://chat.whatsapp.com/E9TbHKom80sGqCtiqYQUb0" target="_blank" rel="noopener" data-track="wa_contact">Join the Year on Year group</a></li><li class="sm">Other members of a WhatsApp group can see your phone number.</li></ul></div>
 <div class="card reveal"><h3>Email</h3><ul><li><a href="mailto:info@yearonyear.in">info@yearonyear.in</a></li><!-- ADD LATER: phone and office address --></ul></div>
 <div class="card reveal"><h3>Follow us</h3><ul>
 <li><a href="https://x.com/yearonyearllp" target="_blank" rel="noopener">X (Twitter): @yearonyearllp</a></li>
@@ -530,15 +525,20 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 
 /* hero: lifetime earnings */
 (function(){
-  var a=document.getElementById('hAge'),p=document.getElementById('hPay'),o=document.getElementById('hOut'),l=document.getElementById('hLine'),sent=false;
-  function calc(){var age=Math.min(80,num(a)),pay=num(p);
-    if(!age||!pay){o.textContent=R+'0';return}
-    if(age>=60){o.textContent=rs(pay*12*5);l.textContent='That\'s about what five more years of work at this pay would bring, in today\'s money.';return}
-    var yrs=60-age,tot=pay*12*yrs;o.textContent=rs(tot);
-    l.textContent='That\'s roughly what you\'ll earn in the next '+yrs+' years, until 60, in today\'s money. Where it goes decides almost everything else.';
+  var a=document.getElementById('hAge'),p=document.getElementById('hPay'),g=document.getElementById('hRaise'),o=document.getElementById('hOut'),l=document.getElementById('hLine'),say=document.getElementById('hSay'),tm=null,sends=0;
+  function calc(){var age=num(a),pay=num(p),r=Math.min(30,Math.max(0,parseFloat(g.value)||0))/100;
+    if(!age||!pay){o.textContent=R+'0';l.textContent='Type your age and pay.';say.innerHTML='';return}
+    if(age<15||age>=60){o.textContent=R+'0';l.textContent=age>=60?'This adds up the years left until 60, so it is for people under 60.':'Please type an age of 15 or more.';say.innerHTML='';return}
+    var yrs=60-age,tot=0,real=0;for(var t=0;t<yrs;t++){tot+=pay*12*Math.pow(1+r,t);real+=pay*12*Math.pow((1+r)/1.05,t)}
+    o.textContent=rs(tot);
+    l.textContent='That is every rupee your job will pay you in the next '+yrs+' years, until 60. It is the biggest sum of money you will ever handle, and almost nobody adds it up.';
+    say.innerHTML='<li>In today\'s prices it is worth about <b>'+rs(real)+'</b>, because prices rise too.</li>'+
+      '<li>Save just 10% of every pay and you put aside <b>'+rs(tot*.1)+'</b> over your working life.</li>'+
+      '<li>A '+R+'200 a day habit, like snacks or cabs, adds up to <b>'+rs(200*365*yrs)+'</b> at today\'s prices.</li>';
   }
-  function user(){calc();if(!sent){sent=true;setTimeout(function(){T('hero_calc',{age_band:ageBand(num(a)),pay_band:payBand(num(p))})},3000)}}
-  a.addEventListener('input',function(){a.value=a.value.replace(/[^0-9]/g,'').slice(0,2);user()});money(p,user);calc();
+  function user(){calc();clearTimeout(tm);tm=setTimeout(function(){if(sends<3&&num(a)&&num(p)){sends++;T('hero_calc',{age:num(a),pay:num(p),raise_pct:parseFloat(g.value)||0,pay_band:payBand(num(p))})}},2500)}
+  a.addEventListener('input',function(){a.value=a.value.replace(/[^0-9]/g,'').slice(0,2);user()});money(p,user);
+  g.addEventListener('input',function(){g.value=g.value.replace(/[^0-9.]/g,'').slice(0,4);user()});calc();
 })();
 
 /* puzzles */
@@ -555,7 +555,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
    {id:'card',q:'You owe '+R+'50,000 on a credit card that charges 3.75% a month. You pay '+R+'2,500 every month and spend nothing more on it. How many months until it\'s cleared?',
     min:6,max:60,step:1,start:20,ans:cardMonths(50000,2500,3.75),show:function(v){return Math.round(v)+' months'},
     answer:'About 38 months, and about ₹44,000 extra in interest',why:'At 3.75% a month, ₹1,875 of your first ₹2,500 goes to interest. Only ₹625 reduces what you owe.',
-    fact:'3.75% a month (45% a year) is the charge HDFC Bank and SBI Card publish for most of their cards. GST on the interest adds a little more.',
+    fact:'3.75% a month (45% a year) is the rate HDFC Bank publishes for most of its credit cards. GST at 18% is charged on the interest on top, so the real cost is higher.',
     own:[['You owe',50000,'m'],['You pay each month',2500,'m'],['Monthly charge (%)',3.75,'p']],ownCalc:function(v){var n=cardMonths(v[0],v[1],v[2]);if(!isFinite(n))return 'At this payment the interest is bigger than what you pay, so the balance never goes down.';return 'Cleared in about '+Math.ceil(n)+' months. Extra paid in interest: about '+rs(n*v[1]-v[0])+'.'}},
    {id:'prices',q:'A family\'s monthly shopping costs '+R+'30,000 today. If prices rise 6% a year, what will the same shopping cost in 12 years?',
     min:35000,max:90000,step:1000,start:45000,ans:fv(30000,6,12),show:function(v){return R+fmt.format(Math.round(v))},
@@ -578,11 +578,13 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
   function paintDots(){[].forEach.call(dots.children,function(d,i){d.className=res[i]===true?'ok':res[i]===false?'miss':i===k?'on':''})}
   function ownHtml(p){return '<details class="own"><summary>Try your own numbers</summary><div class="fields">'+p.own.map(function(o,i){return '<div><label for="ow'+i+'">'+o[0]+'</label>'+(o[2]==='m'?'<div class="money"><span>₹</span><input class="nb" id="ow'+i+'" inputmode="numeric" value="'+fmt.format(o[1])+'"></div>':'<input class="nb" id="ow'+i+'" inputmode="decimal" value="'+o[1]+'">')+'</div>'}).join('')+'</div><div class="res" id="owRes"></div></details>'}
   function wireOwn(p){
-    var ins=p.own.map(function(o,i){return document.getElementById('ow'+i)}),out=document.getElementById('owRes'),used=false;
-    function go(){var v=ins.map(function(el,i){return p.own[i][2]==='m'?num(el):parseFloat(el.value)||0});out.textContent=p.ownCalc(v);if(!used){used=true;T('puzzle_own',{id:p.id})}}
+    var ins=p.own.map(function(o,i){return document.getElementById('ow'+i)}),out=document.getElementById('owRes'),tm=null,sends=0;
+    function go(){var v=ins.map(function(el,i){return p.own[i][2]==='m'?num(el):parseFloat(el.value)||0});out.textContent=p.ownCalc(v);
+      clearTimeout(tm);tm=setTimeout(function(){if(sends<3){sends++;var pr={id:p.id};v.forEach(function(x,i){pr['v'+(i+1)]=x});T('puzzle_own',pr)}},2500)}
     ins.forEach(function(el,i){if(p.own[i][2]==='m')money(el,go);else el.addEventListener('input',go)});
     out.textContent=p.ownCalc(p.own.map(function(o){return o[1]}));
   }
+  function top(){var el=document.getElementById('puz');if(el.getBoundingClientRect().top<0&&el.scrollIntoView)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
   function verdict(g,a){var off=Math.abs(g-a)/a;return off<=.05?['good','Spot on',true]:off<=.15?['mid','Close',true]:['far','Off by '+Math.round(off*100)+'%',false]}
   function show(i){
     k=i;var p=P[i];nEl.textContent='Puzzle '+(i+1)+' of '+P.length;paintDots();
@@ -595,7 +597,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
       document.getElementById('lock').addEventListener('click',function(){g.disabled=true;this.remove();reveal(p,verdict(+g.value,p.ans),+g.value)})}
   }
   function reveal(p,v,guess){
-    res[k]=v[2];paintDots();T('puzzle_answer',{id:p.id,result:v[2]?'close':'far',verdict:v[1].replace(/[0-9]+%/,'x%')});
+    res[k]=v[2];paintDots();T('puzzle_answer',{id:p.id,result:v[2]?'close':'far',verdict:v[1].replace(/[0-9]+%/,'x%'),guess:guess===null?String(v[1]):Math.round(guess)});
     var h='<div class="reveal-box fade"><span class="verdict '+v[0]+'">'+esc(v[1])+'</span><p class="answer">'+esc(p.answer)+'</p>';
     if(guess!==null){var mx=Math.max(guess,p.ans)*1.1;h+='<div class="cmp"><div class="row you"><span>Your guess</span><div class="track"><div class="fill" data-w="'+(guess/mx*100)+'"></div></div><b>'+esc(p.show(guess))+'</b></div><div class="row ans"><span>Answer</span><div class="track"><div class="fill" data-w="'+(p.ans/mx*100)+'"></div></div><b>'+esc(p.show(p.ans))+'</b></div></div>'}
     h+='<p class="why">'+esc(p.why)+'</p><p class="fact">'+esc(p.fact)+'</p>'+ownHtml(p);
@@ -603,13 +605,13 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
     var rv=document.getElementById('rv');rv.innerHTML=h;
     setTimeout(function(){rv.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%'})},30);
     wireOwn(p);
-    document.getElementById('nx').addEventListener('click',function(){if(k<P.length-1)show(k+1);else done()});
+    document.getElementById('nx').addEventListener('click',function(){if(k<P.length-1)show(k+1);else done();top()});
   }
   function done(){
     var c=res.filter(function(x){return x}).length;nEl.textContent='Your result';paintDots();T('puzzle_done',{score:c});
     var line=c===5?'Five out of five. You\'re ahead of almost everyone, so the game will be more interesting for you.':c>=3?'You got '+c+' of 5 close. Most people miss the credit card one, and the cost of starting late.':'You got '+c+' of 5 close. That\'s normal: these are exactly the ones most people get wrong, and now you know them.';
     body.innerHTML='<div class="fade"><div class="guessv">'+c+' of 5</div><p class="why">'+esc(line)+'</p><div class="actions"><a class="btn sm" href="#surprise" data-track="pz_to_sim">Next: test a surprise</a><button type="button" class="btn sm alt" id="again">Play the puzzles again</button></div></div>';
-    document.getElementById('again').addEventListener('click',function(){res=[];show(0)});
+    document.getElementById('again').addEventListener('click',function(){res=[];show(0);top()});
   }
   show(0);
 })();
@@ -622,11 +624,28 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
    {id:'hospital',tag:'Health',t:'Someone in your family needs five days in hospital',cost:300000,health:'self',note:'Health cover pays most of it, up to your cover amount. Some things, like consumables and room-rent limits, often aren\'t covered. We\'ve assumed 10% of the bill is yours to pay.'},
    {id:'parent',tag:'Family',t:'Your father needs heart surgery',cost:400000,health:'parent',note:'Many family policies don\'t include parents. If yours doesn\'t, the whole bill is yours.'},
    {id:'job',tag:'Work',t:'Your company lets you go. The next job takes four months.',job:4,note:'No pay for four months, but rent, EMIs and food don\'t stop.'},
-   {id:'fraud',tag:'Scam',t:'A caller says your KYC has expired. You share an OTP.',cost:60000,note:'Call 1930, the national cyber fraud helpline, at once. Banks and the police can sometimes freeze the money if you report it within hours.'},
+   {id:'fraud',tag:'Scam',scam:true,cost:100000},
    {id:'wedding',tag:'Family',t:'A wedding in the family, and you\'re expected to help',cost:150000,note:'Family costs rarely come with a warning, and saying no has a cost of its own.'},
    {id:'vehicle',tag:'Out of nowhere',t:'An accident. Your share of the repair bill, after insurance:',cost:60000,note:'Insurance rarely pays the whole bill.'},
    {id:'stolen',tag:'Out of nowhere',t:'Your phone and laptop are stolen on the same day',cost:90000,note:'You need both for work by Monday.'},
    {id:'home',tag:'Home',t:'A major repair at home: wiring, plumbing and a leaking roof',cost:80000,note:'Landlords and old houses don\'t wait for payday.'}
+  ];
+  var SC=[
+   {id:'digital_arrest',t:'A video call from someone in police uniform',say:'"This is the Cyber Crime branch. A parcel in your name with drugs and fake passports has been seized. You are under digital arrest. Stay on this call, tell no one, and move your savings to a safe account for checking. You will get it back in 24 hours."',
+    opts:['Move the money to clear your name','Stay on the call and ask for their ID card','Hang up and call 1930'],safe:2,
+    loss:function(b,have){return Math.min(5000000,Math.max(200000,have*.9))},
+    lost:['You moved your savings. The "officer" stops answering.','They show an ID card and an arrest warrant on screen. Both are fake, and after three hours of pressure you pay.'],
+    flags:['Police, CBI, ED and customs do not arrest anyone on a video call. The Indian Cyber Crime Coordination Centre says so plainly.','No agency moves your money to a "safe account" to check it.','"Stay on the call and tell no one" is how they stop you asking for help.']},
+   {id:'kyc_link',t:'An SMS that looks like it is from your bank',say:'"Dear customer, your account will be BLOCKED today due to pending KYC. Update now: bit.ly/kyc-upd8"',
+    opts:['Open the link and update your KYC','Reply to the SMS asking what is wrong','Call the number on the back of your bank card'],safe:2,
+    loss:function(b,have){return Math.min(300000,Math.max(25000,have*.6))},
+    lost:['The page looks exactly like your bank. You type your details and the OTP. Money leaves your account in minutes.','A "bank officer" calls back at once and talks you through it. You read out the OTP.'],
+    flags:['Banks do not send KYC links by SMS or WhatsApp.','Never share an OTP. It is the key that lets money leave your account.','Check only in your bank\'s own app, at the branch, or on the number printed on your card.']},
+   {id:'task_job',t:'A WhatsApp message offering a part-time job',say:'"Earn '+R+'3,000 a day liking YouTube videos from home!" They pay you '+R+'150, then '+R+'600. Then a "prepaid task" asks you to put in '+R+'10,000 to unlock '+R+'14,000.',
+    opts:['Put in the '+R+'10,000. The payouts were real','Ask to withdraw what you have earned first','Leave the group and block the number'],safe:2,
+    loss:function(){return 100000},
+    lost:['The next task needs '+R+'25,000, then '+R+'65,000 to "release" everything. You never see any of it again.','Withdrawing needs a "tax" of '+R+'20,000 first. You pay, then they ask for more, until '+R+'1 lakh is gone.'],
+    flags:['The small early payments are bait, paid from other people\'s money.','No real job asks you to pay before you are paid.','A fee or "tax" to withdraw means the money is already gone.']}
   ];
   var left=null,drawn=[],deck=[];
   function base(){return{pay:num(pay),ess:num(ess),sav:num(sav),cov:num(cov),par:par.checked}}
@@ -641,33 +660,49 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
   function start(){left=null;drawn=[];shuffle();cushion();
     tbl.innerHTML='<div class="deckbtn"><div class="stack"><i></i><i></i><i>?</i></div><p><b>Eight surprises in the deck.</b><br>Draw one and see how this year goes.</p><button type="button" class="btn sm" id="draw">Draw a surprise</button></div>';
     document.getElementById('draw').addEventListener('click',draw)}
-  function coveredCount(b){return D.filter(function(c){return yourShare(c,b)<=b.ess*6}).length}
+  function coveredCount(b){return D.filter(function(c){return c.scam||yourShare(c,b)<=b.ess*6}).length}
   function draw(){
     if(!deck.length)shuffle();var c=deck.pop(),b=base();if(left===null)left=b.sav;drawn.push(c.id);
-    T('sim_draw',{id:c.id,n:drawn.length,pay_band:payBand(b.pay)});
-    var h='<div class="scard"><span class="tag">'+esc(c.tag)+(drawn.length>1?' &middot; surprise '+drawn.length+' this year':'')+'</span><h3>'+esc(c.t)+'</h3>';
+    T('sim_draw',{id:c.id,n:drawn.length,pay:b.pay,essentials:b.ess,savings:b.sav,cover:b.cov,parents:b.par?1:0,pay_band:payBand(b.pay)});
+    var sc=c.scam?SC[Math.floor(Math.random()*SC.length)]:null,pickShare=null;
+    var h='<div class="scard'+(sc?' scam':'')+'"><span class="tag">'+esc(c.tag)+(drawn.length>1?' &middot; surprise '+drawn.length+' this year':'')+'</span><h3>'+esc(sc?sc.t:c.t)+'</h3>';
+    if(sc){h+='<p class="say">'+esc(sc.say)+'</p><p style="margin:0 0 8px;font-weight:600">What do you do?</p><div class="opts">'+sc.opts.map(function(o,j){return '<button type="button" data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'</div><div id="sOut"></div><div id="sFlags"></div><div class="actions" id="sAct" hidden><button type="button" class="btn sm" id="again2">Draw another this year</button><button type="button" class="btn sm alt" id="reset">Start the year again</button></div></div>';
+      tbl.innerHTML=h;var start1=left;
+      tbl.querySelectorAll('.opts button').forEach(function(bt){bt.addEventListener('click',function(){
+        if(tbl.querySelector('.opts button.pick'))return;bt.classList.add('pick');var j=+bt.dataset.j,safe=j===sc.safe;
+        pickShare=safe?0:Math.round(sc.loss(base(),Math.max(0,start1))/1000)*1000;
+        T('sim_scam',{variant:sc.id,choice:j,safe:safe?1:0});
+        var after=out(pickShare,start1,safe);left=after;cushion();T('sim_result',{id:c.id,outcome:safe?'good':after>=0?'mid':'bad',n:drawn.length});
+        var head=safe?'You kept your money. This is exactly the right move.':sc.lost[j===0?0:1];
+        document.getElementById('sFlags').innerHTML='<div class="lesson"><b>'+esc(head)+'</b><ul class="flags">'+sc.flags.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul></div><p class="log">If it ever happens, call 1930 or report it at cybercrime.gov.in straight away. The sooner it is reported, the better the chance the money can be stopped.</p>';
+        document.getElementById('sAct').hidden=false;wireActs();
+      })});
+      return}
     if(!c.job)h+='<div class="cost"><label for="sc" style="margin:0">The bill</label><div class="money"><span>₹</span><input class="nb" id="sc" inputmode="numeric" value="'+fmt.format(c.cost)+'"></div><span class="log" style="margin:0">Change it to fit your city</span></div>';
     h+='<div id="sOut"></div><p class="log">'+esc(c.note)+'</p><div class="actions"><button type="button" class="btn sm" id="again2">Draw another this year</button><button type="button" class="btn sm alt" id="reset">Start the year again</button></div></div>';
     tbl.innerHTML=h;var start0=left,ci=document.getElementById('sc');
-    function calc(final){
-      var bb=base(),share=yourShare(c,bb,ci?num(ci):null),after=start0-share,surplus=Math.max(0,bb.pay-bb.ess);
-      var short=Math.max(0,-after),months=bb.ess?Math.max(0,after)/bb.ess:0,st,cls,lesson;
-      if(after>=bb.ess*3){st='Handled';cls='good';lesson='You\'d be fine. A safety fund is what makes a bad week stay a bad week.'}
-      else if(after>=0){st='Handled, but tight';cls='mid';lesson='You\'d get through, with less than three months of essentials left. One more surprise this year would hurt.'}
-      else{st='You\'d have to borrow';cls='bad';
-        var r=.0375,n=surplus>short*r?Math.ceil(-Math.log(1-r*short/surplus)/Math.log(1+r)):Infinity,intr=isFinite(n)?n*surplus-short:null;
-        lesson='You\'d be short by '+rs(short)+'. On a credit card at 45% a year, paying it back from your monthly surplus of '+rs(surplus)+(isFinite(n)?' takes about '+n+' months and costs about '+rs(intr)+' in interest.':' wouldn\'t even cover the interest, so the debt would keep growing.')}
-      var six=coveredCount(bb);
-      document.getElementById('sOut').innerHTML='<div class="out3"><div><b>'+rs(share)+'</b><span>Your share of this</span></div><div><b>'+(after>=0?rs(after):R+'0')+'</b><span>Savings left</span></div><div><b class="status '+cls+'">'+st+'</b><span>'+(after>=0?(months>=10?Math.round(months):months.toFixed(1))+' months of essentials left':'Short by '+rs(short))+'</span></div></div><div class="lesson">'+esc(lesson)+' With six months of essentials saved ('+rs(bb.ess*6)+'), you\'d handle '+six+' of these 8 surprises without borrowing.</div>';
-      if(final){left=after;cushion();T('sim_result',{id:c.id,outcome:cls,n:drawn.length})}
-      return after}
-    var after=calc(false);left=after;cushion();T('sim_result',{id:c.id,outcome:after>=base().ess*3?'good':after>=0?'mid':'bad',n:drawn.length});
-    if(ci)money(ci,function(){left=calc(false);cushion()});
+    function calc(){return out(yourShare(c,base(),ci?num(ci):null),start0)}
+    var after=calc();left=after;cushion();T('sim_result',{id:c.id,outcome:after>=base().ess*3?'good':after>=0?'mid':'bad',n:drawn.length});
+    if(ci)money(ci,function(){left=calc();cushion()});
+    wireActs();
+  }
+  function wireActs(){
     var ag=document.getElementById('again2');
     if(drawn.length>=8){ag.remove();var e=document.createElement('p');e.className='log';e.textContent='That was all eight surprises in one year. Real years are rarely that bad, but two or three is common.';document.getElementById('sOut').after(e)}
     else ag.addEventListener('click',draw);
     document.getElementById('reset').addEventListener('click',start);
   }
+  function out(share,start0,noLesson){
+      var bb=base(),after=start0-share,surplus=Math.max(0,bb.pay-bb.ess);
+      var short=Math.max(0,-after),months=bb.ess?Math.max(0,after)/bb.ess:0,st,cls,lesson;
+      if(after>=bb.ess*3){st='Handled';cls='good';lesson='You\'d be fine. A safety fund is what makes a bad week stay a bad week.'}
+      else if(after>=0){st='Handled, but tight';cls='mid';lesson='You\'d get through, with less than three months of essentials left. One more surprise this year would hurt.'}
+      else{st='You\'d have to borrow';cls='bad';
+        var r=.0375*1.18,n=surplus>short*r?Math.ceil(-Math.log(1-r*short/surplus)/Math.log(1+r)):Infinity,intr=isFinite(n)?n*surplus-short:null;
+        lesson='You\'d be short by '+rs(short)+'. On a credit card at 45% a year plus GST, paying it back from your monthly surplus of '+rs(surplus)+(isFinite(n)?' takes about '+n+' months and costs about '+rs(intr)+' in interest.':' wouldn\'t even cover the interest, so the debt would keep growing.')}
+      var six=coveredCount(bb);
+      document.getElementById('sOut').innerHTML='<div class="out3"><div><b>'+rs(share)+'</b><span>Your share of this</span></div><div><b>'+(after>=0?rs(after):R+'0')+'</b><span>Savings left</span></div><div><b class="status '+cls+'">'+st+'</b><span>'+(after>=0?(months>=10?Math.round(months):months.toFixed(1))+' months of essentials left':'Short by '+rs(short))+'</span></div></div>'+(noLesson?'':'<div class="lesson">'+esc(lesson)+' With six months of essentials saved ('+rs(bb.ess*6)+'), you\'d handle '+six+' of these 8 surprises without borrowing.</div>');
+      return after}
   [pay,ess,sav,cov].forEach(function(el){money(el,function(){cushion()})});
   par.addEventListener('change',function(){});
   start();

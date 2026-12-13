@@ -20,7 +20,7 @@ function cleanProps(p) {
   if (!p || typeof p !== 'object') return out;
   let n = 0;
   for (const k of Object.keys(p)) {
-    if (n >= 12) break;
+    if (n >= 24) break;
     if (!KEY.test(k)) continue;
     const v = clean(p[k]);
     if (v === null) continue;

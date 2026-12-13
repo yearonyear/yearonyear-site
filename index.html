@@ -136,6 +136,65 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 @media(max-width:760px){.calc{grid-template-columns:1fr}}
 @media(max-width:640px){nav a{margin-left:14px;font-size:.88rem}.brand span{display:none}.btn.alt{margin:12px 0 0}.hero{padding:48px 0 64px}.mark{width:110px;height:110px}section{padding:60px 0}.calc .in,.calc .out{padding:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.mark polyline,.mark line{stroke-dashoffset:0}html{scroll-behavior:auto}}
+/* studies */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-bottom:34px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.stat .num{font-family:Georgia,serif;font-size:2.6rem;color:var(--green);line-height:1;font-variant-numeric:tabular-nums}
+.stat .num small{font-size:1.2rem;margin-left:2px}
+.stat .lbl{margin:10px 0 6px;font-weight:600;color:var(--ink)}
+.stat .src{font-size:.8rem;color:var(--muted)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:22px}
+.chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;position:relative}
+.chart h3{font-size:1.15rem;margin:0 0 4px}
+.chart .sub{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.legend{display:flex;gap:18px;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.chart .bar{transition:opacity .2s}
+.chart .bar.dim{opacity:.35}
+.tip{position:absolute;pointer-events:none;background:#1d2a24;color:#fff;font-size:.82rem;padding:7px 10px;border-radius:8px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:3}
+.tip.on{opacity:1;transform:none}
+.chart details{margin-top:12px;font-size:.85rem;color:var(--muted)}
+.chart summary{cursor:pointer;color:var(--green2);font-weight:600}
+.chart table{border-collapse:collapse;margin-top:8px;width:100%}
+.chart th,.chart td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+.chart td.n,.chart th.n{text-align:right;font-variant-numeric:tabular-nums}
+.sources{margin-top:26px;font-size:.85rem;color:var(--muted)}
+.sources ol{padding-left:20px;margin:8px 0 0}
+.sources li{margin:4px 0}
+/* tools tabs */
+.tabs{display:inline-flex;background:#efe8d4;border-radius:12px;padding:4px;margin-bottom:18px}
+.tabs button{border:0;background:transparent;font:inherit;font-weight:600;color:var(--muted);padding:9px 18px;border-radius:9px;cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:#fff;color:var(--green);box-shadow:0 2px 8px rgba(20,76,48,.08)}
+.panel[hidden]{display:none}
+/* game teaser */
+.play{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;background:linear-gradient(150deg,var(--green) 0%,var(--green3) 100%);border-radius:22px;padding:44px;color:#dfeae3;overflow:hidden;position:relative}
+.play h2{color:#fff}
+.play p{color:#c8d8ce}
+.play .btn{background:var(--gold);border-color:var(--gold);color:#1d2a24}
+.play .btn:hover{background:var(--gold-l);border-color:var(--gold-l)}
+.play ul{list-style:none;padding:0;margin:16px 0 26px}
+.play li{margin:8px 0;padding-left:24px;position:relative}
+.play li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+.deck{position:relative;height:250px}
+.deck .ev{position:absolute;left:50%;top:50%;width:220px;padding:20px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 20px 40px rgba(0,0,0,.25);transform-origin:center}
+.deck .ev b{display:block;font-family:Georgia,serif;color:var(--green);font-size:1.1rem;margin:6px 0}
+.deck .ev span{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);font-weight:700}
+.deck .e1{transform:translate(-50%,-50%) rotate(-9deg) translate(-40px,6px)}
+.deck .e2{transform:translate(-50%,-50%) rotate(7deg) translate(44px,-4px)}
+.deck .e3{transform:translate(-50%,-50%);animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-56%)}}
+/* faq */
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-family:Georgia,serif;font-size:1.12rem;color:var(--green);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold-d);font-family:system-ui;font-size:1.4rem;line-height:1;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:10px 0 0;color:var(--muted)}
+@media(max-width:640px){nav .wide{display:none}}
+@media(max-width:860px){.play{grid-template-columns:1fr;padding:30px}.deck{height:210px}.charts{grid-template-columns:1fr}}
 </style>
 <!-- ANALYTICS: Cloudflare Web Analytics (free, no cookies). Paste the token from the Cloudflare dashboard below and remove the comment markers to switch it on. Update the Privacy page in the same change.
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "PASTE_TOKEN_HERE"}'></script>
@@ -144,7 +203,7 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 <body>
 <header id="hdr"><div class="wrap nav">
 <a class="brand" href="#top" aria-label="Year on Year home"><img src="/assets/logo-mark.svg" alt="" width="38" height="38"><span>Year on Year</span></a>
-<nav aria-label="Main"><a href="#help">Topics</a><a href="#tools">Try it</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#help">Topics</a><a class="wide" href="#studies">Studies</a><a href="#tools">Tools</a><a href="/play/">Game</a><a class="wide" href="#about">About</a></nav>
 </div></header>
 <main id="top">
 <div class="hero">
@@ -174,36 +233,105 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9z"/></svg></div><h3>For veterans and families</h3><p>Money topics that matter after service, from managing a transition to planning for the years ahead.</p></div>
 </div></div></section>
 
-<section class="alt-bg"><div class="wrap">
-<div class="eyebrow reveal">Why Year on Year</div>
-<h2 class="reveal">Small, steady steps, every year</h2>
-<p class="lead reveal">Good money habits are built the way good careers are: with discipline, patience and a clear plan, year on year.</p>
-<div class="pillars">
-<div class="pillar reveal"><h3>Plain language</h3><p>We explain ideas in everyday words, so you understand the why before the what.</p></div>
-<div class="pillar reveal"><h3>Built on service values</h3><p>Our founders bring the discipline and straight talk of their years in the Indian Air Force.</p></div>
-<div class="pillar reveal"><h3>Education first</h3><p>We don't recommend schemes or promise returns. Our job is to help you ask better questions.</p></div>
-</div></div></section>
+<section id="studies" class="alt-bg"><div class="wrap">
+<div class="eyebrow reveal">What the studies say</div>
+<h2 class="reveal">Why money basics matter in India</h2>
+<p class="lead reveal">Large national surveys show a clear gap between knowing about money and feeling confident using it. These are the numbers that shape what we teach.</p>
+<div class="stats">
+<div class="stat reveal"><div class="num" data-count="24" data-suffix="%">24<small>%</small></div><p class="lbl">of Indian adults answered at least three of four basic money questions correctly, against 33% worldwide.</p><div class="src">S&amp;P Global FinLit Survey, 2014 data <sup>[3]</sup></div></div>
+<div class="stat reveal"><div class="num" data-count="9.5" data-suffix="%">9.5<small>%</small></div><p class="lbl">of households invest in securities-market products, though 63% know about at least one.</p><div class="src">SEBI Investor Survey 2025 <sup>[1]</sup></div></div>
+<div class="stat reveal"><div class="num" data-count="60.2" data-suffix="%">60.2<small>%</small></div><p class="lbl">of households have a member covered by health insurance or a health financing scheme, up from 41.0% in 2019-21.</p><div class="src">NFHS-6 India fact sheet, 2023-24 <sup>[4]</sup></div></div>
+</div>
+<div class="charts">
+<div class="chart reveal" id="chartSebi"><h3>Knowing about markets is not the same as investing</h3><p class="sub">Share of households, 2025</p>
+<div class="legend"><span><i style="background:#c08a24"></i>Aware of at least one product</span><span><i style="background:#2e7d52"></i>Invested in one</span></div>
+<svg role="img" aria-label="Bar chart: aware versus invested. All households 63% aware, 9.5% invested. Urban 74% and 15%. Rural 56% and 6%."></svg>
+<details><summary>Show the numbers</summary><table><tr><th>Group</th><th class="n">Aware</th><th class="n">Invested</th></tr><tr><td>All households</td><td class="n">63%</td><td class="n">9.5%</td></tr><tr><td>Urban</td><td class="n">74%</td><td class="n">15%</td></tr><tr><td>Rural</td><td class="n">56%</td><td class="n">6%</td></tr></table></details>
+<div class="tip"></div></div>
+<div class="chart reveal" id="chartNcfe"><h3>About one in four adults is financially literate</h3><p class="sub">Share of survey respondents rated financially literate, 2018-19</p>
+<svg role="img" aria-label="Bar chart: financially literate respondents. Overall 27%. Men 29%, women 21%. Urban 33%, rural 24%."></svg>
+<details><summary>Show the numbers</summary><table><tr><th>Group</th><th class="n">Financially literate</th></tr><tr><td>Overall</td><td class="n">27%</td></tr><tr><td>Men</td><td class="n">29%</td></tr><tr><td>Women</td><td class="n">21%</td></tr><tr><td>Urban</td><td class="n">33%</td></tr><tr><td>Rural</td><td class="n">24%</td></tr></table></details>
+<div class="tip"></div></div>
+</div>
+<div class="sources reveal"><strong>Sources</strong>
+<ol>
+<li><a href="https://www.sebi.gov.in/sebi_data/commondocs/jan-2026/Investor%20Survey%202025%20Main%20Report.pdf" target="_blank" rel="noopener">SEBI Investor Survey 2025, main report</a> (SEBI, fieldwork May to July 2025).</li>
+<li><a href="https://old.ncfe.org.in/images/pdfs/ExecSumm_.pdf" target="_blank" rel="noopener">National Financial Literacy and Inclusion Survey, executive summary</a> (NCFE, 2019; 75,140 respondents).</li>
+<li><a href="https://gflec.org/wp-content/uploads/2015/11/Finlit_paper_16_F2_singles.pdf" target="_blank" rel="noopener">Financial Literacy Around the World</a> (S&amp;P Global FinLit Survey, Klapper, Lusardi and van Oudheusden, 2015).</li>
+<li>National Family Health Survey (NFHS-6), India fact sheet, 2023-24 (IIPS and Ministry of Health and Family Welfare, 2026).</li>
+</ol></div>
+</div></section>
 
 <section id="tools"><div class="wrap">
 <div class="eyebrow reveal">Try it</div>
-<h2 class="reveal">How big should your safety cushion be?</h2>
-<p class="lead reveal">Enter what your household spends each month on essentials such as rent, food, school fees, bills and loan payments, then choose how many months you would like covered.</p>
+<h2 class="reveal">Two quick tools to get you thinking</h2>
+<p class="lead reveal">Simple arithmetic, done for you. Nothing you type leaves your browser.</p>
+<div class="tabs reveal" role="tablist" aria-label="Tools"><button role="tab" id="t-cush" aria-selected="true" aria-controls="p-cush">Safety cushion</button><button role="tab" id="t-infl" aria-selected="false" aria-controls="p-infl" tabindex="-1">Rising prices</button></div>
+<div class="panel" id="p-cush" role="tabpanel" aria-labelledby="t-cush">
 <div class="calc reveal">
 <div class="in">
-<div class="row"><label for="exp">Monthly essential expenses</label><div class="money"><span>&#8377;</span><input id="exp" inputmode="numeric" autocomplete="off" value="50,000" aria-describedby="calcnote"></div></div>
+<div class="row"><label for="exp">Monthly essential expenses</label><div class="money"><span>&#8377;</span><input id="exp" inputmode="numeric" autocomplete="off" value="50,000"></div></div>
 <div class="row"><label for="mon">Months to cover: <strong id="monv">6</strong></label><input id="mon" type="range" min="1" max="12" step="1" value="6"><div class="months"><span>1</span><span>6</span><span>12</span></div></div>
-<p class="note" id="calcnote">For learning only. The right size depends on your job, family and other cover. Nothing you type here leaves your browser.</p>
+<p class="note">Essentials means rent, food, school fees, bills and loan payments. For learning only: the right size depends on your job, family and other cover.</p>
 </div>
 <div class="out" aria-live="polite"><div class="k">Your cushion</div><div class="v" id="res">&#8377;3,00,000</div><p id="resl">6 months of essential expenses</p></div>
+</div></div>
+<div class="panel" id="p-infl" role="tabpanel" aria-labelledby="t-infl" hidden>
+<div class="calc">
+<div class="in">
+<div class="row"><label for="amt">An amount of money today</label><div class="money"><span>&#8377;</span><input id="amt" inputmode="numeric" autocomplete="off" value="1,00,000"></div></div>
+<div class="row"><label for="rate">Price rise each year (you choose): <strong id="ratev">6%</strong></label><input id="rate" type="range" min="1" max="12" step="0.5" value="6"><div class="months"><span>1%</span><span>6%</span><span>12%</span></div></div>
+<div class="row"><label for="yrs">Years from now: <strong id="yrsv">10</strong></label><input id="yrs" type="range" min="1" max="30" step="1" value="10"><div class="months"><span>1</span><span>15</span><span>30</span></div></div>
+<p class="note">The rate here is your own guess, not a forecast. It shows why money kept idle for years slowly buys less.</p>
+</div>
+<div class="out" aria-live="polite"><div class="k">What it will buy</div><div class="v" id="ires">&#8377;55,839</div><p id="iresl">In 10 years, &#8377;1,00,000 will buy about what &#8377;55,839 buys today. Something that costs &#8377;1,00,000 today would cost about &#8377;1,79,085.</p></div>
+</div></div>
+</div></section>
+
+<section id="game"><div class="wrap">
+<div class="play reveal">
+<div>
+<div class="eyebrow" style="color:#e3c47e">New: a money game</div>
+<h2>The Ten-Year Household</h2>
+<p>Run a family's money for ten years in about five minutes. Each year you choose how to spend, save and protect, and then life happens: a hospital bill, a job gap, a bonus, a wedding in the family.</p>
+<ul><li>See how a safety cushion and health cover soften life's surprises</li><li>Watch your savings grow, dip and recover over the years</li><li>Finish with a score and a few plain lessons</li></ul>
+<a class="btn" href="/play/">Play the game</a>
+</div>
+<div class="deck" aria-hidden="true">
+<div class="ev e1"><span>Year 4</span><b>Hospital stay</b>A family member needs surgery.</div>
+<div class="ev e2"><span>Year 7</span><b>Annual bonus</b>A good year at work.</div>
+<div class="ev e3"><span>Year 2</span><b>Car repair</b>The gearbox gives way on the highway.</div>
+</div>
 </div></div></section>
 
-<section id="about" class="alt-bg"><div class="wrap">
+<section class="alt-bg"><div class="wrap">
+<div class="eyebrow reveal">Our promise</div>
+<h2 class="reveal">What you can count on from us</h2>
+<p class="lead reveal">Trust is earned slowly, the same way savings are. Here is how we work.</p>
+<div class="pillars">
+<div class="pillar reveal"><h3>Plain language</h3><p>We explain ideas in everyday words, so you understand the why before the what.</p></div>
+<div class="pillar reveal"><h3>Built on service values</h3><p>Our founders bring the discipline and straight talk of their years in the Indian Air Force.</p></div>
+<div class="pillar reveal"><h3>Education first</h3><p>We don't recommend schemes or promise returns, and we show the sources behind our numbers.</p></div>
+<div class="pillar reveal"><h3>Your safety</h3><p>We will never ask for your OTP, PIN, password or card details, by phone, email or message.</p></div>
+</div></div></section>
+
+<section id="about"><div class="wrap">
 <div class="eyebrow reveal">Who we are</div>
 <h2 class="reveal">Year on Year LLP, Hyderabad</h2>
 <p class="lead reveal">A Hyderabad-based firm built around one idea: personal finance should be easy to understand.</p>
 <div class="people">
 <div class="card person reveal"><div class="badge"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"><polyline points="28,30 60,58 92,30" stroke="#e3c47e"/><polyline points="28,54 60,82 92,54" stroke="#fff"/><line x1="60" y1="82" x2="60" y2="104" stroke="#fff"/></g></svg></div><div><span class="rank">Founder</span><h3>Wing Commander Abhishek Vishnoi (Retd)</h3><p>Indian Air Force</p></div></div>
 <div class="card person reveal"><div class="badge"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"><polyline points="28,30 60,58 92,30" stroke="#e3c47e"/><polyline points="28,54 60,82 92,54" stroke="#fff"/><line x1="60" y1="82" x2="60" y2="104" stroke="#fff"/></g></svg></div><div><span class="rank">Co-founder</span><h3>Flight Lieutenant Divakar Dahiya (Retd)</h3><p>Indian Air Force</p></div></div>
+</div></div></section>
+
+<section id="faq" class="alt-bg"><div class="wrap">
+<div class="eyebrow reveal">Questions</div>
+<h2 class="reveal">Common questions</h2>
+<div class="faq reveal">
+<details><summary>Do you sell financial products?</summary><p>Not today. Right now we only teach. When our registrations are in place, we will say clearly on this site which services are offered and how we are paid.</p></details>
+<details><summary>Is this investment advice?</summary><p>No. Everything here is general education. For advice on your own situation, speak to a SEBI-registered investment adviser. Our <a href="/disclaimer/">disclaimer</a> explains more.</p></details>
+<details><summary>Who is this for?</summary><p>Anyone who wants to understand money better, with extra attention to the questions armed-forces veterans and their families tend to ask.</p></details>
+<details><summary>Someone called saying they are from Year on Year. How do I check?</summary><p>We will never ask for an OTP, PIN, password or card details. If in doubt, end the call and write to us at <a href="mailto:info@yearonyear.in">info@yearonyear.in</a>.</p></details>
 </div></div></section>
 
 <section id="contact"><div class="wrap">
@@ -229,14 +357,67 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 (function(){
 var h=document.getElementById('hdr');
 addEventListener('scroll',function(){h.classList.toggle('scrolled',scrollY>8)},{passive:true});
-var els=document.querySelectorAll('.reveal');
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.add('in')})}
-var exp=document.getElementById('exp'),mon=document.getElementById('mon'),mv=document.getElementById('monv'),res=document.getElementById('res'),resl=document.getElementById('resl');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var fmt=new Intl.NumberFormat('en-IN');
-function num(){return parseInt((exp.value||'').replace(/[^0-9]/g,''),10)||0}
-function calc(){var e=num(),m=+mon.value;mv.textContent=m;res.textContent='\u20B9'+fmt.format(e*m);resl.textContent=m+(m===1?' month':' months')+' of essential expenses'}
-exp.addEventListener('input',function(){var n=num();var p=exp.value.length-exp.selectionStart;exp.value=n?fmt.format(n):'';var c=Math.max(0,exp.value.length-p);try{exp.setSelectionRange(c,c)}catch(_){}calc()});
-mon.addEventListener('input',calc);calc();
+var R='₹';
+function onView(el,fn){if(!('IntersectionObserver' in window)){fn();return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fn();io.disconnect()}})},{threshold:.25});io.observe(el)}
+// reveal
+document.querySelectorAll('.reveal').forEach(function(el){onView(el,function(){el.classList.add('in')})});
+// count-up
+document.querySelectorAll('[data-count]').forEach(function(el){
+  var to=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length,suf=el.dataset.suffix||'';
+  function paint(v){el.innerHTML=v.toFixed(dec)+'<small>'+suf+'</small>'}
+  if(reduce)return;paint(0);
+  onView(el,function(){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-p,3);paint(to*e);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})
+});
+// bar charts
+var NS='http://www.w3.org/2000/svg';
+function mk(tag,at,parent){var n=document.createElementNS(NS,tag);for(var k in at)n.setAttribute(k,at[k]);if(parent)parent.appendChild(n);return n}
+function barPath(x,y,w,h){var r=Math.min(4,w/2,h/2);if(w<=0)return '';return 'M'+x+','+y+'h'+(w-r)+'a'+r+','+r+' 0 0 1 '+r+','+r+'v'+(h-2*r)+'a'+r+','+r+' 0 0 1 '+(-r)+','+r+'h'+(-(w-r))+'z'}
+function hbar(id,cats,series){
+  var box=document.getElementById(id),svg=box.querySelector('svg'),tip=box.querySelector('.tip');
+  var W=520,L=112,Rm=44,bh=16,gap=2,grp=22,top=6;
+  var per=series.length*bh+(series.length-1)*gap;
+  var H=top+cats.length*per+(cats.length-1)*grp+26;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  var pw=W-L-Rm,x=function(v){return L+v/100*pw};
+  [0,25,50,75,100].forEach(function(t){mk('line',{x1:x(t),x2:x(t),y1:0,y2:H-20,stroke:'#ece6d4','stroke-width':1},svg);var tx=mk('text',{x:x(t),y:H-4,'text-anchor':'middle','font-size':11,fill:'#56645d'},svg);tx.textContent=t+'%'});
+  var bars=[];
+  cats.forEach(function(c,i){
+    var y0=top+i*(per+grp);
+    var lab=mk('text',{x:L-10,y:y0+per/2+4,'text-anchor':'end','font-size':13,fill:'#1d2a24'},svg);lab.textContent=c;
+    series.forEach(function(s,j){
+      var y=y0+j*(bh+gap),v=s.values[i],w=x(v)-L;
+      var g=mk('g',{},svg);
+      var p=mk('path',{d:barPath(L,y,w,bh),fill:s.color,'class':'bar'},g);
+      p.style.transformBox='fill-box';p.style.transformOrigin='left center';
+      if(!reduce){p.style.transform='scaleX(0)';p.style.transition='transform .9s cubic-bezier(.2,.7,.2,1) '+(i*120+j*60)+'ms'}
+      var t=mk('text',{x:x(v)+6,y:y+bh/2+4,'font-size':12,'font-weight':600,fill:'#1d2a24'},g);t.textContent=(v%1?v.toFixed(1):v)+'%';
+      var hit=mk('rect',{x:L-L+0,y:y-1,width:W,height:bh+2,fill:'transparent'},g);
+      var msg=c+' · '+s.name+': '+(v%1?v.toFixed(1):v)+'%';
+      function show(ev){bars.forEach(function(b){b.classList.toggle('dim',b!==p)});tip.textContent=msg;var r=box.getBoundingClientRect(),sr=svg.getBoundingClientRect(),sc=sr.width/W;tip.style.left=Math.min(sr.left-r.left+x(v)*sc+8,r.width-tip.offsetWidth-8)+'px';tip.style.top=(sr.top-r.top+y*sc-34)+'px';tip.classList.add('on')}
+      function hide(){bars.forEach(function(b){b.classList.remove('dim')});tip.classList.remove('on')}
+      hit.addEventListener('mouseenter',show);hit.addEventListener('mouseleave',hide);hit.addEventListener('touchstart',show,{passive:true});
+      bars.push(p);
+    });
+  });
+  onView(box,function(){bars.forEach(function(b){b.style.transform='scaleX(1)'})});
+}
+hbar('chartSebi',['All households','Urban','Rural'],[{name:'Aware',color:'#c08a24',values:[63,74,56]},{name:'Invested',color:'#2e7d52',values:[9.5,15,6]}]);
+hbar('chartNcfe',['Overall','Men','Women','Urban','Rural'],[{name:'Financially literate',color:'#2e7d52',values:[27,29,21,33,24]}]);
+// tabs
+var tabs=document.querySelectorAll('[role=tab]');
+tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(i)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;sel(n);tabs[n].focus()}})});
+function sel(i){tabs.forEach(function(t,j){var on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;var p=document.getElementById(t.getAttribute('aria-controls'));p.hidden=!on;if(on)p.querySelectorAll('.reveal').forEach(function(r){r.classList.add('in')})})}
+// money inputs
+function num(el){return parseInt((el.value||'').replace(/[^0-9]/g,''),10)||0}
+function money(el,cb){el.addEventListener('input',function(){var n=num(el);var p=el.value.length-el.selectionStart;el.value=n?fmt.format(n):'';var c=Math.max(0,el.value.length-p);try{el.setSelectionRange(c,c)}catch(_){}cb()})}
+var exp=document.getElementById('exp'),mon=document.getElementById('mon');
+function cush(){var e=num(exp),m=+mon.value;document.getElementById('monv').textContent=m;document.getElementById('res').textContent=R+fmt.format(e*m);document.getElementById('resl').textContent=m+(m===1?' month':' months')+' of essential expenses'}
+money(exp,cush);mon.addEventListener('input',cush);cush();
+var amt=document.getElementById('amt'),rate=document.getElementById('rate'),yrs=document.getElementById('yrs');
+function infl(){var a=num(amt),r=+rate.value/100,n=+yrs.value;document.getElementById('ratev').textContent=(+rate.value)+'%';document.getElementById('yrsv').textContent=n;var today=Math.round(a/Math.pow(1+r,n)),later=Math.round(a*Math.pow(1+r,n));document.getElementById('ires').textContent=R+fmt.format(today);document.getElementById('iresl').textContent='In '+n+(n===1?' year, ':' years, ')+R+fmt.format(a)+' will buy about what '+R+fmt.format(today)+' buys today. Something that costs '+R+fmt.format(a)+' today would cost about '+R+fmt.format(later)+'.'}
+money(amt,infl);rate.addEventListener('input',infl);yrs.addEventListener('input',infl);infl();
 })();
 </script>
 </body>

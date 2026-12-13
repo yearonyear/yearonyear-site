@@ -11,5 +11,7 @@ Keep all wording SEBI/AMFI-safe: no return claims, no fund or AMC names, no invi
 
 Files:
 - index.html: home page
+- play/index.html: the Ten-Year Household money game
 - privacy/index.html, disclaimer/index.html: legal pages
+- Studies section figures: see the Sources list on the home page; recheck when new survey rounds are published
 - assets/logo-mark.svg: the Chevrons logo (full brand kit kept separately)

@@ -3,289 +3,401 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Ten-Year Household: a money game | Year on Year LLP</title>
-<meta name="description" content="Run a family's money for ten years. Spend, save and protect, then see how life's surprises play out. A free learning game with made-up numbers.">
+<title>Postings: a money game for forces families | Year on Year LLP</title>
+<meta name="description" content="Thirty years of service and sixteen years after it, in about ten minutes. Make the money choices a forces family makes, and see which ones come back later. Free, made-up numbers, nothing to sign up for.">
 <meta name="theme-color" content="#144c30">
 <link rel="canonical" href="https://yearonyear.in/play/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The Ten-Year Household: a money game">
-<meta property="og:description" content="Run a family's money for ten years and see how life's surprises play out.">
+<meta property="og:title" content="Postings: a money game for forces families">
+<meta property="og:description" content="From your first salary to your retirement money. Some choices come back years later.">
 <meta property="og:url" content="https://yearonyear.in/play/">
 <meta property="og:image" content="https://yearonyear.in/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--green:#144c30;--green2:#1f6b45;--green3:#0d3521;--gold:#b8892b;--gold-l:#e3c47e;--gold-d:#8f6f22;--cream:#faf7ee;--ink:#1d2a24;--muted:#56645d;--line:#e6dfca;--s1:#2e7d52;--s2:#c08a24;--bad:#a8432f;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--green:#144c30;--green2:#1f6b45;--green3:#0d3521;--gold:#b8892b;--gold-l:#e3c47e;--gold-d:#8f6f22;--cream:#faf7ee;--ink:#1d2a24;--muted:#56645d;--line:#e6dfca;--good:#2e7d52;--bad:#b4442f;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.brand span{font-family:Georgia,"Source Serif Pro","Times New Roman",serif;color:var(--green);line-height:1.2;margin:0}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3,.serif{font-family:Georgia,"Source Serif Pro","Times New Roman",serif;color:var(--green);line-height:1.2;margin:0}
+button{font:inherit;cursor:pointer}
 a{color:var(--green2)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{background:rgba(250,247,238,.94);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{width:36px;height:36px}
-.brand span{font-size:1.05rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
-.intro{padding:40px 0 18px;text-align:center}
-.intro h1{font-size:clamp(1.9rem,4.6vw,2.8rem);margin-bottom:10px}
-.intro p{max-width:640px;margin:0 auto;color:var(--muted)}
-.note{max-width:720px;margin:16px auto 0;font-size:.85rem;color:var(--muted);background:#fff;border:1px dashed var(--gold-l);border-radius:10px;padding:10px 14px}
-.game{display:grid;grid-template-columns:330px 1fr;gap:22px;padding:24px 0 60px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
-.panel h2{font-size:1.2rem;margin-bottom:4px}
-.panel .sub{color:var(--muted);font-size:.88rem;margin:0 0 16px}
-.q{margin:0 0 18px}
-.q .lbl{font-weight:600;font-size:.95rem;margin-bottom:8px;display:block}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{flex:1 1 auto;border:1.5px solid var(--line);background:var(--cream);border-radius:9px;padding:8px 10px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
-.seg button:hover{border-color:var(--gold-l)}
-.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
-.seg button:active{transform:scale(.97)}
-.hint{font-size:.8rem;color:var(--muted);margin-top:6px}
-.go{width:100%;margin-top:6px;padding:14px;border:0;border-radius:12px;background:var(--gold);color:#1d2a24;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
-.go:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(184,137,43,.35);background:var(--gold-l)}
-.go:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.tile .k{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.tile .v{font-family:Georgia,serif;font-size:1.45rem;color:var(--green);margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tile.debt .v{color:var(--bad)}
-.meter{height:8px;border-radius:99px;background:#efe8d4;margin-top:8px;overflow:hidden}
-.meter i{display:block;height:100%;width:0;background:var(--s1);border-radius:99px;transition:width .8s var(--ease)}
-.tile .m{font-size:.78rem;color:var(--muted);margin-top:5px}
-.years{display:flex;gap:5px;margin:0 0 16px}
-.years span{flex:1;height:6px;border-radius:99px;background:#e9e1c9;transition:background .4s}
-.years span.done{background:var(--s1)}
-.years span.now{background:var(--gold)}
-.stage{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;min-height:230px;perspective:900px}
-.event{opacity:0;transform:rotateY(-25deg) translateY(10px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
-.event.show{opacity:1;transform:none}
-.event .tag{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-d);background:#f6efdc;border-radius:99px;padding:4px 10px}
-.event h3{font-size:1.35rem;margin:10px 0 6px}
-.event p{margin:0 0 10px;color:var(--muted)}
-.event .lesson{border-left:3px solid var(--gold);padding:4px 0 4px 12px;color:var(--ink);font-size:.95rem}
-.event .ico{font-size:0;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#f3ead2,#fbf6e8);display:flex;align-items:center;justify-content:center;float:right}
-.event .ico svg{width:24px;height:24px;stroke:var(--green);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.waiting{color:var(--muted);display:flex;flex-direction:column;justify-content:center;height:100%;min-height:186px;text-align:center}
-.waiting b{font-family:Georgia,serif;color:var(--green);font-size:1.2rem;display:block;margin-bottom:6px}
-.legend{display:flex;gap:16px;font-size:.82rem;color:var(--muted);margin:2px 0 8px}
-.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
-.chart svg{width:100%;height:auto;display:block;overflow:visible}
-.chart svg text{font-family:system-ui,sans-serif}
-.tipc{position:absolute;pointer-events:none;background:#1d2a24;color:#fff;font-size:.8rem;padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap;z-index:3}
-.tipc.on{opacity:1}
-.log{margin-top:16px;font-size:.88rem}
-.log table{width:100%;border-collapse:collapse}
-.log th,.log td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
-.log td.n,.log th.n{text-align:right;font-variant-numeric:tabular-nums}
-.log summary{cursor:pointer;color:var(--green2);font-weight:600}
-.end{display:none}
-.end.on{display:block;animation:rise .7s var(--ease)}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.end .big{font-family:Georgia,serif;font-size:2.4rem;color:var(--green)}
-.badges{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.badge{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--cream);font-size:.9rem}
-.badge.off{opacity:.45}
-.badge svg{width:22px;height:22px;flex:none}
-.end ul{padding-left:20px;color:var(--ink)}
-.end li{margin:6px 0}
-.again{display:inline-block;margin-top:8px;padding:12px 22px;border-radius:10px;background:var(--green);color:#fff;border:0;font:inherit;font-weight:600;cursor:pointer}
-.cta{margin-top:12px;font-size:.92rem}
-footer{background:var(--green3);color:#d9e4dc;padding:28px 0;font-size:.9rem}
-footer a{color:var(--gold-l);margin-right:16px}
-@media(max-width:900px){.game{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.stage{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.event{opacity:1;transform:none}}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:rgba(250,247,238,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--green);font-family:Georgia,serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem}
+.brand img{width:30px;height:30px}
+.gt{font-family:Georgia,serif;color:var(--gold-d);font-size:1rem}
+.pbtn{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.88rem;transition:background .2s,color .2s}
+.pbtn:hover{background:var(--green);color:#fff}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+
+/* intro */
+.intro{padding:46px 0 60px;text-align:center}
+.intro .k{color:var(--gold-d);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.intro h1{font-size:clamp(2.4rem,7vw,3.6rem);margin:10px 0 14px}
+.intro p.lead{color:var(--muted);font-size:1.08rem;max-width:560px;margin:0 auto 26px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:600px;margin:0 auto 30px;text-align:left}
+.facts div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.facts b{display:block;font-family:Georgia,serif;color:var(--green);font-size:1.5rem}
+.facts span{font-size:.86rem;color:var(--muted)}
+.go{display:inline-block;border:0;background:var(--green);color:#fff;font-weight:700;font-size:1.05rem;padding:15px 34px;border-radius:12px;box-shadow:0 10px 26px rgba(20,76,48,.22);transition:transform .2s var(--ease),background .2s}
+.go:hover{transform:translateY(-2px);background:var(--green2)}
+.small{font-size:.84rem;color:var(--muted);max-width:520px;margin:18px auto 0}
+.path{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 auto 28px;max-width:640px}
+.path span{font-size:.78rem;background:#efe8d4;color:var(--green);border-radius:999px;padding:5px 11px}
+
+/* meters */
+.meters{position:sticky;top:51px;z-index:20;background:var(--cream);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.m{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0;transition:border-color .3s,box-shadow .3s}
+.m .l{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m .v{font-family:Georgia,serif;font-size:1.05rem;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+.m.neg .v{color:var(--bad)}
+.m .bar{height:5px;border-radius:3px;background:#eee6d1;margin-top:5px;overflow:hidden}
+.m .bar i{display:block;height:100%;width:60%;background:linear-gradient(90deg,var(--gold),var(--good));border-radius:3px;transition:width .7s var(--ease)}
+.m .d{position:absolute;right:8px;top:-10px;font-size:.74rem;font-weight:700;padding:2px 7px;border-radius:999px;color:#fff;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
+.m .d.on{opacity:1;transform:none}
+.m .d.up{background:var(--good)}.m .d.dn{background:var(--bad)}
+.m.flash{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,137,43,.18)}
+.where{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:8px;font-size:.84rem;color:var(--muted)}
+.where b{color:var(--green);font-family:Georgia,serif;font-size:.98rem}
+.prog{height:4px;border-radius:2px;background:#eee6d1;margin-top:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .8s var(--ease)}
+
+/* card */
+.stage{padding:20px 0 70px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 22px;box-shadow:0 18px 44px rgba(20,76,48,.08);animation:cin .5s var(--ease)}
+@keyframes cin{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.card .kick{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);font-weight:700}
+.card h2{font-size:1.6rem;margin:6px 0 10px}
+.card .txt{font-size:1.06rem;margin:0 0 18px}
+.card.info{border-color:var(--gold-l);background:linear-gradient(180deg,#fffdf6,#fff)}
+.card.crisis{border-color:#e7b6a9;background:linear-gradient(180deg,#fff7f4,#fff)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--cream);border-radius:14px;padding:14px 16px;transition:border-color .2s,transform .2s var(--ease),background .2s,box-shadow .2s;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,76,48,.08);background:#fff}
+.opt:focus-visible{outline:3px solid var(--gold-l);outline-offset:2px}
+.opt .lb{display:block;font-weight:700;color:var(--green);font-size:1.02rem}
+.opt .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opt .ch span{font-size:.76rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.opt:disabled{cursor:default;opacity:.45}
+.opt.pick{opacity:1;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(20,76,48,.1)}
+.result{margin-top:16px;animation:cin .45s var(--ease)}
+.result .res{font-size:1.05rem;margin:0 0 12px;padding-left:14px;border-left:3px solid var(--gold)}
+.why{background:#f3efe1;border-radius:12px;padding:12px 14px;font-size:.94rem;color:#3c4a43}
+.why b{display:block;color:var(--green);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.next{margin-top:16px;border:0;background:var(--green);color:#fff;font-weight:700;padding:13px 26px;border-radius:12px;width:100%;transition:background .2s}
+.next:hover{background:var(--green2)}
+.hint{text-align:center;color:var(--muted);font-size:.84rem;margin-top:12px}
+
+/* years overlay */
+.years{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,var(--green),var(--green3));color:#dfeae3;display:flex;align-items:center;justify-content:center;padding:24px;animation:fade .4s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.years .in{max-width:460px;width:100%;text-align:center}
+.years .k{color:var(--gold-l);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.years .age{font-family:Georgia,serif;font-size:clamp(3rem,12vw,4.6rem);color:#fff;font-variant-numeric:tabular-nums;margin:6px 0}
+.years h3{color:#fff;font-size:1.5rem;margin:4px 0 4px}
+.years .pl{color:#b9cdbf;margin:0 0 18px}
+.years ul{list-style:none;padding:0;margin:0 0 22px;text-align:left;background:rgba(255,255,255,.07);border-radius:14px;padding:14px 16px}
+.years li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.95rem}
+.years li:last-child{border:0}
+.years li b{color:#fff;font-variant-numeric:tabular-nums}
+.years .go{background:var(--gold);color:var(--ink)}
+.years .go:hover{background:var(--gold-l)}
+
+/* plan sheet */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(13,53,33,.45);display:flex;align-items:flex-end;justify-content:center;animation:fade .25s}
+.sheet .in{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:22px 20px 26px;max-height:90vh;overflow:auto;animation:up .35s var(--ease)}
+@keyframes up{from{transform:translateY(40px)}to{transform:none}}
+.sheet h3{font-size:1.35rem;margin-bottom:4px}
+.sheet p.s{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.seg{display:grid;gap:6px;margin:6px 0 16px}
+.seg.c3{grid-template-columns:repeat(3,1fr)}.seg.c5{grid-template-columns:repeat(5,1fr)}
+.seg button{border:1.5px solid var(--line);background:var(--cream);border-radius:10px;padding:9px 4px;font-weight:600;color:var(--muted);font-size:.9rem}
+.seg button[aria-pressed=true]{border-color:var(--green);background:var(--green);color:#fff}
+.lbl{font-weight:700;color:var(--green);font-size:.92rem}
+.bd{border-top:1px solid var(--line);margin-top:6px}
+.bd div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.bd div b{font-variant-numeric:tabular-nums}
+.bd div.t{font-weight:700;color:var(--green)}
+.bd .neg b{color:var(--bad)}
+
+/* end */
+.end{padding:30px 0 70px}
+.end .k{color:var(--gold-d);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:center}
+.end h1{text-align:center;font-size:clamp(2rem,6vw,2.8rem);margin:8px 0 10px}
+.end .line{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 24px;font-size:1.05rem}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.big div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.big b{display:block;font-family:Georgia,serif;font-size:1.35rem;color:var(--green);font-variant-numeric:tabular-nums}
+.big span{font-size:.8rem;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.panel h3{font-size:1.15rem;margin-bottom:8px}
+.panel svg{width:100%;height:auto;display:block}
+.mom{list-style:none;padding:0;margin:0}
+.mom li{position:relative;padding:10px 0 10px 20px;border-bottom:1px solid var(--line)}
+.mom li:last-child{border:0}
+.mom li::before{content:"";position:absolute;left:2px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.mom li.good::before{background:var(--good)}.mom li.bad::before{background:var(--bad)}
+.talk{margin:0;padding-left:20px}
+.talk li{margin:6px 0}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 10px}
+.btns button,.btns a{text-align:center;border-radius:12px;padding:13px;font-weight:700;text-decoration:none}
+.b1{border:0;background:var(--green);color:#fff}
+.b2{border:1.5px solid var(--green);background:#fff;color:var(--green)}
+.disc{font-size:.8rem;color:var(--muted);text-align:center;margin-top:14px}
+@media(max-width:560px){
+  .mrow{grid-template-columns:repeat(2,1fr)}
+  .m .v{font-size:1rem}
+  .meters{top:51px}
+  .facts{grid-template-columns:1fr}
+  .big{grid-template-columns:1fr}
+  .card{padding:20px 16px}
+  .card h2{font-size:1.4rem}
+  .gt{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="brand" href="/" aria-label="Year on Year home"><img src="/assets/logo-mark.svg" alt="" width="36" height="36"><span>Year on Year</span></a>
-<a href="/">Back to home</a>
-</div></header>
+<header class="top">
+<a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="30" height="30">Year on Year</a>
+<span class="gt">Postings</span>
+<button class="pbtn" id="planBtn" type="button" hidden>Monthly plan</button>
+</header>
+
 <main>
-<div class="wrap intro">
-<h1>The Ten-Year Household</h1>
-<p>You run the Sharma family's money for ten years. They take home &#8377;80,000 a month and spend &#8377;50,000 on essentials. Each year pay rises about 5% and prices about 6%. They start with &#8377;2,00,000 saved. Make your choices, then live each year and see what life brings.</p>
-<p class="note">A learning game with made-up numbers. Real prices, returns and policies are different. It is not a forecast and not advice, and it does not stand for any real product.</p>
+<section id="intro" class="intro"><div class="wrap">
+<div class="k">A money game for forces families</div>
+<h1>Postings</h1>
+<p class="lead">You're 23 and just commissioned. Play your way through six postings, a retirement and the years after it. Every choice is yours, and some of them come back years later.</p>
+<div class="path"><span>First salary</span><span>A car?</span><span>Life cover</span><span>The wedding</span><span>A hard posting</span><span>A bad year in markets</span><span>Your father's surgery</span><span>A house</span><span>Commutation</span><span>Retirement money</span><span>Second career</span></div>
+<div class="facts">
+<div><b>18</b><span>choices, each with two or three options</span></div>
+<div><b>10 min</b><span>to play from 23 to 70</span></div>
+<div><b>4</b><span>things to keep an eye on: bank, investments, loans, family</span></div>
 </div>
-<div class="wrap game">
-<div class="panel" id="controls">
-<h2 id="ytitle">Year 1 choices</h2>
-<p class="sub">Change these each year if you like.</p>
-<div class="q"><span class="lbl">Lifestyle spending on top of essentials</span>
-<div class="seg" data-key="life"><button data-v="0" aria-pressed="true">Simple</button><button data-v="8000" aria-pressed="false">Comfortable</button><button data-v="25000" aria-pressed="false">Lavish</button></div>
-<div class="hint" id="lifeh">No extra spending each month.</div></div>
-<div class="q"><span class="lbl">Family health cover</span>
-<div class="seg" data-key="cover"><button data-v="1" aria-pressed="true">Keep it</button><button data-v="0" aria-pressed="false">Skip it</button></div>
-<div class="hint">Costs &#8377;24,000 a year. Pays 90% of hospital bills in this game.</div></div>
-<div class="q"><span class="lbl">Where this year's savings go</span>
-<div class="seg" data-key="share"><button data-v="0" aria-pressed="false">All safe</button><button data-v="25" aria-pressed="false">Mostly safe</button><button data-v="50" aria-pressed="true">Half and half</button><button data-v="75" aria-pressed="false">Mostly growth</button><button data-v="100" aria-pressed="false">All growth</button></div>
-<div class="hint">Safe savings grow slowly but steadily. Growth savings rise more over time, with some bad years along the way.</div></div>
-<button class="go" id="go">Live year 1</button>
+<button class="go" id="start" type="button">Start at 23</button>
+<p class="small">All money is in today's rupees, so a lakh at 23 and a lakh at 60 buy the same. The numbers are made-up and simplified. This is for learning, not a forecast or advice. Nothing you do here is stored or sent anywhere.</p>
+</div></section>
+
+<section id="game" hidden>
+<div class="meters"><div class="wrap">
+<div class="mrow">
+<div class="m" id="mBank"><div class="l">Bank and safety fund</div><div class="v">₹0</div><span class="d"></span></div>
+<div class="m" id="mPot"><div class="l">Investments</div><div class="v">₹0</div><span class="d"></span></div>
+<div class="m" id="mDebt"><div class="l">Loans</div><div class="v">₹0</div><span class="d"></span></div>
+<div class="m" id="mFam"><div class="l">Family mood</div><div class="v">Settled</div><div class="bar"><i></i></div><span class="d"></span></div>
 </div>
-<div>
-<div class="years" id="years" aria-hidden="true"></div>
-<div class="tiles">
-<div class="tile"><div class="k">Safety cushion</div><div class="v" id="vcash">&#8377;2,00,000</div><div class="meter"><i id="mcash"></i></div><div class="m" id="mtxt">4.0 of 6 months</div></div>
-<div class="tile"><div class="k">Growth savings</div><div class="v" id="vgrow">&#8377;0</div></div>
-<div class="tile debt"><div class="k">Debt</div><div class="v" id="vdebt">&#8377;0</div></div>
-<div class="tile"><div class="k">Net worth</div><div class="v" id="vnet">&#8377;2,00,000</div></div>
-</div>
-<div class="stage">
-<div class="card" aria-live="polite"><div id="event" class="event show"><div class="waiting"><b>Ready when you are</b>Pick your choices on the left, then live year 1.</div></div></div>
-<div class="card chart" id="chart"><h3 style="font-size:1.05rem;margin-bottom:2px">How the money moved</h3>
-<div class="legend"><span><i style="background:var(--s1)"></i>Safety cushion</span><span><i style="background:var(--s2)"></i>Growth savings</span></div>
-<svg id="svg" role="img" aria-label="Line chart of safety cushion and growth savings by year"></svg><div class="tipc" id="tip"></div></div>
-</div>
-<div class="card end" id="end" style="margin-top:16px"></div>
-<div class="log"><details><summary>Year-by-year table</summary><table id="log"><tr><th>Year</th><th>What happened</th><th class="n">Cushion</th><th class="n">Growth</th><th class="n">Debt</th></tr></table></details></div>
-</div>
-</div>
+<div class="where"><span>Age <b id="age">23</b></span><span id="chap"></span></div>
+<div class="prog"><i id="prog"></i></div>
+</div></div>
+<div class="stage"><div class="wrap" id="stage" aria-live="polite"></div></div>
+</section>
+
+<section id="end" hidden><div class="wrap end" id="endIn"></div></section>
 </main>
-<footer><div class="wrap"><p>&copy; 2026 Year on Year LLP, Hyderabad. General financial education only. Nothing here is investment advice.</p><p><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/disclaimer/">Disclaimer</a></p></div></footer>
+
+<div class="years" id="years" hidden role="dialog" aria-modal="true" aria-labelledby="yh"><div class="in">
+<div class="k" id="yk">Years pass</div>
+<div class="age" id="yage">23</div>
+<h3 id="yh"></h3>
+<p class="pl" id="ypl"></p>
+<ul id="yl"></ul>
+<button class="go" id="ygo" type="button">Carry on</button>
+</div></div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh"><div class="in">
+<h3 id="sh">Your monthly plan</h3>
+<p class="s">Change it whenever you like. It decides what happens to your money in the years between choices.</p>
+<div class="lbl">How you live</div>
+<div class="seg c3" id="segLife"><button type="button" data-v="0">Simple</button><button type="button" data-v="1">Comfortable</button><button type="button" data-v="2">Big</button></div>
+<div class="lbl">Of what's left each month, invest</div>
+<div class="seg c5" id="segAuto"><button type="button" data-v="0">0%</button><button type="button" data-v="25">25%</button><button type="button" data-v="50">50%</button><button type="button" data-v="75">75%</button><button type="button" data-v="100">100%</button></div>
+<div class="bd" id="bd"></div>
+<button class="next" id="shClose" type="button">Done</button>
+</div></div>
+
+<script src="engine.js"></script>
 <script>
 (function(){
-var R='₹',fmt=new Intl.NumberFormat('en-IN');
-function rs(n){n=Math.round(n);return (n<0?'-':'')+R+fmt.format(Math.abs(n))}
-function short(n){var a=Math.abs(n);if(a>=1e7)return R+(n/1e7).toFixed(1)+' Cr';if(a>=1e5)return R+(n/1e5).toFixed(1)+' L';return R+fmt.format(Math.round(n/1000))+'K'}
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-var ICON={
- med:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M12 9v5M9.5 11.5h5"/>',
- job:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',
- car:'<path d="M5 16h14l-1.5-5h-11z"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/><path d="M7 11l1.5-4h7L17 11"/>',
- up:'<path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/>',
- gift:'<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M12 10v10M4 14h16M12 10c-2-4-6-3-5-1s5 1 5 1zm0 0c2-4 6-3 5-1s-5 1-5 1z"/>',
- down:'<path d="M4 7l6 6 4-4 6 7"/><path d="M15 16h5v-5"/>',
- calm:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
- bag:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'
-};
-var DECK=[
- {id:'hosp',icon:'med',title:'Hospital stay',text:'A family member needs surgery. The bill is ₹5,00,000.',cost:500000,medical:true},
- {id:'job',icon:'job',title:'Job gap',text:'The company shuts a unit. It takes three months to find new work, with no pay in between.',lostMonths:3},
- {id:'car',icon:'car',title:'Car repair',text:'The gearbox gives way on the highway. The repair costs ₹60,000.',cost:60000},
- {id:'bonus',icon:'gift',title:'Annual bonus',text:'A good year at work brings a ₹1,00,000 bonus.',gain:100000},
- {id:'wed',icon:'gift',title:'Wedding in the family',text:'A cousin\'s wedding, with travel and gifts, comes to ₹1,50,000.',cost:150000},
- {id:'fall',icon:'down',title:'Markets fall',text:'Share prices drop sharply this year. Growth savings lose 20% on paper.',fall:true},
- {id:'parent',icon:'med',title:'A parent falls ill',text:'Treatment for a parent costs ₹2,00,000.',cost:200000,medical:true},
- {id:'promo',icon:'up',title:'Promotion',text:'A new role brings a 15% pay rise from this year.',raise:.15},
- {id:'calm',icon:'calm',title:'A quiet year',text:'Nothing unusual happens. These years are when savings quietly build.'},
- {id:'theft',icon:'bag',title:'Phone and laptop stolen',text:'Replacing them costs ₹70,000.',cost:70000}
-];
-var GROWTH=[14,-6,22,9,4,17,11,-2,12,10];
-var S,deck,rets,choice={life:0,cover:1,share:50};
-var lifeH={0:'No extra spending each month.',8000:'₹8,000 more each month for eating out, trips and treats.',25000:'₹25,000 more each month on a bigger lifestyle.'};
-function reset(){
- S={y:0,income:80000,ess:50000,cash:200000,grow:0,debt:0,hist:[{y:0,cash:200000,grow:0,debt:0}],coverAll:true,minCover:4,soldGrowth:false,stayed:true,borrowed:false,lavishYears:0};
- deck=shuffle(DECK);rets=shuffle(GROWTH);
- document.getElementById('end').classList.remove('on');document.getElementById('end').innerHTML='';
- var t=document.getElementById('log');while(t.rows.length>1)t.deleteRow(1);
- document.getElementById('event').innerHTML='<div class="waiting"><b>Ready when you are</b>Pick your choices on the left, then live year 1.</div>';
- document.getElementById('go').disabled=false;
- paint();
+var P=window.Postings,L=P.fmtL,s,card,seed,lastFocus;
+var $=function(id){return document.getElementById(id)};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function famWord(f){return f>=75?'Happy':f>=55?'Settled':f>=35?'Strained':'Tense'}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+// ---------- meters ----------
+var shown={bank:0,pot:0,debt:0,family:60};
+function cur(){return {bank:P.bank(s),pot:s.pot,debt:P.debt(s),family:s.family}}
+function tween(node,from,to,fmt){
+  if(reduce||from===to){node.textContent=fmt(to);return}
+  var t0=null;function st(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/650),e=1-Math.pow(1-p,3);node.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)
 }
-document.querySelectorAll('.seg').forEach(function(seg){seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});choice[seg.dataset.key]=+b.dataset.v;if(seg.dataset.key==='life')document.getElementById('lifeh').textContent=lifeH[b.dataset.v]})});
-function months(){return S.cash/S.ess}
-function paint(){
- document.getElementById('vcash').textContent=rs(S.cash);
- document.getElementById('vgrow').textContent=rs(S.grow);
- document.getElementById('vdebt').textContent=rs(S.debt);
- document.getElementById('vnet').textContent=rs(S.cash+S.grow-S.debt);
- var m=months();document.getElementById('mcash').style.width=Math.min(100,m/6*100)+'%';document.getElementById('mtxt').textContent=m.toFixed(1)+' of 6 months of essentials';
- var yr=document.getElementById('years');yr.innerHTML='';for(var i=1;i<=10;i++){var s=document.createElement('span');if(i<=S.y)s.className='done';else if(i===S.y+1)s.className='now';yr.appendChild(s)}
- var n=Math.min(S.y+1,10);document.getElementById('ytitle').textContent=S.y>=10?'All ten years done':'Year '+n+' choices';document.getElementById('go').textContent=S.y>=10?'Finished':'Live year '+n;
- chart();
+function pill(box,d,isFam,good){
+  var n=box.querySelector('.d');if(Math.abs(d)<(isFam?1:1000))return;
+  n.textContent=(d>0?'+':'−')+(isFam?Math.round(Math.abs(d)):L(Math.abs(d)).replace('₹','₹'));
+  n.className='d on '+(good?'up':'dn');box.classList.add('flash');
+  setTimeout(function(){n.classList.remove('on');box.classList.remove('flash')},1800);
 }
-function live(){
- if(S.y>=10)return;
- var ev=deck[S.y],r=rets[S.y],y=S.y+1,lines=[],lesson='';
- if(ev.raise)S.income=Math.round(S.income*(1+ev.raise));
- var premium=choice.cover?24000:0;if(!choice.cover)S.coverAll=false;
- if(choice.life===25000)S.lavishYears++;
- var earn=S.income*12-(ev.lostMonths?S.income*ev.lostMonths:0)+(ev.gain||0);
- var spend=(S.ess+choice.life)*12+premium;
- var cost=ev.cost||0,paid=cost;
- if(ev.medical&&choice.cover){paid=Math.round(cost*.1)}
- // interest on debt
- var interest=Math.round(S.debt*.18);S.debt+=interest;
- var surplus=earn-spend-paid;
- // pay debt first
- if(surplus>0&&S.debt>0){var p=Math.min(surplus,S.debt);S.debt-=p;surplus-=p}
- var borrowedNow=0;
- if(surplus>=0){var g=surplus*choice.share/100;S.grow+=g;S.cash+=surplus-g}
- else{S.cash+=surplus;if(S.cash<0){borrowedNow=-S.cash;S.debt+=borrowedNow;S.cash=0;S.borrowed=true}}
- // growth
- var ret=ev.fall?-20:r;S.grow=Math.round(S.grow*(1+ret/100));S.cash=Math.round(S.cash*1.03);
- if(ev.fall&&choice.share===0)S.stayed=false;
- S.ess=Math.round(S.ess*1.06);S.income=Math.round(S.income*1.05);
- S.y=y;S.minCover=Math.min(S.minCover,months());
- S.hist.push({y:y,cash:S.cash,grow:S.grow,debt:S.debt});
- // lesson
- if(ev.medical&&choice.cover)lesson='Health cover paid most of it. You paid '+rs(paid)+' instead of '+rs(cost)+'.';
- else if(ev.medical)lesson='With no health cover, the whole '+rs(cost)+' came from your own savings.';
- else if(ev.lostMonths)lesson='Essentials still had to be paid with no salary coming in. This is exactly what a safety cushion is for.';
- else if(ev.fall)lesson=S.grow>0?'Prices fell, but you didn\'t sell. In this game, as often in life, patient savers give markets time to recover.':'You had no growth savings, so the fall didn\'t touch you this time.';
- else if(ev.gain)lesson='A windfall is a good moment to top up your cushion or clear any debt.';
- else if(ev.raise)lesson='Pay went up. Letting savings rise with it, rather than spending all of it, adds up over the years.';
- else if(cost)lesson='Surprise bills are normal. A cushion turns them into an inconvenience rather than a crisis.';
- else lesson='Calm years are when habits do the heavy lifting.';
- if(borrowedNow)lesson+=' Your cushion ran short, so '+rs(borrowedNow)+' went on a credit card at 18% a year.';
- if(interest>0)lines.push('Interest on debt this year: '+rs(interest)+'.');
- if(!ev.fall)lines.push('Growth savings changed by '+(ret>0?'+':'')+ret+'% this year.');
- var e=document.getElementById('event');e.classList.remove('show');
- setTimeout(function(){e.innerHTML='<div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[ev.icon]+'</svg></div><span class="tag">Year '+y+'</span><h3>'+ev.title+'</h3><p>'+ev.text+'</p><p class="lesson">'+lesson+'</p><p style="font-size:.85rem">'+lines.join(' ')+'</p>';void e.offsetWidth;e.classList.add('show')},180);
- var row=document.getElementById('log').insertRow(-1);row.innerHTML='<td>'+y+'</td><td>'+ev.title+'</td><td class="n">'+rs(S.cash)+'</td><td class="n">'+rs(S.grow)+'</td><td class="n">'+rs(S.debt)+'</td>';
- paint();
- if(S.y>=10)setTimeout(finish,700);
+function meters(){
+  var c=cur();
+  tween($('mBank').querySelector('.v'),shown.bank,c.bank,L);
+  tween($('mPot').querySelector('.v'),shown.pot,c.pot,L);
+  tween($('mDebt').querySelector('.v'),shown.debt,c.debt,L);
+  $('mFam').querySelector('.v').textContent=famWord(c.family)+' · '+Math.round(c.family);
+  $('mFam').querySelector('.bar i').style.width=Math.round(c.family)+'%';
+  $('mBank').classList.toggle('neg',c.bank<0);$('mDebt').classList.toggle('neg',c.debt>0);
+  pill($('mBank'),c.bank-shown.bank,false,c.bank>shown.bank);
+  pill($('mPot'),c.pot-shown.pot,false,c.pot>shown.pot);
+  pill($('mDebt'),c.debt-shown.debt,false,c.debt<shown.debt);
+  pill($('mFam'),c.family-shown.family,true,c.family>shown.family);
+  shown=c;
+  $('age').textContent=s.age;
+  var ch=P.CHAPTERS[P.chapterAt(s.age)];$('chap').textContent=ch.title;
+  $('prog').style.width=Math.round((s.age-P.START)/(P.END-P.START)*100)+'%';
+}
+
+// ---------- flow ----------
+function start(sd){
+  seed=sd||(Math.floor(Math.random()*1e9)+1);
+  s=P.newGame(seed);shown=cur();
+  $('intro').hidden=true;$('end').hidden=true;$('game').hidden=false;$('planBtn').hidden=false;
+  scrollTo(0,0);meters();
+  years(null,null,function(){showCard(P.next(s))});
+}
+function advance(){
+  var before=cur(),a0=s.age,ch0=P.chapterAt(a0);
+  var c=P.next(s);
+  if(!c){return years(before,a0,finish,true)}
+  if(P.chapterAt(s.age)!==ch0||s.age-a0>=3)years(before,a0,function(){showCard(c)});
+  else{meters();showCard(c)}
+}
+function years(before,a0,then,last){
+  var ch=P.CHAPTERS[P.chapterAt(s.age)];
+  $('yk').textContent=before?(last?'The years after':'Years pass'):'Chapter one';
+  $('yh').textContent=last?'You are 70':ch.title;
+  $('ypl').textContent=last?'Time to look back.':ch.place+'. '+ch.blurb;
+  var ul=$('yl');ul.innerHTML='';
+  if(before){
+    var c=cur();
+    [['Bank and safety fund',c.bank-before.bank],['Investments',c.pot-before.pot],['Loans',c.debt-before.debt]].forEach(function(r){
+      var li=el('li');li.appendChild(el('span',null,r[0]));li.appendChild(el('b',null,(r[1]>=0?'+':'')+L(r[1])));ul.appendChild(li)});
+    var li=el('li');li.appendChild(el('span',null,'Family mood'));li.appendChild(el('b',null,famWord(c.family)));ul.appendChild(li);
+    ul.hidden=false;
+  } else ul.hidden=true;
+  var A=$('yage'),from=a0||P.START;
+  tween(A,from,s.age,function(v){return Math.round(v)});
+  $('ygo').textContent=last?'See how it went':(before?'Carry on':'Begin');
+  $('years').hidden=false;lastFocus=document.activeElement;setTimeout(function(){$('ygo').focus()},50);
+  $('ygo').onclick=function(){$('years').hidden=true;meters();then()};
+}
+function chips(o){var d=el('div','ch');(o.chips?o.chips(s):[]).forEach(function(c){d.appendChild(el('span',null,c))});return d}
+function showCard(c){
+  card=c;var st=$('stage');st.innerHTML='';
+  var a=el('article','card'+(c.info?' info':'')+(c.crisis?' crisis':''));
+  var ch=P.CHAPTERS[P.chapterAt(s.age)];
+  a.appendChild(el('div','kick',c.crisis?'Something needs attention':(c.info?'Years later':'Age '+s.age+' · '+ch.title)));
+  a.appendChild(el('h2',null,c.title));
+  a.appendChild(el('p','txt',c.text(s)));
+  if(c.info){
+    P.choose(s,c,0);meters();
+    var b=el('button','next','Carry on');b.type='button';b.onclick=advance;a.appendChild(b);
+  } else {
+    var box=el('div','opts');
+    c.options.forEach(function(o,i){
+      var b=el('button','opt');b.type='button';b.appendChild(el('span','lb',o.label));b.appendChild(chips(o));
+      b.onclick=function(){pick(i,b,box,a)};box.appendChild(b)});
+    a.appendChild(box);
+    if(c.id==='salary')st.appendChild(el('p','hint','Tip: the Monthly plan button at the top lets you change how you live and invest at any point.'));
+  }
+  st.insertBefore(a,st.firstChild);
+  var f=a.querySelector('button');if(f&&!reduce)setTimeout(function(){try{f.focus({preventScroll:true})}catch(_){}},60);
+  if(a.getBoundingClientRect().top<120)window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+}
+function pick(i,b,box,a){
+  box.querySelectorAll('.opt').forEach(function(x){x.disabled=true});b.classList.add('pick');
+  var r=P.choose(s,card,i);meters();
+  var res=el('div','result');res.appendChild(el('p','res',r.text));
+  var w=el('div','why');w.appendChild(el('b',null,'Why it matters'));w.appendChild(document.createTextNode(card.why));res.appendChild(w);
+  var n=el('button','next','Carry on');n.type='button';n.onclick=advance;res.appendChild(n);
+  a.appendChild(res);setTimeout(function(){try{n.focus({preventScroll:true})}catch(_){};res.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})},80);
+}
+
+// ---------- plan sheet ----------
+function seg(id,val,set){$(id).querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.v===val);b.onclick=function(){set(+b.dataset.v);plan()}})}
+function plan(){
+  seg('segLife',s.life,function(v){s.life=v});seg('segAuto',s.auto,function(v){s.auto=v});
+  var inc=P.income(s),sp=P.monthlySpend(s),em=P.emis(s),left=inc-sp-em,bd=$('bd');bd.innerHTML='';
+  var rows=[['Income each month',inc],['Household spending ('+P.LIFENAME[s.life].toLowerCase()+')',-sp],['Loan payments',-em]];
+  var need=Math.max(0,s.safetyMonths*sp-s.safety);
+  rows.forEach(function(r){var d=el('div');d.appendChild(el('span',null,r[0]));d.appendChild(el('b',null,L(r[1])));bd.appendChild(d)});
+  var t=el('div','t'+(left<0?' neg':''));t.appendChild(el('span',null,'Left over'));t.appendChild(el('b',null,L(left)));bd.appendChild(t);
+  if(left>0){
+    var toSafe=need>0?Math.min(left,need/12):0,rest=left-toSafe,toPot=rest*s.auto/100;
+    if(toSafe>0){var d0=el('div');d0.appendChild(el('span',null,'→ safety fund, until it is full'));d0.appendChild(el('b',null,L(toSafe)));bd.appendChild(d0)}
+    var d1=el('div');d1.appendChild(el('span',null,'→ investments'));d1.appendChild(el('b',null,L(toPot)));bd.appendChild(d1);
+    var d2=el('div');d2.appendChild(el('span',null,'→ stays in the bank'));d2.appendChild(el('b',null,L(rest-toPot)));bd.appendChild(d2);
+  } else {
+    var d3=el('div','neg');d3.appendChild(el('span',null,'The gap comes from savings, then cards at 24%'));d3.appendChild(el('b',null,L(left)));bd.appendChild(d3);
+  }
+}
+$('planBtn').onclick=function(){lastFocus=document.activeElement;plan();$('sheet').hidden=false;setTimeout(function(){$('shClose').focus()},50)};
+function closeSheet(){$('sheet').hidden=true;if(lastFocus)try{lastFocus.focus()}catch(_){}}
+$('shClose').onclick=closeSheet;
+$('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSheet()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('sheet').hidden)closeSheet()});
+
+// ---------- ending ----------
+function chart(hist){
+  var W=640,H=230,l=54,r=14,t=14,b=30,NS='http://www.w3.org/2000/svg';
+  var svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('role','img');
+  var vals=hist.map(function(h){return h.net}),mx=Math.max.apply(null,vals.concat([0])),mn=Math.min.apply(null,vals.concat([0]));
+  if(mx===mn)mx=mn+1;
+  function x(a){return l+(a-P.START)/(P.END-P.START)*(W-l-r)}function y(v){return t+(mx-v)/(mx-mn)*(H-t-b)}
+  function mk(tag,at,txt){var n=document.createElementNS(NS,tag);for(var k in at)n.setAttribute(k,at[k]);if(txt!=null)n.textContent=txt;svg.appendChild(n);return n}
+  [mn,(mn+mx)/2,mx].forEach(function(v){mk('line',{x1:l,x2:W-r,y1:y(v),y2:y(v),stroke:'#ece6d4'});mk('text',{x:l-6,y:y(v)+4,'text-anchor':'end','font-size':11,fill:'#56645d'},L(v).replace(' crore','cr').replace(' lakh','L'))});
+  if(mn<0)mk('line',{x1:l,x2:W-r,y1:y(0),y2:y(0),stroke:'#b4442f','stroke-dasharray':'4 4'});
+  [23,33,44,54,70].forEach(function(a){mk('text',{x:x(a),y:H-8,'text-anchor':'middle','font-size':11,fill:'#56645d'},a)});
+  mk('line',{x1:x(54),x2:x(54),y1:t,y2:H-b,stroke:'#e3c47e','stroke-dasharray':'3 4'});
+  mk('text',{x:x(54)+4,y:t+10,'font-size':11,fill:'#8f6f22'},'Retired');
+  var d=hist.map(function(h,i){return (i?'L':'M')+x(h.age).toFixed(1)+','+y(h.net).toFixed(1)}).join('');
+  mk('path',{d:d+'L'+x(hist[hist.length-1].age)+','+y(Math.max(mn,0))+'L'+x(hist[0].age)+','+y(Math.max(mn,0))+'Z',fill:'rgba(46,125,82,.1)'});
+  var p=mk('path',{d:d,fill:'none',stroke:'#2e7d52','stroke-width':2.5,'stroke-linejoin':'round'});
+  if(!reduce){var len=2000;p.setAttribute('stroke-dasharray',len);p.setAttribute('stroke-dashoffset',len);p.style.transition='stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)';setTimeout(function(){p.setAttribute('stroke-dashoffset',0)},100)}
+  var last=hist[hist.length-1];mk('circle',{cx:x(last.age),cy:y(last.net),r:4.5,fill:'#2e7d52'});
+  return svg;
 }
 function finish(){
- var net=S.cash+S.grow-S.debt,m=months();
- var B=[
-  {on:m>=6,t:'Cushion keeper',d:'Ended with at least six months of essentials set aside.'},
-  {on:S.coverAll,t:'Covered',d:'Kept health cover every year.'},
-  {on:S.debt===0,t:'Debt-free',d:'Finished with no debt.'},
-  {on:!S.borrowed,t:'Never borrowed',d:'Got through every surprise without a credit card.'},
-  {on:S.stayed&&S.hist[10].grow>0,t:'Stayed the course',d:'Kept growth savings through the bad year.'}
- ];
- var got=B.filter(function(b){return b.on}).length;
- var star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9z" fill="#c08a24"/></svg>';
- var L=[];
- if(!S.coverAll)L.push('A single hospital bill can undo years of saving. Health cover is usually the first step, before investing.');
- if(S.borrowed)L.push('Borrowing at 18% to pay for a surprise is expensive. A bigger cushion would have avoided it.');
- if(m<6)L.push('Many families aim for three to six months of essentials in safe savings. Yours ended at '+m.toFixed(1)+' months.');
- if(S.lavishYears>=3)L.push('Lifestyle spending grew quietly. Small monthly amounts add up over ten years.');
- if(S.hist[10].grow<=0)L.push('Keeping everything in safe savings protects you from bad years, but rising prices slowly eat into it.');
- if(!L.length)L.push('You balanced protection and growth well. In real life the same habits matter: cover first, cushion next, then patient long-term saving.');
- var el=document.getElementById('end');
- el.innerHTML='<span class="tag" style="font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8f6f22">Ten years later</span><div class="big">'+rs(net)+'</div><p style="margin:0;color:#56645d">The Sharma family\'s net worth after ten years. You earned '+got+' of 5 badges.</p><div class="badges">'+B.map(function(b){return '<div class="badge'+(b.on?'':' off')+'">'+star+'<div><b>'+b.t+'</b><br><span style="color:#56645d">'+b.d+'</span></div></div>'}).join('')+'</div><h3 style="font-size:1.1rem">What this game shows</h3><ul>'+L.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button class="again" id="again">Play again</button><p class="cta">Want to understand this better? <a href="/#contact">Follow us</a> for short, plain explainers.</p>';
- el.classList.add('on');document.getElementById('again').addEventListener('click',function(){reset();window.scrollTo({top:0,behavior:'smooth'})});
- el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  var e=P.ending(s),w=$('endIn');w.innerHTML='';
+  $('game').hidden=true;$('end').hidden=false;$('planBtn').hidden=true;scrollTo(0,0);
+  w.appendChild(el('div','k','Age 70 · your story'));
+  w.appendChild(el('h1',null,e.title.name));
+  w.appendChild(el('p','line',e.title.line));
+  var big=el('div','big');
+  [[L(e.net),'Everything you own, minus loans'+(e.house?' (your flat counts for '+L(e.house)+')':'')],[L(e.monthlyIn)+' / '+L(e.monthlyOut),'Monthly income and spending at 70'],[famWord(e.family)+' · '+Math.round(e.family),'Family mood']].forEach(function(r){var d=el('div');d.appendChild(el('b',null,r[0]));d.appendChild(el('span',null,r[1]));big.appendChild(d)});
+  w.appendChild(big);
+  var c=el('div','panel');c.appendChild(el('h3',null,'What you were worth, year by year'));c.appendChild(chart(e.hist));
+  c.appendChild(el('p','disc','In today\'s rupees. Bank, investments, provident fund and home, minus loans.'));w.appendChild(c);
+  var m=el('div','panel');m.appendChild(el('h3',null,'The choices that mattered most'));var ul=el('ul','mom');
+  (e.top.length?e.top:[{text:'No single choice stood out. Your result came from many small, steady ones.',tone:'mid'}]).forEach(function(t){ul.appendChild(el('li',t.tone,t.text))});m.appendChild(ul);w.appendChild(m);
+  var pr=el('div','panel');pr.appendChild(el('h3',null,'If something had happened to you at 35'));
+  var pt=e.protect,txt='Your family would have had your savings of '+L(Math.max(0,pt.savings))+' and your service insurance';
+  txt+=pt.term?', plus the ₹1 crore from your life cover. That is the job life cover does.':(pt.mixed?', plus ₹10 lakh from the money-back plan.':', and nothing more. Pure life cover is the cheapest way to change that.');
+  pr.appendChild(el('p',null,txt));w.appendChild(pr);
+  var tk=el('div','panel');tk.appendChild(el('h3',null,'Worth talking about at home'));var ol=el('ol','talk');
+  ['If our income stopped next month, how long could we manage, and where would that money come from?','Which of our loans costs the most, and what would it take to clear it first?','If someone offered us a "guaranteed" high return, who would we check it with before saying yes?'].forEach(function(q){ol.appendChild(el('li',null,q))});tk.appendChild(ol);w.appendChild(tk);
+  var bt=el('div','btns');
+  var b1=el('button','b1','Same luck, different choices');b1.type='button';b1.onclick=function(){start(seed)};
+  var b2=el('button','b2','Play with new luck');b2.type='button';b2.onclick=function(){start()};
+  bt.appendChild(b1);bt.appendChild(b2);w.appendChild(bt);
+  w.appendChild(el('p','disc','"Same luck" keeps the same market years and the same surprises, so you can see what your choices alone changed.'));
+  var h=el('p','disc');var a=el('a',null,'Back to the home page');a.href='/';h.appendChild(a);w.appendChild(h);
+  w.appendChild(el('p','disc','Made-up, simplified numbers in today\'s rupees. A learning game, not a forecast or advice. No real products are shown or suggested.'));
 }
-// chart
-var NS='http://www.w3.org/2000/svg';
-function mk(t,a,p){var n=document.createElementNS(NS,t);for(var k in a)n.setAttribute(k,a[k]);if(p)p.appendChild(n);return n}
-function chart(){
- var svg=document.getElementById('svg'),tip=document.getElementById('tip'),box=document.getElementById('chart');
- var W=460,H=220,L=54,Rr=12,T=10,Bm=26;svg.setAttribute('viewBox','0 0 '+W+' '+H);while(svg.firstChild)svg.removeChild(svg.firstChild);
- var h=S.hist,max=Math.max(200000,Math.max.apply(null,h.map(function(d){return Math.max(d.cash,d.grow)})));
- var step=[50000,100000,200000,250000,500000,1000000,2000000,2500000,5000000].find(function(s){return max/s<=5})||1e7;var top=Math.ceil(max/step)*step;
- var x=function(i){return L+i/10*(W-L-Rr)},y=function(v){return T+(1-v/top)*(H-T-Bm)};
- for(var v=0;v<=top;v+=step){mk('line',{x1:L,x2:W-Rr,y1:y(v),y2:y(v),stroke:'#ece6d4','stroke-width':1},svg);var t=mk('text',{x:L-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:'#56645d'},svg);t.textContent=v?short(v):'0'}
- for(var i=0;i<=10;i+=2){var t2=mk('text',{x:x(i),y:H-6,'text-anchor':'middle','font-size':11,fill:'#56645d'},svg);t2.textContent=i?('Yr '+i):'Start'}
- [['cash','#2e7d52'],['grow','#c08a24']].forEach(function(sv){
-  var d=h.map(function(p,i){return (i?'L':'M')+x(p.y)+','+y(p[sv[0]])}).join('');
-  mk('path',{d:d,fill:'none',stroke:sv[1],'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
-  var last=h[h.length-1];mk('circle',{cx:x(last.y),cy:y(last[sv[0]]),r:4.5,fill:sv[1],stroke:'#fff','stroke-width':2},svg);
- });
- var cross=mk('line',{x1:0,x2:0,y1:T,y2:H-Bm,stroke:'#56645d','stroke-width':1,opacity:0},svg);
- var hit=mk('rect',{x:L,y:T,width:W-L-Rr,height:H-T-Bm,fill:'transparent'},svg);
- function mv(ev){var r=svg.getBoundingClientRect(),sc=r.width/W,cx=((ev.touches?ev.touches[0].clientX:ev.clientX)-r.left)/sc;var i=Math.round((cx-L)/(W-L-Rr)*10);i=Math.max(0,Math.min(h.length-1,i));var p=h[i];cross.setAttribute('x1',x(p.y));cross.setAttribute('x2',x(p.y));cross.setAttribute('opacity',.5);tip.innerHTML=(p.y?'Year '+p.y:'Start')+'<br>Cushion '+rs(p.cash)+'<br>Growth '+rs(p.grow)+(p.debt?'<br>Debt '+rs(p.debt):'');var b=box.getBoundingClientRect();tip.style.left=Math.min(r.left-b.left+x(p.y)*sc+10,b.width-tip.offsetWidth-6)+'px';tip.style.top=(r.top-b.top+20)+'px';tip.classList.add('on')}
- function out(){cross.setAttribute('opacity',0);tip.classList.remove('on')}
- hit.addEventListener('mousemove',mv);hit.addEventListener('mouseleave',out);hit.addEventListener('touchstart',mv,{passive:true});hit.addEventListener('touchmove',mv,{passive:true});
-}
-document.getElementById('go').addEventListener('click',live);
-reset();
+$('start').onclick=function(){start()};
 })();
 </script>
 </body>

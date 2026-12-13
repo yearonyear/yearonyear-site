@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life in Rupees: a money game with your own numbers | Year on Year LLP</title>
+<meta name="description" content="Six choices, one life, about two minutes. Put in your own pay and saving, make the calls, then drag the numbers and watch your future change. Free, made-up returns, nothing to sign up for.">
+<meta name="theme-color" content="#144c30">
+<link rel="canonical" href="https://yearonyear.in/play/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Life in Rupees: a money game with your own numbers">
+<meta property="og:description" content="Six choices, one life, about two minutes. See where your own numbers take you.">
+<meta property="og:url" content="https://yearonyear.in/play/">
+<meta property="og:image" content="https://yearonyear.in/assets/og-image-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--green:#144c30;--green2:#1f6b45;--green3:#0d3521;--gold:#b8892b;--gold-l:#e3c47e;--gold-d:#8f6f22;--cream:#faf7ee;--ink:#1d2a24;--muted:#56645d;--line:#e6dfca;--good:#2e7d52;--bad:#b4442f;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3,.serif{font-family:Georgia,"Source Serif Pro","Times New Roman",serif;color:var(--green);line-height:1.2;margin:0}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:var(--green2)}
+:focus-visible{outline:3px solid var(--gold-l);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:rgba(250,247,238,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--green);font-family:Georgia,serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem}
+.brand img{width:30px;height:30px}
+.gt{font-family:Georgia,serif;color:var(--gold-d);font-size:1rem}
+.pbtn{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.88rem;transition:background .2s,color .2s}
+.pbtn:hover{background:var(--green);color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+
+/* setup */
+.setup{max-width:760px;padding:40px 16px 70px}
+.setup .k,.end .k{color:var(--gold-d);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.setup h1{font-size:clamp(2.3rem,7vw,3.4rem);margin:8px 0 12px}
+.setup .lead{color:var(--muted);font-size:1.08rem;margin:0 0 22px;max-width:620px}
+.form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 18px 44px rgba(20,76,48,.07)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.f label{display:block;font-weight:700;color:var(--green);font-size:.92rem;margin-bottom:4px}
+.f .h{display:block;font-size:.8rem;color:var(--muted);margin-top:3px;min-height:1.1em}
+.f input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--cream);color:var(--ink);font-size:1rem;font-variant-numeric:tabular-nums}
+.f input:focus{border-color:var(--gold);background:#fff;outline:none;box-shadow:0 0 0 3px rgba(184,137,43,.18)}
+.money{position:relative}
+.money::before{content:"₹";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.money input{padding-left:26px}
+.note{font-size:.88rem;color:var(--muted);background:#f3efe1;border-radius:12px;padding:10px 12px;margin:18px 0 0}
+.err{color:var(--bad);font-weight:600;font-size:.92rem;min-height:1.2em;margin:10px 0 0}
+.sbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.go{border:0;background:var(--green);color:#fff;font-weight:700;font-size:1.05rem;padding:14px 30px;border-radius:12px;box-shadow:0 10px 26px rgba(20,76,48,.22);transition:transform .2s var(--ease),background .2s}
+.go:hover{transform:translateY(-2px);background:var(--green2)}
+.ghost{border:1.5px solid var(--green);background:#fff;color:var(--green);font-weight:700;padding:13px 22px;border-radius:12px}
+.ghost:hover{background:#f3efe1}
+
+.details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.details summary{cursor:pointer;font-weight:700;color:var(--green2);font-size:.95rem}
+.details .grid{margin-top:12px}
+.left{font-size:.92rem;color:var(--muted);margin:14px 0 0}
+.left b{color:var(--green)}
+
+/* meters */
+.meters{position:sticky;top:51px;z-index:20;background:var(--cream);padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.where{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.where b{color:var(--green)}
+.dots{display:flex;gap:4px}.dots i{width:18px;height:5px;border-radius:3px;background:#e6dfca}.dots i.on{background:var(--gold)}.dots i.done{background:var(--green2)}
+.mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.m{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 8px;min-width:0;transition:border-color .3s}
+.m .l{font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m .v{font-family:Georgia,serif;font-size:.92rem;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m.neg .v{color:var(--bad)}
+.m .bar{height:4px;border-radius:2px;background:#eee6d1;margin-top:3px;overflow:hidden}
+.m .bar i{display:block;height:100%;width:60%;background:linear-gradient(90deg,var(--gold),var(--good));transition:width .6s var(--ease)}
+.m .d{position:absolute;right:4px;top:-9px;font-size:.66rem;font-weight:700;padding:1px 6px;border-radius:999px;color:#fff;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.m .d.on{opacity:1}.m .d.up{background:var(--good)}.m .d.dn{background:var(--bad)}
+.m.flash{border-color:var(--gold)}
+.stage{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+
+/* card */
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 22px;box-shadow:0 18px 44px rgba(20,76,48,.08);animation:cin .5s var(--ease)}
+@keyframes cin{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.card .kick{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);font-weight:700}
+.card h2{font-size:1.6rem;margin:6px 0 10px}
+.card h2:focus{outline:none}
+.card .txt{font-size:1.08rem;margin:0 0 16px}
+.card.info{border-color:var(--gold-l);background:linear-gradient(180deg,#fffdf6,#fff)}
+.card.crisis{border-color:#e7b6a9;background:linear-gradient(180deg,#fff7f4,#fff)}
+.amt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:#f3efe1;border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.amt label{font-weight:700;color:var(--green);font-size:.92rem}
+.amt .money{flex:1 1 170px}
+.amt input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px 9px 26px;background:#fff;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.amt input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(184,137,43,.2)}
+.amt .w{font-size:.86rem;color:var(--muted);min-width:90px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--cream);border-radius:14px;padding:14px 16px;transition:border-color .2s,transform .2s var(--ease),background .2s,box-shadow .2s;color:var(--ink);width:100%}
+.opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,76,48,.08);background:#fff}
+.opt .lb{display:block;font-weight:700;color:var(--green);font-size:1.02rem}
+.opt .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opt .ch span{font-size:.76rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.opt .ch span.loan{border-color:#e7b6a9;color:var(--bad)}
+.opt:disabled{cursor:default;opacity:.45}
+.opt.pick{opacity:1;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(20,76,48,.1)}
+.result{margin-top:16px;animation:cin .45s var(--ease)}
+.result .res{font-size:1.05rem;margin:0 0 12px;padding-left:14px;border-left:3px solid var(--gold)}
+.why{background:#f3efe1;border-radius:12px;padding:12px 14px;font-size:.94rem;color:#3c4a43}
+.why b{display:block;color:var(--green);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.next{margin-top:16px;border:0;background:var(--green);color:#fff;font-weight:700;padding:13px 26px;border-radius:12px;width:100%;transition:background .2s}
+.next:hover{background:var(--green2)}
+.look{background:linear-gradient(160deg,var(--green),var(--green3));color:#dfeae3;border-radius:16px;padding:16px;margin:0 0 16px}
+.look h3{color:#fff;font-size:1.1rem;margin-bottom:8px}
+.look .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.look b{display:block;font-family:Georgia,serif;color:#fff;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.look span{font-size:.78rem;color:#b9cdbf}
+
+.opt.typed{cursor:default;display:block}
+.opt.typed .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.opt.typed .money{flex:1 1 150px}
+.opt.typed input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px 9px 26px;background:#fff;font-size:1rem;font-variant-numeric:tabular-nums}
+.opt.typed input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(184,137,43,.2)}
+.opt.typed .pk{border:0;background:var(--green);color:#fff;font-weight:700;border-radius:10px;padding:10px 18px}
+.opt.typed .mx{font-size:.76rem;color:var(--muted);width:100%}
+.ch span.bad{border-color:#e7b6a9;color:var(--bad)}
+
+/* beat */
+.beat{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,var(--green),var(--green3));color:#dfeae3;display:flex;align-items:center;justify-content:center;padding:24px;animation:fade .3s;cursor:pointer}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.beat .in{max-width:440px;width:100%;text-align:center}
+.beat .k{color:var(--gold-l);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.beat .age{font-family:Georgia,serif;font-size:clamp(2.6rem,11vw,4rem);color:#fff;font-variant-numeric:tabular-nums;margin:4px 0 10px}
+.beat ul{list-style:none;padding:0;margin:0 0 12px;text-align:left}
+.beat li{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;margin-bottom:6px;font-size:.95rem;color:#fff}
+.beat .inv{font-size:.88rem}
+.beat .skip{display:block;margin-top:14px;font-size:.76rem;color:#b9cdbf}
+.beat .bar{height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin-top:14px;overflow:hidden}
+.beat .bar i{display:block;height:100%;width:0;background:var(--gold-l)}
+
+/* end */
+.end{max-width:720px;padding:26px 16px 70px}
+.end .k{color:var(--gold-d);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:center}
+.end h1{text-align:center;font-size:clamp(1.9rem,6.5vw,2.7rem);margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.end h1.neg{color:var(--bad)}
+.end .line{text-align:center;color:var(--muted);margin:0 auto 6px;font-size:1.05rem}
+.end .arch{text-align:center;font-size:.92rem;margin:0 0 18px}
+.end .arch b{color:var(--gold-d)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.panel h3{font-size:1.1rem;margin-bottom:8px}
+.panel svg{width:100%;height:auto;display:block}
+.leg{display:flex;gap:14px;font-size:.78rem;color:var(--muted);margin-top:4px}
+.leg i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px;background:var(--green)}
+.leg i.o{background:none;border-top:2px dashed #9aa79f}
+.sl{margin:0 0 12px}
+.sl .row{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
+.sl label{font-weight:700;color:var(--green)}
+.sl output{font-variant-numeric:tabular-nums;font-weight:700}
+.sl input{width:100%;accent-color:var(--green);margin:4px 0 0}
+.diff{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.diff.up{background:#e3f1e8;color:var(--good)}.diff.dn{background:#f8e5df;color:var(--bad)}
+.lo{font-size:.84rem;color:var(--muted);margin:0}
+.lo.neg{color:var(--bad);font-weight:600}
+.mom{list-style:none;padding:0;margin:0}
+.mom li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.mom li:last-child{border:0}
+.mom b{color:var(--green)}
+.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0 10px}
+.btns button{border-radius:12px;padding:13px 10px;font-weight:700}
+.b1{border:0;background:var(--green);color:#fff}
+.b2,.b3{border:1.5px solid var(--green);background:#fff;color:var(--green)}
+.disc{font-size:.8rem;color:var(--muted);text-align:center;margin-top:12px}
+
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .btns{grid-template-columns:1fr}
+  .card{padding:18px 14px}
+  .gt{display:none}
+  .form{padding:18px 14px}
+  .m{padding:4px 6px}
+  .m .v{font-size:.84rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="/js/track.js" defer></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="30" height="30">Year on Year</a>
+<span class="gt">Life in Rupees</span>
+</header>
+
+<main id="main">
+<section class="setup wrap" id="setup" aria-labelledby="st">
+  <div class="k">A two-minute money game</div>
+  <h1 id="st">Life in Rupees</h1>
+  <p class="lead">Six choices, one life, your own numbers.</p>
+  <form class="form" id="setupForm" novalidate>
+    <div class="grid">
+      <div class="f"><label for="fAge">Your age</label><input id="fAge" type="number" inputmode="numeric" min="18" max="60" step="1" value="27"></div>
+      <div class="f"><label for="fPay">Monthly take-home pay</label><div class="money"><input id="fPay" inputmode="numeric" autocomplete="off" value="45,000"></div></div>
+      <div class="f"><label for="fSave">Saved or invested a month</label><div class="money"><input id="fSave" inputmode="numeric" autocomplete="off" value="5,000"></div></div>
+    </div>
+    <p class="left" id="left" aria-live="polite"></p>
+    <details class="details" id="more">
+      <summary>Add more detail (optional)</summary>
+      <div class="grid">
+        <div class="f"><label for="fSav">Savings today</label><div class="money"><input id="fSav" inputmode="numeric" autocomplete="off"></div></div>
+        <div class="f"><label for="fStop">Age you'd stop working</label><input id="fStop" type="number" inputmode="numeric" min="21" max="75" step="1"></div>
+        <div class="f"><label for="fLoan">Loans still owed</label><div class="money"><input id="fLoan" inputmode="numeric" autocomplete="off"></div></div>
+        <div class="f"><label for="fEmi">Monthly EMIs</label><div class="money"><input id="fEmi" inputmode="numeric" autocomplete="off"></div></div>
+        <div class="f"><label for="fHealth">Health cover</label><div class="money"><input id="fHealth" inputmode="numeric" autocomplete="off"></div></div>
+        <div class="f"><label for="fLife">Life cover</label><div class="money"><input id="fLife" inputmode="numeric" autocomplete="off"></div></div>
+      </div>
+    </details>
+    <p class="note">Today's rupees. Your numbers stay on this page; we count only rough ranges.</p>
+    <p class="err" id="setupErr" role="alert"></p>
+    <div class="sbtns">
+      <button class="go" id="start" type="submit">Start</button>
+      <button class="ghost" id="example" type="button">Use an example</button>
+    </div>
+  </form>
+</section>
+
+<section id="game" hidden aria-label="The game">
+  <div class="meters" aria-label="Your money">
+    <div class="wrap">
+      <div class="where"><span>Age <b id="age">27</b></span><span class="dots" id="dots" aria-hidden="true"></span><span id="step">Choice 1 of 6</span></div>
+      <div class="mrow">
+        <div class="m" id="mBank"><div class="l">Savings</div><div class="v">₹0</div><span class="d" aria-hidden="true"></span></div>
+        <div class="m" id="mPot"><div class="l">Investments</div><div class="v">₹0</div><span class="d" aria-hidden="true"></span></div>
+        <div class="m" id="mOwe"><div class="l">Owed</div><div class="v">₹0</div><span class="d" aria-hidden="true"></span></div>
+        <div class="m" id="mPeace"><div class="l">Calm</div><div class="v">60</div><div class="bar"><i></i></div><span class="d" aria-hidden="true"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="stage" id="stage" aria-live="polite"></div>
+</section>
+
+<div class="beat" id="beat" hidden role="status" aria-live="polite">
+  <div class="in">
+    <div class="k" id="bK">Time passes</div>
+    <div class="age" id="bAge"></div>
+    <ul id="bList"></ul>
+    <div class="inv" id="bInv"></div>
+    <div class="bar" aria-hidden="true"><i id="bBar"></i></div>
+    <span class="skip">Tap to skip</span>
+  </div>
+</div>
+
+<section class="end" id="end" hidden aria-labelledby="eT"><div id="endIn"></div></section>
+</main>
+
+<script src="engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var G = window.LifeGame, d = document, S = G.short;
+  var $ = function (id) { return d.getElementById(id); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var inp = null, seed = 0, sched = [], dec = [], idx = 0, cur = null, t0 = 0, usedExample = false, last = {}, beatTimer = null, beatDone = null;
+
+  function T(name, props) { try { if (window.yoyTrack) window.yoyTrack(name, props || {}); } catch (e) {} }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function parseR(v) { v = String(v == null ? '' : v).replace(/[^0-9.]/g, ''); return v === '' ? null : Math.round(+v); }
+  function newSeed() { try { var a = new Uint32Array(1); crypto.getRandomValues(a); return (a[0] % 999999999) + 1; } catch (e) { return Math.floor(Math.random() * 999999999) + 1; } }
+  function focusEl(el) { if (!el) return; try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+
+  /* ---------- setup ---------- */
+  var MONEY = ['fPay', 'fSave', 'fSav', 'fLoan', 'fEmi', 'fHealth', 'fLife'];
+  MONEY.forEach(function (id) { var el = $(id); el.addEventListener('blur', function () { var v = parseR(el.value); el.value = v == null ? '' : G.commas(v); }); });
+  function raw() {
+    var o = { age: parseR($('fAge').value), pay: parseR($('fPay').value), save: parseR($('fSave').value) };
+    if ($('more').open) {
+      o.savings = parseR($('fSav').value); o.stop = parseR($('fStop').value); o.loan = parseR($('fLoan').value);
+      o.emi = parseR($('fEmi').value); o.health = parseR($('fHealth').value); o.life = parseR($('fLife').value);
+    }
+    return o;
+  }
+  function hints() {
+    var o = raw(); if (!(o.pay >= 5000)) { $('left').textContent = ''; return; }
+    var df = G.defaults(o), left = df.pay - df.save - df.emi;
+    $('left').innerHTML = left > 0 ? 'Leaves <b>' + esc(G.inr(left)) + '</b> a month to live on.' : '';
+    $('fSav').placeholder = G.commas(df.savings); $('fStop').placeholder = String(df.stop);
+    $('fLoan').placeholder = '0'; $('fEmi').placeholder = '0'; $('fLife').placeholder = '0';
+    $('fHealth').placeholder = G.commas(df.health);
+  }
+  ['fAge', 'fPay', 'fSave', 'fEmi', 'fLoan'].forEach(function (id) { $(id).addEventListener('input', hints); });
+  $('more').addEventListener('toggle', hints);
+  hints();
+  function fill(o) {
+    $('fAge').value = o.age; $('fPay').value = G.commas(o.pay); $('fSave').value = G.commas(o.save);
+    $('fSav').value = G.commas(o.savings); $('fStop').value = o.stop; $('fLoan').value = G.commas(o.loan || 0);
+    $('fEmi').value = G.commas(o.emi || 0); $('fHealth').value = G.commas(o.health || 0); $('fLife').value = G.commas(o.life || 0);
+    $('more').open = true; hints();
+  }
+  $('setupForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var o = raw(), err = G.validate(o);
+    $('setupErr').textContent = err; if (err) return;
+    usedExample = false; setup(G.defaults(o), $('more').open);
+  });
+  $('example').addEventListener('click', function () { usedExample = true; $('setupErr').textContent = ''; setup(G.defaults(G.EXAMPLE), false); });
+  function setup(o, detail) {
+    var b = G.bands(o); b.used_example = usedExample; b.added_detail = !!detail;
+    ['age', 'pay', 'save', 'savings', 'loan', 'emi', 'health', 'life', 'stop'].forEach(function (k) { if (typeof o[k] === 'number') b[k] = o[k]; });
+    T('game_setup', b); begin(o, newSeed());
+  }
+
+  function begin(o, sd) {
+    inp = o; seed = sd; sched = G.schedule(inp, seed); dec = []; idx = 0; t0 = Date.now(); last = {};
+    T('game_start', { seed: seed });
+    $('setup').hidden = true; $('end').hidden = true; $('game').hidden = false;
+    $('dots').innerHTML = sched.map(function () { return '<i></i>'; }).join('');
+    window.scrollTo(0, 0);
+    showCard();
+  }
+
+  /* ---------- meters ---------- */
+  function meter(id, v, fmt, goodUp) {
+    var box = $(id), el = box.querySelector('.v'), pill = box.querySelector('.d'), old = last[id];
+    el.textContent = fmt(v); last[id] = v;
+    if (old == null) return;
+    var diff = v - old;
+    if (Math.abs(diff) >= (id === 'mPeace' ? 2 : 1000)) {
+      var up = diff > 0;
+      pill.textContent = (up ? '+' : '−') + (id === 'mPeace' ? Math.round(Math.abs(diff)) : S(Math.abs(diff)));
+      pill.className = 'd on ' + (up === goodUp ? 'up' : 'dn'); box.classList.add('flash');
+      setTimeout(function () { pill.className = 'd'; box.classList.remove('flash'); }, 1600);
+    }
+  }
+  function meters(s) {
+    meter('mBank', s.bank, S, true);
+    meter('mPot', s.pot, S, true);
+    var ow = G.owed(s) + s.short; meter('mOwe', ow, S, false); $('mOwe').classList.toggle('neg', ow > 0);
+    meter('mPeace', s.peace, function (x) { return String(Math.round(x)); }, true);
+    $('mPeace').querySelector('.bar i').style.width = Math.round(s.peace) + '%';
+    $('age').textContent = s.age;
+  }
+  function dots() {
+    [].forEach.call($('dots').children, function (el, i) { el.className = i < idx ? 'done' : i === idx ? 'on' : ''; });
+    $('step').textContent = 'Choice ' + (idx + 1) + ' of ' + sched.length;
+  }
+
+  /* ---------- a decision ---------- */
+  function chipsHtml(list) { return list.map(function (c) { var t = typeof c === 'string' ? c : c.t, b = typeof c !== 'string' && c.bad; return '<span' + (b ? ' class="bad"' : '') + '>' + esc(t) + '</span>'; }).join(''); }
+  function showCard() {
+    var sl = sched[idx], c = G.CARDS[sl.id];
+    cur = G.run(inp, seed, dec, sl.age);
+    meters(cur); dots();
+    var h = '<article class="card' + (sl.cat === 'crisis' ? ' crisis' : '') + '">';
+    h += '<div class="kick">' + esc(c.kick) + ' · age ' + sl.age + '</div>';
+    h += '<p class="txt" id="cardTxt" tabindex="-1">' + esc(c.text(cur)) + '</p><div class="opts" role="group" aria-label="Your choices">';
+    c.opts.forEach(function (o, i) {
+      if (o.input) {
+        var v = G.inputDef(c, i, cur), mx = G.inputMax(c, i, cur);
+        h += '<div class="opt typed" data-i="' + i + '"><label class="lb" for="amt">' + esc(o.lb) + '</label><div class="row"><div class="money"><input id="amt" inputmode="numeric" autocomplete="off" value="' + G.commas(v) + '" data-max="' + Math.round(mx) + '"></div><button class="pk" type="button">Choose</button></div>';
+        h += '<span class="ch" data-c="' + i + '">' + chipsHtml(G.chips(c, i, cur, v)) + '</span></div>';
+      } else {
+        h += '<button class="opt" type="button" data-i="' + i + '"><span class="lb">' + esc(o.lb) + '</span><span class="ch">' + chipsHtml(G.chips(c, i, cur)) + '</span></button>';
+      }
+    });
+    h += '</div></article>';
+    $('stage').innerHTML = h;
+    focusEl($('cardTxt'));
+    var ai = $('amt');
+    if (ai) {
+      var ti = +ai.closest('.typed').getAttribute('data-i');
+      var upd = function () { var v = typedVal(); $('stage').querySelector('[data-c="' + ti + '"]').innerHTML = chipsHtml(G.chips(c, ti, cur, v)); };
+      ai.addEventListener('input', upd);
+      ai.addEventListener('blur', function () { ai.value = G.commas(typedVal()); upd(); });
+      ai.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); pick(ti); } });
+      $('stage').querySelector('.pk').addEventListener('click', function () { pick(ti); });
+    }
+    [].forEach.call($('stage').querySelectorAll('button.opt'), function (b) { b.addEventListener('click', function () { pick(+b.getAttribute('data-i')); }); });
+  }
+  function typedVal() { var ai = $('amt'), v = parseR(ai.value); return Math.max(0, Math.min(+ai.getAttribute('data-max'), v == null ? 0 : v)); }
+  function pick(i) {
+    var sl = sched[idx], c = G.CARDS[sl.id], o = c.opts[i], v = o.input ? typedVal() : undefined;
+    if ($('stage').querySelector('.result')) return;
+    dec.push({ age: sl.age, id: sl.id, opt: i, amt: v });
+    T('game_card', { card_id: sl.id, choice_index: i, age: sl.age });
+    [].forEach.call($('stage').querySelectorAll('.opt'), function (b) { var j = +b.getAttribute('data-i'); if (b.tagName === 'BUTTON') b.disabled = true; else b.style.opacity = j === i ? '1' : '.45'; if (j === i) b.classList.add('pick'); });
+    var ai = $('amt'); if (ai) { ai.disabled = true; $('stage').querySelector('.pk').disabled = true; }
+    var after = G.run(inp, seed, dec, sl.age);
+    meters(after);
+    var box = d.createElement('div'); box.className = 'result';
+    box.innerHTML = '<p class="res">' + esc(after.outcomes[sl.age] || '') + '</p><button class="next" type="button">' + (idx < sched.length - 1 ? 'Continue' : 'See my life') + '</button>';
+    $('stage').querySelector('.card').appendChild(box);
+    var nx = box.querySelector('.next');
+    nx.addEventListener('click', function () { beat(sl.age); });
+    focusEl(nx);
+    if (box.scrollIntoView && !reduce) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  /* ---------- years pass ---------- */
+  function beat(a) {
+    var final = idx >= sched.length - 1, b = final ? G.END : sched[idx + 1].age;
+    var before = G.run(inp, seed, dec, a), after = G.run(inp, seed, dec, b), seen = {};
+    var lines = after.log.filter(function (l) { if (l.age < a || l.age >= b || seen[l.text]) return false; seen[l.text] = 1; return true; }).slice(0, 3);
+    $('bK').textContent = final ? 'The rest of your life' : (b - a) + ' years pass';
+    $('bAge').textContent = a + ' → ' + (final ? inp.stop : b);
+    if (final) { var stopS = G.run(inp, seed, dec, inp.stop); $('bAge').textContent = a < inp.stop ? a + ' → ' + inp.stop : 'Age ' + a + ' on'; after = stopS.age > a ? stopS : after; }
+    $('bList').innerHTML = lines.map(function (l) { return '<li>' + esc(l.text) + '</li>'; }).join('');
+    $('bInv').textContent = (before.pot > 0 || after.pot > 0) && !final ? 'Investments ' + S(before.pot) + ' → ' + S(after.pot) + ' (made-up returns)' : '';
+    var ms = reduce ? 2200 : (lines.length ? 2600 : 1500);
+    var bar = $('bBar'); bar.style.transition = 'none'; bar.style.width = '0';
+    $('beat').hidden = false; d.querySelector('#beat .skip').hidden = idx > 0;
+    if (!final) meters(after);
+    setTimeout(function () { bar.style.transition = 'width ' + ms + 'ms linear'; bar.style.width = '100%'; }, 20);
+    var gone = false;
+    beatDone = function () {
+      if (gone) return; gone = true; clearTimeout(beatTimer); beatDone = null; $('beat').hidden = true;
+      if (final) finish(); else { idx++; showCard(); }
+    };
+    beatTimer = setTimeout(beatDone, ms);
+  }
+  $('beat').addEventListener('click', function () { if (beatDone) beatDone(); });
+  d.addEventListener('keydown', function (e) { if (beatDone && !$('beat').hidden && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) { e.preventDefault(); beatDone(); } });
+
+  /* ---------- the end ---------- */
+  function chart(o, base, stop) {
+    var W = 640, H = 230, P = { l: 56, r: 10, t: 12, b: 26 }, h = o.hist, a0 = h[0].age, a1 = h[h.length - 1].age;
+    var vals = h.map(function (x) { return x.money; }).concat(base ? base.hist.map(function (x) { return x.money; }) : []);
+    var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(1, Math.max.apply(null, vals));
+    var X = function (a) { return P.l + (a - a0) / Math.max(1, a1 - a0) * (W - P.l - P.r); };
+    var Y = function (v) { return P.t + (hi - v) / (hi - lo) * (H - P.t - P.b); };
+    var line = function (hs) { return hs.map(function (x) { return X(x.age).toFixed(1) + ',' + Y(x.money).toFixed(1); }).join(' '); };
+    var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Your money by age, from ' + a0 + ' to ' + a1 + '. Highest ' + esc(S(hi)) + '.">';
+    [hi, (hi + lo) / 2, lo].forEach(function (v) { g += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#e6dfca"/><text x="' + (P.l - 6) + '" y="' + (Y(v) + 4) + '" font-size="11" text-anchor="end" fill="#56645d">' + esc(S(v)) + '</text>'; });
+    if (lo < 0) g += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="#b4442f" stroke-dasharray="4 4"/>';
+    if (stop > a0 && stop < a1) g += '<line x1="' + X(stop) + '" x2="' + X(stop) + '" y1="' + P.t + '" y2="' + (H - P.b) + '" stroke="#b8892b" stroke-dasharray="3 4"/><text x="' + (X(stop) + 5) + '" y="' + (P.t + 11) + '" font-size="11" fill="#8f6f22">stop work</text>';
+    if (base) g += '<polyline points="' + line(base.hist) + '" fill="none" stroke="#9aa79f" stroke-width="2" stroke-dasharray="5 5"/>';
+    g += '<polyline points="' + line(h) + '" fill="none" stroke="#144c30" stroke-width="2.6" stroke-linejoin="round"/>';
+    var sp = G.at(o.s, stop); g += '<circle cx="' + X(stop) + '" cy="' + Y(sp.money) + '" r="5" fill="#b8892b"/>';
+    for (var a = Math.ceil(a0 / 10) * 10; a <= a1; a += 10) g += '<text x="' + X(a) + '" y="' + (H - 8) + '" font-size="11" text-anchor="middle" fill="#56645d">' + a + '</text>';
+    return g + '</svg>';
+  }
+  function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); }
+  var END_IN = null, BASE = null, slid = {};
+  function headline(o, x) {
+    var neg = o.money < 0;
+    var h = neg ? 'You stop work at ' + x.stop + ' owing ' + S(-o.money) : S(o.money) + ' when you stop work at ' + x.stop;
+    var l = neg || o.lastsTo <= x.stop + 1 ? 'Loans or family would have to carry you from the start.' : o.lastsTo >= G.END ? 'At your spending, it lasts past 100.' : 'At your spending, it lasts until about ' + o.lastsTo + '.';
+    var st = G.at(o.s, x.stop), home = st.net - st.money;
+    if (home > 100000) l += ' You also own a home worth ' + S(home) + '.';
+    return { h: h, l: l, neg: neg };
+  }
+  function sliders(x) {
+    var pay = x.pay;
+    return [
+      { k: 'save', lb: 'Saving a month', min: 0, max: Math.max(pay * 0.6, x.save * 1.5), step: 500, f: function (v) { return G.inr(v); } },
+      { k: 'spend', lb: 'Spending a month', min: Math.round(pay * 0.25 / 500) * 500, max: Math.max(pay * 1.3, x.spend * 1.2), step: 500, f: function (v) { return G.inr(v); } },
+      { k: 'stop', lb: 'Stop-work age', min: Math.min(x.stop, x.age + 3), max: 75, step: 1, f: function (v) { return String(v); } },
+      { k: 'raise', lb: 'Yearly raise', min: 0, max: 8, step: 0.5, f: function (v) { return v + '%'; } }
+    ];
+  }
+  function finish() {
+    var o = G.outcome(inp, seed, dec), arch = G.archetype(inp, o), hd = headline(o, inp);
+    BASE = o; END_IN = Object.assign({}, inp); slid = {};
+    var h = '<div class="k">Your life in rupees</div><h1 id="eT" tabindex="-1" class="' + (hd.neg ? 'neg' : '') + '">' + esc(hd.h) + '</h1><p class="line" id="eLine">' + esc(hd.l) + '</p>';
+    h += '<p class="arch"><b>' + esc(arch[0]) + '.</b> ' + esc(arch[1]) + '</p>';
+    h += '<div class="panel"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div></div>';
+    h += '<div class="panel"><h3>Drag to try other numbers <span class="diff" id="eDiff" hidden></span></h3>';
+    sliders(inp).forEach(function (z) {
+      h += '<div class="sl"><div class="row"><label for="s_' + z.k + '">' + esc(z.lb) + '</label><output id="o_' + z.k + '" for="s_' + z.k + '">' + esc(z.f(inp[z.k])) + '</output></div><input type="range" id="s_' + z.k + '" min="' + z.min + '" max="' + Math.round(z.max) + '" step="' + z.step + '" value="' + inp[z.k] + '"></div>';
+    });
+    h += '<p class="lo" id="eLeft"></p><p class="lo">Same luck, same choices.</p></div>';
+    h += '<div class="panel"><h3>Choices that mattered</h3><ul class="mom" id="eMom">' + momHtml(G.matters(inp, seed, dec)) + '</ul></div>';
+    h += '<div class="btns"><button class="b1" type="button" id="eSame">Same luck, different choices</button><button class="b2" type="button" id="eNew">Play with new luck</button><button class="b3" type="button" id="eNums">Change my numbers</button></div>';
+    h += '<p class="disc">A game, not advice. Returns are made up.</p><p class="disc"><a href="/">Back to Year on Year</a></p>';
+    $('endIn').innerHTML = h;
+    $('game').hidden = true; $('end').hidden = false; window.scrollTo(0, 0);
+    leftLine(END_IN);
+    sliders(inp).forEach(function (z) {
+      var el = $('s_' + z.k);
+      el.addEventListener('input', function () { END_IN[z.k] = +el.value; $('o_' + z.k).textContent = z.f(+el.value); if (!slid[z.k]) { slid[z.k] = 1; T('game_slider', { field: z.k }); } relive(false); });
+      el.addEventListener('change', function () { relive(true); });
+    });
+    T('game_end', { archetype: slug(arch[0]), net_band: G.netBand(o.money), money_at_stop: Math.round(o.money / 1000) * 1000, lasts_to: o.lastsTo >= G.END ? '100+' : String(o.lastsTo), cards: dec.length, seconds: Math.round((Date.now() - t0) / 1000) });
+    $('eSame').addEventListener('click', function () { T('game_replay', { mode: 'same_luck' }); begin(Object.assign({}, END_IN), seed); });
+    $('eNew').addEventListener('click', function () { T('game_replay', { mode: 'new_luck' }); begin(Object.assign({}, END_IN), newSeed()); });
+    $('eNums').addEventListener('click', function () { T('game_replay', { mode: 'change_numbers' }); fill(END_IN); $('end').hidden = true; $('setup').hidden = false; window.scrollTo(0, 0); focusEl($('fAge')); });
+    focusEl($('eT'));
+  }
+  function leftLine(x) {
+    var left = x.pay - x.save - x.spend - x.emi, el = $('eLeft');
+    el.className = 'lo' + (left < 0 ? ' neg' : '');
+    el.textContent = left >= 0 ? G.inr(left) + ' spare a month, kept in the bank.' : G.inr(-left) + ' short a month, on the card at 45% plus tax.';
+  }
+  function momHtml(m) {
+    return m.map(function (x) {
+      var amt = S(Math.abs(x.diff));
+      var t = Math.abs(x.diff) < 10000 ? 'Little difference either way.' : x.diff > 0 ? amt + ' better at 80 than "' + x.alt + '".' : '"' + x.alt + '" would leave ' + amt + ' more at 80.';
+      return '<li>Age ' + x.age + ': <b>' + esc(x.picked) + '</b>. ' + esc(t) + '</li>';
+    }).join('');
+  }
+  function relive(full) {
+    var o = G.outcome(END_IN, seed, dec), hd = headline(o, END_IN), same = JSON.stringify(END_IN) === JSON.stringify(inp);
+    var t = $('eT'); t.textContent = hd.h; t.className = hd.neg ? 'neg' : '';
+    $('eLine').textContent = hd.l;
+    $('eChart').innerHTML = chart(o, same ? null : BASE, END_IN.stop);
+    $('eLeg').hidden = same;
+    var dif = o.money - BASE.money, el = $('eDiff');
+    el.hidden = same || Math.abs(dif) < 1000;
+    el.className = 'diff ' + (dif >= 0 ? 'up' : 'dn');
+    el.textContent = (dif >= 0 ? '+' : '−') + S(Math.abs(dif)) + ' vs your game';
+    leftLine(END_IN);
+    if (full) $('eMom').innerHTML = momHtml(G.matters(END_IN, seed, dec));
+  }
+})();
+</script>
+</body>
+</html>

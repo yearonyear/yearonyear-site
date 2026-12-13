@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Year on Year LLP | Personal finance made simple</title>
-<meta name="description" content="Year on Year LLP, Hyderabad. Personal finance made simple: plain-language money basics, one step at a time. Launching soon.">
+<title>Year on Year | Everyday money, explained in plain words</title>
+<meta name="description" content="Five money puzzles most people get wrong, a check of how one surprise bill would hit you, and a two-minute game with your own numbers. Free, plain words, no selling.">
 <meta name="theme-color" content="#144c30">
 <link rel="canonical" href="https://yearonyear.in/">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -12,111 +12,482 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Year on Year LLP">
-<meta property="og:title" content="Year on Year LLP | Launching soon">
-<meta property="og:description" content="Personal finance made simple: plain-language money basics, one step at a time.">
+<meta property="og:title" content="School taught us algebra. Nobody taught us money.">
+<meta property="og:description" content="Five money puzzles most people get wrong, a surprise-bill check and a two-minute game with your own numbers. Free, in plain words.">
 <meta property="og:url" content="https://yearonyear.in/">
-<meta property="og:image" content="https://yearonyear.in/assets/og-image.png">
+<meta property="og:image" content="https://yearonyear.in/assets/og-image-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Year on Year LLP | Launching soon">
-<meta name="twitter:description" content="Personal finance made simple: plain-language money basics, one step at a time.">
-<meta name="twitter:image" content="https://yearonyear.in/assets/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Year on Year LLP","url":"https://yearonyear.in/","logo":"https://yearonyear.in/assets/logo-icon.png","email":"info@yearonyear.in","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},"sameAs":["https://x.com/yearonyearllp","https://www.instagram.com/yearonyearllp/","https://www.youtube.com/@yearonyearllp"]}</script>
+<meta name="twitter:title" content="School taught us algebra. Nobody taught us money.">
+<meta name="twitter:description" content="Five money puzzles most people get wrong, a surprise-bill check and a two-minute game with your own numbers. Free, in plain words.">
+<meta name="twitter:image" content="https://yearonyear.in/assets/og-image-v2.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Year on Year LLP","url":"https://yearonyear.in/","logo":"https://yearonyear.in/assets/logo-512.png","email":"info@yearonyear.in","sameAs":["https://x.com/yearonyearllp","https://www.instagram.com/yearonyearllp/","https://www.youtube.com/@yearonyearllp"]}</script>
 <style>
-:root{--green:#144c30;--green2:#1f6b45;--gold:#b08d3a;--gold-d:#8f6f22;--cream:#faf7ee;--ink:#1d2a24;--muted:#56645d;--line:#e6dfca;--card:#fff}
+:root{--green:#144c30;--green2:#1f6b45;--green3:#0d3521;--gold:#b8892b;--gold-l:#e3c47e;--gold-d:#8f6f22;--cream:#faf7ee;--ink:#1d2a24;--muted:#56645d;--line:#e6dfca;--card:#fff;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.brand span{font-family:Georgia,"Source Serif Pro","Times New Roman",serif;color:var(--green);line-height:1.2;margin:0}
+h1,h2,h3,.brand span,.serif{font-family:Georgia,"Source Serif Pro","Times New Roman",serif;color:var(--green);line-height:1.2;margin:0}
 a{color:var(--green2)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:10;background:rgba(250,247,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,247,238,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.scrolled{border-color:var(--line);box-shadow:0 4px 24px rgba(20,76,48,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{width:40px;height:40px;border-radius:50%}
-.brand span{font-size:1.15rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-nav a{margin-left:22px;text-decoration:none;color:var(--ink);font-size:.95rem}
-nav a:hover{color:var(--gold-d)}
-.hero{text-align:center;padding:64px 0 72px;background:radial-gradient(ellipse at top,#fff 0%,var(--cream) 70%)}
-.hero img{width:200px;height:200px;border-radius:50%;box-shadow:0 10px 40px rgba(20,76,48,.12)}
-.pill{display:inline-block;margin:26px 0 14px;padding:6px 16px;border:1px solid var(--gold);color:var(--gold-d);border-radius:999px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;background:#fff}
-.hero h1{font-size:clamp(2rem,5vw,3.2rem);max-width:760px;margin:0 auto 16px}
-.hero p{max-width:620px;margin:0 auto 28px;color:var(--muted);font-size:1.1rem}
-.btn{display:inline-block;padding:13px 28px;border-radius:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border:2px solid var(--green);transition:.2s}
-.btn:hover{background:var(--green2)}
+.brand img{width:38px;height:38px}
+.brand span{font-size:1.1rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+nav a{margin-left:24px;text-decoration:none;color:var(--ink);font-size:.95rem;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+nav a:hover::after{transform:scaleX(1)}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 96px;text-align:center;background:radial-gradient(ellipse 80% 60% at 50% 0%,#fff 0%,var(--cream) 70%)}
+.hero .bg{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.hero .bg svg{position:absolute;width:520px;height:520px}
+.hero .bg .b1{left:-160px;top:-120px;animation:drift 18s ease-in-out infinite alternate}
+.hero .bg .b2{right:-180px;bottom:-200px;animation:drift 22s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0) rotate(0)}to{transform:translate(40px,30px) rotate(8deg)}}
+.hero .inner{position:relative}
+.mark{width:150px;height:150px;display:block;margin:0 auto}
+.mark polyline,.mark line{fill:none;stroke-width:11;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:120;stroke-dashoffset:120;animation:draw 1.1s var(--ease) forwards}
+.mark .c1{stroke:var(--gold);animation-delay:.15s}
+.mark .c2{stroke:var(--green);animation-delay:.45s}
+.mark .st{stroke:var(--green);animation-delay:.8s;stroke-dasharray:30;stroke-dashoffset:30}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pill{display:inline-flex;align-items:center;gap:8px;margin:26px 0 16px;padding:6px 16px;border:1px solid var(--gold);color:var(--gold-d);border-radius:999px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;background:#fff}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(184,137,43,.55)}70%{box-shadow:0 0 0 10px rgba(184,137,43,0)}100%{box-shadow:0 0 0 0 rgba(184,137,43,0)}}
+.hero h1{font-size:clamp(2.2rem,5.6vw,3.6rem);max-width:800px;margin:0 auto 18px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;margin:0 auto 30px;color:var(--muted);font-size:1.12rem}
+.btn{display:inline-block;padding:13px 28px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border:2px solid var(--green);transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.btn:hover{background:var(--green2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,76,48,.2)}
 .btn.alt{background:transparent;color:var(--green);margin-left:10px}
 .btn.alt:hover{background:var(--green);color:#fff}
-section{padding:70px 0}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:38px;color:var(--muted);font-size:.9rem}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;stroke:var(--gold-d);fill:none;stroke-width:2}
+/* sections */
+section{padding:84px 0}
 .alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.eyebrow{color:var(--gold-d);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
-h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}
-.lead{color:var(--muted);max-width:640px;margin:12px 0 36px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:24px}
-.card h3{font-size:1.2rem;margin-bottom:8px}
+.eyebrow{color:var(--gold-d);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+.lead{color:var(--muted);max-width:660px;margin:14px 0 40px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(20,76,48,.1);border-color:var(--gold-l)}
+.card h3{font-size:1.22rem;margin:14px 0 8px}
 .card p{margin:0;color:var(--muted);font-size:.98rem}
 .alt-bg .card{background:var(--cream)}
-.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:720px}
-.person .initial{width:52px;height:52px;border-radius:50%;background:var(--green);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:1.3rem;margin-bottom:14px}
-.person h3{font-size:1.2rem}
-.person p{margin:4px 0 0;color:var(--muted)}
-.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.contact h3{font-size:1.1rem;margin-bottom:10px}
+.ico{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f3ead2,#fbf6e8);transition:transform .35s var(--ease)}
+.card:hover .ico{transform:rotate(-6deg) scale(1.06)}
+.ico svg{width:24px;height:24px;stroke:var(--green);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* why */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.pillar{padding:4px 0 0 22px;border-left:3px solid var(--gold)}
+.pillar h3{font-size:1.25rem;margin-bottom:8px}
+.pillar p{margin:0;color:var(--muted)}
+/* calculator */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(20,76,48,.08);background:#fff}
+.calc .in{padding:34px}
+.calc .out{padding:34px;background:linear-gradient(160deg,var(--green) 0%,var(--green3) 100%);color:#e6efe9;display:flex;flex-direction:column;justify-content:center}
+.calc label{display:block;font-weight:600;margin:0 0 8px}
+.calc .row{margin-bottom:26px}
+.money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--cream);transition:border-color .2s}
+.money:focus-within{border-color:var(--gold)}
+.money span{padding:0 4px 0 14px;color:var(--muted);font-weight:600}
+.money input{flex:1;border:0;background:transparent;font:inherit;font-size:1.15rem;padding:12px 14px 12px 4px;outline:none;color:var(--ink);min-width:0}
+input[type=range]{width:100%;accent-color:var(--green)}
+.months{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}
+.out .k{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l);font-weight:700}
+.out .v{font-family:Georgia,serif;font-size:clamp(2rem,4.5vw,2.8rem);color:#fff;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.out p{margin:0;color:#c3d3c8;font-size:.95rem}
+.calc .note{margin:14px 0 0;color:var(--muted);font-size:.86rem}
+/* people */
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;max-width:780px}
+.person{display:flex;gap:18px;align-items:center}
+.badge{flex:none;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--green2),var(--green3));display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px var(--gold)}
+.badge svg{width:34px;height:34px}
+.person .rank{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);font-weight:700;margin-bottom:4px}
+.person h3{font-size:1.25rem;margin:0}
+.person p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.contact h3{font-size:1.15rem;margin:0 0 12px}
 .contact ul{list-style:none;margin:0;padding:0}
-.contact li{margin:8px 0}
-.contact a{font-weight:600}
-.later{color:var(--muted);font-size:.92rem;margin-top:10px}
-footer{background:var(--green);color:#d9e4dc;padding:40px 0 30px;font-size:.92rem}
+.contact li{margin:10px 0}
+.contact a{font-weight:600;text-decoration:none}
+.contact a:hover{text-decoration:underline}
+/* footer */
+footer{background:var(--green3);color:#d9e4dc;padding:44px 0 30px;font-size:.92rem}
 footer .row{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
-footer a{color:#e8d49a}
-footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#c3d3c8}
-@media(max-width:640px){nav a{margin-left:14px;font-size:.88rem}.brand span{display:none}.btn.alt{margin:12px 0 0}.hero{padding:44px 0 56px}.hero img{width:150px;height:150px}section{padding:52px 0}}
+footer .fb{display:flex;align-items:center;gap:10px}
+footer .fb img{width:30px;height:30px}
+footer a{color:var(--gold-l)}
+footer .links a{margin-right:18px}
+footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);color:#b8c9bd}
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.grid .reveal:nth-child(2),.pillars .reveal:nth-child(2),.people .reveal:nth-child(2){transition-delay:.08s}
+.grid .reveal:nth-child(3),.pillars .reveal:nth-child(3){transition-delay:.16s}
+.grid .reveal:nth-child(4){transition-delay:.04s}.grid .reveal:nth-child(5){transition-delay:.12s}.grid .reveal:nth-child(6){transition-delay:.2s}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+@media(max-width:640px){nav a{margin-left:14px;font-size:.88rem}.brand span{display:none}.btn.alt{margin:12px 0 0}.hero{padding:48px 0 64px}.mark{width:110px;height:110px}section{padding:60px 0}.calc .in,.calc .out{padding:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.mark polyline,.mark line{stroke-dashoffset:0}html{scroll-behavior:auto}}
+/* studies */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-bottom:34px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.stat .num{font-family:Georgia,serif;font-size:2.6rem;color:var(--green);line-height:1;font-variant-numeric:tabular-nums}
+.stat .num small{font-size:1.2rem;margin-left:2px}
+.stat .lbl{margin:10px 0 6px;font-weight:600;color:var(--ink)}
+.stat .src{font-size:.8rem;color:var(--muted)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:22px}
+.chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;position:relative}
+.chart h3{font-size:1.15rem;margin:0 0 4px}
+.chart .sub{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.legend{display:flex;gap:18px;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.chart .bar{transition:opacity .2s}
+.chart .bar.dim{opacity:.35}
+.tip{position:absolute;pointer-events:none;background:#1d2a24;color:#fff;font-size:.82rem;padding:7px 10px;border-radius:8px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:3}
+.tip.on{opacity:1;transform:none}
+.chart details{margin-top:12px;font-size:.85rem;color:var(--muted)}
+.chart summary{cursor:pointer;color:var(--green2);font-weight:600}
+.chart table{border-collapse:collapse;margin-top:8px;width:100%}
+.chart th,.chart td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+.chart td.n,.chart th.n{text-align:right;font-variant-numeric:tabular-nums}
+.sources{margin-top:26px;font-size:.85rem;color:var(--muted)}
+.sources ol{padding-left:20px;margin:8px 0 0}
+.sources li{margin:4px 0}
+/* tools tabs */
+.tabs{display:inline-flex;background:#efe8d4;border-radius:12px;padding:4px;margin-bottom:18px}
+.tabs button{border:0;background:transparent;font:inherit;font-weight:600;color:var(--muted);padding:9px 18px;border-radius:9px;cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:#fff;color:var(--green);box-shadow:0 2px 8px rgba(20,76,48,.08)}
+.panel[hidden]{display:none}
+/* game teaser */
+.play{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;background:linear-gradient(150deg,var(--green) 0%,var(--green3) 100%);border-radius:22px;padding:44px;color:#dfeae3;overflow:hidden;position:relative}
+.play h2{color:#fff}
+.play p{color:#c8d8ce}
+.play .btn{background:var(--gold);border-color:var(--gold);color:#1d2a24}
+.play .btn:hover{background:var(--gold-l);border-color:var(--gold-l)}
+.play ul{list-style:none;padding:0;margin:16px 0 26px}
+.play li{margin:8px 0;padding-left:24px;position:relative}
+.play li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+.deck{position:relative;height:250px}
+.deck .ev{position:absolute;left:50%;top:50%;width:220px;padding:20px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 20px 40px rgba(0,0,0,.25);transform-origin:center}
+.deck .ev b{display:block;font-family:Georgia,serif;color:var(--green);font-size:1.1rem;margin:6px 0}
+.deck .ev span{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);font-weight:700}
+.deck .e1{transform:translate(-50%,-50%) rotate(-9deg) translate(-40px,6px)}
+.deck .e2{transform:translate(-50%,-50%) rotate(7deg) translate(44px,-4px)}
+.deck .e3{transform:translate(-50%,-50%);animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-56%)}}
+/* faq */
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-family:Georgia,serif;font-size:1.12rem;color:var(--green);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold-d);font-family:system-ui;font-size:1.4rem;line-height:1;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:10px 0 0;color:var(--muted)}
+@media(max-width:640px){nav .wide{display:none}}
+@media(max-width:860px){.play{grid-template-columns:1fr;padding:30px}.deck{height:210px}.charts{grid-template-columns:1fr}}
+/* v3 additions */
+.hero{text-align:left;padding:56px 0 76px}
+.hero .inner{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero .mark{width:84px;height:84px;margin:0 0 18px}
+.hero h1{margin:0 0 18px;max-width:none;font-size:clamp(2.1rem,4.8vw,3.3rem)}
+.hero h1 em{font-style:italic;background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--gold-d)}
+.hero p{margin:0 0 26px;max-width:600px}
+.hero .who{font-size:.92rem;color:var(--muted);margin:22px 0 0;display:flex;gap:10px;align-items:center}
+.hero .who i{display:inline-block;width:26px;height:2px;background:var(--gold)}
+.qstack{position:relative;height:320px}
+.qcard{position:absolute;left:0;right:0;margin:0 auto;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;box-shadow:0 20px 46px rgba(20,76,48,.12);transition:transform .7s var(--ease),opacity .7s var(--ease)}
+.qcard .tag{display:inline-block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-d);background:#f7efd9;border-radius:999px;padding:4px 10px}
+.qcard p{font-family:Georgia,serif;color:var(--green);font-size:1.25rem;line-height:1.3;margin:12px 0 14px}
+.qcard a{font-weight:600;font-size:.9rem;text-decoration:none}
+.qcard a:hover{text-decoration:underline}
+.qcard.s0{transform:translateY(40px);z-index:3;opacity:1}
+.qcard.s1{transform:translateY(18px) scale(.95);z-index:2;opacity:.75}
+.qcard.s2{transform:translateY(-4px) scale(.9);z-index:1;opacity:.45}
+.qcard.out{transform:translateY(120px) scale(.96);opacity:0;z-index:4}
+/* questions */
+.qgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;transition:box-shadow .3s,border-color .3s}
+.alt-bg .qa{background:var(--cream)}
+.qa[open]{border-color:var(--gold-l);box-shadow:0 14px 34px rgba(20,76,48,.08)}
+.qa summary{list-style:none;cursor:pointer;padding:20px 52px 20px 20px;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .tag{display:inline-block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-d);margin-bottom:6px}
+.qa summary h3{font-size:1.15rem;margin:0;line-height:1.3}
+.qa summary::after{content:"";position:absolute;right:20px;top:24px;width:22px;height:22px;border-radius:50%;background:#f3ead2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M11 6v10M6 11h10' stroke='%238f6f22' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/22px no-repeat;transition:transform .3s var(--ease)}
+.qa[open] summary::after{transform:rotate(45deg)}
+.qa .ans{padding:0 20px 20px;color:#34423b}
+.qa .ans p{margin:0 0 10px}
+.qa .src{font-size:.82rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}
+.qa .src a{color:var(--green2)}
+/* money check */
+.check{display:grid;grid-template-columns:1fr;max-width:760px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(20,76,48,.08);overflow:hidden}
+.check .top{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:#f7f2e3;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.check .bar{flex:1;height:6px;background:#ebe3cc;border-radius:3px;margin-left:16px;overflow:hidden}
+.check .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s var(--ease)}
+.check .body{padding:24px 22px 26px}
+.check h3{font-size:1.3rem;margin:0 0 16px}
+.check .ch{display:grid;gap:10px}
+.check .ch button{text-align:left;border:1.5px solid var(--line);background:var(--cream);border-radius:12px;padding:13px 16px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s var(--ease),background .2s}
+.check .ch button:hover{border-color:var(--gold);transform:translateX(3px);background:#fff}
+.check .ch button:focus-visible{outline:3px solid var(--gold-l);outline-offset:2px}
+.check .back{margin-top:14px;background:none;border:0;color:var(--muted);font:inherit;font-size:.88rem;cursor:pointer;text-decoration:underline}
+.check .res h3{margin-bottom:6px}
+.check .res .score{font-family:Georgia,serif;font-size:2.4rem;color:var(--green)}
+.check .res ul{list-style:none;padding:0;margin:14px 0}
+.check .res li{padding:12px 0 12px 30px;border-bottom:1px solid var(--line);position:relative}
+.check .res li::before{content:"";position:absolute;left:4px;top:18px;width:12px;height:12px;border-radius:3px;transform:rotate(45deg);background:var(--gold)}
+.check .res li.ok::before{background:var(--green2);border-radius:50%;transform:none}
+.check .res li b{display:block;color:var(--green)}
+.check .res li a{font-weight:600}
+.fade{animation:fin .45s var(--ease)}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* stages */
+.stages .tabs{flex-wrap:wrap}
+.stage-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.stage-list li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.alt-bg .stage-list li{background:var(--cream)}
+.stage-list li p{margin:0 0 8px;color:var(--ink)}
+.stage-list li a{font-weight:600;font-size:.92rem;text-decoration:none}
+.stage-list li a:hover{text-decoration:underline}
+/* earn + promise */
+.earn{margin-top:26px;max-width:780px;border-left:4px solid var(--gold);background:#fff;border-radius:0 14px 14px 0;padding:20px 22px}
+.earn h3{font-size:1.2rem;margin:0 0 8px}
+.earn p{margin:0 0 8px;color:#34423b}
+.never{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:860px}
+.never div{display:flex;gap:14px;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.never svg{flex:none;width:26px;height:26px;stroke:var(--bad,#b4442f);fill:none;stroke-width:2;stroke-linecap:round}
+.never p{margin:0}
+.never b{color:var(--green);display:block;font-family:Georgia,serif;font-size:1.05rem;margin-bottom:2px}
+.cred{font-size:.92rem;color:var(--muted);margin:14px 0 0;max-width:780px}
+.single{max-width:720px}
+@media(max-width:860px){.hero .inner{grid-template-columns:1fr;gap:10px}.qstack{height:250px}.qgrid,.stage-list,.never{grid-template-columns:1fr}}
+@media(max-width:640px){.hero{padding:34px 0 50px}.qstack{height:230px}.qcard p{font-size:1.1rem}}
+/* v4 */
+.hero .hook{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 46px rgba(20,76,48,.12)}
+.hook h2{font-size:1.15rem;margin:0 0 14px}
+.hook .fields{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+.hook label,.sim label,.puz label{display:block;font-size:.82rem;color:var(--muted);font-weight:600;margin-bottom:4px}
+.hook .big{font-family:Georgia,serif;font-size:clamp(2rem,5vw,2.7rem);color:var(--green);line-height:1.1;margin:16px 0 6px}
+.hook p{margin:0;font-size:.95rem;color:#34423b}
+.hook .sm{font-size:.8rem;color:var(--muted);margin-top:10px}
+.nb{width:100%;font:inherit;font-weight:600;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--cream);color:var(--ink)}
+.nb:focus{outline:3px solid var(--gold-l);outline-offset:1px;border-color:var(--gold)}
+.money .nb{padding-left:28px}
+/* puzzles */
+.puz{max-width:780px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 50px rgba(20,76,48,.08);overflow:hidden}
+.puz .head{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:#f7f2e3;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#e4dbc1}.dots i.on{background:var(--gold)}.dots i.ok{background:var(--green2)}
+.puz .body{padding:24px 22px 26px}
+.puz h3{font-size:1.35rem;line-height:1.3;margin:0 0 18px}
+.guessv{font-family:Georgia,serif;font-size:2rem;color:var(--green);margin:4px 0 8px}
+.puz input[type=range]{width:100%;accent-color:var(--gold)}
+.puz .ends{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;border:1.5px solid var(--line);background:var(--cream);border-radius:12px;padding:13px 16px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.opts button:hover{border-color:var(--gold)}
+.opts button.pick{border-color:var(--green2);background:#eef5f0}
+.reveal-box{margin-top:18px;border-top:1px dashed var(--line);padding-top:18px}
+.cmp{display:grid;gap:8px;margin:6px 0 14px}
+.cmp .row{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;font-size:.9rem}
+.cmp .track{height:12px;background:#f1ead6;border-radius:6px;overflow:hidden}
+.cmp .fill{height:100%;border-radius:6px;width:0;transition:width .9s var(--ease)}
+.cmp .you .fill{background:var(--gold)}.cmp .ans .fill{background:var(--green2)}
+.verdict{display:inline-block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;border-radius:999px;padding:4px 10px;margin-bottom:8px}
+.verdict.good{background:#e3f0e7;color:var(--green)}.verdict.mid{background:#f7efd9;color:var(--gold-d)}.verdict.far{background:#f6e3df;color:#8e3324}
+.answer{font-family:Georgia,serif;font-size:1.3rem;color:var(--green);margin:0 0 8px}
+.why{margin:0 0 10px;color:#34423b}
+.fact{font-size:.85rem;color:var(--muted);margin:0 0 12px}
+.own{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.own summary{cursor:pointer;font-weight:600;color:var(--green2)}
+.own .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 8px}
+.own .res{font-weight:600;color:var(--green)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions .btn{margin:0}
+.btn.sm{padding:10px 18px;font-size:.95rem}
+/* simulator */
+.sim{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+.sim .you{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.sim .you .row{margin-bottom:12px}
+.sim .you .tg{display:flex;gap:8px;align-items:center;font-size:.9rem;margin-top:6px}
+.sim .table{min-height:360px}
+.scard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 46px rgba(20,76,48,.1);animation:flip .55s var(--ease)}
+@keyframes flip{from{opacity:0;transform:perspective(800px) rotateY(-70deg)}to{opacity:1;transform:none}}
+.scard .tag{display:inline-block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-d);background:#f7efd9;border-radius:999px;padding:4px 10px}
+.scard h3{font-size:1.4rem;margin:10px 0 8px}
+.scard .cost{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
+.scard .cost .money{max-width:200px}
+.out3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.out3 div{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px}
+.out3 b{display:block;font-family:Georgia,serif;font-size:1.35rem;color:var(--green)}
+.out3 span{font-size:.8rem;color:var(--muted)}
+.meter{height:14px;border-radius:7px;background:#f1ead6;overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;transition:width .8s var(--ease),background .3s}
+.status{font-weight:700}.status.good{color:var(--green2)}.status.mid{color:var(--gold-d)}.status.bad{color:#b4442f}
+.deckbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:300px;border:2px dashed var(--gold-l);border-radius:20px;background:#fffdf6;text-align:center;padding:24px}
+.deckbtn .stack{position:relative;width:120px;height:150px}
+.deckbtn .stack i{position:absolute;inset:0;border-radius:14px;background:var(--green);border:2px solid var(--gold-l)}
+.deckbtn .stack i:nth-child(1){transform:rotate(-8deg)}.deckbtn .stack i:nth-child(2){transform:rotate(4deg)}
+.deckbtn .stack i:nth-child(3){display:flex;align-items:center;justify-content:center;color:var(--gold-l);font:2rem Georgia,serif}
+.lesson{border-left:4px solid var(--gold);background:#fff;border-radius:0 12px 12px 0;padding:12px 16px;margin-top:12px;font-size:.95rem}
+.log{font-size:.85rem;color:var(--muted);margin-top:8px}
+@media(max-width:860px){.sim{grid-template-columns:1fr}.out3{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:520px){.hook .fields{grid-template-columns:1fr}.out3{grid-template-columns:1fr}.cmp .row{grid-template-columns:70px 1fr auto}}
+.dots i.miss{background:#d9a091}
+.dots i.on{box-shadow:0 0 0 3px #f7efd9}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fade{animation:fadeUp .45s var(--ease) both}
+@media (prefers-reduced-motion: reduce){.fade{animation:none}}
+.hook .fields.f3{grid-template-columns:.8fr 1.4fr .8fr}
+.money.pct input{padding-left:14px}
+.money.pct span{padding:0 14px 0 4px}
+.hsay{margin:10px 0 6px;padding:0;list-style:none;display:grid;gap:8px}
+.hsay li{background:#fbf8ef;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.93rem;line-height:1.5}
+.hsay b{color:var(--green)}
+.hero .wa{margin:16px 0 0;font-size:.95rem}
+.hero .wa a{font-weight:700}
+.contact .sm{font-size:.85rem;color:var(--muted)}
+#puz{scroll-margin-top:84px}
+.scam .say{background:#fff;border-left:4px solid #b4442f;border-radius:8px;padding:12px 14px;margin:10px 0 14px;font-size:.98rem}
+.scam .opts{margin-bottom:6px}
+.flags{margin:8px 0 0;padding-left:18px;font-size:.92rem}
+.flags li{margin:3px 0}
+@media(max-width:520px){.hook .fields.f3{grid-template-columns:1fr 1fr}.hook .fields.f3>div:nth-child(2){grid-column:1/-1;order:-1}}
 </style>
+<script src="/js/track.js" defer></script>
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="brand" href="#top" aria-label="Year on Year home"><img src="/assets/icon-192.png" alt="" width="40" height="40"><span>Year on Year</span></a>
-<nav aria-label="Main"><a href="#help">Topics</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<header id="hdr"><div class="wrap nav">
+<a class="brand" href="#top" aria-label="Year on Year home"><img src="/assets/logo-mark.svg" alt="" width="38" height="38"><span>Year on Year</span></a>
+<nav aria-label="Main"><a href="#guess">Puzzles</a><a href="#surprise">Surprises</a><a href="/play/">Game</a><a class="wide" href="#about">About us</a></nav>
 </div></header>
 <main id="top">
-<div class="hero"><div class="wrap">
-<img src="/assets/logo-icon.webp" alt="Year on Year LLP logo: a green banyan tree inside a gold ring" width="200" height="200" fetchpriority="high">
-<div><span class="pill">Launching soon</span></div>
-<h1>Personal finance made simple</h1>
-<p>Plain-language money basics, one step at a time. Created in Hyderabad for families who want to understand their money, with a special focus on armed-forces veterans and their families.</p>
-<a class="btn" href="#contact">Stay in touch</a><a class="btn alt" href="#help">What we will cover</a>
+<div class="hero">
+<div class="bg" aria-hidden="true">
+<svg class="b1" viewBox="0 0 120 120"><g fill="none" stroke-width="3" stroke="#e3c47e"><polyline points="10,20 60,60 110,20"/><polyline points="10,45 60,85 110,45"/><polyline points="10,70 60,110 110,70"/></g></svg>
+<svg class="b2" viewBox="0 0 120 120"><g fill="none" stroke-width="3" stroke="#cfe0d5"><polyline points="10,20 60,60 110,20"/><polyline points="10,45 60,85 110,45"/><polyline points="10,70 60,110 110,70"/></g></svg>
+</div>
+<div class="wrap inner">
+<div>
+<svg class="mark" viewBox="0 0 120 120" role="img" aria-label="Year on Year logo: a gold chevron above a green chevron, forming a Y"><polyline class="c1" points="28,26 60,54 92,26"/><polyline class="c2" points="28,50 60,78 92,50"/><line class="st" x1="60" y1="78" x2="60" y2="104"/></svg>
+<h1>School taught us algebra. <em>Nobody taught us money.</em></h1>
+<p>Year on Year explains everyday money in plain words: saving, loans, credit cards, insurance, investing and scams. Try a puzzle, see how a bad month would hit you, or play your life forward with your own numbers. It's free, and there's nothing to sign up for.</p>
+<a class="btn" href="#guess" data-track="hero_puzzles">Try the puzzle most people get wrong</a><a class="btn alt" href="/play/" data-track="hero_game">Play Life in Rupees</a>
+<p class="wa"><a href="https://chat.whatsapp.com/E9TbHKom80sGqCtiqYQUb0" target="_blank" rel="noopener" data-track="wa_hero">Join our WhatsApp group</a> for a new money puzzle every week.</p>
+</div>
+<div class="hook" aria-live="polite">
+<h2>How much will you earn in your working life?</h2>
+<div class="fields f3">
+<div><label for="hAge">Your age</label><input class="nb" id="hAge" inputmode="numeric" value="28" autocomplete="off"></div>
+<div><label for="hPay">Monthly take-home pay</label><div class="money"><span>&#8377;</span><input class="nb" id="hPay" inputmode="numeric" value="50,000" autocomplete="off"></div></div>
+<div><label for="hRaise">Yearly raise</label><div class="money pct"><input class="nb" id="hRaise" inputmode="decimal" value="8" autocomplete="off"><span>%</span></div></div>
+</div>
+<div class="big" id="hOut">&#8377;0</div>
+<p id="hLine"></p>
+<ul class="hsay" id="hSay"></ul>
+<p class="sm">Take-home pay &times; 12, rising by your raise every year, until 60. Aon's salary survey puts the average raise at Indian companies at about 9% (8.9% in 2025, <a href="https://www.aon.com/apac/in-the-press/asia-newsroom/2026/aon-survey-projects-slight-uptick-in-salaries-in-india-2026" target="_blank" rel="noopener">source</a>), though many jobs give less. "Today's prices" assumes prices rise 5% a year.</p>
+</div>
 </div></div>
 
-<section id="help"><div class="wrap">
-<div class="eyebrow">What we'll help with</div>
-<h2>Money basics, explained plainly</h2>
-<p class="lead">Short, jargon-free explainers and conversations to help you understand the fundamentals before making any decision.</p>
-<div class="grid">
-<div class="card"><h3>Budgeting</h3><p>Understand where your money goes each month and build a simple, workable plan for your household.</p></div>
-<div class="card"><h3>Emergency funds</h3><p>Why a safety cushion comes first, how to think about its size, and where it fits in your plan.</p></div>
-<div class="card"><h3>Insurance before investing</h3><p>The role of health and life cover in protecting a family, explained in everyday language.</p></div>
-<div class="card"><h3>Goal planning</h3><p>Thinking through long-term goals such as children's education and retirement, step by step.</p></div>
-<div class="card"><h3>Tax and pension basics</h3><p>Plain explanations of common tax and pension topics, including those relevant to service families.</p></div>
-<div class="card"><h3>For veterans and families</h3><p>Money topics that matter after service, from managing a transition to planning for the years ahead.</p></div>
-</div></div></section>
+<section id="guess"><div class="wrap">
+<div class="eyebrow reveal">Guess first, then see</div>
+<h2 class="reveal">Five money puzzles. Most people get at least two wrong.</h2>
+<p class="lead reveal">Make your guess before you see the answer. Then put in your own numbers and see what changes.</p>
+<div class="puz reveal" id="puz">
+<div class="head"><span id="pzN">Puzzle 1 of 5</span><span class="dots" id="pzDots" aria-hidden="true"></span></div>
+<div class="body" id="pzBody" aria-live="polite"></div>
+</div>
+</div></section>
 
-<section id="about" class="alt-bg"><div class="wrap">
-<div class="eyebrow">Who we are</div>
-<h2>Year on Year LLP, Hyderabad</h2>
-<p class="lead">A Hyderabad-based firm built around one idea: personal finance should be easy to understand.</p>
+<section id="surprise" class="alt-bg"><div class="wrap">
+<div class="eyebrow reveal">The money check, made real</div>
+<h2 class="reveal">What happens when life surprises you this year?</h2>
+<p class="lead reveal">Put in your numbers, then draw a surprise. These are things that happen to real families every week. Draw again to see what two in one year would do.</p>
+<div class="sim reveal">
+<div class="you">
+<div class="row"><label for="sPay">Monthly take-home pay</label><div class="money"><span>&#8377;</span><input class="nb" id="sPay" inputmode="numeric" value="50,000" autocomplete="off"></div></div>
+<div class="row"><label for="sEss">Monthly essentials (rent, EMIs, food, fees, bills)</label><div class="money"><span>&#8377;</span><input class="nb" id="sEss" inputmode="numeric" value="35,000" autocomplete="off"></div></div>
+<div class="row"><label for="sSav">Savings you could use today</label><div class="money"><span>&#8377;</span><input class="nb" id="sSav" inputmode="numeric" value="1,00,000" autocomplete="off"></div></div>
+<div class="row"><label for="sCov">Health cover for your family (0 if none)</label><div class="money"><span>&#8377;</span><input class="nb" id="sCov" inputmode="numeric" value="5,00,000" autocomplete="off"></div>
+<label class="tg"><input type="checkbox" id="sPar"> It covers my parents too</label></div>
+<div class="meter" aria-hidden="true"><i id="sBar" style="width:100%;background:#2e7d52"></i></div>
+<div class="log" id="sCush">Your savings would cover about 2.9 months of essentials.</div>
+</div>
+<div class="table" id="sTable"></div>
+</div>
+</div></section>
+
+<section id="game"><div class="wrap">
+<div class="play reveal">
+<div>
+<div class="eyebrow" style="color:var(--gold-l)">A two-minute game</div>
+<h2>Life in Rupees: play your life forward</h2>
+<p>Start with your real age, pay and savings. Make six decisions that real people face: a friend who needs a loan, a "guaranteed" tip, a layoff, a market fall. Then drag the sliders and watch your whole life change.</p>
+<ul>
+<li>Your own numbers, changeable at any time</li>
+<li>Six choices, about two minutes</li>
+<li>Replay the same luck and see what your choices alone changed</li>
+</ul>
+<a class="btn" href="/play/" data-track="teaser_game">Play Life in Rupees</a>
+</div>
+<div class="deck" aria-hidden="true">
+<div class="ev e1"><span>Age 29</span><b>A close friend needs money</b>&#8377;1.5 lakh, "just for three months".</div>
+<div class="ev e2"><span>Age 34</span><b>"Guaranteed 5% a month"</b>Everyone in the group says it works.</div>
+<div class="ev e3"><span>Age 41</span><b>Your company lets you go</b>How long can you last?</div>
+</div>
+</div>
+</div></section>
+
+<section id="why" class="alt-bg"><div class="wrap">
+<div class="eyebrow reveal">If money feels confusing</div>
+<h2 class="reveal">You're in the majority, and it isn't your fault</h2>
+<p class="lead reveal">Nobody hands you a manual with your first salary. When India's National Centre for Financial Education tested about 75,000 adults, most got the simple questions right. Then they hit compound interest, the idea behind every loan and every investment.</p>
+<div class="chart reveal single" id="chartWhy"><h3>Share of Indian adults who answered correctly</h3><p class="sub">National survey of about 75,000 adults, 2018 to 2019.</p>
+<svg role="img" aria-label="Bar chart. Risk and return 84%, inflation 81%, diversification 61%, simple interest 58%, time value of money 46%, compound interest 6%."></svg><div class="tip"></div>
+<details><summary>See the numbers</summary><table><tr><th>Question about</th><th class="n">Correct</th></tr><tr><td>Risk and return</td><td class="n">84%</td></tr><tr><td>Inflation</td><td class="n">81%</td></tr><tr><td>Diversification</td><td class="n">61%</td></tr><tr><td>Simple interest</td><td class="n">58%</td></tr><tr><td>Time value of money</td><td class="n">46%</td></tr><tr><td>Compound interest</td><td class="n">6%</td></tr></table></details>
+</div>
+<div class="stats" style="margin-top:22px">
+<div class="stat reveal"><div class="num" data-count="27" data-suffix="%">27<small>%</small></div><div class="lbl">of adults met the minimum score for financial literacy</div><div class="src">NCFE, 2019</div></div>
+<div class="stat reveal"><div class="num" data-count="62" data-suffix="%">62<small>%</small></div><div class="lbl">of investors make some or most decisions based on finfluencers</div><div class="src">SEBI Investor Survey 2025</div></div>
+<div class="stat reveal"><div class="num" data-count="24" data-suffix=" lakh">24<small> lakh</small></div><div class="lbl">financial fraud complaints on the national cybercrime portal in 2025</div><div class="src">Ministry of Home Affairs</div></div>
+</div>
+<p class="cred reveal">That's why we start with puzzles and your own numbers, not lectures. Learning sticks better when you guess first and then see the answer.</p>
+<div class="sources reveal"><strong>Sources</strong><ol>
+<li><a href="https://ncfe.org.in/wp-content/uploads/2023/12/NCFE-2019_Final_Report.pdf" target="_blank" rel="noopener">NCFE, Financial Literacy and Inclusion in India, final report</a>: share answering each question correctly (p. 57).</li>
+<li><a href="https://ncfe.org.in/wp-content/uploads/2023/12/NSFE_20-25_ENG.pdf" target="_blank" rel="noopener">National Strategy for Financial Education 2020-25</a>: 27.18% met the minimum target score (p. 11).</li>
+<li><a href="https://www.sebi.gov.in/sebi_data/commondocs/jan-2026/Investor%20Survey%202025%20Main%20Report.pdf" target="_blank" rel="noopener">SEBI Investor Survey 2025, main report</a>: finfluencers and investment decisions (p. 55).</li>
+<li><a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2226441&amp;reg=3&amp;lang=2" target="_blank" rel="noopener">Ministry of Home Affairs, PIB, 11 February 2026</a>: 24,02,579 financial fraud complaints in 2025.</li>
+<li>Guessing before learning: Richland, Kornell and Kao (2009), Journal of Experimental Psychology: Applied; St. Hilaire, Chan and Ahn (2023), Psychonomic Bulletin and Review.</li>
+</ol></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+<div class="eyebrow reveal">Who we are</div>
+<h2 class="reveal">We flew helicopters. Now we work with numbers.</h2>
+<p class="lead reveal">We both flew helicopters in the Indian Air Force. Since retiring, we have been full-time traders, working with our own money in Indian markets across shares, futures and options, and commodities, using quantitative, data-led methods. We spend our days with numbers and risk, and we kept noticing how little of this anyone is taught. Year on Year is what we wish someone had shown us at 22.</p>
 <div class="people">
-<div class="card person"><div class="initial" aria-hidden="true">A</div><h3>Abhishek Vishnoi</h3><p>Retired Indian Air Force officer</p></div>
-<div class="card person"><div class="initial" aria-hidden="true">D</div><h3>Diwakar Dahiya</h3><p>Co-founder</p></div>
-</div></div></section>
+<div class="card person reveal"><div class="badge"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"><polyline points="28,30 60,58 92,30" stroke="#e3c47e"/><polyline points="28,54 60,82 92,54" stroke="#fff"/><line x1="60" y1="82" x2="60" y2="104" stroke="#fff"/></g></svg></div><div><span class="rank">Founder</span><h3>Wing Commander Abhishek Vishnoi (Retd)</h3><p>Helicopter pilot, Indian Air Force. Now a full-time trader.</p></div></div>
+<div class="card person reveal"><div class="badge"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"><polyline points="28,30 60,58 92,30" stroke="#e3c47e"/><polyline points="28,54 60,82 92,54" stroke="#fff"/><line x1="60" y1="82" x2="60" y2="104" stroke="#fff"/></g></svg></div><div><span class="rank">Co-founder</span><h3>Flight Lieutenant Divakar Dahiya (Retd)</h3><p>Helicopter pilot, Indian Air Force. Now a full-time trader.</p></div></div>
+</div>
+</div></section>
 
-<section id="contact"><div class="wrap">
-<div class="eyebrow">Stay in touch</div>
-<h2>Questions and topic requests are welcome</h2>
-<p class="lead">Write to us, or follow along as we begin sharing short money explainers.</p>
+<section id="contact" class="alt-bg"><div class="wrap">
+<div class="eyebrow reveal">Stay in touch</div>
+<h2 class="reveal">Join us, or write to us</h2>
+<p class="lead reveal">Questions, corrections and topic ideas are all welcome.</p>
 <div class="contact">
-<div class="card"><h3>Email</h3><ul><li><a href="mailto:info@yearonyear.in">info@yearonyear.in</a></li><!-- ADD LATER: phone and office address as extra <li> items here --></ul></div>
-<div class="card"><h3>Follow us</h3><ul>
+<div class="card reveal"><h3>WhatsApp group</h3><ul><li><a href="https://chat.whatsapp.com/E9TbHKom80sGqCtiqYQUb0" target="_blank" rel="noopener" data-track="wa_contact">Join the Year on Year group</a></li></ul></div>
+<div class="card reveal"><h3>Email</h3><ul><li><a href="mailto:info@yearonyear.in">info@yearonyear.in</a></li><!-- ADD LATER: phone and office address --></ul></div>
+<div class="card reveal"><h3>Follow us</h3><ul>
 <li><a href="https://x.com/yearonyearllp" target="_blank" rel="noopener">X (Twitter): @yearonyearllp</a></li>
 <li><a href="https://www.instagram.com/yearonyearllp/" target="_blank" rel="noopener">Instagram: @yearonyearllp</a></li>
 <li><a href="https://www.youtube.com/@yearonyearllp" target="_blank" rel="noopener">YouTube: @yearonyearllp</a></li></ul></div>
@@ -124,8 +495,238 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 </main>
 
 <footer><div class="wrap">
-<div class="row"><div>&copy; 2026 Year on Year LLP, Hyderabad</div><div><a href="mailto:info@yearonyear.in">info@yearonyear.in</a></div></div>
-<p class="disc">Year on Year LLP shares general financial education only. Nothing on this site is investment advice.</p>
+<div class="row"><div class="fb"><img src="/assets/logo-mark-reverse.svg" alt="" width="30" height="30"><span>&copy; 2026 Year on Year LLP</span></div><div><a href="mailto:info@yearonyear.in">info@yearonyear.in</a></div></div>
+<p class="links"><a href="/disclaimer/">Disclaimer</a></p>
+<!-- ADD AFTER INCORPORATION (LLP Act 2008, s21): full registered LLP name, LLPIN, registered office address, and "registered with limited liability". ADD AFTER ARN IS ISSUED: AMFI-registered Mutual Fund Distributor, ARN and validity. -->
+<p class="disc">Year on Year LLP shares general financial education only. Nothing on this site is investment advice. Rates in the puzzles and game are for the arithmetic, not forecasts. <a href="/disclaimer/">Read the full disclaimer</a>.</p>
 </div></footer>
+<script>
+(function(){
+var h=document.getElementById('hdr');
+addEventListener('scroll',function(){h.classList.toggle('scrolled',scrollY>8)},{passive:true});
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fmt=new Intl.NumberFormat('en-IN');
+var R='₹';
+function T(n,p){try{if(window.yoyTrack)window.yoyTrack(n,p||{})}catch(e){}}
+function onView(el,fn){if(!('IntersectionObserver' in window)){fn();return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fn();io.disconnect()}})},{threshold:.25});io.observe(el)}
+document.querySelectorAll('.reveal').forEach(function(el){onView(el,function(){el.classList.add('in')})});
+document.querySelectorAll('[data-count]').forEach(function(el){
+  var to=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length,suf=el.dataset.suffix||'';
+  function paint(v){el.innerHTML=(dec?v.toFixed(dec):fmt.format(Math.round(v)))+'<small>'+suf+'</small>'}
+  if(reduce)return;paint(0);
+  onView(el,function(){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-p,3);paint(to*e);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})
+});
+function num(el){return parseInt((el.value||'').replace(/[^0-9]/g,''),10)||0}
+function money(el,cb){el.addEventListener('input',function(){var n=num(el);var p=el.value.length-(el.selectionStart||0);el.value=n?fmt.format(n):'';var c=Math.max(0,el.value.length-p);try{el.setSelectionRange(c,c)}catch(_){}cb()})}
+function rs(x){x=Math.round(x);var a=Math.abs(x),s=x<0?'-':'';if(a>=1e7)return s+R+(a/1e7).toFixed(a>=1e9?0:2).replace(/\.00$/,'')+' crore';if(a>=1e5)return s+R+(a/1e5).toFixed(a>=1e6?1:2).replace(/\.?0+$/,'')+' lakh';return s+R+fmt.format(a)}
+function payBand(p){return p<25000?'<25k':p<50000?'25-50k':p<100000?'50k-1L':p<200000?'1-2L':'2L+'}
+function ageBand(a){return a<25?'<25':a<35?'25-34':a<45?'35-44':a<55?'45-54':'55+'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* hero: lifetime earnings */
+(function(){
+  var a=document.getElementById('hAge'),p=document.getElementById('hPay'),g=document.getElementById('hRaise'),o=document.getElementById('hOut'),l=document.getElementById('hLine'),say=document.getElementById('hSay'),tm=null,sends=0;
+  function calc(){var age=num(a),pay=num(p),r=Math.min(30,Math.max(0,parseFloat(g.value)||0))/100;
+    if(!age||!pay){o.textContent=R+'0';l.textContent='Type your age and pay.';say.innerHTML='';return}
+    if(age<15||age>=60){o.textContent=R+'0';l.textContent=age>=60?'This adds up the years left until 60, so it is for people under 60.':'Please type an age of 15 or more.';say.innerHTML='';return}
+    var yrs=60-age,tot=0,real=0;for(var t=0;t<yrs;t++){tot+=pay*12*Math.pow(1+r,t);real+=pay*12*Math.pow((1+r)/1.05,t)}
+    o.textContent=rs(tot);
+    l.textContent='That is every rupee your job will pay you in the next '+yrs+' years, until 60. It is the biggest sum of money you will ever handle, and almost nobody adds it up.';
+    say.innerHTML='<li>In today\'s prices it is worth about <b>'+rs(real)+'</b>, because prices rise too.</li>'+
+      '<li>Save just 10% of every pay and you put aside <b>'+rs(tot*.1)+'</b> over your working life.</li>'+
+      '<li>A '+R+'200 a day habit, like snacks or cabs, adds up to <b>'+rs(200*365*yrs)+'</b> at today\'s prices.</li>';
+  }
+  function user(){calc();clearTimeout(tm);tm=setTimeout(function(){if(sends<3&&num(a)&&num(p)){sends++;T('hero_calc',{age:num(a),pay:num(p),raise_pct:parseFloat(g.value)||0,pay_band:payBand(num(p))})}},2500)}
+  a.addEventListener('input',function(){a.value=a.value.replace(/[^0-9]/g,'').slice(0,2);user()});money(p,user);
+  g.addEventListener('input',function(){g.value=g.value.replace(/[^0-9.]/g,'').slice(0,4);user()});calc();
+})();
+
+/* puzzles */
+(function(){
+  function fv(P,r,n){return P*Math.pow(1+r/100,n)}
+  function cardMonths(B,pm,r){r=r/100;if(pm<=B*r)return Infinity;return -Math.log(1-r*B/pm)/Math.log(1+r)}
+  function sip(m,rate,months){var i=Math.pow(1+rate/100,1/12)-1;return m*((Math.pow(1+i,months)-1)/i)}
+  var P=[
+   {id:'compound',q:'You put '+R+'1,00,000 in a deposit that pays 10% a year, and leave the interest in. How much is there after 5 years?',
+    min:120000,max:220000,step:1000,start:150000,ans:fv(100000,10,5),show:function(v){return R+fmt.format(Math.round(v))},
+    answer:'₹1,61,051',why:'Not ₹1,50,000. Each year\'s interest starts earning interest too. That same force works for you in savings and against you in loans.',
+    fact:'In a national survey of about 75,000 Indian adults, only 6 in 100 got a compound interest question right (NCFE, 2019).',
+    own:[['Amount',100000,'m'],['Rate a year (%)',10,'p'],['Years',5,'y']],ownCalc:function(v){var x=fv(v[0],v[1],v[2]);return 'After '+v[2]+' years: '+rs(x)+'. The interest on interest alone is '+rs(x-v[0]-v[0]*v[1]/100*v[2])+'.'}},
+   {id:'card',q:'You owe '+R+'50,000 on a credit card that charges 3.75% a month. You pay '+R+'2,500 every month and spend nothing more on it. How many months until it\'s cleared?',
+    min:6,max:60,step:1,start:20,ans:cardMonths(50000,2500,3.75),show:function(v){return Math.round(v)+' months'},
+    answer:'About 38 months, and about ₹44,000 extra in interest',why:'At 3.75% a month, ₹1,875 of your first ₹2,500 goes to interest. Only ₹625 reduces what you owe.',
+    fact:'3.75% a month (45% a year) is the rate HDFC Bank publishes for most of its credit cards. GST at 18% is charged on the interest on top, so the real cost is higher.',
+    own:[['You owe',50000,'m'],['You pay each month',2500,'m'],['Monthly charge (%)',3.75,'p']],ownCalc:function(v){var n=cardMonths(v[0],v[1],v[2]);if(!isFinite(n))return 'At this payment the interest is bigger than what you pay, so the balance never goes down.';return 'Cleared in about '+Math.ceil(n)+' months. Extra paid in interest: about '+rs(n*v[1]-v[0])+'.'}},
+   {id:'prices',q:'A family\'s monthly shopping costs '+R+'30,000 today. If prices rise 6% a year, what will the same shopping cost in 12 years?',
+    min:35000,max:90000,step:1000,start:45000,ans:fv(30000,6,12),show:function(v){return R+fmt.format(Math.round(v))},
+    answer:'About ₹60,000 a month',why:'At 6% a year, prices roughly double every 12 years. Money that sits idle for years quietly buys less.',
+    fact:'6% is a round number for the arithmetic. Inflation changes from year to year.',
+    own:[['Monthly spend today',30000,'m'],['Price rise a year (%)',6,'p'],['Years',12,'y']],ownCalc:function(v){return 'In '+v[2]+' years the same things cost about '+rs(fv(v[0],v[1],v[2]))+' a month.'}},
+   {id:'early',q:'Asha invests '+R+'5,000 a month from 25 to 35, then stops. Ravi starts at 35 and invests '+R+'5,000 a month until 60. Both earn the same 10% a year. Who has more at 60?',
+    opts:['Asha','Ravi','About the same'],right:0,
+    answer:'Asha, with about ₹1.08 crore against Ravi\'s ₹62 lakh',why:'Asha put in ₹6 lakh. Ravi put in ₹15 lakh. Asha\'s money simply had ten more years to grow. Starting early beats putting in more.',
+    fact:'10% a year is a made-up figure for the arithmetic, not a forecast. Real returns go up and down, and some years are negative.',
+    own:[['Monthly amount',5000,'m'],['Return a year (%)',10,'p']],ownCalc:function(v){var a=sip(v[0],v[1],120)*Math.pow(1+v[1]/100,25),b=sip(v[0],v[1],300);return 'Asha: '+rs(a)+' from '+rs(v[0]*120)+' put in. Ravi: '+rs(b)+' from '+rs(v[0]*300)+' put in.'}},
+   {id:'tip',q:'A WhatsApp group promises "3% a month, guaranteed". What does that come to in a year?',
+    min:20,max:60,step:1,start:36,ans:(Math.pow(1.03,12)-1)*100,show:function(v){return Math.round(v)+'% a year'},
+    answer:'About 43% a year',why:'Nobody can honestly guarantee anything close to that. Before you send money to anyone, look up their SEBI registration on SEBI\'s own website, not through a link they send you.',
+    fact:'Indians filed 24,02,579 financial fraud complaints on the national cybercrime portal in 2025 (Ministry of Home Affairs). If you lose money, call 1930 quickly.',
+    own:[['Promised a month (%)',3,'p']],ownCalc:function(v){return v[0]+'% a month is about '+((Math.pow(1+v[0]/100,12)-1)*100).toFixed(0)+'% a year.'}}
+  ];
+  var body=document.getElementById('pzBody'),nEl=document.getElementById('pzN'),dots=document.getElementById('pzDots'),k=0,res=[];
+  dots.innerHTML=P.map(function(){return '<i></i>'}).join('');
+  function paintDots(){[].forEach.call(dots.children,function(d,i){d.className=res[i]===true?'ok':res[i]===false?'miss':i===k?'on':''})}
+  function ownHtml(p){return '<details class="own"><summary>Try your own numbers</summary><div class="fields">'+p.own.map(function(o,i){return '<div><label for="ow'+i+'">'+o[0]+'</label>'+(o[2]==='m'?'<div class="money"><span>₹</span><input class="nb" id="ow'+i+'" inputmode="numeric" value="'+fmt.format(o[1])+'"></div>':'<input class="nb" id="ow'+i+'" inputmode="decimal" value="'+o[1]+'">')+'</div>'}).join('')+'</div><div class="res" id="owRes"></div></details>'}
+  function wireOwn(p){
+    var ins=p.own.map(function(o,i){return document.getElementById('ow'+i)}),out=document.getElementById('owRes'),tm=null,sends=0;
+    function go(){var v=ins.map(function(el,i){return p.own[i][2]==='m'?num(el):parseFloat(el.value)||0});out.textContent=p.ownCalc(v);
+      clearTimeout(tm);tm=setTimeout(function(){if(sends<3){sends++;var pr={id:p.id};v.forEach(function(x,i){pr['v'+(i+1)]=x});T('puzzle_own',pr)}},2500)}
+    ins.forEach(function(el,i){if(p.own[i][2]==='m')money(el,go);else el.addEventListener('input',go)});
+    out.textContent=p.ownCalc(p.own.map(function(o){return o[1]}));
+  }
+  function top(){var el=document.getElementById('puz');if(el.getBoundingClientRect().top<0&&el.scrollIntoView)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+  function verdict(g,a){var off=Math.abs(g-a)/a;return off<=.05?['good','Spot on',true]:off<=.15?['mid','Close',true]:['far','Off by '+Math.round(off*100)+'%',false]}
+  function show(i){
+    k=i;var p=P[i];nEl.textContent='Puzzle '+(i+1)+' of '+P.length;paintDots();
+    var h='<div class="fade"><h3>'+esc(p.q)+'</h3>';
+    if(p.opts){h+='<div class="opts">'+p.opts.map(function(o,j){return '<button type="button" data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'</div>'}
+    else{h+='<label for="pg">Your guess</label><div class="guessv" id="pgv">'+esc(p.show(p.start))+'</div><input type="range" id="pg" min="'+p.min+'" max="'+p.max+'" step="'+p.step+'" value="'+p.start+'"><div class="ends"><span>'+esc(p.show(p.min))+'</span><span>'+esc(p.show(p.max))+'</span></div><div class="actions"><button type="button" class="btn sm" id="lock">Lock in my guess</button></div>'}
+    h+='<div id="rv"></div></div>';body.innerHTML=h;
+    if(p.opts){body.querySelectorAll('.opts button').forEach(function(b){b.addEventListener('click',function(){if(body.querySelector('.opts button.pick'))return;b.classList.add('pick');var ok=+b.dataset.j===p.right;reveal(p,ok?['good','Right',true]:['far','Not quite',false],null)})})}
+    else{var g=document.getElementById('pg');g.addEventListener('input',function(){document.getElementById('pgv').textContent=p.show(+g.value)});
+      document.getElementById('lock').addEventListener('click',function(){g.disabled=true;this.remove();reveal(p,verdict(+g.value,p.ans),+g.value)})}
+  }
+  function reveal(p,v,guess){
+    res[k]=v[2];paintDots();T('puzzle_answer',{id:p.id,result:v[2]?'close':'far',verdict:v[1].replace(/[0-9]+%/,'x%'),guess:guess===null?String(v[1]):Math.round(guess)});
+    var h='<div class="reveal-box fade"><span class="verdict '+v[0]+'">'+esc(v[1])+'</span><p class="answer">'+esc(p.answer)+'</p>';
+    if(guess!==null){var mx=Math.max(guess,p.ans)*1.1;h+='<div class="cmp"><div class="row you"><span>Your guess</span><div class="track"><div class="fill" data-w="'+(guess/mx*100)+'"></div></div><b>'+esc(p.show(guess))+'</b></div><div class="row ans"><span>Answer</span><div class="track"><div class="fill" data-w="'+(p.ans/mx*100)+'"></div></div><b>'+esc(p.show(p.ans))+'</b></div></div>'}
+    h+='<p class="why">'+esc(p.why)+'</p><p class="fact">'+esc(p.fact)+'</p>'+ownHtml(p);
+    h+='<div class="actions">'+(k<P.length-1?'<button type="button" class="btn sm" id="nx">Next puzzle</button>':'<button type="button" class="btn sm" id="nx">See how you did</button>')+'</div></div>';
+    var rv=document.getElementById('rv');rv.innerHTML=h;
+    setTimeout(function(){rv.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%'})},30);
+    wireOwn(p);
+    document.getElementById('nx').addEventListener('click',function(){if(k<P.length-1)show(k+1);else done();top()});
+  }
+  function done(){
+    var c=res.filter(function(x){return x}).length;nEl.textContent='Your result';paintDots();T('puzzle_done',{score:c});
+    var line=c===5?'Five out of five. You\'re ahead of almost everyone, so the game will be more interesting for you.':c>=3?'You got '+c+' of 5 close. Most people miss the credit card one, and the cost of starting late.':'You got '+c+' of 5 close. That\'s normal: these are exactly the ones most people get wrong, and now you know them.';
+    body.innerHTML='<div class="fade"><div class="guessv">'+c+' of 5</div><p class="why">'+esc(line)+'</p><div class="actions"><a class="btn sm" href="#surprise" data-track="pz_to_sim">Next: test a surprise</a><button type="button" class="btn sm alt" id="again">Play the puzzles again</button></div></div>';
+    document.getElementById('again').addEventListener('click',function(){res=[];show(0);top()});
+  }
+  show(0);
+})();
+
+/* surprise simulator */
+(function(){
+  var pay=document.getElementById('sPay'),ess=document.getElementById('sEss'),sav=document.getElementById('sSav'),cov=document.getElementById('sCov'),par=document.getElementById('sPar');
+  var bar=document.getElementById('sBar'),cush=document.getElementById('sCush'),tbl=document.getElementById('sTable');
+  var D=[
+   {id:'hospital',tag:'Health',t:'Someone in your family needs five days in hospital',cost:300000,health:'self',note:'Health cover pays most of it, up to your cover amount. Some things, like consumables and room-rent limits, often aren\'t covered. We\'ve assumed 10% of the bill is yours to pay.'},
+   {id:'parent',tag:'Family',t:'Your father needs heart surgery',cost:400000,health:'parent',note:'Many family policies don\'t include parents. If yours doesn\'t, the whole bill is yours.'},
+   {id:'job',tag:'Work',t:'Your company lets you go. The next job takes four months.',job:4,note:'No pay for four months, but rent, EMIs and food don\'t stop.'},
+   {id:'fraud',tag:'Scam',scam:true,cost:100000},
+   {id:'wedding',tag:'Family',t:'A wedding in the family, and you\'re expected to help',cost:150000,note:'Family costs rarely come with a warning, and saying no has a cost of its own.'},
+   {id:'vehicle',tag:'Out of nowhere',t:'An accident. Your share of the repair bill, after insurance:',cost:60000,note:'Insurance rarely pays the whole bill.'},
+   {id:'stolen',tag:'Out of nowhere',t:'Your phone and laptop are stolen on the same day',cost:90000,note:'You need both for work by Monday.'},
+   {id:'home',tag:'Home',t:'A major repair at home: wiring, plumbing and a leaking roof',cost:80000,note:'Landlords and old houses don\'t wait for payday.'}
+  ];
+  var SC=[
+   {id:'digital_arrest',t:'A video call from someone in police uniform',say:'"This is the Cyber Crime branch. A parcel in your name with drugs and fake passports has been seized. You are under digital arrest. Stay on this call, tell no one, and move your savings to a safe account for checking. You will get it back in 24 hours."',
+    opts:['Move the money to clear your name','Stay on the call and ask for their ID card','Hang up and call 1930'],safe:2,
+    loss:function(b,have){return Math.min(5000000,Math.max(200000,have*.9))},
+    lost:['You moved your savings. The "officer" stops answering.','They show an ID card and an arrest warrant on screen. Both are fake, and after three hours of pressure you pay.'],
+    flags:['Police, CBI, ED and customs do not arrest anyone on a video call. The Indian Cyber Crime Coordination Centre says so plainly.','No agency moves your money to a "safe account" to check it.','"Stay on the call and tell no one" is how they stop you asking for help.']},
+   {id:'kyc_link',t:'An SMS that looks like it is from your bank',say:'"Dear customer, your account will be BLOCKED today due to pending KYC. Update now: bit.ly/kyc-upd8"',
+    opts:['Open the link and update your KYC','Reply to the SMS asking what is wrong','Call the number on the back of your bank card'],safe:2,
+    loss:function(b,have){return Math.min(300000,Math.max(25000,have*.6))},
+    lost:['The page looks exactly like your bank. You type your details and the OTP. Money leaves your account in minutes.','A "bank officer" calls back at once and talks you through it. You read out the OTP.'],
+    flags:['Banks do not send KYC links by SMS or WhatsApp.','Never share an OTP. It is the key that lets money leave your account.','Check only in your bank\'s own app, at the branch, or on the number printed on your card.']},
+   {id:'task_job',t:'A WhatsApp message offering a part-time job',say:'"Earn '+R+'3,000 a day liking YouTube videos from home!" They pay you '+R+'150, then '+R+'600. Then a "prepaid task" asks you to put in '+R+'10,000 to unlock '+R+'14,000.',
+    opts:['Put in the '+R+'10,000. The payouts were real','Ask to withdraw what you have earned first','Leave the group and block the number'],safe:2,
+    loss:function(){return 100000},
+    lost:['The next task needs '+R+'25,000, then '+R+'65,000 to "release" everything. You never see any of it again.','Withdrawing needs a "tax" of '+R+'20,000 first. You pay, then they ask for more, until '+R+'1 lakh is gone.'],
+    flags:['The small early payments are bait, paid from other people\'s money.','No real job asks you to pay before you are paid.','A fee or "tax" to withdraw means the money is already gone.']}
+  ];
+  var left=null,drawn=[],deck=[];
+  function base(){return{pay:num(pay),ess:num(ess),sav:num(sav),cov:num(cov),par:par.checked}}
+  function yourShare(c,b,costOverride){
+    var cost=costOverride!=null?costOverride:(c.job?b.ess*c.job:c.cost);
+    if(c.health==='self'){if(!b.cov)return cost;var paid=Math.min(b.cov,cost*.9);return cost-paid}
+    if(c.health==='parent'){if(b.par&&b.cov)return cost-Math.min(b.cov,cost*.9);return cost}
+    return cost}
+  function cushion(){var b=base(),m=b.ess?b.sav/b.ess:0;cush.textContent='Your savings would cover about '+(m>=10?Math.round(m):m.toFixed(1))+' months of essentials.';
+    var have=left===null?b.sav:left;var w=b.sav?Math.max(0,have/Math.max(b.sav,1))*100:0;bar.style.width=Math.max(2,Math.min(100,w))+'%';bar.style.background=w>50?'#2e7d52':w>20?'#c08a24':'#b4442f'}
+  function shuffle(){deck=D.slice();for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t}}
+  function start(){left=null;drawn=[];shuffle();cushion();
+    tbl.innerHTML='<div class="deckbtn"><div class="stack"><i></i><i></i><i>?</i></div><p><b>Eight surprises in the deck.</b><br>Draw one and see how this year goes.</p><button type="button" class="btn sm" id="draw">Draw a surprise</button></div>';
+    document.getElementById('draw').addEventListener('click',draw)}
+  function coveredCount(b){return D.filter(function(c){return c.scam||yourShare(c,b)<=b.ess*6}).length}
+  function draw(){
+    if(!deck.length)shuffle();var c=deck.pop(),b=base();if(left===null)left=b.sav;drawn.push(c.id);
+    T('sim_draw',{id:c.id,n:drawn.length,pay:b.pay,essentials:b.ess,savings:b.sav,cover:b.cov,parents:b.par?1:0,pay_band:payBand(b.pay)});
+    var sc=c.scam?SC[Math.floor(Math.random()*SC.length)]:null,pickShare=null;
+    var h='<div class="scard'+(sc?' scam':'')+'"><span class="tag">'+esc(c.tag)+(drawn.length>1?' &middot; surprise '+drawn.length+' this year':'')+'</span><h3>'+esc(sc?sc.t:c.t)+'</h3>';
+    if(sc){h+='<p class="say">'+esc(sc.say)+'</p><p style="margin:0 0 8px;font-weight:600">What do you do?</p><div class="opts">'+sc.opts.map(function(o,j){return '<button type="button" data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'</div><div id="sOut"></div><div id="sFlags"></div><div class="actions" id="sAct" hidden><button type="button" class="btn sm" id="again2">Draw another this year</button><button type="button" class="btn sm alt" id="reset">Start the year again</button></div></div>';
+      tbl.innerHTML=h;var start1=left;
+      tbl.querySelectorAll('.opts button').forEach(function(bt){bt.addEventListener('click',function(){
+        if(tbl.querySelector('.opts button.pick'))return;bt.classList.add('pick');var j=+bt.dataset.j,safe=j===sc.safe;
+        pickShare=safe?0:Math.round(sc.loss(base(),Math.max(0,start1))/1000)*1000;
+        T('sim_scam',{variant:sc.id,choice:j,safe:safe?1:0});
+        var after=out(pickShare,start1,safe);left=after;cushion();T('sim_result',{id:c.id,outcome:safe?'good':after>=0?'mid':'bad',n:drawn.length});
+        var head=safe?'You kept your money. This is exactly the right move.':sc.lost[j===0?0:1];
+        document.getElementById('sFlags').innerHTML='<div class="lesson"><b>'+esc(head)+'</b><ul class="flags">'+sc.flags.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul></div><p class="log">If it ever happens, call 1930 or report it at cybercrime.gov.in straight away. The sooner it is reported, the better the chance the money can be stopped.</p>';
+        document.getElementById('sAct').hidden=false;wireActs();
+      })});
+      return}
+    if(!c.job)h+='<div class="cost"><label for="sc" style="margin:0">The bill</label><div class="money"><span>₹</span><input class="nb" id="sc" inputmode="numeric" value="'+fmt.format(c.cost)+'"></div><span class="log" style="margin:0">Change it to fit your city</span></div>';
+    h+='<div id="sOut"></div><p class="log">'+esc(c.note)+'</p><div class="actions"><button type="button" class="btn sm" id="again2">Draw another this year</button><button type="button" class="btn sm alt" id="reset">Start the year again</button></div></div>';
+    tbl.innerHTML=h;var start0=left,ci=document.getElementById('sc');
+    function calc(){return out(yourShare(c,base(),ci?num(ci):null),start0)}
+    var after=calc();left=after;cushion();T('sim_result',{id:c.id,outcome:after>=base().ess*3?'good':after>=0?'mid':'bad',n:drawn.length});
+    if(ci)money(ci,function(){left=calc();cushion()});
+    wireActs();
+  }
+  function wireActs(){
+    var ag=document.getElementById('again2');
+    if(drawn.length>=8){ag.remove();var e=document.createElement('p');e.className='log';e.textContent='That was all eight surprises in one year. Real years are rarely that bad, but two or three is common.';document.getElementById('sOut').after(e)}
+    else ag.addEventListener('click',draw);
+    document.getElementById('reset').addEventListener('click',start);
+  }
+  function out(share,start0,noLesson){
+      var bb=base(),after=start0-share,surplus=Math.max(0,bb.pay-bb.ess);
+      var short=Math.max(0,-after),months=bb.ess?Math.max(0,after)/bb.ess:0,st,cls,lesson;
+      if(after>=bb.ess*3){st='Handled';cls='good';lesson='You\'d be fine. A safety fund is what makes a bad week stay a bad week.'}
+      else if(after>=0){st='Handled, but tight';cls='mid';lesson='You\'d get through, with less than three months of essentials left. One more surprise this year would hurt.'}
+      else{st='You\'d have to borrow';cls='bad';
+        var r=.0375*1.18,n=surplus>short*r?Math.ceil(-Math.log(1-r*short/surplus)/Math.log(1+r)):Infinity,intr=isFinite(n)?n*surplus-short:null;
+        lesson='You\'d be short by '+rs(short)+'. On a credit card at 45% a year plus GST, paying it back from your monthly surplus of '+rs(surplus)+(isFinite(n)?' takes about '+n+' months and costs about '+rs(intr)+' in interest.':' wouldn\'t even cover the interest, so the debt would keep growing.')}
+      var six=coveredCount(bb);
+      document.getElementById('sOut').innerHTML='<div class="out3"><div><b>'+rs(share)+'</b><span>Your share of this</span></div><div><b>'+(after>=0?rs(after):R+'0')+'</b><span>Savings left</span></div><div><b class="status '+cls+'">'+st+'</b><span>'+(after>=0?(months>=10?Math.round(months):months.toFixed(1))+' months of essentials left':'Short by '+rs(short))+'</span></div></div>'+(noLesson?'':'<div class="lesson">'+esc(lesson)+' With six months of essentials saved ('+rs(bb.ess*6)+'), you\'d handle '+six+' of these 8 surprises without borrowing.</div>');
+      return after}
+  [pay,ess,sav,cov].forEach(function(el){money(el,function(){cushion()})});
+  par.addEventListener('change',function(){});
+  start();
+})();
+
+/* chart */
+var NS='http://www.w3.org/2000/svg';
+function mk(tag,at,parent){var n=document.createElementNS(NS,tag);for(var k in at)n.setAttribute(k,at[k]);if(parent)parent.appendChild(n);return n}
+function barPath(x,y,w,h){var r=Math.min(4,w/2,h/2);if(w<=0)return '';return 'M'+x+','+y+'h'+(w-r)+'a'+r+','+r+' 0 0 1 '+r+','+r+'v'+(h-2*r)+'a'+r+','+r+' 0 0 1 '+(-r)+','+r+'h'+(-(w-r))+'z'}
+(function(){
+  var box=document.getElementById('chartWhy'),svg=box.querySelector('svg'),tip=box.querySelector('.tip');
+  var cats=['Risk and return','Inflation','Diversification','Simple interest','Time value of money','Compound interest'],vals=[84,81,61,58,46,6];
+  var W=520,L=150,Rm=40,bh=20,gap=12,H=vals.length*(bh+gap)+26,pw=W-L-Rm,x=function(v){return L+v/100*pw};
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  [0,25,50,75,100].forEach(function(t){mk('line',{x1:x(t),x2:x(t),y1:0,y2:H-20,stroke:'#ece6d4','stroke-width':1},svg);var tx=mk('text',{x:x(t),y:H-4,'text-anchor':'middle','font-size':11,fill:'#56645d'},svg);tx.textContent=t+'%'});
+  var bars=[];
+  cats.forEach(function(c,i){var y=i*(bh+gap)+4,v=vals[i],col=i===5?'#b4442f':'#2e7d52';
+    var lab=mk('text',{x:L-10,y:y+bh/2+4,'text-anchor':'end','font-size':13,fill:'#1d2a24','font-weight':i===5?700:400},svg);lab.textContent=c;
+    var p=mk('path',{d:barPath(L,y,x(v)-L,bh),fill:col},svg);p.style.transformBox='fill-box';p.style.transformOrigin='left center';
+    if(!reduce){p.style.transform='scaleX(0)';p.style.transition='transform .9s cubic-bezier(.2,.7,.2,1) '+(i*110)+'ms'}
+    var t=mk('text',{x:x(v)+6,y:y+bh/2+4,'font-size':12,'font-weight':600,fill:'#1d2a24'},svg);t.textContent=v+'%';bars.push(p)});
+  onView(box,function(){bars.forEach(function(b){b.style.transform='scaleX(1)'})});
+})();
+})();
+</script>
 </body>
 </html>

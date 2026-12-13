@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visitor numbers | Year on Year</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+:root{--green:#144c30;--green2:#1f6b45;--gold:#b8892b;--gold-d:#8f6f22;--cream:#faf7ee;--ink:#1d2a24;--muted:#56645d;--line:#e6dfca;--s1:#2e7d52;--s2:#c08a24}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--cream)}
+h1,h2{font-family:Georgia,serif;color:var(--green);font-weight:normal}h1{font-size:1.8rem;margin:0}h2{font-size:1.25rem;margin:0 0 12px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
+form,.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,button{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff}
+button{background:var(--green);color:#fff;border-color:var(--green);cursor:pointer;font-weight:600}button.alt{background:#fff;color:var(--green)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:10px 0 18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.kpi b{display:block;font:2rem Georgia,serif;color:var(--green)}.kpi span{color:var(--muted);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td{padding:6px 4px;border-bottom:1px solid #f0ead8;vertical-align:top}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;background:var(--s1);border-radius:4px;margin-top:4px}
+.msg{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;margin:12px 0}
+.muted{color:var(--muted);font-size:.88rem}svg text{font-size:11px;fill:var(--muted)}
+details summary{cursor:pointer;font-weight:600;color:var(--green2);margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>Visitor numbers</h1>
+<form id="f"><label class="muted" for="k">Stats key</label><input id="k" type="password" autocomplete="current-password" required><select id="days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select><button>Show</button></form></div>
+<p class="muted">Anonymous counts from yearonyear.in. No cookies, no IP addresses kept, and money amounts are recorded only as rough ranges. A "visitor" is counted once per day.</p>
+<div id="out"></div>
+</div>
+<script>
+(function(){
+var key='',data=null,out=document.getElementById('out');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n){return new Intl.NumberFormat('en-IN').format(n)}
+function table(rows,title,note){
+  if(!rows||!rows.length)return '<div class="card"><h2>'+esc(title)+'</h2><p class="muted">Nothing yet.</p></div>';
+  var mx=Math.max.apply(null,rows.map(function(r){return r[1]}));
+  return '<div class="card"><h2>'+esc(title)+'</h2>'+(note?'<p class="muted">'+esc(note)+'</p>':'')+'<table>'+rows.map(function(r){return '<tr><td>'+esc(r[0])+'<div class="bar" style="width:'+Math.max(2,r[1]/mx*100)+'%"></div></td><td class="n">'+fmt(r[1])+'</td></tr>'}).join('')+'</table></div>';
+}
+function chart(daily){
+  var W=1000,H=220,L=36,B=24,mx=Math.max(1,Math.max.apply(null,daily.map(function(d){return Math.max(d.views,d.visitors)})));
+  var bw=(W-L-10)/daily.length,s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Daily visitors and page views">';
+  [0,.5,1].forEach(function(t){var y=H-B-(H-B-10)*t;s+='<line x1="'+L+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#ece6d4"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end">'+Math.round(mx*t)+'</text>'});
+  daily.forEach(function(d,i){var x=L+i*bw,h1=(H-B-10)*d.views/mx,h2=(H-B-10)*d.visitors/mx;
+    s+='<rect x="'+(x+bw*.12)+'" y="'+(H-B-h1)+'" width="'+(bw*.36)+'" height="'+h1+'" fill="#c08a24" rx="2"><title>'+d.day+': '+d.views+' page views</title></rect>';
+    s+='<rect x="'+(x+bw*.5)+'" y="'+(H-B-h2)+'" width="'+(bw*.36)+'" height="'+h2+'" fill="#2e7d52" rx="2"><title>'+d.day+': '+d.visitors+' visitors</title></rect>';
+    if(daily.length<=31&&(i%Math.ceil(daily.length/10)===0))s+='<text x="'+(x+bw/2)+'" y="'+(H-6)+'" text-anchor="middle">'+d.day.slice(5)+'</text>'});
+  return '<div class="card"><h2>Every day</h2><p class="muted"><span style="color:#2e7d52">&#9632;</span> Visitors &nbsp; <span style="color:#c08a24">&#9632;</span> Page views</p>'+s+'</svg></div>';
+}
+function count(name){var e=(data.events||[]).filter(function(x){return x[0]===name})[0];return e?e[1]:0}
+function render(){
+  var t=data.totals,starts=count('game_start'),ends=count('game_end');
+  var h='<div class="kpis">'+
+   '<div class="kpi"><b>'+fmt(t.visitorDays)+'</b><span>Visitors (counted once a day)</span></div>'+
+   '<div class="kpi"><b>'+fmt(t.views)+'</b><span>Page views</span></div>'+
+   '<div class="kpi"><b>'+fmt(count('puzzle_answer'))+'</b><span>Puzzle answers</span></div>'+
+   '<div class="kpi"><b>'+fmt(count('sim_draw'))+'</b><span>Surprises drawn</span></div>'+
+   '<div class="kpi"><b>'+fmt(starts)+'</b><span>Games started</span></div>'+
+   '<div class="kpi"><b>'+(starts?Math.round(ends/starts*100)+'%':'-')+'</b><span>Games finished</span></div></div>';
+  h+=chart(data.daily);
+  h+='<div class="grid" style="margin-top:14px">'+table(data.pages,'Pages')+table(data.referrers,'Where visitors came from')+table(data.sections,'Sections people reached','Each visit counted once per section')+table(data.scroll,'How far people scrolled')+table(data.timeOnPage,'Time on a page')+table(data.devices,'Devices')+table(data.countries,'Countries')+table(data.campaigns,'Campaign links (utm)')+table(data.events,'Everything people did')+'</div>';
+  var p=data.props||{},names=Object.keys(p).sort();
+  if(names.length){h+='<h2 style="margin-top:24px">Detail by action</h2><div class="grid">';
+    names.forEach(function(n){Object.keys(p[n]).forEach(function(k){h+=table(p[n][k],n+' : '+k)})});h+='</div>'}
+  h+='<p style="margin-top:20px"><button class="alt" id="dl">Download the summary (JSON)</button></p><p class="muted">From '+esc(data.from)+' to '+esc(data.to)+'.'+(data.truncated?' Only the first 20,000 records were read.':'')+'</p>';
+  out.innerHTML=h;
+  document.getElementById('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='yearonyear-stats-'+data.to+'.json';a.click()};
+}
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();key=document.getElementById('k').value;load()});
+document.getElementById('days').addEventListener('change',function(){if(key)load()});
+function load(){
+  out.innerHTML='<p class="muted">Loading&hellip;</p>';
+  fetch('/api/stats?days='+document.getElementById('days').value,{headers:{'x-stats-key':key}}).then(function(r){return r.json().then(function(j){return{ok:r.ok,status:r.status,j:j}})}).then(function(x){
+    if(x.status===503){out.innerHTML='<div class="msg">The stats key hasn\'t been set up in Netlify yet. Add an environment variable called STATS_KEY, then redeploy the site.</div>';return}
+    if(x.status===401){out.innerHTML='<div class="msg">That key didn\'t match. Check it and try again.</div>';return}
+    if(!x.ok){out.innerHTML='<div class="msg">Something went wrong loading the numbers.</div>';return}
+    data=x.j;render();
+  }).catch(function(){out.innerHTML='<div class="msg">Couldn\'t reach the stats service. It only works on the live site.</div>'});
+}
+})();
+</script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Year on Year | Money, explained for forces families</title>
-<meta name="description" content="Two retired Air Force helicopter pilots explaining money to forces families in plain words: pension and commutation, life cover, savings, retirement money, and the scams aimed at veterans. Free to read.">
+<title>Year on Year | Everyday money, explained in plain words</title>
+<meta name="description" content="Five money puzzles most people get wrong, a check of how one surprise bill would hit you, and a two-minute game with your own numbers. Free, plain words, no selling.">
 <meta name="theme-color" content="#144c30">
 <link rel="canonical" href="https://yearonyear.in/">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -12,15 +12,15 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Year on Year LLP">
-<meta property="og:title" content="Year on Year | Money, explained for forces families">
-<meta property="og:description" content="Pension, commutation, life cover, retirement money and the scams aimed at veterans, explained in plain words by two retired Air Force officers. Free to read.">
+<meta property="og:title" content="School taught us algebra. Nobody taught us money.">
+<meta property="og:description" content="Five money puzzles most people get wrong, a surprise-bill check and a two-minute game with your own numbers. Free, in plain words.">
 <meta property="og:url" content="https://yearonyear.in/">
 <meta property="og:image" content="https://yearonyear.in/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Year on Year | Money, explained for forces families">
-<meta name="twitter:description" content="Pension, commutation, life cover, retirement money and the scams aimed at veterans, explained in plain words by two retired Air Force officers. Free to read.">
+<meta name="twitter:title" content="School taught us algebra. Nobody taught us money.">
+<meta name="twitter:description" content="Five money puzzles most people get wrong, a surprise-bill check and a two-minute game with your own numbers. Free, in plain words.">
 <meta name="twitter:image" content="https://yearonyear.in/assets/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Year on Year LLP","url":"https://yearonyear.in/","logo":"https://yearonyear.in/assets/logo-512.png","email":"info@yearonyear.in","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},"sameAs":["https://x.com/yearonyearllp","https://www.instagram.com/yearonyearllp/","https://www.youtube.com/@yearonyearllp"]}</script>
 <style>
@@ -272,18 +272,90 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 .single{max-width:720px}
 @media(max-width:860px){.hero .inner{grid-template-columns:1fr;gap:10px}.qstack{height:250px}.qgrid,.stage-list,.never{grid-template-columns:1fr}}
 @media(max-width:640px){.hero{padding:34px 0 50px}.qstack{height:230px}.qcard p{font-size:1.1rem}}
+/* v4 */
+.hero .hook{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 46px rgba(20,76,48,.12)}
+.hook h2{font-size:1.15rem;margin:0 0 14px}
+.hook .fields{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+.hook label,.sim label,.puz label{display:block;font-size:.82rem;color:var(--muted);font-weight:600;margin-bottom:4px}
+.hook .big{font-family:Georgia,serif;font-size:clamp(2rem,5vw,2.7rem);color:var(--green);line-height:1.1;margin:16px 0 6px}
+.hook p{margin:0;font-size:.95rem;color:#34423b}
+.hook .sm{font-size:.8rem;color:var(--muted);margin-top:10px}
+.nb{width:100%;font:inherit;font-weight:600;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--cream);color:var(--ink)}
+.nb:focus{outline:3px solid var(--gold-l);outline-offset:1px;border-color:var(--gold)}
+.money .nb{padding-left:28px}
+/* puzzles */
+.puz{max-width:780px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 50px rgba(20,76,48,.08);overflow:hidden}
+.puz .head{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:#f7f2e3;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#e4dbc1}.dots i.on{background:var(--gold)}.dots i.ok{background:var(--green2)}
+.puz .body{padding:24px 22px 26px}
+.puz h3{font-size:1.35rem;line-height:1.3;margin:0 0 18px}
+.guessv{font-family:Georgia,serif;font-size:2rem;color:var(--green);margin:4px 0 8px}
+.puz input[type=range]{width:100%;accent-color:var(--gold)}
+.puz .ends{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;border:1.5px solid var(--line);background:var(--cream);border-radius:12px;padding:13px 16px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.opts button:hover{border-color:var(--gold)}
+.opts button.pick{border-color:var(--green2);background:#eef5f0}
+.reveal-box{margin-top:18px;border-top:1px dashed var(--line);padding-top:18px}
+.cmp{display:grid;gap:8px;margin:6px 0 14px}
+.cmp .row{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;font-size:.9rem}
+.cmp .track{height:12px;background:#f1ead6;border-radius:6px;overflow:hidden}
+.cmp .fill{height:100%;border-radius:6px;width:0;transition:width .9s var(--ease)}
+.cmp .you .fill{background:var(--gold)}.cmp .ans .fill{background:var(--green2)}
+.verdict{display:inline-block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;border-radius:999px;padding:4px 10px;margin-bottom:8px}
+.verdict.good{background:#e3f0e7;color:var(--green)}.verdict.mid{background:#f7efd9;color:var(--gold-d)}.verdict.far{background:#f6e3df;color:#8e3324}
+.answer{font-family:Georgia,serif;font-size:1.3rem;color:var(--green);margin:0 0 8px}
+.why{margin:0 0 10px;color:#34423b}
+.fact{font-size:.85rem;color:var(--muted);margin:0 0 12px}
+.own{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.own summary{cursor:pointer;font-weight:600;color:var(--green2)}
+.own .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 8px}
+.own .res{font-weight:600;color:var(--green)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions .btn{margin:0}
+.btn.sm{padding:10px 18px;font-size:.95rem}
+/* simulator */
+.sim{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+.sim .you{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.sim .you .row{margin-bottom:12px}
+.sim .you .tg{display:flex;gap:8px;align-items:center;font-size:.9rem;margin-top:6px}
+.sim .table{min-height:360px}
+.scard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 46px rgba(20,76,48,.1);animation:flip .55s var(--ease)}
+@keyframes flip{from{opacity:0;transform:perspective(800px) rotateY(-70deg)}to{opacity:1;transform:none}}
+.scard .tag{display:inline-block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-d);background:#f7efd9;border-radius:999px;padding:4px 10px}
+.scard h3{font-size:1.4rem;margin:10px 0 8px}
+.scard .cost{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
+.scard .cost .money{max-width:200px}
+.out3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.out3 div{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px}
+.out3 b{display:block;font-family:Georgia,serif;font-size:1.35rem;color:var(--green)}
+.out3 span{font-size:.8rem;color:var(--muted)}
+.meter{height:14px;border-radius:7px;background:#f1ead6;overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;transition:width .8s var(--ease),background .3s}
+.status{font-weight:700}.status.good{color:var(--green2)}.status.mid{color:var(--gold-d)}.status.bad{color:#b4442f}
+.deckbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:300px;border:2px dashed var(--gold-l);border-radius:20px;background:#fffdf6;text-align:center;padding:24px}
+.deckbtn .stack{position:relative;width:120px;height:150px}
+.deckbtn .stack i{position:absolute;inset:0;border-radius:14px;background:var(--green);border:2px solid var(--gold-l)}
+.deckbtn .stack i:nth-child(1){transform:rotate(-8deg)}.deckbtn .stack i:nth-child(2){transform:rotate(4deg)}
+.deckbtn .stack i:nth-child(3){display:flex;align-items:center;justify-content:center;color:var(--gold-l);font:2rem Georgia,serif}
+.lesson{border-left:4px solid var(--gold);background:#fff;border-radius:0 12px 12px 0;padding:12px 16px;margin-top:12px;font-size:.95rem}
+.log{font-size:.85rem;color:var(--muted);margin-top:8px}
+@media(max-width:860px){.sim{grid-template-columns:1fr}.out3{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:520px){.hook .fields{grid-template-columns:1fr}.out3{grid-template-columns:1fr}.cmp .row{grid-template-columns:70px 1fr auto}}
+.dots i.miss{background:#d9a091}
+.dots i.on{box-shadow:0 0 0 3px #f7efd9}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fade{animation:fadeUp .45s var(--ease) both}
+@media (prefers-reduced-motion: reduce){.fade{animation:none}}
 </style>
-<!-- ANALYTICS: Cloudflare Web Analytics (free, no cookies). Paste the token from the Cloudflare dashboard below and remove the comment markers to switch it on. Update the Privacy page in the same change.
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "PASTE_TOKEN_HERE"}'></script>
--->
+<script src="/js/track.js" defer></script>
 </head>
 <body>
 <header id="hdr"><div class="wrap nav">
 <a class="brand" href="#top" aria-label="Year on Year home"><img src="/assets/logo-mark.svg" alt="" width="38" height="38"><span>Year on Year</span></a>
-<nav aria-label="Main"><a href="#questions">Questions</a><a href="#check">Money check</a><a href="/play/">Game</a><a class="wide" href="#tools">Tools</a><a class="wide" href="#about">About us</a></nav>
+<nav aria-label="Main"><a href="#guess">Puzzles</a><a href="#surprise">Surprises</a><a href="/play/">Game</a><a class="wide" href="#about">About us</a></nav>
 </div></header>
 <main id="top">
-
 <div class="hero">
 <div class="bg" aria-hidden="true">
 <svg class="b1" viewBox="0 0 120 120"><g fill="none" stroke-width="3" stroke="#e3c47e"><polyline points="10,20 60,60 110,20"/><polyline points="10,45 60,85 110,45"/><polyline points="10,70 60,110 110,70"/></g></svg>
@@ -292,195 +364,109 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 <div class="wrap inner">
 <div>
 <svg class="mark" viewBox="0 0 120 120" role="img" aria-label="Year on Year logo: a gold chevron above a green chevron, forming a Y"><polyline class="c1" points="28,26 60,54 92,26"/><polyline class="c2" points="28,50 60,78 92,50"/><line class="st" x1="60" y1="78" x2="60" y2="104"/></svg>
-<h1>The Air Force taught us a great deal. <em>Money wasn't part of it.</em></h1>
-<p>Year on Year explains the money side of service life to forces families: pension and commutation, life cover, the retirement lump sum, and the phone calls you should hang up on. It's free to read and there's nothing to sign up for.</p>
-<a class="btn" href="#check">Take the 2-minute money check</a><a class="btn alt" href="/play/">Play Postings</a>
-<p class="who"><i></i>Wing Commander Abhishek Vishnoi (Retd) and Flight Lieutenant Divakar Dahiya (Retd), Hyderabad</p>
+<h1>School taught us algebra. <em>Nobody taught us money.</em></h1>
+<p>Year on Year explains everyday money in plain words: saving, loans, credit cards, insurance, investing and scams. Try a puzzle, see how a bad month would hit you, or play your life forward with your own numbers. It's free, and there's nothing to sign up for.</p>
+<a class="btn" href="#guess" data-track="hero_puzzles">Try the puzzle most people get wrong</a><a class="btn alt" href="/play/" data-track="hero_game">Play Life in Rupees</a>
+<p class="who"><i></i>Made in Hyderabad by two retired Air Force pilots</p>
 </div>
-<div class="qstack" id="qstack" aria-label="Questions answered on this page">
-<div class="qcard"><span class="tag">Retiring</span><p>Should I commute half my pension?</p><a href="#q-commute">Read the answer</a></div>
-<div class="qcard"><span class="tag">Scams</span><p>The "pension office" wants an OTP. Is that real?</p><a href="#q-otp">Read the answer</a></div>
-<div class="qcard"><span class="tag">Scams</span><p>A batchmate's firm pays 3% a month. How do I check it?</p><a href="#q-tip">Read the answer</a></div>
-<div class="qcard"><span class="tag">Retired</span><p>We have ECHS. Do we still need health insurance?</p><a href="#q-echs">Read the answer</a></div>
+<div class="hook" aria-live="polite">
+<h2>How much will you earn in your life?</h2>
+<div class="fields">
+<div><label for="hAge">Your age</label><input class="nb" id="hAge" inputmode="numeric" value="28" autocomplete="off"></div>
+<div><label for="hPay">Monthly take-home pay</label><div class="money"><span>&#8377;</span><input class="nb" id="hPay" inputmode="numeric" value="50,000" autocomplete="off"></div></div>
+</div>
+<div class="big" id="hOut">&#8377;1.92 crore</div>
+<p id="hLine">That's roughly what you'll earn from now until 60, in today's money. Where it goes decides almost everything else.</p>
+<p class="sm">Simple arithmetic: monthly pay &times; 12 &times; years left until 60, assuming your pay only keeps up with prices. Nothing you type leaves this page.</p>
 </div>
 </div></div>
 
-<section id="questions"><div class="wrap">
-<div class="eyebrow reveal">Start with a question</div>
-<h2 class="reveal">Six questions most forces families run into</h2>
-<p class="lead reveal">Tap one to open it. Each answer says where we checked it, and when.</p>
-<div class="qgrid">
-
-<details class="qa reveal" id="q-commute"><summary><span class="tag">Retiring</span><h3>Should I commute my pension, and what do I give up?</h3></summary><div class="ans">
-<p>Commuting means taking part of your monthly pension as one lump sum when you retire. Officers and PBOR can commute up to half of it. Your monthly pension drops by the part you commuted, and that part is restored 15 years after the lump sum is paid.</p>
-<p>So the useful question is what the lump sum is for, and whether your family can live on the smaller pension for those 15 years.</p>
-<p>One more thing. In August 2025 the government told Parliament that the pension office had corrected commutation end dates, and refunded money recovered for too long, in around 240 cases. When your 15 years are nearly up, check your restoration date on SPARSH.</p>
-<p class="src">Sources: <a href="https://cgda.nic.in/audit/pensioners_guide.pdf" target="_blank" rel="noopener">CGDA Pensioners' Guide</a>; <a href="https://eparlib.sansad.in/bitstream/123456789/2993976/1/AU2230_x4Fwi4.pdf" target="_blank" rel="noopener">Lok Sabha unstarred question 2230, 1 August 2025</a>. Checked 13 December 2026.</p>
-</div></details>
-
-<details class="qa reveal" id="q-otp"><summary><span class="tag">Scams</span><h3>Someone from the pension office wants an OTP to update my life certificate. Is that real?</h3></summary><div class="ans">
-<p>Hang up. The Coast Guard's veterans cell has warned about callers who say they're from PCDA (Pensions), Prayagraj, and ask you to update your Jeevan Pramaan over the phone. Its advice is plain: never share an OTP, bank PIN or password with anyone on a call.</p>
-<p>The same advisory says no WhatsApp numbers are authorised for SPARSH queries. If a call or message worries you, end it and contact the office yourself, using the number on its official website.</p>
-<p class="src">Source: <a href="https://indiancoastguard.gov.in/Veteran/WriteReadData/News/202508051119102225236CYBERADVISORY.pdf" target="_blank" rel="noopener">Cyber advisory, CG Veteran Cell, Coast Guard Headquarters</a>. Checked 13 December 2026.</p>
-</div></details>
-
-<details class="qa reveal" id="q-dsop"><summary><span class="tag">Serving</span><h3>Who decides the interest on my DSOP or AFPP Fund, and what is it now?</h3></summary><div class="ans">
-<p>The Finance Ministry sets it every quarter, for all the government provident funds together. For 1 October to 31 December 2026 the rate is 7.1% a year.</p>
-<p>Because the government sets the rate, it doesn't move with the markets. Your balance won't fall in a bad year, and it won't jump in a good one either.</p>
-<p class="src">Source: Ministry of Finance resolution F.No. 5(3)-B(PD)/2023, dated 5 October 2026. Checked 13 December 2026.</p>
-</div></details>
-
-<details class="qa reveal" id="q-tip"><summary><span class="tag">Scams</span><h3>A batchmate's firm pays 3% a month. How do I check it?</h3></summary><div class="ans">
-<p>Start with the arithmetic. 3% a month comes to about 43% a year. Honest investments rarely promise anything close to that, and none can guarantee it.</p>
-<p>Then ask for the firm's registration number with SEBI or RBI, and look it up yourself on the regulator's own website, not through a link the firm sends you.</p>
-<p>This isn't a distant risk. In May 2024, police in Chandigarh arrested a retired Army Major accused of drawing about 20 veterans into a scheme that promised high returns. The complainants said they had put in about ₹5.86 crore and got none of it back.</p>
-<p class="src">Source: <a href="https://www.tribuneindia.com/news/chandigarh/ex-army-officer-held-for-duping-veterans-of-rs-6-cr-625794" target="_blank" rel="noopener">The Tribune, 29 May 2024</a>. Checked 13 December 2026.</p>
-</div></details>
-
-<details class="qa reveal" id="q-echs"><summary><span class="tag">Retired</span><h3>We have ECHS. Do we still need health insurance?</h3></summary><div class="ans">
-<p>ECHS has covered ex-servicemen since 1 April 2003. It's built on the lines of CGHS so that treatment is cashless, and it has 448 polyclinics in India, under 30 regional centres.</p>
-<p>Whether you need more depends a lot on where you settle. If the nearest polyclinic or partner hospital is far away, or your family wants a particular hospital, some families add private cover. It helps to look at that map before you choose a city, not after.</p>
-<p class="src">Source: <a href="https://www.desw.gov.in/en/about-echs" target="_blank" rel="noopener">Department of Ex-Servicemen Welfare, About ECHS</a>. Checked 13 December 2026.</p>
-</div></details>
-
-<details class="qa reveal" id="q-second"><summary><span class="tag">Retiring</span><h3>Many of us leave service young, with children still in school. How do we plan for that?</h3></summary><div class="ans">
-<p>Every year about 60,000 people leave the armed forces, and the government itself describes them as young. For most, a second career isn't optional, so the last few years of service are the time to prepare.</p>
-<p>The Directorate General of Resettlement runs courses for officers in their last two years of service, up to 89 days in all. You pay 40% of the fee when you join, and the other 60% is paid to the institute through PCDA (HQ) when the course ends.</p>
-<p class="src">Sources: <a href="https://desw.gov.in/en/about-dgr" target="_blank" rel="noopener">DESW, About DGR</a>; <a href="https://www.desw.gov.in/trainingprograms/eligibility" target="_blank" rel="noopener">DESW, training eligibility</a>. Checked 13 December 2026.</p>
-</div></details>
-
-</div></div></section>
-
-<section id="check" class="alt-bg"><div class="wrap">
-<div class="eyebrow reveal">Two minutes, no sign-up</div>
-<h2 class="reveal">How ready is your family for a surprise?</h2>
-<p class="lead reveal">Six quick questions. Your answers stay on this page and are gone when you close it.</p>
-<div class="check reveal" id="quiz" aria-live="polite">
-<div class="top"><span id="qn">Question 1 of 6</span><span class="bar"><i id="qbar"></i></span></div>
-<div class="body" id="qbody"></div>
+<section id="guess"><div class="wrap">
+<div class="eyebrow reveal">Guess first, then see</div>
+<h2 class="reveal">Five money puzzles. Most people get at least two wrong.</h2>
+<p class="lead reveal">Make your guess before you see the answer. Then put in your own numbers and see what changes.</p>
+<div class="puz reveal" id="puz">
+<div class="head"><span id="pzN">Puzzle 1 of 5</span><span class="dots" id="pzDots" aria-hidden="true"></span></div>
+<div class="body" id="pzBody" aria-live="polite"></div>
 </div>
 </div></section>
 
-<section id="stages" class="stages"><div class="wrap">
-<div class="eyebrow reveal">Where are you right now?</div>
-<h2 class="reveal">Pick the stage closest to yours</h2>
-<p class="lead reveal">What matters most changes a lot between your first posting and your second career.</p>
-<div class="tabs reveal" role="tablist" aria-label="Life stages">
-<button role="tab" id="t-s1" aria-selected="true" aria-controls="p-s1">Serving</button><button role="tab" id="t-s2" aria-selected="false" aria-controls="p-s2" tabindex="-1">Retiring soon</button><button role="tab" id="t-s3" aria-selected="false" aria-controls="p-s3" tabindex="-1">Retired</button><button role="tab" id="t-s4" aria-selected="false" aria-controls="p-s4" tabindex="-1">Spouse and family</button>
+<section id="surprise" class="alt-bg"><div class="wrap">
+<div class="eyebrow reveal">The money check, made real</div>
+<h2 class="reveal">What happens when life surprises you this year?</h2>
+<p class="lead reveal">Put in your numbers, then draw a surprise. These are things that happen to real families every week. Draw again to see what two in one year would do.</p>
+<div class="sim reveal">
+<div class="you">
+<div class="row"><label for="sPay">Monthly take-home pay</label><div class="money"><span>&#8377;</span><input class="nb" id="sPay" inputmode="numeric" value="50,000" autocomplete="off"></div></div>
+<div class="row"><label for="sEss">Monthly essentials (rent, EMIs, food, fees, bills)</label><div class="money"><span>&#8377;</span><input class="nb" id="sEss" inputmode="numeric" value="35,000" autocomplete="off"></div></div>
+<div class="row"><label for="sSav">Savings you could use today</label><div class="money"><span>&#8377;</span><input class="nb" id="sSav" inputmode="numeric" value="1,00,000" autocomplete="off"></div></div>
+<div class="row"><label for="sCov">Health cover for your family (0 if none)</label><div class="money"><span>&#8377;</span><input class="nb" id="sCov" inputmode="numeric" value="5,00,000" autocomplete="off"></div>
+<label class="tg"><input type="checkbox" id="sPar"> It covers my parents too</label></div>
+<div class="meter" aria-hidden="true"><i id="sBar" style="width:100%;background:#2e7d52"></i></div>
+<div class="log" id="sCush">Your savings would cover about 2.9 months of essentials.</div>
 </div>
-<div class="panel" id="p-s1" role="tabpanel" aria-labelledby="t-s1"><ul class="stage-list">
-<li><p>What you spend in your first few years of service tends to set your habits for decades.</p><a href="/play/">Try it in Postings</a></li>
-<li><p>A safety fund turns a family emergency into an inconvenience instead of a loan.</p><a href="#tools">Work out your number</a></li>
-<li><p>Life cover costs least when you're young. Pure cover and plans that mix in savings do very different jobs.</p><a href="#check">See where you stand</a></li>
-<li><p>Your DSOP or AFPP Fund rate is set by the government every quarter, not by the markets.</p><a href="#q-dsop">Read how it works</a></li>
-</ul></div>
-<div class="panel" id="p-s2" role="tabpanel" aria-labelledby="t-s2" hidden><ul class="stage-list">
-<li><p>Commutation gives you money now and a smaller pension for 15 years.</p><a href="#q-commute">Read the trade-off</a></li>
-<li><p>Resettlement courses are open in your last two years of service, and they're partly paid for.</p><a href="#q-second">See the rules</a></li>
-<li><p>Where you settle decides your health care as much as your house.</p><a href="#q-echs">Read about ECHS</a></li>
-<li><p>Your retirement money may need to last 25 years or more.</p><a href="/play/">Play it through in Postings</a></li>
-</ul></div>
-<div class="panel" id="p-s3" role="tabpanel" aria-labelledby="t-s3" hidden><ul class="stage-list">
-<li><p>Fraud calls about pensions and SPARSH are aimed squarely at you.</p><a href="#q-otp">Know the signs</a></li>
-<li><p>Check your restoration date when the 15 years after commutation are nearly up.</p><a href="#q-commute">Read more</a></li>
-<li><p>Money that sits idle for years quietly buys less.</p><a href="#tools">See how much less</a></li>
-<li><p>If a batchmate's scheme sounds too good, check it before you say yes.</p><a href="#q-tip">How to check</a></li>
-</ul></div>
-<div class="panel" id="p-s4" role="tabpanel" aria-labelledby="t-s4" hidden><ul class="stage-list">
-<li><p>If something happened tomorrow, would you know where every account, policy and nominee is recorded?</p><a href="#check">Take the money check</a></li>
-<li><p>Postings change the household's costs as much as the pay.</p><a href="/play/">See it in Postings</a></li>
-<li><p>A call asking for an OTP is a call to end, whoever it claims to be.</p><a href="#q-otp">Read why</a></li>
-<li><p>A second income means the family doesn't depend on one salary or one person's health.</p><a href="/play/">Try both paths in Postings</a></li>
-</ul></div>
+<div class="table" id="sTable"></div>
+</div>
 </div></section>
 
 <section id="game"><div class="wrap">
 <div class="play reveal">
 <div>
-<div class="eyebrow" style="color:var(--gold-l)">A money game</div>
-<h2>Postings: your whole service life in ten minutes</h2>
-<p>You start at 23 with your first salary and finish at 70, looking back. In between are 18 choices that forces families really face: a car loan, a wedding, a hard posting, a bad year in the markets, your father's surgery, your pension and your retirement money.</p>
+<div class="eyebrow" style="color:var(--gold-l)">A two-minute game</div>
+<h2>Life in Rupees: play your life forward</h2>
+<p>Start with your real age, pay and savings. Make six decisions that real people face: a friend who needs a loan, a "guaranteed" tip, a layoff, a market fall. Then drag the sliders and watch your whole life change.</p>
 <ul>
-<li>Every option shows what it costs before you pick it</li>
-<li>Some choices come back years later</li>
-<li>Replay with the same luck and see what your choices alone changed</li>
+<li>Your own numbers, changeable at any time</li>
+<li>Six choices, about two minutes</li>
+<li>Replay the same luck and see what your choices alone changed</li>
 </ul>
-<a class="btn" href="/play/">Play Postings</a>
+<a class="btn" href="/play/" data-track="teaser_game">Play Life in Rupees</a>
 </div>
 <div class="deck" aria-hidden="true">
-<div class="ev e1"><span>Age 24</span><b>The car question</b>₹12 lakh SUV, nothing down?</div>
-<div class="ev e2"><span>Age 54</span><b>Your retirement money</b>"Guaranteed 18%," says a Colonel you trust.</div>
-<div class="ev e3"><span>Age 33</span><b>Markets fall hard</b>Sell, hold, or buy more?</div>
+<div class="ev e1"><span>Age 29</span><b>A close friend needs money</b>&#8377;1.5 lakh, "just for three months".</div>
+<div class="ev e2"><span>Age 34</span><b>"Guaranteed 5% a month"</b>Everyone in the group says it works.</div>
+<div class="ev e3"><span>Age 41</span><b>Your company lets you go</b>How long can you last?</div>
 </div>
 </div>
-</div></section>
-
-<section id="tools"><div class="wrap">
-<div class="eyebrow reveal">Try it</div>
-<h2 class="reveal">Two calculations worth doing once</h2>
-<p class="lead reveal">How big a safety fund your family needs, and how much less idle money buys over time. Nothing you type leaves this page.</p>
-<div class="tabs reveal" role="tablist" aria-label="Tools"><button role="tab" id="t-cush" aria-selected="true" aria-controls="p-cush">Safety cushion</button><button role="tab" id="t-infl" aria-selected="false" aria-controls="p-infl" tabindex="-1">Rising prices</button></div>
-<div class="panel" id="p-cush" role="tabpanel" aria-labelledby="t-cush">
-<div class="calc reveal">
-<div class="in">
-<div class="row"><label for="exp">Monthly essential expenses</label><div class="money"><span>&#8377;</span><input id="exp" inputmode="numeric" autocomplete="off" value="50,000"></div></div>
-<div class="row"><label for="mon">Months to cover: <strong id="monv">6</strong></label><input id="mon" type="range" min="1" max="12" step="1" value="6"><div class="months"><span>1</span><span>6</span><span>12</span></div></div>
-<p class="note">Essentials means rent, food, school fees, bills and loan payments. For learning only: the right size depends on your job, family and other cover.</p>
-</div>
-<div class="out" aria-live="polite"><div class="k">Your cushion</div><div class="v" id="res">&#8377;3,00,000</div><p id="resl">6 months of essential expenses</p></div>
-</div></div>
-<div class="panel" id="p-infl" role="tabpanel" aria-labelledby="t-infl" hidden>
-<div class="calc">
-<div class="in">
-<div class="row"><label for="amt">An amount of money today</label><div class="money"><span>&#8377;</span><input id="amt" inputmode="numeric" autocomplete="off" value="1,00,000"></div></div>
-<div class="row"><label for="rate">Price rise each year (you choose): <strong id="ratev">6%</strong></label><input id="rate" type="range" min="1" max="12" step="0.5" value="6"><div class="months"><span>1%</span><span>6%</span><span>12%</span></div></div>
-<div class="row"><label for="yrs">Years from now: <strong id="yrsv">10</strong></label><input id="yrs" type="range" min="1" max="30" step="1" value="10"><div class="months"><span>1</span><span>15</span><span>30</span></div></div>
-<p class="note">The rate here is your own guess, not a forecast. It shows why money kept idle for years slowly buys less.</p>
-</div>
-<div class="out" aria-live="polite"><div class="k">What it will buy</div><div class="v" id="ires">&#8377;55,839</div><p id="iresl">In 10 years, &#8377;1,00,000 will buy about what &#8377;55,839 buys today. Something that costs &#8377;1,00,000 today would cost about &#8377;1,79,085.</p></div>
-</div></div>
 </div></section>
 
 <section id="why" class="alt-bg"><div class="wrap">
-<div class="eyebrow reveal">Why we started</div>
-<h2 class="reveal">Most families know about investing. Very few do it, and fear is the biggest reason.</h2>
-<p class="lead reveal">In SEBI's 2025 survey of households across India, the gap between knowing and doing was wide. Among people who don't invest, fear of losing money came first, with not knowing how it works or where to start close behind.</p>
-<div class="stats">
-<div class="stat reveal"><div class="num" data-count="63" data-suffix="%">63<small>%</small></div><div class="lbl">of households know of at least one market product</div><div class="src">SEBI Investor Survey 2025</div></div>
-<div class="stat reveal"><div class="num" data-count="9.5" data-suffix="%">9.5<small>%</small></div><div class="lbl">of households actually invest in one</div><div class="src">SEBI Investor Survey 2025</div></div>
-<div class="stat reveal"><div class="num" data-count="27.8" data-suffix=" lakh">27.8<small> lakh</small></div><div class="lbl">ex-servicemen in India, at the end of 2023</div><div class="src">Ministry of Defence, Lok Sabha reply, 20 Dec 2024</div></div>
-<div class="stat reveal"><div class="num" data-count="60000" data-suffix="">60,000</div><div class="lbl">people leave the armed forces every year, roughly</div><div class="src">Department of Ex-Servicemen Welfare</div></div>
+<div class="eyebrow reveal">If money feels confusing</div>
+<h2 class="reveal">You're in the majority, and it isn't your fault</h2>
+<p class="lead reveal">Nobody hands you a manual with your first salary. When India's National Centre for Financial Education tested about 75,000 adults, most got the simple questions right. Then they hit compound interest, the idea behind every loan and every investment.</p>
+<div class="chart reveal single" id="chartWhy"><h3>Share of Indian adults who answered correctly</h3><p class="sub">National survey of about 75,000 adults, 2018 to 2019.</p>
+<svg role="img" aria-label="Bar chart. Risk and return 84%, inflation 81%, diversification 61%, simple interest 58%, time value of money 46%, compound interest 6%."></svg><div class="tip"></div>
+<details><summary>See the numbers</summary><table><tr><th>Question about</th><th class="n">Correct</th></tr><tr><td>Risk and return</td><td class="n">84%</td></tr><tr><td>Inflation</td><td class="n">81%</td></tr><tr><td>Diversification</td><td class="n">61%</td></tr><tr><td>Simple interest</td><td class="n">58%</td></tr><tr><td>Time value of money</td><td class="n">46%</td></tr><tr><td>Compound interest</td><td class="n">6%</td></tr></table></details>
 </div>
-<div class="chart reveal single" id="chartWhy"><h3>Why people who don't invest hold back</h3><p class="sub">Share of answers from non-investors. People could give more than one reason.</p>
-<svg role="img" aria-label="Bar chart. Fear of losing money 34%, don't understand how it works 28%, don't know how to start 27%, don't trust the products or institutions 26%, confused by too much information 20%, unsure about returns 20%."></svg><div class="tip"></div>
-<details><summary>See the numbers</summary><table><tr><th>Reason</th><th class="n">Share</th></tr><tr><td>Fear of losing money</td><td class="n">34%</td></tr><tr><td>Don't understand how it works</td><td class="n">28%</td></tr><tr><td>Don't know how to start</td><td class="n">27%</td></tr><tr><td>Don't trust the products or institutions</td><td class="n">26%</td></tr><tr><td>Confused by too much information</td><td class="n">20%</td></tr><tr><td>Unsure about returns</td><td class="n">20%</td></tr></table></details>
+<div class="stats" style="margin-top:22px">
+<div class="stat reveal"><div class="num" data-count="27" data-suffix="%">27<small>%</small></div><div class="lbl">of adults met the minimum score for financial literacy</div><div class="src">NCFE, 2019</div></div>
+<div class="stat reveal"><div class="num" data-count="62" data-suffix="%">62<small>%</small></div><div class="lbl">of investors make some or most decisions based on finfluencers</div><div class="src">SEBI Investor Survey 2025</div></div>
+<div class="stat reveal"><div class="num" data-count="24" data-suffix=" lakh">24<small> lakh</small></div><div class="lbl">financial fraud complaints on the national cybercrime portal in 2025</div><div class="src">Ministry of Home Affairs</div></div>
 </div>
-<p class="cred reveal">Most of these come down to not knowing enough, or not knowing whom to believe. Plain explanations help with both. That's the work we want to do, starting with the families we served alongside.</p>
+<p class="cred reveal">That's why we start with puzzles and your own numbers, not lectures. Learning sticks better when you guess first and then see the answer.</p>
 <div class="sources reveal"><strong>Sources</strong><ol>
-<li><a href="https://www.sebi.gov.in/sebi_data/commondocs/jan-2026/Investor%20Survey%202025%20Main%20Report.pdf" target="_blank" rel="noopener">SEBI Investor Survey 2025, main report</a>: awareness 63% (p. 25), households investing about 9.5% (p. 33), reasons for not investing (Table 7.1, p. 45).</li>
-<li><a href="https://eparlib.sansad.in/bitstream/123456789/2987267/1/AU4265_Q4gK1f.pdf" target="_blank" rel="noopener">Lok Sabha unstarred question 4265, 20 December 2024</a>: 27,78,951 ex-servicemen as on 31 December 2023.</li>
-<li><a href="https://desw.gov.in/en/about-dgr" target="_blank" rel="noopener">Department of Ex-Servicemen Welfare, About DGR</a>: "approximately 60,000" retire every year.</li>
+<li><a href="https://ncfe.org.in/wp-content/uploads/2023/12/NCFE-2019_Final_Report.pdf" target="_blank" rel="noopener">NCFE, Financial Literacy and Inclusion in India, final report</a>: share answering each question correctly (p. 57).</li>
+<li><a href="https://ncfe.org.in/wp-content/uploads/2023/12/NSFE_20-25_ENG.pdf" target="_blank" rel="noopener">National Strategy for Financial Education 2020-25</a>: 27.18% met the minimum target score (p. 11).</li>
+<li><a href="https://www.sebi.gov.in/sebi_data/commondocs/jan-2026/Investor%20Survey%202025%20Main%20Report.pdf" target="_blank" rel="noopener">SEBI Investor Survey 2025, main report</a>: finfluencers and investment decisions (p. 55).</li>
+<li><a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2226441&amp;reg=3&amp;lang=2" target="_blank" rel="noopener">Ministry of Home Affairs, PIB, 11 February 2026</a>: 24,02,579 financial fraud complaints in 2025.</li>
+<li>Guessing before learning: Richland, Kornell and Kao (2009), Journal of Experimental Psychology: Applied; St. Hilaire, Chan and Ahn (2023), Psychonomic Bulletin and Review.</li>
 </ol></div>
 </div></section>
 
 <section id="about"><div class="wrap">
 <div class="eyebrow reveal">Who we are</div>
 <h2 class="reveal">Two retired Air Force helicopter pilots, in Hyderabad</h2>
-<p class="lead reveal">We both flew helicopters in the Indian Air Force. Since retiring, we have been full-time traders, working with our own money in Indian markets across shares, futures and options, and commodities, using quantitative, data-led methods. Our days are spent with numbers and risk, and we kept noticing how little of this anyone teaches you in service. Year on Year is what we wish someone had told us earlier.</p>
+<p class="lead reveal">We both flew helicopters in the Indian Air Force. Since retiring, we have been full-time traders, working with our own money in Indian markets across shares, futures and options, and commodities, using quantitative, data-led methods. We spend our days with numbers and risk, and we kept noticing how little of this anyone is taught. Year on Year is what we wish someone had shown us at 22.</p>
 <div class="people">
 <div class="card person reveal"><div class="badge"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"><polyline points="28,30 60,58 92,30" stroke="#e3c47e"/><polyline points="28,54 60,82 92,54" stroke="#fff"/><line x1="60" y1="82" x2="60" y2="104" stroke="#fff"/></g></svg></div><div><span class="rank">Founder</span><h3>Wing Commander Abhishek Vishnoi (Retd)</h3><p>Helicopter pilot, Indian Air Force. Now a full-time trader.</p></div></div>
 <div class="card person reveal"><div class="badge"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"><polyline points="28,30 60,58 92,30" stroke="#e3c47e"/><polyline points="28,54 60,82 92,54" stroke="#fff"/><line x1="60" y1="82" x2="60" y2="104" stroke="#fff"/></g></svg></div><div><span class="rank">Co-founder</span><h3>Flight Lieutenant Divakar Dahiya (Retd)</h3><p>Helicopter pilot, Indian Air Force. Now a full-time trader.</p></div></div>
 </div>
 <p class="cred reveal">Both of us have passed the NISM Series V-A exam for mutual fund distributors.</p>
-<div class="earn reveal"><h3>How we'll make money</h3>
-<p>Today, we don't. Everything here is free, and we don't sell or recommend any product.</p>
-<p>We plan to register with AMFI as a mutual fund distributor. If you later choose to invest through us, the fund house would pay us a commission, and we'll tell you that plainly before you decide. Reading this site stays free either way.</p></div>
 </div></section>
 
 <section id="promise" class="alt-bg"><div class="wrap">
 <div class="eyebrow reveal">Our word on it</div>
 <h2 class="reveal">Things we will never do</h2>
-<p class="lead reveal">If anyone using our name does one of these, it isn't us.</p>
 <div class="never">
 <div class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><p><b>Ask for an OTP, PIN or password</b>Not on a call, not by message, not for any reason.</p></div>
 <div class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><p><b>Promise you a return</b>Nobody honest can, so we won't.</p></div>
@@ -493,11 +479,11 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 <div class="eyebrow reveal">Before you ask</div>
 <h2 class="reveal">Common questions</h2>
 <div class="faq reveal">
-<details><summary>Is this really free?</summary><p>Yes. There's nothing to buy and nothing to sign up for. The questions, the money check, the tools and the game are all free to use.</p></details>
-<details><summary>Are you financial advisers?</summary><p>No. We trade our own money full time, but we don't manage anyone else's, and we aren't registered with SEBI as investment advisers. What we share is general education, not advice for your situation. For decisions about your own money, speak to a SEBI-registered investment adviser.</p></details>
-<details><summary>Is this only for the Air Force?</summary><p>No. It's for anyone from the Army, Navy or Air Force, serving or retired, and their families. Most of what we write about applies to all three services, and plenty of it applies to civilians too.</p></details>
-<details><summary>Someone called saying they're from Year on Year. How do I check?</summary><p>We will never ask for an OTP, PIN, password or card details. If in doubt, end the call and write to us at <a href="mailto:info@yearonyear.in">info@yearonyear.in</a>.</p></details>
-<details><summary>Can I suggest a topic?</summary><p>Please do. Write to <a href="mailto:info@yearonyear.in">info@yearonyear.in</a>. Readers' questions will decide what we explain next.</p></details>
+<details><summary>Is this really free?</summary><p>Yes. The puzzles, the surprise check and the game are free, with nothing to buy and nothing to sign up for.</p></details>
+<details><summary>Are you financial advisers?</summary><p>No. We trade our own money full time, but we don't manage anyone else's, and we aren't registered with SEBI as investment advisers. What we share is general education, not advice for your situation.</p></details>
+<details><summary>Do you see the numbers I type?</summary><p>No. Your numbers stay in your browser. We count how many people use each part of the site, and for money amounts we only note a rough range, like "pay between &#8377;25,000 and &#8377;50,000". The <a href="/privacy/">privacy page</a> has the details.</p></details>
+<details><summary>Someone called saying they're from Year on Year. How do I check?</summary><p>We will never ask for an OTP, PIN, password or card details. If in doubt, end the call and write to us at <a href="mailto:info@yearonyear.in">info@yearonyear.in</a>. If you've already lost money to a scam, call the national cyber fraud helpline, 1930, as soon as you can.</p></details>
+<details><summary>Can I suggest a topic?</summary><p>Please do. Write to <a href="mailto:info@yearonyear.in">info@yearonyear.in</a>. What readers ask decides what we explain next.</p></details>
 </div></div></section>
 
 <section id="contact" class="alt-bg"><div class="wrap">
@@ -505,20 +491,19 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 <h2 class="reveal">Write to us</h2>
 <p class="lead reveal">Questions, corrections and topic ideas are all welcome.</p>
 <div class="contact">
-<div class="card reveal"><h3>Email</h3><ul><li><a href="mailto:info@yearonyear.in">info@yearonyear.in</a></li><!-- ADD LATER: phone and office address as extra <li> items here --></ul></div>
+<div class="card reveal"><h3>Email</h3><ul><li><a href="mailto:info@yearonyear.in">info@yearonyear.in</a></li><!-- ADD LATER: phone and office address --></ul></div>
 <div class="card reveal"><h3>Follow us</h3><ul>
 <li><a href="https://x.com/yearonyearllp" target="_blank" rel="noopener">X (Twitter): @yearonyearllp</a></li>
 <li><a href="https://www.instagram.com/yearonyearllp/" target="_blank" rel="noopener">Instagram: @yearonyearllp</a></li>
 <li><a href="https://www.youtube.com/@yearonyearllp" target="_blank" rel="noopener">YouTube: @yearonyearllp</a></li></ul></div>
 </div></div></section>
-
 </main>
 
 <footer><div class="wrap">
 <div class="row"><div class="fb"><img src="/assets/logo-mark-reverse.svg" alt="" width="30" height="30"><span>&copy; 2026 Year on Year LLP, Hyderabad</span></div><div><a href="mailto:info@yearonyear.in">info@yearonyear.in</a></div></div>
 <p class="links"><a href="/privacy/">Privacy</a><a href="/disclaimer/">Disclaimer</a></p>
 <!-- ADD AFTER INCORPORATION (LLP Act 2008, s21): full registered LLP name, LLPIN, registered office address, and "registered with limited liability". ADD AFTER ARN IS ISSUED: AMFI-registered Mutual Fund Distributor, ARN and validity. -->
-<p class="disc">Year on Year LLP shares general financial education only. Nothing on this site is investment advice. <a href="/disclaimer/">Read the full disclaimer</a>.</p>
+<p class="disc">Year on Year LLP shares general financial education only. Nothing on this site is investment advice. Rates in the puzzles and game are for the arithmetic, not forecasts. <a href="/disclaimer/">Read the full disclaimer</a>.</p>
 </div></footer>
 <script>
 (function(){
@@ -527,127 +512,185 @@ addEventListener('scroll',function(){h.classList.toggle('scrolled',scrollY>8)},{
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var fmt=new Intl.NumberFormat('en-IN');
 var R='₹';
+function T(n,p){try{if(window.yoyTrack)window.yoyTrack(n,p||{})}catch(e){}}
 function onView(el,fn){if(!('IntersectionObserver' in window)){fn();return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fn();io.disconnect()}})},{threshold:.25});io.observe(el)}
-// reveal
 document.querySelectorAll('.reveal').forEach(function(el){onView(el,function(){el.classList.add('in')})});
-// count-up
 document.querySelectorAll('[data-count]').forEach(function(el){
   var to=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length,suf=el.dataset.suffix||'';
   function paint(v){el.innerHTML=(dec?v.toFixed(dec):fmt.format(Math.round(v)))+'<small>'+suf+'</small>'}
   if(reduce)return;paint(0);
   onView(el,function(){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-p,3);paint(to*e);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})
 });
-// bar charts
-var NS='http://www.w3.org/2000/svg';
-function mk(tag,at,parent){var n=document.createElementNS(NS,tag);for(var k in at)n.setAttribute(k,at[k]);if(parent)parent.appendChild(n);return n}
-function barPath(x,y,w,h){var r=Math.min(4,w/2,h/2);if(w<=0)return '';return 'M'+x+','+y+'h'+(w-r)+'a'+r+','+r+' 0 0 1 '+r+','+r+'v'+(h-2*r)+'a'+r+','+r+' 0 0 1 '+(-r)+','+r+'h'+(-(w-r))+'z'}
-function hbar(id,cats,series,o){o=o||{};var MX=o.max||100,TK=o.ticks||[0,25,50,75,100];
-  var box=document.getElementById(id),svg=box.querySelector('svg'),tip=box.querySelector('.tip');
-  var W=520,L=o.L||112,Rm=44,bh=16,gap=2,grp=22,top=6;
-  var per=series.length*bh+(series.length-1)*gap;
-  var H=top+cats.length*per+(cats.length-1)*grp+26;
-  svg.setAttribute('viewBox','0 0 '+W+' '+H);
-  var pw=W-L-Rm,x=function(v){return L+v/MX*pw};
-  TK.forEach(function(t){mk('line',{x1:x(t),x2:x(t),y1:0,y2:H-20,stroke:'#ece6d4','stroke-width':1},svg);var tx=mk('text',{x:x(t),y:H-4,'text-anchor':'middle','font-size':11,fill:'#56645d'},svg);tx.textContent=t+'%'});
-  var bars=[];
-  cats.forEach(function(c,i){
-    var y0=top+i*(per+grp);
-    var lab=mk('text',{x:L-10,y:y0+per/2+4,'text-anchor':'end','font-size':13,fill:'#1d2a24'},svg);lab.textContent=c;
-    series.forEach(function(s,j){
-      var y=y0+j*(bh+gap),v=s.values[i],w=x(v)-L;
-      var g=mk('g',{},svg);
-      var p=mk('path',{d:barPath(L,y,w,bh),fill:s.color,'class':'bar'},g);
-      p.style.transformBox='fill-box';p.style.transformOrigin='left center';
-      if(!reduce){p.style.transform='scaleX(0)';p.style.transition='transform .9s cubic-bezier(.2,.7,.2,1) '+(i*120+j*60)+'ms'}
-      var t=mk('text',{x:x(v)+6,y:y+bh/2+4,'font-size':12,'font-weight':600,fill:'#1d2a24'},g);t.textContent=(v%1?v.toFixed(1):v)+'%';
-      var hit=mk('rect',{x:L-L+0,y:y-1,width:W,height:bh+2,fill:'transparent'},g);
-      var msg=c+(series.length>1?' · '+s.name:'')+': '+(v%1?v.toFixed(1):v)+'%';
-      function show(ev){bars.forEach(function(b){b.classList.toggle('dim',b!==p)});tip.textContent=msg;var r=box.getBoundingClientRect(),sr=svg.getBoundingClientRect(),sc=sr.width/W;tip.style.left=Math.min(sr.left-r.left+x(v)*sc+8,r.width-tip.offsetWidth-8)+'px';tip.style.top=(sr.top-r.top+y*sc-34)+'px';tip.classList.add('on')}
-      function hide(){bars.forEach(function(b){b.classList.remove('dim')});tip.classList.remove('on')}
-      hit.addEventListener('mouseenter',show);hit.addEventListener('mouseleave',hide);hit.addEventListener('touchstart',show,{passive:true});
-      bars.push(p);
-    });
-  });
-  onView(box,function(){bars.forEach(function(b){b.style.transform='scaleX(1)'})});
-}
-hbar('chartWhy',['Fear of losing money','Don\'t know how it works','Don\'t know where to start','Don\'t trust products','Too much information','Unsure about returns'],[{name:'Non-investors',color:'#2e7d52',values:[34,28,27,26,20,20]}],{L:188,max:40,ticks:[0,10,20,30,40]});
-// tabs, one group at a time
-document.querySelectorAll('[role=tablist]').forEach(function(list){
-  var tabs=list.querySelectorAll('[role=tab]');
-  function sel(i){tabs.forEach(function(t,j){var on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;var p=document.getElementById(t.getAttribute('aria-controls'));p.hidden=!on;if(on)p.querySelectorAll('.reveal').forEach(function(r){r.classList.add('in')})})}
-  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(i)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;sel(n);tabs[n].focus()}})});
-  list._sel=sel;
-});
-function openTab(panelId){var t=document.querySelector('[aria-controls="'+panelId+'"]');if(t)t.click()}
-// links to an answer open it
-function openFromHash(h){if(!h||h.charAt(0)!=='#')return;var el=document.getElementById(h.slice(1));if(!el)return;if(el.tagName==='DETAILS')el.open=true;if(el.getAttribute('role')==='tabpanel')openTab(el.id)}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openFromHash(a.getAttribute('href'))});
-openFromHash(location.hash);
-// rotating questions in the hero
+function num(el){return parseInt((el.value||'').replace(/[^0-9]/g,''),10)||0}
+function money(el,cb){el.addEventListener('input',function(){var n=num(el);var p=el.value.length-(el.selectionStart||0);el.value=n?fmt.format(n):'';var c=Math.max(0,el.value.length-p);try{el.setSelectionRange(c,c)}catch(_){}cb()})}
+function rs(x){x=Math.round(x);var a=Math.abs(x),s=x<0?'-':'';if(a>=1e7)return s+R+(a/1e7).toFixed(a>=1e9?0:2).replace(/\.00$/,'')+' crore';if(a>=1e5)return s+R+(a/1e5).toFixed(a>=1e6?1:2).replace(/\.?0+$/,'')+' lakh';return s+R+fmt.format(a)}
+function payBand(p){return p<25000?'<25k':p<50000?'25-50k':p<100000?'50k-1L':p<200000?'1-2L':'2L+'}
+function ageBand(a){return a<25?'<25':a<35?'25-34':a<45?'35-44':a<55?'45-54':'55+'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* hero: lifetime earnings */
 (function(){
-  var cards=[].slice.call(document.querySelectorAll('#qstack .qcard'));if(!cards.length)return;
-  var cls=['s0','s1','s2','out'],k=0,paused=false;
-  function paint(){cards.forEach(function(c,i){var pos=(i-k+cards.length)%cards.length;c.className='qcard '+(cls[pos]||'out');c.setAttribute('aria-hidden',pos===0?'false':'true');c.querySelector('a').tabIndex=pos===0?0:-1})}
-  paint();
-  if(reduce)return;
-  var box=document.getElementById('qstack');
-  box.addEventListener('mouseenter',function(){paused=true});box.addEventListener('mouseleave',function(){paused=false});
-  box.addEventListener('focusin',function(){paused=true});box.addEventListener('focusout',function(){paused=false});
-  setInterval(function(){if(paused||document.hidden)return;k=(k+1)%cards.length;paint()},4800);
+  var a=document.getElementById('hAge'),p=document.getElementById('hPay'),o=document.getElementById('hOut'),l=document.getElementById('hLine'),sent=false;
+  function calc(){var age=Math.min(80,num(a)),pay=num(p);
+    if(!age||!pay){o.textContent=R+'0';return}
+    if(age>=60){o.textContent=rs(pay*12*5);l.textContent='That\'s about what five more years of work at this pay would bring, in today\'s money.';return}
+    var yrs=60-age,tot=pay*12*yrs;o.textContent=rs(tot);
+    l.textContent='That\'s roughly what you\'ll earn in the next '+yrs+' years, until 60, in today\'s money. Where it goes decides almost everything else.';
+  }
+  function user(){calc();if(!sent){sent=true;setTimeout(function(){T('hero_calc',{age_band:ageBand(num(a)),pay_band:payBand(num(p))})},3000)}}
+  a.addEventListener('input',function(){a.value=a.value.replace(/[^0-9]/g,'').slice(0,2);user()});money(p,user);calc();
 })();
-// the money check
+
+/* puzzles */
 (function(){
-  var Q=[
-   {q:'If your pay stopped tomorrow, how long could your family manage on savings?',o:[['Less than a month',0],['One to three months',1],['Three to six months',2],['More than six months',2]],
-    ok:'Your family has a cushion for a bad month.',gap:'Build a safety fund first. It turns an emergency into an inconvenience.',link:'#tools',ll:'Work out your number'},
-   {q:'Does someone at home know where your accounts, policies and nominees are recorded?',o:[['No, it\'s all in my head',0],['Partly',1],['Yes, it\'s written down and they know where',2]],
-    ok:'Your family could find what they need without you.',gap:'Write down every account, policy and nominee, and show someone at home where it is.',link:'#p-s4',ll:'See what families should know'},
-   {q:'If something happened to you, would your life cover keep the family going for several years?',o:[['I don\'t really know',0],['There\'s some cover, but I\'m not sure it\'s enough',1],['Yes, I\'ve worked it out',2]],
-    ok:'You know what your cover would do for your family.',gap:'Find out what your cover would pay and how many years of income that is.',link:'/play/',ll:'See the protection check in Postings'},
-   {q:'A caller says he\'s from the pension office and needs an OTP to keep your pension running. What do you do?',o:[['Give it, the pension matters',0],['Ask for his name and number first',1],['Hang up and contact the office myself',2]],
-    ok:'You know the most common call aimed at veterans.',gap:'Never share an OTP on a call. Hang up and contact the office yourself.',link:'#q-otp',ll:'Read the advisory'},
-   {q:'Do you know your retirement date and roughly what your pension will be?',o:[['Not really',0],['The date, but not the pension',1],['Both',2],['I\'ve already retired',2]],
-    ok:'You know what your income after service looks like.',gap:'Find your retirement date and an estimate of your pension, and read up on commutation.',link:'#q-commute',ll:'Read about commutation'},
-   {q:'Prices rise 6% a year for 12 years. Roughly what would ₹2 lakh of today\'s shopping cost then?',o:[['About ₹2.7 lakh',0],['About ₹4 lakh',2],['About ₹6 lakh',0]],
-    ok:'You have a feel for how rising prices add up.',gap:'At 6% a year, prices roughly double in 12 years. Money left idle buys much less.',link:'#p-infl',ll:'Try the rising prices tool'}
+  function fv(P,r,n){return P*Math.pow(1+r/100,n)}
+  function cardMonths(B,pm,r){r=r/100;if(pm<=B*r)return Infinity;return -Math.log(1-r*B/pm)/Math.log(1+r)}
+  function sip(m,rate,months){var i=Math.pow(1+rate/100,1/12)-1;return m*((Math.pow(1+i,months)-1)/i)}
+  var P=[
+   {id:'compound',q:'You put '+R+'1,00,000 in a deposit that pays 10% a year, and leave the interest in. How much is there after 5 years?',
+    min:120000,max:220000,step:1000,start:150000,ans:fv(100000,10,5),show:function(v){return R+fmt.format(Math.round(v))},
+    answer:'₹1,61,051',why:'Not ₹1,50,000. Each year\'s interest starts earning interest too. That same force works for you in savings and against you in loans.',
+    fact:'In a national survey of about 75,000 Indian adults, only 6 in 100 got a compound interest question right (NCFE, 2019).',
+    own:[['Amount',100000,'m'],['Rate a year (%)',10,'p'],['Years',5,'y']],ownCalc:function(v){var x=fv(v[0],v[1],v[2]);return 'After '+v[2]+' years: '+rs(x)+'. The interest on interest alone is '+rs(x-v[0]-v[0]*v[1]/100*v[2])+'.'}},
+   {id:'card',q:'You owe '+R+'50,000 on a credit card that charges 3.75% a month. You pay '+R+'2,500 every month and spend nothing more on it. How many months until it\'s cleared?',
+    min:6,max:60,step:1,start:20,ans:cardMonths(50000,2500,3.75),show:function(v){return Math.round(v)+' months'},
+    answer:'About 38 months, and about ₹44,000 extra in interest',why:'At 3.75% a month, ₹1,875 of your first ₹2,500 goes to interest. Only ₹625 reduces what you owe.',
+    fact:'3.75% a month (45% a year) is the charge HDFC Bank and SBI Card publish for most of their cards. GST on the interest adds a little more.',
+    own:[['You owe',50000,'m'],['You pay each month',2500,'m'],['Monthly charge (%)',3.75,'p']],ownCalc:function(v){var n=cardMonths(v[0],v[1],v[2]);if(!isFinite(n))return 'At this payment the interest is bigger than what you pay, so the balance never goes down.';return 'Cleared in about '+Math.ceil(n)+' months. Extra paid in interest: about '+rs(n*v[1]-v[0])+'.'}},
+   {id:'prices',q:'A family\'s monthly shopping costs '+R+'30,000 today. If prices rise 6% a year, what will the same shopping cost in 12 years?',
+    min:35000,max:90000,step:1000,start:45000,ans:fv(30000,6,12),show:function(v){return R+fmt.format(Math.round(v))},
+    answer:'About ₹60,000 a month',why:'At 6% a year, prices roughly double every 12 years. Money that sits idle for years quietly buys less.',
+    fact:'6% is a round number for the arithmetic. Inflation changes from year to year.',
+    own:[['Monthly spend today',30000,'m'],['Price rise a year (%)',6,'p'],['Years',12,'y']],ownCalc:function(v){return 'In '+v[2]+' years the same things cost about '+rs(fv(v[0],v[1],v[2]))+' a month.'}},
+   {id:'early',q:'Asha invests '+R+'5,000 a month from 25 to 35, then stops. Ravi starts at 35 and invests '+R+'5,000 a month until 60. Both earn the same 10% a year. Who has more at 60?',
+    opts:['Asha','Ravi','About the same'],right:0,
+    answer:'Asha, with about ₹1.08 crore against Ravi\'s ₹62 lakh',why:'Asha put in ₹6 lakh. Ravi put in ₹15 lakh. Asha\'s money simply had ten more years to grow. Starting early beats putting in more.',
+    fact:'10% a year is a made-up figure for the arithmetic, not a forecast. Real returns go up and down, and some years are negative.',
+    own:[['Monthly amount',5000,'m'],['Return a year (%)',10,'p']],ownCalc:function(v){var a=sip(v[0],v[1],120)*Math.pow(1+v[1]/100,25),b=sip(v[0],v[1],300);return 'Asha: '+rs(a)+' from '+rs(v[0]*120)+' put in. Ravi: '+rs(b)+' from '+rs(v[0]*300)+' put in.'}},
+   {id:'tip',q:'A WhatsApp group promises "3% a month, guaranteed". What does that come to in a year?',
+    min:20,max:60,step:1,start:36,ans:(Math.pow(1.03,12)-1)*100,show:function(v){return Math.round(v)+'% a year'},
+    answer:'About 43% a year',why:'Nobody can honestly guarantee anything close to that. Before you send money to anyone, look up their SEBI registration on SEBI\'s own website, not through a link they send you.',
+    fact:'Indians filed 24,02,579 financial fraud complaints on the national cybercrime portal in 2025 (Ministry of Home Affairs). If you lose money, call 1930 quickly.',
+    own:[['Promised a month (%)',3,'p']],ownCalc:function(v){return v[0]+'% a month is about '+((Math.pow(1+v[0]/100,12)-1)*100).toFixed(0)+'% a year.'}}
   ];
-  var body=document.getElementById('qbody'),qn=document.getElementById('qn'),bar=document.getElementById('qbar');if(!body)return;
-  var ans=[];
-  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var body=document.getElementById('pzBody'),nEl=document.getElementById('pzN'),dots=document.getElementById('pzDots'),k=0,res=[];
+  dots.innerHTML=P.map(function(){return '<i></i>'}).join('');
+  function paintDots(){[].forEach.call(dots.children,function(d,i){d.className=res[i]===true?'ok':res[i]===false?'miss':i===k?'on':''})}
+  function ownHtml(p){return '<details class="own"><summary>Try your own numbers</summary><div class="fields">'+p.own.map(function(o,i){return '<div><label for="ow'+i+'">'+o[0]+'</label>'+(o[2]==='m'?'<div class="money"><span>₹</span><input class="nb" id="ow'+i+'" inputmode="numeric" value="'+fmt.format(o[1])+'"></div>':'<input class="nb" id="ow'+i+'" inputmode="decimal" value="'+o[1]+'">')+'</div>'}).join('')+'</div><div class="res" id="owRes"></div></details>'}
+  function wireOwn(p){
+    var ins=p.own.map(function(o,i){return document.getElementById('ow'+i)}),out=document.getElementById('owRes'),used=false;
+    function go(){var v=ins.map(function(el,i){return p.own[i][2]==='m'?num(el):parseFloat(el.value)||0});out.textContent=p.ownCalc(v);if(!used){used=true;T('puzzle_own',{id:p.id})}}
+    ins.forEach(function(el,i){if(p.own[i][2]==='m')money(el,go);else el.addEventListener('input',go)});
+    out.textContent=p.ownCalc(p.own.map(function(o){return o[1]}));
+  }
+  function verdict(g,a){var off=Math.abs(g-a)/a;return off<=.05?['good','Spot on',true]:off<=.15?['mid','Close',true]:['far','Off by '+Math.round(off*100)+'%',false]}
   function show(i){
-    qn.textContent='Question '+(i+1)+' of '+Q.length;bar.style.width=(i/Q.length*100)+'%';
-    var q=Q[i],h='<div class="fade"><h3>'+esc(q.q)+'</h3><div class="ch">';
-    q.o.forEach(function(o,j){h+='<button type="button" data-j="'+j+'">'+esc(o[0])+'</button>'});
-    h+='</div>'+(i?'<button type="button" class="back">Back</button>':'')+'</div>';
-    body.innerHTML=h;
-    body.querySelectorAll('.ch button').forEach(function(b){b.addEventListener('click',function(){ans[i]=q.o[+b.dataset.j][1];if(i+1<Q.length)show(i+1);else done()})});
-    var bk=body.querySelector('.back');if(bk)bk.addEventListener('click',function(){show(i-1)});
-    var f=body.querySelector('.ch button');if(f&&i)f.focus();
+    k=i;var p=P[i];nEl.textContent='Puzzle '+(i+1)+' of '+P.length;paintDots();
+    var h='<div class="fade"><h3>'+esc(p.q)+'</h3>';
+    if(p.opts){h+='<div class="opts">'+p.opts.map(function(o,j){return '<button type="button" data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'</div>'}
+    else{h+='<label for="pg">Your guess</label><div class="guessv" id="pgv">'+esc(p.show(p.start))+'</div><input type="range" id="pg" min="'+p.min+'" max="'+p.max+'" step="'+p.step+'" value="'+p.start+'"><div class="ends"><span>'+esc(p.show(p.min))+'</span><span>'+esc(p.show(p.max))+'</span></div><div class="actions"><button type="button" class="btn sm" id="lock">Lock in my guess</button></div>'}
+    h+='<div id="rv"></div></div>';body.innerHTML=h;
+    if(p.opts){body.querySelectorAll('.opts button').forEach(function(b){b.addEventListener('click',function(){if(body.querySelector('.opts button.pick'))return;b.classList.add('pick');var ok=+b.dataset.j===p.right;reveal(p,ok?['good','Right',true]:['far','Not quite',false],null)})})}
+    else{var g=document.getElementById('pg');g.addEventListener('input',function(){document.getElementById('pgv').textContent=p.show(+g.value)});
+      document.getElementById('lock').addEventListener('click',function(){g.disabled=true;this.remove();reveal(p,verdict(+g.value,p.ans),+g.value)})}
+  }
+  function reveal(p,v,guess){
+    res[k]=v[2];paintDots();T('puzzle_answer',{id:p.id,result:v[2]?'close':'far',verdict:v[1].replace(/[0-9]+%/,'x%')});
+    var h='<div class="reveal-box fade"><span class="verdict '+v[0]+'">'+esc(v[1])+'</span><p class="answer">'+esc(p.answer)+'</p>';
+    if(guess!==null){var mx=Math.max(guess,p.ans)*1.1;h+='<div class="cmp"><div class="row you"><span>Your guess</span><div class="track"><div class="fill" data-w="'+(guess/mx*100)+'"></div></div><b>'+esc(p.show(guess))+'</b></div><div class="row ans"><span>Answer</span><div class="track"><div class="fill" data-w="'+(p.ans/mx*100)+'"></div></div><b>'+esc(p.show(p.ans))+'</b></div></div>'}
+    h+='<p class="why">'+esc(p.why)+'</p><p class="fact">'+esc(p.fact)+'</p>'+ownHtml(p);
+    h+='<div class="actions">'+(k<P.length-1?'<button type="button" class="btn sm" id="nx">Next puzzle</button>':'<button type="button" class="btn sm" id="nx">See how you did</button>')+'</div></div>';
+    var rv=document.getElementById('rv');rv.innerHTML=h;
+    setTimeout(function(){rv.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%'})},30);
+    wireOwn(p);
+    document.getElementById('nx').addEventListener('click',function(){if(k<P.length-1)show(k+1);else done()});
   }
   function done(){
-    var s=ans.reduce(function(a,b){return a+b},0);
-    qn.textContent='Your result';bar.style.width='100%';
-    var head=s>=10?'Your family is well prepared':s>=6?'A good base, with a couple of gaps':'Worth an evening\'s attention';
-    var sub=s>=10?'You\'ve covered most of the basics. The gaps below are small ones.':s>=6?'You\'ve done the harder parts already. Start with the first item below.':'Most families start here. Each item below takes an evening, and the first one matters most.';
-    var gaps=[],oks=[];Q.forEach(function(q,i){(ans[i]===2?oks:gaps).push(q)});
-    var h='<div class="res fade"><div class="score">'+s+' <small style="font-size:1rem;color:var(--muted)">out of 12</small></div><h3>'+head+'</h3><p>'+sub+'</p><ul>';
-    gaps.forEach(function(q){h+='<li><b>Where to start</b>'+esc(q.gap)+' <a href="'+q.link+'">'+esc(q.ll)+'</a></li>'});
-    oks.forEach(function(q){h+='<li class="ok"><b>Already in place</b>'+esc(q.ok)+'</li>'});
-    h+='</ul><button type="button" class="back">Start again</button></div>';
-    body.innerHTML=h;
-    body.querySelector('.back').addEventListener('click',function(){ans=[];show(0)});
+    var c=res.filter(function(x){return x}).length;nEl.textContent='Your result';paintDots();T('puzzle_done',{score:c});
+    var line=c===5?'Five out of five. You\'re ahead of almost everyone, so the game will be more interesting for you.':c>=3?'You got '+c+' of 5 close. Most people miss the credit card one, and the cost of starting late.':'You got '+c+' of 5 close. That\'s normal: these are exactly the ones most people get wrong, and now you know them.';
+    body.innerHTML='<div class="fade"><div class="guessv">'+c+' of 5</div><p class="why">'+esc(line)+'</p><div class="actions"><a class="btn sm" href="#surprise" data-track="pz_to_sim">Next: test a surprise</a><button type="button" class="btn sm alt" id="again">Play the puzzles again</button></div></div>';
+    document.getElementById('again').addEventListener('click',function(){res=[];show(0)});
   }
   show(0);
 })();
-// money inputs
-function num(el){return parseInt((el.value||'').replace(/[^0-9]/g,''),10)||0}
-function money(el,cb){el.addEventListener('input',function(){var n=num(el);var p=el.value.length-el.selectionStart;el.value=n?fmt.format(n):'';var c=Math.max(0,el.value.length-p);try{el.setSelectionRange(c,c)}catch(_){}cb()})}
-var exp=document.getElementById('exp'),mon=document.getElementById('mon');
-function cush(){var e=num(exp),m=+mon.value;document.getElementById('monv').textContent=m;document.getElementById('res').textContent=R+fmt.format(e*m);document.getElementById('resl').textContent=m+(m===1?' month':' months')+' of essential expenses'}
-money(exp,cush);mon.addEventListener('input',cush);cush();
-var amt=document.getElementById('amt'),rate=document.getElementById('rate'),yrs=document.getElementById('yrs');
-function infl(){var a=num(amt),r=+rate.value/100,n=+yrs.value;document.getElementById('ratev').textContent=(+rate.value)+'%';document.getElementById('yrsv').textContent=n;var today=Math.round(a/Math.pow(1+r,n)),later=Math.round(a*Math.pow(1+r,n));document.getElementById('ires').textContent=R+fmt.format(today);document.getElementById('iresl').textContent='In '+n+(n===1?' year, ':' years, ')+R+fmt.format(a)+' will buy about what '+R+fmt.format(today)+' buys today. Something that costs '+R+fmt.format(a)+' today would cost about '+R+fmt.format(later)+'.'}
-money(amt,infl);rate.addEventListener('input',infl);yrs.addEventListener('input',infl);infl();
+
+/* surprise simulator */
+(function(){
+  var pay=document.getElementById('sPay'),ess=document.getElementById('sEss'),sav=document.getElementById('sSav'),cov=document.getElementById('sCov'),par=document.getElementById('sPar');
+  var bar=document.getElementById('sBar'),cush=document.getElementById('sCush'),tbl=document.getElementById('sTable');
+  var D=[
+   {id:'hospital',tag:'Health',t:'Someone in your family needs five days in hospital',cost:300000,health:'self',note:'Health cover pays most of it, up to your cover amount. Some things, like consumables and room-rent limits, often aren\'t covered. We\'ve assumed 10% of the bill is yours to pay.'},
+   {id:'parent',tag:'Family',t:'Your father needs heart surgery',cost:400000,health:'parent',note:'Many family policies don\'t include parents. If yours doesn\'t, the whole bill is yours.'},
+   {id:'job',tag:'Work',t:'Your company lets you go. The next job takes four months.',job:4,note:'No pay for four months, but rent, EMIs and food don\'t stop.'},
+   {id:'fraud',tag:'Scam',t:'A caller says your KYC has expired. You share an OTP.',cost:60000,note:'Call 1930, the national cyber fraud helpline, at once. Banks and the police can sometimes freeze the money if you report it within hours.'},
+   {id:'wedding',tag:'Family',t:'A wedding in the family, and you\'re expected to help',cost:150000,note:'Family costs rarely come with a warning, and saying no has a cost of its own.'},
+   {id:'vehicle',tag:'Out of nowhere',t:'An accident. Your share of the repair bill, after insurance:',cost:60000,note:'Insurance rarely pays the whole bill.'},
+   {id:'stolen',tag:'Out of nowhere',t:'Your phone and laptop are stolen on the same day',cost:90000,note:'You need both for work by Monday.'},
+   {id:'home',tag:'Home',t:'A major repair at home: wiring, plumbing and a leaking roof',cost:80000,note:'Landlords and old houses don\'t wait for payday.'}
+  ];
+  var left=null,drawn=[],deck=[];
+  function base(){return{pay:num(pay),ess:num(ess),sav:num(sav),cov:num(cov),par:par.checked}}
+  function yourShare(c,b,costOverride){
+    var cost=costOverride!=null?costOverride:(c.job?b.ess*c.job:c.cost);
+    if(c.health==='self'){if(!b.cov)return cost;var paid=Math.min(b.cov,cost*.9);return cost-paid}
+    if(c.health==='parent'){if(b.par&&b.cov)return cost-Math.min(b.cov,cost*.9);return cost}
+    return cost}
+  function cushion(){var b=base(),m=b.ess?b.sav/b.ess:0;cush.textContent='Your savings would cover about '+(m>=10?Math.round(m):m.toFixed(1))+' months of essentials.';
+    var have=left===null?b.sav:left;var w=b.sav?Math.max(0,have/Math.max(b.sav,1))*100:0;bar.style.width=Math.max(2,Math.min(100,w))+'%';bar.style.background=w>50?'#2e7d52':w>20?'#c08a24':'#b4442f'}
+  function shuffle(){deck=D.slice();for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t}}
+  function start(){left=null;drawn=[];shuffle();cushion();
+    tbl.innerHTML='<div class="deckbtn"><div class="stack"><i></i><i></i><i>?</i></div><p><b>Eight surprises in the deck.</b><br>Draw one and see how this year goes.</p><button type="button" class="btn sm" id="draw">Draw a surprise</button></div>';
+    document.getElementById('draw').addEventListener('click',draw)}
+  function coveredCount(b){return D.filter(function(c){return yourShare(c,b)<=b.ess*6}).length}
+  function draw(){
+    if(!deck.length)shuffle();var c=deck.pop(),b=base();if(left===null)left=b.sav;drawn.push(c.id);
+    T('sim_draw',{id:c.id,n:drawn.length,pay_band:payBand(b.pay)});
+    var h='<div class="scard"><span class="tag">'+esc(c.tag)+(drawn.length>1?' &middot; surprise '+drawn.length+' this year':'')+'</span><h3>'+esc(c.t)+'</h3>';
+    if(!c.job)h+='<div class="cost"><label for="sc" style="margin:0">The bill</label><div class="money"><span>₹</span><input class="nb" id="sc" inputmode="numeric" value="'+fmt.format(c.cost)+'"></div><span class="log" style="margin:0">Change it to fit your city</span></div>';
+    h+='<div id="sOut"></div><p class="log">'+esc(c.note)+'</p><div class="actions"><button type="button" class="btn sm" id="again2">Draw another this year</button><button type="button" class="btn sm alt" id="reset">Start the year again</button></div></div>';
+    tbl.innerHTML=h;var start0=left,ci=document.getElementById('sc');
+    function calc(final){
+      var bb=base(),share=yourShare(c,bb,ci?num(ci):null),after=start0-share,surplus=Math.max(0,bb.pay-bb.ess);
+      var short=Math.max(0,-after),months=bb.ess?Math.max(0,after)/bb.ess:0,st,cls,lesson;
+      if(after>=bb.ess*3){st='Handled';cls='good';lesson='You\'d be fine. A safety fund is what makes a bad week stay a bad week.'}
+      else if(after>=0){st='Handled, but tight';cls='mid';lesson='You\'d get through, with less than three months of essentials left. One more surprise this year would hurt.'}
+      else{st='You\'d have to borrow';cls='bad';
+        var r=.0375,n=surplus>short*r?Math.ceil(-Math.log(1-r*short/surplus)/Math.log(1+r)):Infinity,intr=isFinite(n)?n*surplus-short:null;
+        lesson='You\'d be short by '+rs(short)+'. On a credit card at 45% a year, paying it back from your monthly surplus of '+rs(surplus)+(isFinite(n)?' takes about '+n+' months and costs about '+rs(intr)+' in interest.':' wouldn\'t even cover the interest, so the debt would keep growing.')}
+      var six=coveredCount(bb);
+      document.getElementById('sOut').innerHTML='<div class="out3"><div><b>'+rs(share)+'</b><span>Your share of this</span></div><div><b>'+(after>=0?rs(after):R+'0')+'</b><span>Savings left</span></div><div><b class="status '+cls+'">'+st+'</b><span>'+(after>=0?(months>=10?Math.round(months):months.toFixed(1))+' months of essentials left':'Short by '+rs(short))+'</span></div></div><div class="lesson">'+esc(lesson)+' With six months of essentials saved ('+rs(bb.ess*6)+'), you\'d handle '+six+' of these 8 surprises without borrowing.</div>';
+      if(final){left=after;cushion();T('sim_result',{id:c.id,outcome:cls,n:drawn.length})}
+      return after}
+    var after=calc(false);left=after;cushion();T('sim_result',{id:c.id,outcome:after>=base().ess*3?'good':after>=0?'mid':'bad',n:drawn.length});
+    if(ci)money(ci,function(){left=calc(false);cushion()});
+    var ag=document.getElementById('again2');
+    if(drawn.length>=8){ag.remove();var e=document.createElement('p');e.className='log';e.textContent='That was all eight surprises in one year. Real years are rarely that bad, but two or three is common.';document.getElementById('sOut').after(e)}
+    else ag.addEventListener('click',draw);
+    document.getElementById('reset').addEventListener('click',start);
+  }
+  [pay,ess,sav,cov].forEach(function(el){money(el,function(){cushion()})});
+  par.addEventListener('change',function(){});
+  start();
+})();
+
+/* chart */
+var NS='http://www.w3.org/2000/svg';
+function mk(tag,at,parent){var n=document.createElementNS(NS,tag);for(var k in at)n.setAttribute(k,at[k]);if(parent)parent.appendChild(n);return n}
+function barPath(x,y,w,h){var r=Math.min(4,w/2,h/2);if(w<=0)return '';return 'M'+x+','+y+'h'+(w-r)+'a'+r+','+r+' 0 0 1 '+r+','+r+'v'+(h-2*r)+'a'+r+','+r+' 0 0 1 '+(-r)+','+r+'h'+(-(w-r))+'z'}
+(function(){
+  var box=document.getElementById('chartWhy'),svg=box.querySelector('svg'),tip=box.querySelector('.tip');
+  var cats=['Risk and return','Inflation','Diversification','Simple interest','Time value of money','Compound interest'],vals=[84,81,61,58,46,6];
+  var W=520,L=150,Rm=40,bh=20,gap=12,H=vals.length*(bh+gap)+26,pw=W-L-Rm,x=function(v){return L+v/100*pw};
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  [0,25,50,75,100].forEach(function(t){mk('line',{x1:x(t),x2:x(t),y1:0,y2:H-20,stroke:'#ece6d4','stroke-width':1},svg);var tx=mk('text',{x:x(t),y:H-4,'text-anchor':'middle','font-size':11,fill:'#56645d'},svg);tx.textContent=t+'%'});
+  var bars=[];
+  cats.forEach(function(c,i){var y=i*(bh+gap)+4,v=vals[i],col=i===5?'#b4442f':'#2e7d52';
+    var lab=mk('text',{x:L-10,y:y+bh/2+4,'text-anchor':'end','font-size':13,fill:'#1d2a24','font-weight':i===5?700:400},svg);lab.textContent=c;
+    var p=mk('path',{d:barPath(L,y,x(v)-L,bh),fill:col},svg);p.style.transformBox='fill-box';p.style.transformOrigin='left center';
+    if(!reduce){p.style.transform='scaleX(0)';p.style.transition='transform .9s cubic-bezier(.2,.7,.2,1) '+(i*110)+'ms'}
+    var t=mk('text',{x:x(v)+6,y:y+bh/2+4,'font-size':12,'font-weight':600,fill:'#1d2a24'},svg);t.textContent=v+'%';bars.push(p)});
+  onView(box,function(){bars.forEach(function(b){b.style.transform='scaleX(1)'})});
+})();
 })();
 </script>
 </body>

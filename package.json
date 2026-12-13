@@ -1,0 +1,8 @@
+{
+  "name": "yearonyear-site",
+  "private": true,
+  "description": "Year on Year website. Static pages plus two small Netlify Functions for anonymous visitor analytics.",
+  "dependencies": {
+    "@netlify/blobs": "8.2.0"
+  }
+}

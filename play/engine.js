@@ -1,572 +1,505 @@
-/* Postings: a money game for forces families. Year on Year LLP.
-   All amounts are in today's rupees and made-up, for learning only.
-   Pure game logic, no page code, so it can be tested on its own. */
-(function (root) {
+/* Life in Rupees: a quick money game played with your own numbers. Year on Year LLP.
+   Pure and deterministic: run(input, seed, decisions) always gives the same life.
+   Every amount is in today's rupees. Investment returns are made up, for learning only. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.LifeGame = factory();
+})(this, function () {
   'use strict';
 
-  function rng(seed) {
-    var a = seed >>> 0;
-    return function () {
-      a = (a + 0x6D2B79F5) | 0;
-      var t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
+  var INFL = 0.05;     // only used to turn loan interest into today's rupees
+  var BANK = -0.02;    // a savings account earns a little less than prices rise
+  var SAFE = 0.005;    // safe deposits after stopping work, if chosen
+  var HOUSE = 0.01;    // homes: a little ahead of prices
+  var CARD = 0.45;     // credit card interest a year (3.75% a month)
+  var RETS = [-0.2, -0.1, -0.03, 0.03, 0.06, 0.08, 0.1, 0.13, 0.17, 0.24]; // made-up yearly returns, after rising prices
+  var END = 100, DECISIONS = 6;
 
-  // Real (after-inflation) yearly rates. Made-up, for learning only.
-  var INFL = 0.06;            // used to shrink fixed loan payments in real terms
-  var CASH = -0.025;          // bank savings: 3.5% interest, 6% price rise
-  var FD = 0.005;             // bank deposits after retirement
-  var PF = 0.011;             // provident fund: 7.1% minus 6%
-  var HOUSE = -0.005;         // flat value, after the price rise
-  var PAYG = 0.015;           // pay rise above prices, promotions included
-  var RETS = [-0.16, -0.08, -0.02, 0.03, 0.06, 0.08, 0.10, 0.13, 0.17, 0.21];
-  var START = 23, RETIRE = 54, END = 70, CRASH = 33;
-  var LIFE = [0, 9000, 22000];            // extra monthly spend: simple, comfortable, big
-  var LIFEFAM = [-0.3, 0.3, 0.7];          // yearly effect on family mood
-  var LIFENAME = ['Simple', 'Comfortable', 'Big'];
-
-  function round(x, to) { to = to || 1000; return Math.round(x / to) * to; }
+  function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function hash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function roll(seed, key) { return mulberry(hash(seed + ':' + key))(); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function emiFor(p, rate, years) {
-    var r = rate / 12, n = years * 12;
-    return p * r / (1 - Math.pow(1 + r, -n));
+  function rnd(x, to) { to = to || 1000; return Math.round(x / to) * to; }
+
+  /* ---------- money formatting ---------- */
+  function commas(n) { n = Math.round(Math.abs(n)); var s = String(n), last = s.slice(-3), rest = s.slice(0, -3); if (rest) last = ',' + last; return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + last; }
+  function inr(n) { return (n < -0.5 ? '−' : '') + '₹' + commas(n); }
+  function short(n) {
+    var neg = n < -0.5, a = Math.abs(n), s;
+    if (a >= 1e7) s = (a / 1e7).toFixed(a >= 1e8 ? 0 : 1).replace(/\.0$/, '') + ' crore';
+    else if (a >= 1e5) s = (a / 1e5).toFixed(a >= 1e6 ? 0 : 1).replace(/\.0$/, '') + ' lakh';
+    else return inr(rnd(n, a >= 10000 ? 1000 : 100));
+    return (neg ? '−' : '') + '₹' + s;
   }
 
-  function newGame(seed) {
-    var r = rng(seed), rets = {};
-    for (var a = START; a <= END; a++) rets[a] = RETS[Math.floor(r() * RETS.length)];
-    rets[CRASH] = 0.24; rets[CRASH + 1] = 0.14;   // the recovery after the fall
-    var s = {
-      seed: seed, age: START, chapter: 0,
-      cash: 60000, safety: 0, safetyMonths: 0, fd: 0, pot: 0, potIn: 0, potGrowth: 0,
-      pf: 0, house: 0, loans: [], fixed: [],
-      family: 60, pay: 65000, spouse: 0, spouseFrom: 0, spouseTo: 0,
-      base: 28000, life: 1, auto: 25, extras: [], school: 0, schoolTo: 0, rent: 0,
-      pension: 0, commuted: 0, second: 0, secondFrom: 0, secondTo: 0,
-      flags: {}, intBy: {}, hist: [], moments: [], interest: 0, lifeSpent: 0, retired: false,
-      shadowMixed: 0, soldAmt: 0, soldShadow: 0, soldCash: 0, protect: null,
-      rets: rets,
-      luck: { cousin: r(), biz: r(), tipMonths: 3 + Math.floor(r() * 6) },
-      seen: {}, lastCrisis: -99
-    };
-    snap(s);
+  /* ---------- inputs ---------- */
+  var EXAMPLE = { age: 29, pay: 60000, save: 6000, savings: 150000, loan: 200000, emi: 7000, health: 500000, life: 0, stop: 60 };
+  function num(v) { if (v == null || v === '') return null; v = +v; return isFinite(v) ? v : null; }
+  function defaults(inp) {
+    var p = Math.max(0, num(inp.pay) || 0), sv = Math.max(0, num(inp.save) || 0), emi = Math.max(0, num(inp.emi) || 0);
+    var o = { age: clamp(Math.round(num(inp.age) || 28), 18, 60), pay: p, save: sv, emi: emi };
+    o.loan = Math.max(0, num(inp.loan) || 0);
+    if (o.loan > 0 && !emi) o.emi = emi = rnd(o.loan / 36, 100);
+    o.savings = num(inp.savings) == null ? rnd(p * 2) : Math.max(0, num(inp.savings));
+    o.health = num(inp.health) == null ? (p >= 25000 ? 500000 : 0) : Math.max(0, num(inp.health));
+    o.life = num(inp.life) == null ? 0 : Math.max(0, num(inp.life));
+    o.raise = num(inp.raise) == null ? 2 : clamp(num(inp.raise), 0, 10);
+    o.spend = num(inp.spend) == null ? Math.max(0, p - sv - emi) : Math.max(0, num(inp.spend));
+    o.stop = clamp(num(inp.stop) == null ? 60 : Math.round(num(inp.stop)), o.age + 3, 75);
+    return o;
+  }
+  function validate(inp) {
+    var a = num(inp.age), p = num(inp.pay), s = num(inp.save);
+    if (a == null || a < 18 || a > 60) return 'Please enter an age between 18 and 60.';
+    if (p == null || p < 5000) return 'Please enter your monthly take-home pay (at least ₹5,000).';
+    if (p > 5000000) return 'This game handles pay up to ₹50 lakh a month.';
+    if (s == null || s < 0) return 'Please enter how much you save or invest a month. 0 is fine.';
+    var st = num(inp.stop); if (st != null && (st < a + 3 || st > 75)) return 'Please pick a stop-work age at least 3 years away, and 75 at most.';
+    var d = defaults(inp);
+    if (d.save + d.emi > d.pay) return 'Your saving and EMIs add up to more than your pay. Please lower one of them.';
+    if (d.pay - d.save - d.emi < Math.min(5000, d.pay * 0.2)) return 'That leaves almost nothing to live on. Please lower your saving a little.';
+    return '';
+  }
+
+  /* ---------- state ---------- */
+  function market(seed) { var r = mulberry(hash('mkt' + seed)), out = []; for (var i = 0; i <= END; i++) out.push(RETS[Math.floor(r() * RETS.length)]); return out; }
+  function init(inp, seed) {
+    var s = { inp: inp, seed: seed, age: inp.age, pay: inp.pay, lastPay: inp.pay, spend: inp.spend, save: inp.save,
+      bank: inp.savings, pot: 0, safe: false, house: 0, rent: 0, card: 0, short: 0,
+      loans: [], extras: [], income: [], premium: 0, health: inp.health, officeOnly: false,
+      gap: {}, cut: {}, pause: 0, peace: 60, mkt: market(seed), lumps: [],
+      log: [], hist: [], outcomes: {}, lost: 0, defaulted: false, runOut: null };
+    if (inp.loan > 0 && inp.emi > 0) {
+      var rate = Math.min(0.11, inp.emi * 12 / inp.loan * 0.7); // keep it a loan that ends
+      s.loans.push({ name: 'Your loans today', bal: inp.loan, rate: rate, emi: inp.emi, k: 0 });
+    }
     return s;
   }
+  function working(s, age) { return (age == null ? s.age : age) < s.inp.stop; }
+  function liquid(s) { return s.bank + s.pot - owed(s) - s.short; }
+  function owed(s) { var d = s.card; s.loans.forEach(function (l) { d += l.bal / Math.pow(1 + INFL, l.k); }); return d; }
+  function emiNow(s) { var t = 0; s.loans.forEach(function (l) { t += l.emi / Math.pow(1 + INFL, l.k); }); return t; }
+  function net(s) { return s.bank + s.pot + s.house - owed(s) - s.short; }
+  function calm(s, d) { s.peace = clamp(s.peace + d, 0, 100); }
+  function note(s, age, text) { s.log.push({ age: age, text: text }); }
+  function cushion(s) { return s.spend * 2; }
+  function emiFor(p, rate, yrs) { var r = rate / 12, n = yrs * 12; return r < 1e-6 ? p / n : p * r / (1 - Math.pow(1 + r, -n)); }
+  function addLoan(s, name, amt, rate, yrs) { if (amt <= 0) return 0; var e = emiFor(amt, rate, yrs); s.loans.push({ name: name, bal: amt, rate: rate, emi: e, k: 0 }); return e; }
 
-  function bank(s) { return s.cash + s.safety + s.fd; }
-  function debt(s) { return s.loans.reduce(function (t, l) { return t + l.bal; }, 0); }
-  function emis(s) { return s.loans.reduce(function (t, l) { return t + (l.bal > 0 ? (l.rev ? l.bal * 0.03 : l.emi) : 0); }, 0); }
-  function net(s) { return bank(s) + s.pot + s.house + s.pf - debt(s); }
-  function monthlySpend(s) {
-    var x = s.base + LIFE[s.life] + s.rent + s.school / 12;
-    s.extras.forEach(function (e) { if (s.age >= e.from && s.age < e.to) x += e.amt; });
-    s.fixed.forEach(function (f) { if (s.age >= f.from && s.age < f.to) x += f.amt; });
-    return x;
-  }
-  function income(s) {
-    var x = 0;
-    if (!s.retired) x += s.pay;
-    else x += s.pension - s.commuted + (s.age >= RETIRE + 15 ? s.commuted : 0);
-    if (s.spouse && s.age >= s.spouseFrom && s.age < s.spouseTo) x += s.spouse;
-    if (s.second && s.age >= s.secondFrom && s.age < s.secondTo) x += s.second;
-    return x;
-  }
-  function snap(s) {
-    s.hist.push({ age: s.age, net: Math.round(net(s)), bank: Math.round(bank(s)), pot: Math.round(s.pot), debt: Math.round(debt(s)), family: Math.round(s.family) });
-  }
-  function fam(s, d) { s.family = clamp(s.family + d, 0, 100); }
+  /* pay from savings, then investments, then the credit card */
+  /* past the card limit (about three months of pay) the rest is a personal loan at 14% */
+  function planCash(s, amt) { var b = Math.max(0, Math.min(amt, s.bank)), r = amt - b, p = Math.max(0, Math.min(r, s.pot)); r = Math.max(0, r - p);
+    var lim = Math.max(0, s.lastPay * 3 - s.card), c = Math.min(r, lim); return { bank: b, pot: p, card: c, loan: r - c }; }
+  function payCash(s, amt) { if (!(amt > 0)) return; var pl = planCash(s, amt); s.bank -= pl.bank; s.pot -= pl.pot; s.card += pl.card; addLoan(s, 'Personal loan', pl.loan, 0.14, 5); }
+  /* pay from savings above a small cushion, borrow the rest */
+  function planLoan(s, amt) { var b = Math.max(0, Math.min(amt, s.bank - cushion(s))); return { bank: b, loan: amt - b }; }
+  function payLoan(s, amt, name, rate, yrs) { var pl = planLoan(s, amt); s.bank -= pl.bank; addLoan(s, name, pl.loan, rate, yrs); }
 
-  function addLoan(s, name, amt, rate, years) {
-    if (amt <= 0) return;
-    s.loans.push({ name: name, bal: amt, rate: rate, emi: emiFor(amt, rate, years), orig: amt });
+  function bad(t) { return { t: t, bad: true }; }
+  function chipCash(s, amt) { var p = planCash(s, amt);
+    if (p.loan > 0) return [bad(short(p.loan) + ' personal loan at 14%')];
+    if (p.card > 0) return [bad(short(p.card) + ' on the card at 45%')];
+    if (p.pot > 0) return [short(amt) + (p.bank > 0 ? ', partly from investments' : ' from investments')];
+    return [amt > 0 ? short(amt) + ' from savings' : 'Nothing to pay']; }
+  function chipLoan(s, amt, rate, yrs) { var p = planLoan(s, amt); if (p.loan > 0) return [bad('EMI ' + inr(rnd(emiFor(p.loan, rate, yrs), 100)) + ' for ' + yrs + ' years')]; return [short(amt) + ' from savings']; }
+  function pot(s) { return Math.max(0, s.bank + s.pot); }
+
+  /* ---------- the cards ---------- */
+  var CARDS = {}, ORDER = [];
+  function card(c) { CARDS[c.id] = c; ORDER.push(c.id); }
+  var GONE = 'You had already stopped working.';
+
+  card({ id: 'layoff', cat: 'crisis', kick: 'Work', win: [18, 62], need: function (inp, a) { return a < inp.stop - 1; },
+    text: function () { return 'Your company cuts jobs, and yours goes. The next job usually takes six months, with no pay until then.'; },
+    opts: [
+      { lb: 'Cut spending to the bone', chip: function () { return ['Spend half for 6 months']; },
+        apply: function (s) { if (!working(s)) return GONE; s.gap[s.age] = 6; s.cut[s.age] = 0.5; calm(s, -12); return 'Six lean months. No eating out.'; } },
+      { lb: 'Live normally on savings', chip: function (s) { return chipCash(s, s.spend * 6); },
+        apply: function (s) { if (!working(s)) return GONE; s.gap[s.age] = 6; calm(s, -5); return 'Life carries on. Savings take the strain.'; } },
+      { lb: 'Take a job at 20% less', chip: function (s) { return ['Pay ' + inr(rnd(s.pay * 0.8, 500)) + ' from now']; },
+        apply: function (s) { if (!working(s)) return GONE; s.gap[s.age] = 1; s.pay *= 0.8; calm(s, -3); return 'Back at work fast, on smaller pay.'; } }
+    ] });
+
+  function surgery(s) { return clamp(rnd(s.lastPay * 5, 10000), 250000, 1500000); }
+  card({ id: 'parent', cat: 'crisis', kick: 'Family', win: [20, 62],
+    text: function (s) { return 'Your father needs heart surgery: ' + short(surgery(s)) + ' at a private hospital. Your health cover does not include parents.'; },
+    opts: [
+      { lb: 'Private, we pay', chip: function (s) { return chipCash(s, surgery(s)); },
+        apply: function (s) { payCash(s, surgery(s)); calm(s, 4); return 'It goes well. He is home in a week.'; } },
+      { lb: 'Private, on a loan', chip: function (s) { return chipLoan(s, surgery(s), 0.14, 3); },
+        apply: function (s) { payLoan(s, surgery(s), 'Loan for the surgery', 0.14, 3); calm(s, 2); return 'It goes well. Three years of EMIs.'; } },
+      { lb: 'Government hospital', chip: function (s) { return [short(surgery(s) * 0.25) + ', long waits']; },
+        apply: function (s) { var c = surgery(s); payCash(s, c * 0.25); calm(s, -10);
+          if (roll(s.seed, 'parentGov') < 0.3) s.lumps.push({ age: s.age + 1, amt: c * 0.6, text: 'Complications: a second operation, privately, ' + short(c * 0.6) + '.' });
+          else note(s, s.age + 1, 'Your father recovered well.');
+          return 'Long waits, good doctors, a quarter of the price.'; } }
+    ] });
+
+  function bill(s) { return clamp(rnd(s.lastPay * 4, 10000), 200000, 1200000); }
+  function oop(s, b, share) { var c = s.health; return Math.max(0, b - c) + Math.min(b, c) * share; }
+  card({ id: 'hospital', cat: 'crisis', kick: 'Health', win: [25, 80],
+    text: function (s) { return 'You need an operation, about ' + short(bill(s)) + '. ' + (s.health > 0 ? 'Your health cover is ' + short(s.health) + '.' : 'You have no health cover.'); },
+    opts: [
+      { lb: 'The best hospital in town', chip: function (s) { return ['You pay about ' + short(oop(s, bill(s) * 1.3, 0.12))]; },
+        apply: function (s) { payCash(s, oop(s, bill(s) * 1.3, 0.12)); calm(s, 3); return 'Excellent care. Cover paid only part.'; } },
+      { lb: 'One that takes your cover', chip: function (s) { return ['You pay about ' + short(oop(s, bill(s), 0.05))]; },
+        apply: function (s) { payCash(s, oop(s, bill(s), 0.05)); return 'A few forms, five days, home again.'; } },
+      { lb: 'Wait and see', chip: function () { return [bad('It could get worse')]; },
+        apply: function (s) { var b = bill(s); calm(s, -8);
+          if (roll(s.seed, 'hospWait') < 0.5) { s.lumps.push({ age: s.age + 1, amt: oop(s, b * 1.6, 0.05), text: 'Waiting made it worse: a bigger operation, ' + short(oop(s, b * 1.6, 0.05)) + '.' }); if (working(s)) s.gap[s.age + 1] = 2; }
+          else s.lumps.push({ age: s.age + 1, amt: oop(s, b, 0.05), text: 'You had the operation a year later. Same bill.' });
+          return 'You put it off. It nags at you.'; } }
+    ] });
+
+  function tipAmt(s) { return Math.min(pot(s), clamp(rnd(s.lastPay * 2, 5000), 20000, 2000000)); }
+  card({ id: 'tip', cat: 'tempt', kick: 'A WhatsApp tip', win: [18, 70],
+    text: function () { return 'A trading group promises "5% a month, guaranteed". A colleague says they doubled their money.'; },
+    opts: [
+      { lb: 'Put in', input: { def: tipAmt, max: pot },
+        chip: function (s, v) { return chipCash(s, v).concat(['5% a month is 80% a year']); },
+        apply: function (s, v) { if (v > 0) { payCash(s, v); s.lost += v; note(s, s.age + 1, 'The trading app vanished. ' + short(v) + ' gone.'); calm(s, -12); } return 'Week one shows a profit. You feel clever.'; } },
+      { lb: 'Try a little first', chip: function (s) { return [short(tipAmt(s) * 0.2) + ' at risk']; },
+        apply: function (s) { var v = tipAmt(s) * 0.2; payCash(s, v); s.lost += v; note(s, s.age + 1, 'The trading app vanished with ' + short(v) + '.'); calm(s, -3); return 'Small enough not to hurt.'; } },
+      { lb: 'Leave the group', chip: function () { return ['Nothing at risk']; },
+        apply: function (s) { calm(s, -2); note(s, s.age + 1, 'The tip group vanished with members\' money.'); return 'Your colleague calls you scared.'; } }
+    ] });
+
+  function trip(s) { return clamp(rnd(s.lastPay * 2.5, 5000), 60000, 800000); }
+  card({ id: 'trip', cat: 'tempt', kick: 'Friends', win: [18, 66],
+    text: function (s) { return 'Friends plan a week abroad. Your share is ' + short(trip(s)) + ', or "no cost EMI" over 12 months.'; },
+    opts: [
+      { lb: 'Go, on the EMIs', chip: function (s) { return [inr(rnd(trip(s) * 1.04 / 12, 100)) + ' a month, fees included']; },
+        apply: function (s) { addLoan(s, 'Holiday EMIs', trip(s) * 1.04, 0, 1); calm(s, 8); return 'Beaches and a hundred photos.'; } },
+      { lb: 'Go, from savings', chip: function (s) { return chipCash(s, trip(s)); },
+        apply: function (s) { payCash(s, trip(s)); calm(s, 8); return 'A great week, paid and done.'; } },
+      { lb: 'Skip it', chip: function () { return ['Nothing spent']; },
+        apply: function (s) { calm(s, -6); return 'The group chat is all photos.'; } }
+    ] });
+
+  function scheme(s) { return rnd(pot(s) * 0.3, 10000); }
+  card({ id: 'scheme', cat: 'tempt', kick: 'Family', win: [45, 80],
+    text: function () { return 'A cousin\'s finance company pays 2% a month. Relatives say it has paid on time for years.'; },
+    opts: [
+      { lb: 'Put in', input: { def: scheme, max: pot },
+        chip: function (s, v) { return chipCash(s, v).concat(['2% a month is 27% a year']); },
+        apply: function (s, v) { if (!(v > 0)) return 'You put in nothing after all.'; payCash(s, v); var yrs = 2 + Math.floor(roll(s.seed, 'schemeYrs') * 3), back = roll(s.seed, 'schemeBack') < 0.4 ? 0.2 : 0;
+          s.income.push({ from: s.age, to: s.age + yrs, amt: v * 0.02 }); s.lost += v * (1 - back);
+          if (back) s.lumps.push({ age: s.age + yrs, amt: -v * back, text: '' });
+          note(s, s.age + yrs, 'The cousin\'s company shut. ' + (back ? 'You got back ' + short(v * back) + ' of ' + short(v) + '.' : short(v) + ' gone.'));
+          calm(s, 4); return 'The first payment arrives on time.'; } },
+      { lb: 'A little, for family peace', chip: function (s) { return [short(scheme(s) * 0.15) + ' at risk']; },
+        apply: function (s) { var v = scheme(s) * 0.15; payCash(s, v); s.income.push({ from: s.age, to: s.age + 2, amt: v * 0.02 }); s.lost += v; note(s, s.age + 2, 'The cousin\'s company shut. Your small amount is gone.'); return 'Family is happy.'; } },
+      { lb: 'Say no, politely', chip: function () { return ['Some relatives take offence']; },
+        apply: function (s) { calm(s, -6); note(s, s.age + 3, 'The cousin\'s company shut. Relatives lost money.'); return 'An awkward family dinner.'; } }
+    ] });
+
+  function wedding(s) { return clamp(rnd(s.lastPay * 15, 10000), 500000, 8000000); }
+  card({ id: 'wedding', cat: 'big', kick: 'Your wedding', win: [21, 35],
+    text: function (s) { return 'Both families want a big hall, food for 600, clothes and gold: about ' + short(wedding(s)) + '.'; },
+    opts: [
+      { lb: 'The full wedding', chip: function (s) { return chipLoan(s, wedding(s), 0.13, 5); },
+        apply: function (s) { payLoan(s, wedding(s), 'Wedding loan', 0.13, 5); calm(s, 6); return 'Three days nobody forgets.'; } },
+      { lb: 'Smaller, 200 guests', chip: function (s) { return chipLoan(s, wedding(s) * 0.45, 0.13, 5); },
+        apply: function (s) { payLoan(s, wedding(s) * 0.45, 'Wedding loan', 0.13, 5); calm(s, 3); return 'Close family, a lovely day.'; } },
+      { lb: 'Court marriage and dinner', chip: function (s) { return [short(wedding(s) * 0.08) + ', relatives grumble']; },
+        apply: function (s) { payCash(s, wedding(s) * 0.08); calm(s, -6); return 'Quiet and happy. The aunties are not.'; } },
+      { lb: 'Our own budget', input: { def: function (s) { return wedding(s) * 0.3; }, max: function (s) { return wedding(s) * 2; } },
+        chip: function (s, v) { return chipLoan(s, v, 0.13, 5); },
+        apply: function (s, v) { payLoan(s, v, 'Wedding loan', 0.13, 5); calm(s, 2); return 'You set a number and keep to it.'; } }
+    ] });
+
+  function suv(s) { return clamp(rnd(s.lastPay * 14, 10000), 1000000, 4000000); }
+  function hatch(s) { return clamp(rnd(s.lastPay * 7, 10000), 500000, 1200000); }
+  function car(s, price, loan, running) { var down = loan ? price * 0.1 : price; payCash(s, down); if (loan) addLoan(s, 'Car loan', price - down, 0.09, 7); s.extras.push({ from: s.age, to: s.age + 10, amt: running }); }
+  card({ id: 'car', cat: 'big', kick: 'A car', win: [18, 78],
+    text: function () { return 'Your old ride is finished. The showroom says "just 10% down". Your neighbour has a new SUV.'; },
+    opts: [
+      { lb: 'A new SUV', chip: function (s) { var p = suv(s); return [bad('EMI ' + inr(rnd(emiFor(p * 0.9, 0.09, 7), 100)) + ' for 7 years'), 'Upkeep ' + inr(rnd(p * 0.08 / 12, 500)) + ' a month']; },
+        apply: function (s) { var p = suv(s); car(s, p, true, p * 0.08 / 12); calm(s, 5); return 'A beautiful car, a big monthly bill.'; } },
+      { lb: 'A new hatchback', chip: function (s) { var p = hatch(s); return ['EMI ' + inr(rnd(emiFor(p * 0.9, 0.09, 7), 100)) + ' for 7 years']; },
+        apply: function (s) { var p = hatch(s); car(s, p, true, p * 0.08 / 12); calm(s, 2); return 'Small, sensible, easy to park.'; } },
+      { lb: 'A used car, cash', chip: function (s) { return chipCash(s, hatch(s) * 0.55); },
+        apply: function (s) { car(s, hatch(s) * 0.55, false, hatch(s) * 0.09 / 12); return 'A few scratches, no EMI.'; } }
+    ] });
+
+  function tenure(s) { return clamp(s.inp.stop - s.age, 5, 20); }
+  function flat(s) { // what a bank would lend on: EMIs up to 40% of pay, until you stop work
+    var room = Math.max(0, s.lastPay * 0.4 - emiNow(s)), n = tenure(s) * 12, r = 0.085 / 12, maxLoan = room * (1 - Math.pow(1 + r, -n)) / r;
+    return clamp(rnd(Math.min(s.lastPay * 12 * 6, maxLoan / 0.8), 100000), 1500000, 30000000); }
+  function rentOf(s) { return flat(s) * 0.025 / 12; }
+  function buy(s, price, rent) {
+    var down = price * 0.27, from = Math.min(down, pot(s)); payCash(s, from);
+    if (down > from) addLoan(s, 'Family loan for the down payment', down - from, 0, 5);
+    addLoan(s, 'Home loan', price * 0.8, 0.085, tenure(s)); s.house += price; s.rent += rent;
   }
-  // Take money out: bank first, then the safety fund, then investments, then a loan.
-  function spend(s, amt, loanRate, loanName) {
-    var parts = { cash: 0, safety: 0, pot: 0, loan: 0 };
-    var t = Math.min(Math.max(s.cash, 0), amt); s.cash -= t; amt -= t; parts.cash = t;
-    t = Math.min(s.safety, amt); s.safety -= t; amt -= t; parts.safety = t;
-    t = Math.min(s.fd, amt); s.fd -= t; amt -= t; parts.cash += t;
-    t = Math.min(s.pot, amt); s.pot -= t; amt -= t; parts.pot = t;
-    if (amt > 0) { addLoan(s, loanName || 'Personal loan', amt, loanRate || 0.16, 4); parts.loan = amt; }
-    return parts;
-  }
-  function plan(s, amt) { // preview of spend() without changing anything
-    var c = Math.max(s.cash, 0) + s.fd, out = { cash: 0, safety: 0, pot: 0, loan: 0 };
-    out.cash = Math.min(c, amt); amt -= out.cash;
-    out.safety = Math.min(s.safety, amt); amt -= out.safety;
-    out.pot = Math.min(s.pot, amt); amt -= out.pot;
-    out.loan = Math.max(0, amt);
+  function homeEmi(s, p) { return 'EMI ' + inr(rnd(emiFor(p * 0.8, 0.085, tenure(s)), 500)) + ' for ' + tenure(s) + ' years'; }
+  card({ id: 'home', cat: 'big', kick: 'A home', win: [26, 55],
+    text: function (s) { return 'You love a 2BHK at ' + short(flat(s)) + '. The bank lends 80%, fees add 7%. Rent now is ' + inr(rnd(rentOf(s), 500)) + ' a month.'; },
+    opts: [
+      { lb: 'Buy it', chip: function (s) { var p = flat(s), d = p * 0.27, f = Math.min(d, pot(s)); return [d > f + 1000 ? bad(short(d - f) + ' of the down payment from family') : short(d) + ' down from savings', bad(homeEmi(s, p))]; },
+        apply: function (s) { buy(s, flat(s), rentOf(s)); calm(s, 8); return 'Keys in hand. Your parents are thrilled.'; } },
+      { lb: 'A smaller one, further out', chip: function (s) { return [homeEmi(s, flat(s) * 0.65)]; },
+        apply: function (s) { buy(s, flat(s) * 0.65, rentOf(s)); calm(s, 3); return 'Smaller, further, yours.'; } },
+      { lb: 'Keep renting', chip: function () { return ['No big loan']; },
+        apply: function (s) { calm(s, -4); return 'Family keeps asking when you will settle.'; } }
+    ] });
+
+  function college(s) { return clamp(rnd(s.lastPay * 25, 10000), 600000, 6000000); }
+  card({ id: 'college', cat: 'big', kick: 'Your child', win: [38, 64],
+    text: function (s) { return 'Your child gets into a private college: ' + short(college(s)) + ' for four years. A good government one costs ' + short(college(s) * 0.15) + '.'; },
+    opts: [
+      { lb: 'Private, from savings', chip: function (s) { return chipCash(s, college(s)); },
+        apply: function (s) { payCash(s, college(s)); calm(s, 6); return 'A proud first day on campus.'; } },
+      { lb: 'Private, education loan', chip: function (s) { return [bad('EMI ' + inr(rnd(emiFor(college(s), 0.105, 7), 500)) + ' for 7 years')]; },
+        apply: function (s) { addLoan(s, 'Education loan', college(s), 0.105, 7); calm(s, 5); return 'A proud first day, and a new EMI.'; } },
+      { lb: 'Government college', chip: function () { return ['Your child is disappointed']; },
+        apply: function (s) { payCash(s, college(s) * 0.15); calm(s, -5); return 'A hard talk, then a good college.'; } }
+    ] });
+
+  function sis(s) { return clamp(rnd(s.lastPay * 6, 10000), 300000, 2500000); }
+  card({ id: 'sister', cat: 'big', kick: 'Family', win: [19, 46],
+    text: function (s) { return 'Your sister is getting married. Your parents ask you to cover ' + short(sis(s)) + ', since you earn the most.'; },
+    opts: [
+      { lb: 'Cover all of it', chip: function (s) { return chipLoan(s, sis(s), 0.13, 4); },
+        apply: function (s) { payLoan(s, sis(s), 'Loan for the wedding', 0.13, 4); calm(s, 6); return 'Your parents are deeply grateful.'; } },
+      { lb: 'Give half', chip: function () { return ['Your parents are hurt']; },
+        apply: function (s) { payCash(s, sis(s) * 0.5); calm(s, -6); return 'A cool few months at home.'; } },
+      { lb: 'Give', input: { def: function (s) { return sis(s) * 0.25; }, max: function (s) { return sis(s) * 1.5; } },
+        chip: function (s, v) { return chipCash(s, v); },
+        apply: function (s, v) { payCash(s, v); calm(s, v >= sis(s) * 0.7 ? 3 : -4); return 'You give what you decided.'; } }
+    ] });
+
+  function crashRec(s) { var r = roll(s.seed, 'recover'); return r < 0.45 ? [0.28, 0.12] : r < 0.8 ? [0.17, 0.09] : [0.05, 0.04]; }
+  function crashHit(s) { var t = s.age - s.inp.age, rec = crashRec(s); if (!s.safe) s.pot *= 0.65; s.mkt[t] = rec[0]; if (t + 1 <= END) s.mkt[t + 1] = rec[1];
+    note(s, s.age + 2, rec[0] > 0.2 ? 'Markets bounced back fast.' : rec[0] > 0.1 ? 'Markets recovered slowly.' : 'Markets stayed weak for years.'); }
+  card({ id: 'crash', cat: 'market', kick: 'Markets', win: [18, 90],
+    text: function (s) { return s.pot >= 20000 ? 'Markets crash. Your investments drop 35%, from ' + short(s.pot) + ' to ' + short(s.pot * 0.65) + '. Friends are selling.' : 'Markets crash 35%. You have little invested yet, but friends are selling.'; },
+    opts: [
+      { lb: 'Sell everything', chip: function () { return ['No investing for 3 years']; },
+        apply: function (s) { crashHit(s); s.bank += s.pot; s.pot = 0; s.pause = 3; calm(s, 6); return 'You sleep better tonight.'; } },
+      { lb: 'Hold, pause investing', chip: function () { return ['Pause for 2 years']; },
+        apply: function (s) { crashHit(s); s.pause = 2; calm(s, -3); return 'You stop opening the app.'; } },
+      { lb: 'Keep going, and add', input: { def: function (s) { return rnd(Math.max(0, Math.min(s.bank * 0.5, s.lastPay * 3)), 1000); }, max: function (s) { return Math.max(0, s.bank); } },
+        chip: function (s, v) { return [short(v) + ' from savings']; },
+        apply: function (s, v) { crashHit(s); v = Math.min(v || 0, Math.max(0, s.bank)); s.bank -= v; s.pot += v; calm(s, -6); return 'Everyone thinks you are mad.'; } }
+    ] });
+
+  card({ id: 'job', cat: 'other', kick: 'Work', win: [21, 55], need: function (inp, a) { return a < inp.stop - 2; },
+    text: function () { return 'A young company offers you 40% more pay. Your job now is steady.'; },
+    opts: [
+      { lb: 'Take it', chip: function (s) { return [bad('Pay ' + inr(rnd(s.pay * 1.4, 500)) + ', but it may fold')]; },
+        apply: function (s) { if (!working(s)) return GONE; s.pay *= 1.4; if (roll(s.seed, 'jobFold') < 0.4) s.lumps.push({ age: s.age + 2, amt: 0, fn: 'fold', text: 'The new company shut. Four months unpaid, then a job at a little more than before.' }); else note(s, s.age + 2, 'The new company is thriving.'); calm(s, 2); return 'New office, bigger pay.'; } },
+      { lb: 'Ask your boss to match', chip: function () { return ['Maybe 12% more']; },
+        apply: function (s) { if (!working(s)) return GONE; if (roll(s.seed, 'jobAsk') < 0.65) { s.pay *= 1.12; return 'Your boss gives you 12% more.'; } calm(s, -4); return 'Your boss says no. Things go frosty.'; } },
+      { lb: 'Stay put', chip: function () { return ['Steady and known']; },
+        apply: function (s) { calm(s, 2); return 'Familiar work, kind people.'; } }
+    ] });
+
+  function course(s) { return clamp(rnd(s.lastPay * 3, 10000), 60000, 1200000); }
+  function courseWin(s) { var w = roll(s.seed, 'course') < 0.6; s.lumps.push({ age: s.age + 1, amt: 0, fn: w ? 'up18' : 'up4', text: w ? 'The course paid off: a promotion, 18% more pay.' : 'The course helped a little: 4% more pay.' }); }
+  card({ id: 'course', cat: 'other', kick: 'Work', win: [20, 50], need: function (inp, a) { return a < inp.stop - 3; },
+    text: function (s) { return 'An evening course could get you promoted. It costs ' + short(course(s)) + ' and a year of tired evenings.'; },
+    opts: [
+      { lb: 'Do it, from savings', chip: function (s) { return chipCash(s, course(s)); }, apply: function (s) { payCash(s, course(s)); calm(s, -3); courseWin(s); return 'A hard year. You learn a lot.'; } },
+      { lb: 'Do it, on a loan', chip: function (s) { return chipLoan(s, course(s), 0.11, 5); }, apply: function (s) { payLoan(s, course(s), 'Course loan', 0.11, 5); calm(s, -3); courseWin(s); return 'A hard year. You learn a lot.'; } },
+      { lb: 'Not now', chip: function () { return ['Evenings stay free']; }, apply: function (s) { calm(s, 2); return 'You keep your evenings.'; } }
+    ] });
+
+  function prem(age) { return clamp(rnd(18000 + (age - 30) * 1000, 500), 12000, 75000); }
+  card({ id: 'cover', cat: 'other', kick: 'Health cover', win: [21, 62],
+    text: function (s) { return 'Office health cover ends with the job. Your own ₹10 lakh family cover costs ' + inr(prem(s.age)) + ' a year, more as you age.'; },
+    opts: [
+      { lb: 'Buy ₹10 lakh', chip: function (s) { return [inr(prem(s.age)) + ' a year']; }, apply: function (s) { s.premium = 1; s.health = Math.max(s.health, 1000000); calm(s, 5); return 'One less worry.'; } },
+      { lb: 'Buy ₹5 lakh', chip: function (s) { return [inr(rnd(prem(s.age) * 0.6, 100)) + ' a year']; }, apply: function (s) { s.premium = 0.6; s.health = Math.max(s.health, 500000); calm(s, 3); return 'Some cover, a lower price.'; } },
+      { lb: 'Office cover is enough', chip: function () { return [bad('Gone when the job goes')]; }, apply: function (s) { if (s.health > 0 && working(s)) s.officeOnly = true; return 'You trust the office policy.'; } }
+    ] });
+
+  card({ id: 'bonus', cat: 'other', kick: 'Good news', win: [21, 62], need: function (inp, a) { return a < inp.stop; },
+    text: function (s) { return 'A bonus of ' + short(s.pay * 2) + ' lands. Everyone at home has an idea for it.'; },
+    opts: [
+      { lb: 'Pay down loans', chip: function (s) { return s.loans.length || s.card > 0 ? ['Less interest from now'] : ['No loans, so it is saved']; },
+        apply: function (s) { if (!working(s)) return 'No bonus after work stops.'; var b = s.pay * 2, c = Math.min(b, s.card); s.card -= c; b -= c;
+          s.loans.slice().sort(function (x, y) { return y.rate - x.rate; }).forEach(function (l) { if (b <= 0) return; var f = Math.pow(1 + INFL, l.k), cut = Math.min(b * f, l.bal); l.bal -= cut; b -= cut / f; });
+          s.loans = s.loans.filter(function (l) { return l.bal > 1; }); s.bank += b; calm(s, 3); return 'Fewer EMIs to think about.'; } },
+      { lb: 'Invest it all', chip: function (s) { return [short(s.pay * 2) + ' invested']; }, apply: function (s) { if (!working(s)) return 'No bonus after work stops.'; s.pot += s.pay * 2; return 'Straight into investments.'; } },
+      { lb: 'Phone and a family trip', chip: function () { return ['All spent']; }, apply: function (s) { calm(s, 7); return 'Everyone loves the trip.'; } }
+    ] });
+
+  function side(s) { return clamp(rnd(s.lastPay * 5, 10000), 150000, 2500000); }
+  function sideGo(s, f) { var v = side(s) * f; payCash(s, v);
+    if (roll(s.seed, 'side') < 0.35) { var m = s.lastPay * 0.35 * f; s.income.push({ from: s.age + 1, to: Math.max(s.inp.stop, s.age + 6), amt: m }); note(s, s.age + 2, 'The cloud kitchen works. It adds ' + inr(rnd(m, 500)) + ' a month.'); }
+    else { s.lost += v; note(s, s.age + 2, 'The cloud kitchen closed. ' + short(v) + ' gone.'); } }
+  card({ id: 'side', cat: 'other', kick: 'An idea', win: [23, 60],
+    text: function (s) { return 'A friend wants to start a cloud kitchen with you. Your share is ' + short(side(s)) + '. Most close within a few years.'; },
+    opts: [
+      { lb: 'Go in fully', chip: function (s) { return chipCash(s, side(s)); }, apply: function (s) { sideGo(s, 1); calm(s, -4); return 'Weekends in a hot kitchen.'; } },
+      { lb: 'Go in with half', chip: function (s) { return chipCash(s, side(s) * 0.5); }, apply: function (s) { sideGo(s, 0.5); calm(s, -2); return 'You are in, carefully.'; } },
+      { lb: 'Not now', chip: function () { return ['Nothing at risk']; }, apply: function (s) { calm(s, -2); return 'Your friend is a little hurt.'; } }
+    ] });
+
+  function lend(s) { return clamp(rnd(s.lastPay * 3, 5000), 50000, 1500000); }
+  function lendOut(s, v) { if (!(v > 0)) return; var r = roll(s.seed, 'friend'), back = r < 0.45 ? 1 : r < 0.75 ? 0.5 : 0; payCash(s, v); s.lost += v * (1 - back);
+    if (back > 0) s.lumps.push({ age: s.age + (back === 1 ? 2 : 3), amt: -v * back, text: back === 1 ? 'Your friend paid back all ' + short(v) + '.' : 'Your friend paid back half, ' + short(v * 0.5) + '.' });
+    else note(s, s.age + 3, 'Your friend never repaid the ' + short(v) + '.'); }
+  card({ id: 'friend', cat: 'other', kick: 'A favour', win: [18, 72],
+    text: function (s) { return 'Your closest friend needs ' + short(lend(s)) + ' to save their shop. They promise it back in two years.'; },
+    opts: [
+      { lb: 'Lend all of it', chip: function (s) { return chipCash(s, lend(s)); }, apply: function (s) { lendOut(s, lend(s)); calm(s, 4); return 'Your friend hugs you at the door.'; } },
+      { lb: 'Lend', input: { def: function (s) { return lend(s) * 0.4; }, max: function (s) { return lend(s) * 1.5; } }, chip: function (s, v) { return chipCash(s, v); }, apply: function (s, v) { lendOut(s, v); calm(s, 1); return 'Not all they asked, but it helps.'; } },
+      { lb: 'Say no', chip: function () { return ['The friendship may cool']; }, apply: function (s) { calm(s, -10); return 'A quiet "I understand".'; } }
+    ] });
+
+  card({ id: 'retire', cat: 'other', kick: 'Life after work', win: [40, 80], need: function (inp, a) { return a >= inp.stop; },
+    text: function (s) { return 'No more salary. ' + short(pot(s)) + ' now pays for every month ahead. How do you hold it?'; },
+    opts: [
+      { lb: 'Mostly invested', chip: function () { return ['Grows more, falls sometimes']; }, apply: function () { return 'You keep most of it working.'; } },
+      { lb: 'All in safe deposits', chip: function () { return ['Steady, grows little']; }, apply: function (s) { s.safe = true; calm(s, 6); return 'Calm, steady, slow.'; } },
+      { lb: 'A quarter to our child', chip: function (s) { return [short(pot(s) * 0.25) + ' towards their flat']; }, apply: function (s) { payCash(s, pot(s) * 0.25); calm(s, 9); return 'Your child gets their own front door.'; } }
+    ] });
+
+  function kid(s) { return Math.max(100000, rnd(pot(s) * 0.2, 10000)); }
+  card({ id: 'kidflat', cat: 'other', kick: 'Your child', win: [48, 72], need: function (inp, a) { return a < inp.stop; },
+    text: function (s) { return 'Your grown child asks for ' + short(kid(s)) + ' towards a flat. "I will never ask again."'; },
+    opts: [
+      { lb: 'Give all of it', chip: function (s) { return chipCash(s, kid(s)); }, apply: function (s) { payCash(s, kid(s)); calm(s, 8); return 'A very happy phone call.'; } },
+      { lb: 'Give half', chip: function (s) { return chipCash(s, kid(s) / 2); }, apply: function (s) { payCash(s, kid(s) / 2); calm(s, 3); return 'They find the rest.'; } },
+      { lb: 'Not now', chip: function () { return ['A hurt silence']; }, apply: function (s) { calm(s, -8); return 'They understand, mostly.'; } }
+    ] });
+
+  /* ---------- the six decisions: which cards, at which ages ---------- */
+  function lastAge(inp) { return Math.min(85, Math.max(inp.stop + 4, inp.age + 12)); }
+  function schedule(inp, seed) {
+    var r = mulberry(hash('plan' + seed)), a0 = inp.age, a1 = lastAge(inp), ages = [];
+    for (var k = 0; k < DECISIONS; k++) ages.push(a0 + Math.round(k * (a1 - a0) / (DECISIONS - 1)));
+    var cats = ['crisis', 'tempt', 'big', 'market', 'other', 'other'];
+    for (var i = cats.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = cats[i]; cats[i] = cats[j]; cats[j] = t; }
+    var mi = cats.indexOf('market'); if (mi < 2) { var sw = 2 + Math.floor(r() * 4); cats[mi] = cats[sw]; cats[sw] = 'market'; }
+    var used = {}, out = [];
+    function ok(id, age, strict) { var c = CARDS[id]; return !used[id] && (!strict || (age >= c.win[0] && age <= c.win[1])) && (!c.need || c.need(inp, age)); }
+    ages.forEach(function (age, idx) {
+      var cat = cats[idx];
+      var pool = ORDER.filter(function (id) { return CARDS[id].cat === cat && ok(id, age, true); });
+      if (cat === 'other' && pool.indexOf('retire') >= 0 && r() < 0.6) pool = ['retire'];
+      if (!pool.length) pool = ORDER.filter(function (id) { return CARDS[id].cat !== 'market' && ok(id, age, true); });
+      if (!pool.length) pool = ORDER.filter(function (id) { return CARDS[id].cat !== 'market' && ok(id, age, false); });
+      var id = pool[Math.floor(r() * pool.length)];
+      used[id] = 1; out.push({ age: age, id: id, cat: cat });
+    });
     return out;
   }
 
-  // One year passes.
+  /* ---------- one year of life ---------- */
   function year(s) {
-    var a = s.age, m = monthlySpend(s), inc = income(s);
-    var out = 0, interest = 0;
-    s.loans.forEach(function (l) {
-      if (l.bal <= 0 || l.rev) return;
-      var i = l.bal * l.rate, p = Math.min(l.emi * 12, l.bal + i);
-      l.bal = (l.bal + i - p) / (1 + INFL); l.emi = l.emi / (1 + INFL);
-      if (l.bal < 500) l.bal = 0;
-      out += p; interest += i; s.intBy[l.name] = (s.intBy[l.name] || 0) + i;
+    var age = s.age, t = age - s.inp.age, w = working(s);
+    s.lumps.forEach(function (L) {
+      if (L.age !== age) return;
+      if (L.fn === 'fold') { if (w) { s.gap[age] = (s.gap[age] || 0) + 4; s.pay = s.pay / 1.4 * 1.08; } }
+      else if (L.fn === 'up18') { if (w) s.pay *= 1.18; }
+      else if (L.fn === 'up4') { if (w) s.pay *= 1.04; }
+      if (L.amt > 0) payCash(s, L.amt); else if (L.amt < 0) s.bank -= L.amt;
+      if (L.text) note(s, age, L.text);
     });
-    s.loans = s.loans.filter(function (l) { return l.bal > 0; });
-    s.interest += interest;
-    s.fixed.forEach(function (f) { f.amt = f.amt / (1 + INFL); });
-    if (!s.retired) s.pf = s.pf * (1 + PF) + s.pay * 0.1 * 12;
-    else s.pf = s.pf * (1 + PF);
-    s.lifeSpent += LIFE[s.life] * 12;
-    var surplus = inc * 12 - m * 12 - out;
-    // card debt: pay what you can from what's left, interest runs on the rest
-    var cd0 = s.loans.filter(function (l) { return l.rev; })[0];
-    if (cd0) {
-      var ci = cd0.bal * 0.24, cp = Math.max(0, Math.min(surplus, cd0.bal + ci));
-      cd0.bal = (cd0.bal + ci - cp) / (1 + INFL); surplus -= cp; s.interest += ci; s.intBy[cd0.name] = (s.intBy[cd0.name] || 0) + ci;
-      if (cd0.bal < 500) { cd0.bal = 0; s.loans = s.loans.filter(function (l) { return l.bal > 0; }); }
+    if (s.officeOnly && !w) { s.health = 0; s.officeOnly = false; }
+    var gap = w ? Math.min(12, s.gap[age] || 0) : 0, cut = s.cut[age] || 1;
+    var income = w ? s.pay * (12 - gap) : 0;
+    s.income.forEach(function (x) { if (age >= x.from && age < x.to) income += x.amt * 12; });
+    var base = w ? s.spend : s.spend * 0.8, spendM = base - s.rent;
+    s.extras.forEach(function (x) { if (age >= x.from && age < x.to) spendM += x.amt; });
+    spendM = Math.max(base * 0.35, spendM);
+    var spendY = spendM * (12 - gap) + spendM * gap * cut;
+    var otherY = (s.premium ? prem(age) * s.premium : 0) + (w && s.inp.life > 0 ? s.inp.life * 0.0012 : 0) + emiNow(s) * 12;
+    var invY = w && s.pause <= 0 ? s.save * (12 - gap) : 0;
+    var flow = income - spendY - otherY;
+    if (flow >= invY) { s.pot += invY; s.bank += flow - invY; }
+    else if (flow >= 0) s.pot += flow;
+    else {
+      var need = -flow, b = Math.min(need, Math.max(0, s.bank)); s.bank -= b; need -= b;
+      var p = Math.min(need, s.pot); s.pot -= p; need -= p;
+      if (need > 0) { if (w) s.card += need; else s.short += need; }
     }
-    if (surplus > 0) {
-      var target = s.safetyMonths * m;
-      var need = Math.max(0, target - s.safety), t = Math.min(need, surplus);
-      s.safety += t; surplus -= t;
-      var toPot = s.cash < 0 ? 0 : surplus * s.auto / 100;
-      s.pot += toPot; s.potIn += toPot; s.cash += surplus - toPot;
-    } else {
-      s.cash += surplus;
-    }
-    var g = s.pot * s.rets[a]; s.pot += g; s.potGrowth += g;
-    if (s.soldAmt) s.soldShadow *= 1 + s.rets[a];
-    if (s.soldAmt) s.soldCash *= 1 + CASH;
-    if (s.cash > 0) s.cash *= 1 + CASH;
-    s.safety *= 1 + CASH; s.fd *= 1 + FD; s.house *= 1 + HOUSE;
-    if (s.flags.mixed && a < 45) s.shadowMixed = (s.shadowMixed + 48000) * (1 + s.rets[a]);
-    else if (s.flags.mixed) s.shadowMixed *= 1 + s.rets[a];
-    if (s.cash < 0) {
-      // cover a shortfall from savings first, borrow only for the rest
-      var short = -s.cash; s.cash = 0;
-      var t2 = Math.min(s.safety, short); s.safety -= t2; short -= t2;
-      t2 = Math.min(s.fd, short); s.fd -= t2; short -= t2;
-      t2 = Math.min(s.pot, short); s.pot -= t2; short -= t2;
-      s.cash = -short;
-    }
-    if (s.cash < 0) {
-      var owe = -s.cash; s.cash = 0;
-      var cd = s.loans.filter(function (l) { return l.rev; })[0];
-      if (cd) cd.bal += owe;
-      else s.loans.push({ name: 'Card and personal loans', bal: owe, rate: 0.24, emi: 0, rev: true, orig: owe });
-      s.flags.cardDebt = true;
-      cd = s.loans.filter(function (l) { return l.rev; })[0];
-      if (cd.bal > 12 * Math.max(income(s), 30000) && s.life > 0) { s.life = 0; s.flags.forcedCut = s.age; fam(s, -4); }
-      // lenders stop lending: the family has to go without instead
-      var cap = 24 * Math.max(income(s), 30000);
-      if (cd.bal > cap) { cd.bal = cap; s.flags.hardship = (s.flags.hardship || 0) + 1; fam(s, -6); }
-    }
-    // spare bank money goes to card debt first (and, once retired, investments too)
-    var cdx = s.loans.filter(function (l) { return l.rev; })[0];
-    if (cdx) {
-      var spare = Math.max(0, s.cash), u = Math.min(spare, cdx.bal); s.cash -= u; cdx.bal -= u;
-      u = Math.min(s.fd, cdx.bal); s.fd -= u; cdx.bal -= u;
-      if (s.retired) { u = Math.min(s.pot, cdx.bal); s.pot -= u; cdx.bal -= u; }
-      if (cdx.bal < 500) s.loans = s.loans.filter(function (l) { return !l.rev; });
-    }
-    fam(s, LIFEFAM[s.life] + (60 - s.family) * 0.03);
-    if (!s.retired) s.pay *= 1 + PAYG;
+    if (s.card > 0) { var c = Math.min(s.card, Math.max(0, s.bank - spendM * 3)); s.card -= c; s.bank -= c; }
+    if (s.card > 0 && !w) { var c2 = Math.min(s.card, s.pot); s.card -= c2; s.pot -= c2; }
+    s.bank *= 1 + BANK; s.pot *= 1 + (s.safe ? SAFE : s.mkt[t] || 0); s.house *= 1 + HOUSE;
+    s.card *= (1 + CARD) / (1 + INFL);
+    s.loans.forEach(function (l) { for (var m = 0; m < 12 && l.bal > 0; m++) l.bal = l.bal * (1 + l.rate / 12) - l.emi; l.k++; });
+    s.loans = s.loans.filter(function (l) { return l.bal > 1; });
+    var cap = Math.max(s.lastPay, s.spend) * 24;
+    if (s.card > cap) { s.card = cap * 0.5; if (!s.defaulted) note(s, age, 'Card debt grew past what you could repay. The bank settled, and your credit record took a hit.'); s.defaulted = true; calm(s, -15); }
+    if (s.card > 0) calm(s, -3);
+    if (s.bank >= s.spend * 6) calm(s, 1); else if (s.bank < s.spend) calm(s, -1);
+    s.peace += (60 - s.peace) * 0.04;
+    if (w) { s.lastPay = s.pay; s.pay *= 1 + s.inp.raise / 100; s.spend *= 1 + s.inp.raise / 200; }
+    if (s.pause > 0) s.pause--;
     s.age++;
-    if (s.age === 35) s.protect = { savings: Math.round(bank(s) + s.pot - debt(s)), term: !!s.flags.term, mixed: !!s.flags.mixed };
-    snap(s);
+    if (!working(s) && s.runOut == null && s.short > 0) s.runOut = s.age;
+    s.hist.push({ age: s.age, money: liquid(s), net: net(s) });
   }
 
-  // ---------- cards ----------
-  function L(x) { return fmtL(x); }
-  function fmtL(x) {
-    x = Math.round(x);
-    var neg = x < 0; x = Math.abs(x);
-    var str;
-    if (x >= 1e7) str = (x / 1e7).toFixed(x >= 1e8 ? 1 : 2).replace(/\.?0+$/, '') + ' crore';
-    else if (x >= 1e5) str = (x / 1e5).toFixed(x >= 1e6 ? 1 : 2).replace(/\.?0+$/, '') + ' lakh';
-    else str = x.toLocaleString('en-IN');
-    return (neg ? '−' : '') + '₹' + str;
-  }
-  function payParts(p) {
-    var c = [];
-    if (p.cash) c.push(L(p.cash) + ' from the bank');
-    if (p.safety) c.push(L(p.safety) + ' from the safety fund');
-    if (p.pot) c.push(L(p.pot) + ' from investments');
-    if (p.loan) c.push(L(p.loan) + ' as a loan');
-    return c;
-  }
-  function moment(s, key, text, amt, tone) { s.moments.push({ key: key, age: s.age, text: text, amt: amt, tone: tone }); }
-
-  var CHAPTERS = [
-    { from: 23, title: 'First posting', place: 'A fighter base in Punjab', blurb: 'You are 23, single, and newly commissioned.' },
-    { from: 28, title: 'Married, then the mountains', place: 'A high-altitude station', blurb: 'You are 28. Two families are planning a wedding.' },
-    { from: 33, title: 'Two children and a bad year', place: 'A training command in the south', blurb: 'You are 33. Your second child has just been born.' },
-    { from: 38, title: 'Staff years', place: 'Air Headquarters, New Delhi', blurb: 'You are 38. Long days, school runs, ageing parents.' },
-    { from: 44, title: 'Senior years', place: 'Commanding a unit in the east', blurb: 'You are 44. Retirement is about ten years away.' },
-    { from: 53, title: 'Hanging up the uniform', place: 'Your last posting', blurb: 'You are 53. Retirement comes next year.' },
-    { from: 54, title: 'Second innings', place: 'The city you chose to settle in', blurb: 'You are 54 and retired. The rest of the day is yours.' }
-  ];
-
-  var CARDS = [
-    { id: 'salary', age: 23, title: 'Your first salary',
-      text: function (s) { return 'Your first full salary has landed: ' + L(s.pay) + ' after deductions. The mess bill is paid. The rest is yours to decide.'; },
-      options: [
-        { label: 'Live it up. You earned it.', chips: function () { return ['Lifestyle: Big', 'Investing: nothing yet']; },
-          go: function (s) { s.life = 2; s.auto = 0; return 'New phone, weekends in Chandigarh, the works.'; } },
-        { label: 'Enjoy some, invest a quarter of what\'s left', chips: function () { return ['Lifestyle: Comfortable', 'Investing: 25% of leftover']; },
-          go: function (s) { s.life = 1; s.auto = 25; return 'A sensible start. You still go to Chandigarh, just not every weekend.'; } },
-        { label: 'Keep it simple, invest half of what\'s left', chips: function () { return ['Lifestyle: Simple', 'Investing: 50% of leftover', 'Family mood −']; },
-          go: function (s) { s.life = 0; s.auto = 50; fam(s, -2); return 'Your coursemates start calling you the CFO. You don\'t mind much.'; } }
-      ],
-      why: 'What you spend in your first year tends to become what feels normal. Raising it later is easy. Cutting it back is hard. You can change your plan any time from the Monthly plan button.' },
-
-    { id: 'car', age: 24, title: 'The car question',
-      text: function () { return 'Three of your coursemates have bought new SUVs on loan. The dealer near the base offers you one: ₹12 lakh, nothing down.'; },
-      options: [
-        { label: 'Buy the SUV on a loan', chips: function () { return ['Loan ₹12 lakh at 10%', 'EMI ' + L(round(emiFor(1200000, 0.10, 5), 100)) + '/month for 5 years', 'Family mood +']; },
-          go: function (s) { addLoan(s, 'Car loan', 1200000, 0.10, 5); fam(s, 4); s.flags.suv = true; return 'It is a lovely car. The EMI arrives on the 5th of every month.'; } },
-        { label: 'Buy a used hatchback for ₹3.5 lakh', chips: function (s) { return payParts(plan(s, 350000)); },
-          go: function (s) { var p = spend(s, 350000, 0.11, 'Car loan'); fam(s, 1); return 'Not glamorous, but it starts every morning.' + (p.loan ? ' You borrowed ' + L(p.loan) + ' to cover the gap.' : ''); } },
-        { label: 'Keep the bike for now', chips: function () { return ['No cost', 'Family mood −']; },
-          go: function (s) { fam(s, -2); return 'Rainy evenings are a nuisance. Your bank balance doesn\'t complain.'; } }
-      ],
-      why: 'A car loses value every year while the loan charges interest every month. A big EMI also cuts how much a bank will lend you later, for a house for example.' },
-
-    { id: 'cover', age: 25, title: 'Life cover',
-      text: function () { return 'Your old flight instructor says: "Sort out life cover while you\'re young. It only gets dearer." Two agents call the same week.'; },
-      options: [
-        { label: 'Pure life cover of ₹1 crore, ₹12,000 a year', chips: function () { return ['₹1,000/month till 60', 'Pays ₹1 crore if you die', 'Pays nothing otherwise']; },
-          go: function (s) { s.flags.term = true; s.fixed.push({ amt: 1000, from: 25, to: 60 }); return 'Done in a week. You hope the policy is never used.'; } },
-        { label: 'A plan that also pays money back, ₹60,000 a year', chips: function () { return ['₹5,000/month for 20 years', 'Cover ₹10 lakh', 'Money back at 45']; },
-          go: function (s) { s.flags.mixed = true; s.fixed.push({ amt: 5000, from: 25, to: 45 }); return 'The agent is delighted. The money-back part sounds reassuring.'; } },
-        { label: 'Later. Service insurance is enough for now.', chips: function () { return ['No cost']; },
-          go: function (s) { s.flags.noCover = true; return 'You make a mental note to revisit it. Mental notes have a way of fading.'; } }
-      ],
-      why: 'Life cover is there so your family is fine if you aren\'t. When a plan mixes cover with savings, look at the two parts separately: how much cover you really get, and what the savings part really earns.' },
-
-    { id: 'wedding', age: 28, title: 'The wedding',
-      text: function () { return 'You\'re getting married in December. Both families have opinions about how big it should be.'; },
-      options: [
-        { label: 'A big wedding: ₹15 lakh', chips: function (s) { return payParts(plan(s, 1500000)).concat(['Family mood ++']); },
-          go: function (s) { var p = spend(s, 1500000, 0.13, 'Wedding loan'); fam(s, 7); s.base += 17000; return 'Three days, two venues and a band from Jalandhar. People will talk about it for years.' + (p.loan ? ' So will the loan statement.' : ''); } },
-        { label: 'A mid-size wedding: ₹6 lakh', chips: function (s) { return payParts(plan(s, 600000)).concat(['Family mood +']); },
-          go: function (s) { spend(s, 600000, 0.13, 'Wedding loan'); fam(s, 3); s.base += 17000; return 'A warm, crowded day. Nobody remembers the menu, everybody remembers the dancing.'; } },
-        { label: 'A small ceremony and a family lunch: ₹2 lakh', chips: function (s) { return payParts(plan(s, 200000)).concat(['Some relatives sulk']); },
-          go: function (s) { spend(s, 200000, 0.13, 'Wedding loan'); fam(s, -2); s.base += 17000; return 'An aunt is still upset. Your spouse is quietly relieved.'; } }
-      ],
-      why: 'Most of a wedding\'s cost is spent in one week. A loan for it keeps charging for years. From now on the house costs ₹17,000 more a month, as it would for any couple.' },
-
-    { id: 'posting', age: 29, title: 'A hard posting',
-      text: function () { return 'You\'re posted to a high-altitude station for three years. Families can\'t come along.'; },
-      options: [
-        { label: 'Separated family quarters in a city', chips: function () { return ['₹6,000/month extra for 3 years', 'Family mood −']; },
-          go: function (s) { s.extras.push({ amt: 6000, from: 29, to: 32 }); fam(s, -2); return 'Your spouse has neighbours in the same boat. Video calls every night at nine.'; } },
-        { label: 'Your spouse moves in with your parents', chips: function () { return ['No extra cost', 'Family mood −−']; },
-          go: function (s) { fam(s, -7); return 'It saves money. It also tests everyone\'s patience.'; } },
-        { label: 'Rent a flat near your spouse\'s family', chips: function () { return ['₹14,000/month extra for 3 years', 'Family mood +']; },
-          go: function (s) { s.extras.push({ amt: 14000, from: 29, to: 32 }); fam(s, 2); return 'Your spouse is near people who make life easier. The rent is steep.'; } }
-      ],
-      why: 'Postings change your costs as much as your pay. A plan that only works at one station breaks at the next one.' },
-
-    { id: 'safety', age: 31, title: 'How long could we manage?',
-      text: function (s) { return 'Your spouse asks on a video call: "If something went wrong tomorrow, how long could we manage?" Your house runs on about ' + L(round(monthlySpend(s) + emis(s), 1000)) + ' a month.'; },
-      options: [
-        { label: 'Build six months of expenses, kept apart', chips: function (s) { return ['Target ' + L(round(6 * monthlySpend(s), 10000)), 'Filled from leftover pay first']; },
-          go: function (s) { s.safetyMonths = 6; var t = Math.min(Math.max(s.cash, 0), 6 * monthlySpend(s)); s.cash -= t; s.safety += t; return 'A separate account, not linked to your debit card. It feels boring. That\'s the point.'; } },
-        { label: 'Three months is enough', chips: function (s) { return ['Target ' + L(round(3 * monthlySpend(s), 10000))]; },
-          go: function (s) { s.safetyMonths = 3; var t = Math.min(Math.max(s.cash, 0), 3 * monthlySpend(s)); s.cash -= t; s.safety += t; return 'A middle path. You move some money and set a reminder.'; } },
-        { label: 'The salary never stops. We\'re fine.', chips: function () { return ['Nothing set aside']; },
-          go: function (s) { s.safetyMonths = 0; s.flags.noSafety = true; return 'True enough. The salary does keep coming.'; } }
-      ],
-      why: 'Your pay may not stop, but bills can jump: a parent\'s surgery, a sudden move, a car that dies. A fund you can reach in a day means you don\'t have to borrow at a high rate or sell investments in a bad month.' },
-
-    { id: 'crash', age: 33, title: 'Markets fall hard',
-      cond: function (s) { return s.pot > 20000; },
-      enter: function (s) { s.crashBefore = s.pot; s.pot *= 0.7; s.potGrowth -= s.crashBefore * 0.3; },
-      text: function (s) { return 'It\'s a terrible year in the markets. Your investments have dropped from ' + L(s.crashBefore) + ' to ' + L(s.pot) + '. Your course WhatsApp group is in a panic.'; },
-      options: [
-        { label: 'Sell everything and keep it in the bank', chips: function () { return ['Stops the fall', 'Stops any recovery too', 'Monthly investing paused']; },
-          go: function (s) { s.soldAmt = s.pot; s.soldShadow = s.pot; s.soldCash = s.pot; s.cash += s.pot; s.pot = 0; s.auto = 0; s.flags.sold = true; return 'The relief lasts about a week. Then you start checking the markets every morning.'; } },
-        { label: 'Do nothing. Keep the monthly plan running.', chips: function () { return ['Ride it out', 'Keep buying each month']; },
-          go: function (s) { s.flags.held = true; return 'You mute the WhatsApp group for a month. It helps more than you expected.'; } },
-        { label: 'Move some bank money into investments', chips: function (s) { var x = round(Math.max(0, s.cash) * 0.5, 10000); return x > 0 ? ['Moves ' + L(x) + ' at lower prices'] : ['Your bank balance is too low for this']; },
-          go: function (s) { var x = round(Math.max(0, s.cash) * 0.5, 10000); s.cash -= x; s.pot += x; s.potIn += x; s.flags.boughtDip = x > 0; return x > 0 ? 'It feels like stepping onto a moving bus. You do it anyway.' : 'There was nothing spare to move, so you hold.'; } }
-      ],
-      why: 'A fall only becomes a loss when you sell. Nobody can say when a fall will end, which is why money you need within a few years shouldn\'t sit in the market at all.' },
-
-    { id: 'crash0', age: 33, title: 'Markets fall hard',
-      cond: function (s) { return s.pot <= 20000; },
-      text: function () { return 'It\'s a terrible year in the markets. Your coursemates who invest are down 30% and very gloomy. You have almost nothing invested, so it doesn\'t touch you.'; },
-      options: [
-        { label: 'Start investing a quarter of what\'s left each month', chips: function () { return ['Investing: 25% of leftover']; },
-          go: function (s) { s.auto = Math.max(s.auto, 25); return 'You start small, at a time when everything is cheap.'; } },
-        { label: 'Stay out. This proves it\'s risky.', chips: function () { return ['Investing: nothing']; },
-          go: function (s) { s.auto = 0; s.flags.stayedOut = true; return 'It does look risky this year.'; } }
-      ],
-      why: 'A fall only becomes a loss when you sell. Nobody can say when a fall will end, which is why money you need within a few years shouldn\'t sit in the market at all.' },
-
-    { id: 'cousin', age: 34, title: 'Family asks for help',
-      text: function () { return 'Your cousin wants to open a mobile phone shop in your home town and asks you for ₹3 lakh.'; },
-      options: [
-        { label: 'Lend the full ₹3 lakh', chips: function (s) { return payParts(plan(s, 300000)).concat(['Family mood +']); },
-          go: function (s) { spend(s, 300000, 0.16); s.flags.cousinLoan = true; fam(s, 3); return 'He promises to return it within two years.'; } },
-        { label: 'Give ₹1 lakh as a gift, not a loan', chips: function (s) { return payParts(plan(s, 100000)).concat(['Family mood +']); },
-          go: function (s) { spend(s, 100000, 0.16); s.flags.cousinGift = true; fam(s, 2); return '"Not a loan," you tell him. "Don\'t worry about paying it back."'; } },
-        { label: 'Say no, kindly', chips: function () { return ['No cost', 'Family mood −']; },
-          go: function (s) { fam(s, -4); return 'An awkward call. Your mother hears about it by evening.'; } }
-      ],
-      why: 'Lend only what you could afford never to see again. An unpaid loan can cost you the money and the relationship. A gift costs only the money.' },
-
-    { id: 'tip', age: 36, title: 'A tip from a coursemate',
-      text: function () { return 'A coursemate messages you: "My firm pays 3% a month, guaranteed. ₹5 lakh minimum. Spots are filling up fast."'; },
-      options: [
-        { label: 'Put in ₹5 lakh', chips: function (s) { return payParts(plan(s, 500000)); },
-          go: function (s) { spend(s, 500000, 0.16); s.flags.tip = 500000; return 'The first payment arrives on time. So does the second.'; } },
-        { label: 'Try ₹50,000 first', chips: function (s) { return payParts(plan(s, 50000)); },
-          go: function (s) { spend(s, 50000, 0.16); s.flags.tip = 50000; return 'The first three months pay out on time. It starts to feel real.'; } },
-        { label: 'Ask for the firm\'s SEBI registration first', chips: function () { return ['No cost', 'Takes ten minutes']; },
-          go: function (s) { s.flags.checked = true; return 'He sends a nice brochure but no registration number. SEBI\'s website shows nothing. You pass.'; } }
-      ],
-      why: '3% a month is about 43% a year. Anyone promising that, guaranteed, is either taking wild risks with your money or paying old investors with new investors\' money.' },
-
-    { id: 'tipEnd', age: 38, info: true, title: 'News from the course group',
-      cond: function (s) { return s.flags.tip || s.flags.checked; },
-      text: function (s) {
-        if (!s.flags.tip) return 'The firm your coursemate pushed has shut down. Its office is locked and the phones are off. Eleven people from your course lost money. You weren\'t one of them.';
-        var got = s.flags.tip * 0.03 * s.luck.tipMonths;
-        return 'The firm has shut down. Its office is locked and the phones are off. Of your ' + L(s.flags.tip) + ', you received ' + L(got) + ' before the payments stopped. The rest is gone.';
-      },
-      apply: function (s) {
-        if (!s.flags.tip) { moment(s, 'checked', 'At 36 you checked the "3% a month" firm before investing, and kept your ₹5 lakh.', 500000, 'good'); return; }
-        var got = s.flags.tip * 0.03 * s.luck.tipMonths; s.cash += got;
-        s.flags.tipLoss = s.flags.tip - got;
-        moment(s, 'tip', 'At 36 you put ' + L(s.flags.tip) + ' into a "guaranteed 3% a month" firm and lost ' + L(s.flags.tipLoss) + '.', -s.flags.tipLoss, 'bad');
-      } },
-
-    { id: 'father', age: 39, title: 'Your father\'s surgery',
-      text: function () { return 'Your father needs heart surgery. The private hospital in your home town estimates ₹6 lakh.'; },
-      options: [
-        { label: 'We\'ll pay for it ourselves', chips: function (s) { return payParts(plan(s, 600000)); },
-          go: function (s) { var p = spend(s, 600000, 0.16); s.flags.fatherLoan = p.loan; s.flags.fatherSafety = p.safety; fam(s, 3);
-            return p.loan ? 'The surgery goes well. The loan for it will take four years to clear.' : 'The surgery goes well, and you paid without borrowing a rupee.'; } },
-        { label: 'Split it with your siblings', chips: function (s) { return payParts(plan(s, 300000)).concat(['Some tense phone calls']); },
-          go: function (s) { var p = spend(s, 300000, 0.16); s.flags.fatherLoan = p.loan; s.flags.fatherSafety = p.safety; fam(s, -2); return 'It gets done. Who paid what will come up at a few family dinners.'; } },
-        { label: 'A government hospital, with a long wait', chips: function (s) { return payParts(plan(s, 60000)).concat(['Family mood −−']); },
-          go: function (s) { spend(s, 60000, 0.16); fam(s, -7); return 'The surgery happens four months later. Your father is fine, but it was a hard wait for everyone.'; } }
-      ],
-      why: 'This is what a safety fund is for: money you can reach in a day, kept apart from investments, so an emergency doesn\'t turn into a loan at 16%.' },
-
-    { id: 'spouse', age: 40, title: 'Back to work?',
-      text: function () { return 'Both children are in school now. Your spouse is thinking about going back to work.'; },
-      options: [
-        { label: 'Go back to work now', chips: function () { return ['+₹30,000/month until 54', 'Busy weekends: family mood −']; },
-          go: function (s) { s.spouse = 30000; s.spouseFrom = 40; s.spouseTo = 54; fam(s, -3); return 'Two careers and frequent postings. The weekends fill up fast.'; } },
-        { label: 'Take a one-year course first: ₹1.5 lakh', chips: function (s) { return payParts(plan(s, 150000)).concat(['+₹45,000/month from 42']); },
-          go: function (s) { spend(s, 150000, 0.16); s.spouse = 45000; s.spouseFrom = 42; s.spouseTo = 58; fam(s, -1); return 'A year of evening classes, then a better job than before.'; } },
-        { label: 'Stay home with the children', chips: function () { return ['No extra income', 'Family mood +']; },
-          go: function (s) { fam(s, 4); return 'Someone is always home for the school play and the fever at 2 a.m.'; } }
-      ],
-      why: 'A second income does more than add money. It means the family isn\'t relying on one salary, one job and one person\'s health.' },
-
-    { id: 'school', age: 41, title: 'Choosing a school',
-      text: function () { return 'Your elder child is starting middle school. Friends keep mentioning a well-known boarding school.'; },
-      options: [
-        { label: 'The boarding school: ₹5 lakh a year', chips: function () { return ['₹5 lakh a year until you are 52', 'You miss them: family mood −']; },
-          go: function (s) { s.school = 500000; s.schoolTo = 52; fam(s, -2); return 'Great facilities. Weekly phone calls on Sunday evening.'; } },
-        { label: 'A private day school wherever you\'re posted', chips: function () { return ['₹1.8 lakh a year until you are 52']; },
-          go: function (s) { s.school = 180000; s.schoolTo = 52; fam(s, 1); return 'A new school every few years, but home every evening.'; } },
-        { label: 'The central government school at each station', chips: function () { return ['About ₹30,000 a year']; },
-          go: function (s) { s.school = 30000; s.schoolTo = 52; return 'Same syllabus at every posting. Your children make friends everywhere.'; } }
-      ],
-      why: 'School fees are an eleven-year commitment, not a one-year one. Multiply before you choose.' },
-
-    { id: 'cousinBack', age: 44, info: true, title: 'Your cousin calls',
-      cond: function (s) { return s.flags.cousinLoan; },
-      text: function (s) { return s.luck.cousin < 0.35 ? 'Your cousin\'s shop did well. He returns all ₹3 lakh, with a box of sweets for the children.' : 'Your cousin\'s shop had a hard few years. He returns ₹1 lakh of the ₹3 lakh and asks for more time. You both know the rest isn\'t coming.'; },
-      apply: function (s) { var back = s.luck.cousin < 0.35 ? 300000 : 100000; s.cash += back; if (back < 300000) { fam(s, -2); moment(s, 'cousin', 'At 34 you lent your cousin ₹3 lakh. ₹2 lakh never came back.', -200000, 'bad'); } else fam(s, 3); } },
-
-    { id: 'moneyBack', age: 45, info: true, title: 'Your money-back plan pays out',
-      cond: function (s) { return s.flags.mixed; },
-      text: function () { return 'The plan you bought at 25 has finished. It pays you ₹9 lakh in today\'s money. Your agent calls to suggest another one.'; },
-      apply: function (s) {
-        s.cash += 900000;
-        var other = Math.round(s.shadowMixed);
-        s.flags.mixedGap = other - 900000;
-        moment(s, 'mixed', 'Your money-back plan paid ₹9 lakh. Pure cover plus investing the difference would have grown to about ' + L(other) + ', with ten times the cover.', -(other - 900000), 'bad');
-      } },
-
-    { id: 'house', age: 45, title: 'Where will you live after the uniform?',
-      text: function () { return 'You\'ll retire in nine years. After that, there\'s no service housing.'; },
-      options: [
-        { label: 'Buy a ₹90 lakh flat now, with a ₹70 lakh loan', chips: function (s) { return ['₹20 lakh down payment', 'EMI ' + L(round(emiFor(7000000, 0.09, 15), 100)) + '/month for 15 years', 'No rent later']; },
-          go: function (s) { spend(s, 2000000, 0.13, 'Top-up loan'); addLoan(s, 'Home loan', 7000000, 0.09, 15); s.house = 9000000; fam(s, 5); s.flags.house = 'big'; return 'Three bedrooms, a balcony, and a 15-year loan.'; } },
-        { label: 'Buy a ₹55 lakh flat, with a ₹40 lakh loan', chips: function () { return ['₹15 lakh down payment', 'EMI ' + L(round(emiFor(4000000, 0.09, 15), 100)) + '/month for 15 years', 'No rent later']; },
-          go: function (s) { spend(s, 1500000, 0.13, 'Top-up loan'); addLoan(s, 'Home loan', 4000000, 0.09, 15); s.house = 5500000; fam(s, 3); s.flags.house = 'small'; return 'Two bedrooms in a decent area. Smaller, and paid off sooner in your head.'; } },
-        { label: 'Don\'t buy. Rent after you retire.', chips: function () { return ['No loan', 'Rent about ₹35,000/month from 54']; },
-          go: function (s) { s.rentLater = 35000; s.flags.house = 'rent'; return 'You keep your money free and decide later where you want to live.'; } }
-      ],
-      why: 'A house is a home and an asset, but you can\'t spend it. Rent is money gone, but it leaves you free to move. Either works if you plan for it.' },
-
-    { id: 'arrears', age: 47, title: 'Arrears arrive',
-      text: function () { return 'Pay commission arrears land in your account: ₹8 lakh in one go.'; },
-      options: [
-        { label: 'A family holiday abroad and a new car', chips: function () { return ['Spend ₹8 lakh', 'Family mood ++']; },
-          go: function (s) { s.cash += 800000; spend(s, 800000); fam(s, 8); return 'Two weeks in Bali, and the children finally stop asking about the new car.'; } },
-        { label: 'Pay off loans, highest interest first', chips: function (s) { return debt(s) > 0 ? ['Clears up to ₹8 lakh of loans'] : ['You have no loans, so it goes to investments']; },
-          go: function (s) { var x = 800000; s.loans.sort(function (a, b) { return b.rate - a.rate; }); s.loans.forEach(function (l) { var t = Math.min(l.bal, x); var f = t / l.bal; l.bal -= t; l.emi *= (1 - f); x -= t; }); s.loans = s.loans.filter(function (l) { return l.bal > 500; }); if (x > 0) { s.pot += x; s.potIn += x; } return 'Fewer EMIs every month. It feels like a pay rise.'; } },
-        { label: 'Add it all to investments', chips: function () { return ['₹8 lakh more invested']; },
-          go: function (s) { s.pot += 800000; s.potIn += 800000; return 'Nobody at home notices. Your future self will.'; } }
-      ],
-      why: 'Windfalls feel like free money, so they are easy to spend. Using even part of one well can change your retirement years.' },
-
-    { id: 'commute', age: 53, title: 'Commuting your pension',
-      enter: function (s) { s.pensionFull = round(s.pay * 0.5, 1000); },
-      text: function (s) { return 'Your pension will be about ' + L(s.pensionFull) + ' a month. You can commute up to half of it: take a lump sum now, and that part of the pension stops for 15 years, then comes back.'; },
-      options: [
-        { label: 'Commute 50%', chips: function (s) { var c = s.pensionFull * 0.5; return ['Lump sum about ' + L(round(c * 12 * 8.2, 10000)), 'Pension ' + L(s.pensionFull - c) + '/month until 69']; },
-          go: function (s) { s.commutePct = 0.5; return 'A big cheque, and a smaller pension for 15 years.'; } },
-        { label: 'Commute 25%', chips: function (s) { var c = s.pensionFull * 0.25; return ['Lump sum about ' + L(round(c * 12 * 8.2, 10000)), 'Pension ' + L(s.pensionFull - c) + '/month until 69']; },
-          go: function (s) { s.commutePct = 0.25; return 'A middle path: some money now, most of the pension kept.'; } },
-        { label: 'Don\'t commute', chips: function (s) { return ['Full pension of ' + L(s.pensionFull) + '/month']; },
-          go: function (s) { s.commutePct = 0; return 'No lump sum, and no gap to wait out.'; } }
-      ],
-      why: 'It\'s a trade between money now and monthly income for 15 years. What decides it is what the lump sum is for. If you can\'t say, that tells you something.' },
-
-    { id: 'lump', age: 54, title: 'Your retirement money',
-      enter: function (s) {
-        s.retired = true; s.pension = s.pensionFull; s.commuted = s.pensionFull * s.commutePct;
-        var cm = round(s.commuted * 12 * 8.2, 10000), gr = Math.min(2500000, round(s.pay * 16.5 * 0.6, 10000)), le = round(s.pay * 10 * 0.7, 10000), pf = round(s.pf, 10000);
-        s.lumpParts = { cm: cm, gr: gr, le: le, pf: pf }; s.lumpTotal = cm + gr + le + pf;
-        s.cash += s.lumpTotal; s.pf = 0; s.pay = 0; s.school = 0;
-        if (s.rentLater) s.rent = s.rentLater;
-        s.base -= 6000;
-      },
-      text: function (s) { var p = s.lumpParts; return 'Your retirement money has landed: ' + L(s.lumpTotal) + '. That\'s provident fund ' + L(p.pf) + ', gratuity ' + L(p.gr) + ', leave encashment ' + L(p.le) + (p.cm ? ', and commutation ' + L(p.cm) : '') + '. A retired Colonel you trust runs a "veterans\' fund" paying 18% a year, guaranteed. Half your course has joined.'; },
-      options: [
-        { label: 'Put most of it in the veterans\' fund at 18%', chips: function (s) { return ['Puts in ' + L(round(s.lumpTotal * 0.7, 10000)), '"Guaranteed" 18% a year']; },
-          go: function (s) { var x = round(s.lumpTotal * 0.7, 10000); s.cash -= x; s.flags.scam = x; return 'The first quarterly payment arrives on time. Everyone at the reunion is happy.'; } },
-        { label: 'Keep two years of spending in the bank, invest the rest', chips: function (s) { return ['Bank: ' + L(round(monthlySpend(s) * 24, 10000)), 'Rest invested']; },
-          go: function (s) { var keep = monthlySpend(s) * 24; var x = Math.max(0, s.cash - keep); s.cash -= x; s.pot += x; s.potIn += x; s.safetyMonths = Math.max(s.safetyMonths, 12); s.flags.split = true; return 'Two years of bills are safe in the bank. The rest has time to grow.'; } },
-        { label: 'Everything in bank deposits', chips: function () { return ['About 6.5% a year', 'Prices rise about 6%']; },
-          go: function (s) { s.fd += s.cash; s.cash = 0; s.flags.allFd = true; return 'Safe and simple. Each year it buys a little less than you hoped.'; } }
-      ],
-      why: 'Your retirement money has to last 25 or 30 years. Money for the next two years is best kept safe. Money for year 15 can ride out bad years. And "guaranteed" plus a high number is the oldest warning sign there is.' },
-
-    { id: 'second', age: 54, title: 'What next?',
-      text: function () { return 'Retirement started on Monday. By Thursday you are reorganising the kitchen cupboards.'; },
-      options: [
-        { label: 'A corporate security job: ₹1 lakh a month', chips: function () { return ['+₹1 lakh/month until 60', 'Long hours: family mood −']; },
-          go: function (s) { s.second = 100000; s.secondFrom = 54; s.secondTo = 60; fam(s, -5); return 'A smart office, a long commute, and a boss twenty years younger.'; } },
-        { label: 'Start a small consulting firm: ₹10 lakh to set up', chips: function (s) { return payParts(plan(s, 1000000)).concat(['Might pay well, might not']); },
-          go: function (s) { spend(s, 1000000, 0.14); s.flags.biz = true; if (s.luck.biz < 0.5) { s.second = 80000; s.secondFrom = 55; s.secondTo = 66; } else { s.second = 25000; s.secondFrom = 55; s.secondTo = 57; } fam(s, -2); return 'Your own letterhead, your own hours, your own risk.'; } },
-        { label: 'Teach part time: ₹30,000 a month', chips: function () { return ['+₹30,000/month until 65', 'Family mood +']; },
-          go: function (s) { s.second = 30000; s.secondFrom = 54; s.secondTo = 65; fam(s, 4); return 'Young people who actually listen. Home by four.'; } }
-      ],
-      why: 'A second career gives you more than money. It means the lump sum doesn\'t have to do all the work.' },
-
-    { id: 'scamEnd', age: 56, info: true, title: 'The veterans\' fund',
-      cond: function (s) { return s.flags.scam; },
-      text: function (s) { return 'The veterans\' fund has stopped paying. The Colonel isn\'t answering his phone. Police say over 200 retired officers are affected. Of your ' + L(s.flags.scam) + ', you received ' + L(s.flags.scam * 0.09) + ' before it stopped.'; },
-      apply: function (s) { var got = s.flags.scam * 0.09; s.cash += got; s.flags.scamLoss = s.flags.scam - got; fam(s, -10); moment(s, 'scam', 'At 54 you put ' + L(s.flags.scam) + ' of your retirement money into a "guaranteed 18%" fund and lost ' + L(s.flags.scamLoss) + '.', -s.flags.scamLoss, 'bad'); } },
-
-    { id: 'bizEnd', age: 57, info: true, title: 'Your consulting firm',
-      cond: function (s) { return s.flags.biz; },
-      text: function (s) { return s.luck.biz < 0.5 ? 'Three years in, your firm has steady clients. Former colleagues send work your way.' : 'Two years in, the firm hasn\'t found enough clients. You close it down. It was worth trying, and it cost what you put in.'; },
-      apply: function (s) { if (s.luck.biz >= 0.5) fam(s, -2); else fam(s, 3); } },
-
-    // crises: shown when things go wrong, at most once every five years
-    { id: 'debtCrisis', crisis: true,
-      cond: function (s) { var cd = s.loans.filter(function (l) { return l.rev; })[0]; return cd && cd.bal > 50000; },
-      title: 'The card bills have caught up',
-      text: function (s) { var cd = s.loans.filter(function (l) { return l.rev; })[0]; return 'Your spending has run ahead of your income. You now owe ' + L(cd.bal) + ' on cards and personal loans, at 24% a year.'; },
-      options: [
-        { label: 'Switch to a simple lifestyle until it\'s cleared', chips: function () { return ['Lifestyle: Simple', 'Family mood −']; },
-          go: function (s) { s.life = 0; fam(s, -3); return 'Fewer dinners out. The debt starts shrinking within months.'; } },
-        { label: 'Clear it from savings and investments', chips: function (s) { var have = Math.max(0, s.cash) + s.safety + s.fd + s.pot; return have > 0 ? ['Uses up to ' + L(Math.min(have, s.loans.filter(function (l) { return l.rev; })[0].bal)) + ' of savings'] : ['You have no savings to use']; },
-          go: function (s) { var cd = s.loans.filter(function (l) { return l.rev; })[0], need = cd.bal, t;
-            t = Math.min(Math.max(0, s.cash), need); s.cash -= t; need -= t; t = Math.min(s.fd, need); s.fd -= t; need -= t;
-            t = Math.min(s.safety, need); s.safety -= t; need -= t; t = Math.min(s.pot, need); s.pot -= t; need -= t;
-            var used = cd.bal - need; cd.bal = need; s.loans = s.loans.filter(function (l) { return l.bal > 500; });
-            return used > 0 ? (need > 0 ? 'You clear ' + L(used) + ' of it. The rest will take longer.' : 'The debt is gone. So is part of your cushion, which you can rebuild.') : 'There was nothing to use. The debt stays.'; } },
-        { label: 'Keep paying it off slowly', chips: function () { return ['24% interest keeps running']; },
-          go: function () { return 'The statements keep coming. So does the interest.'; } }
-      ],
-      why: 'Card debt at 24% grows faster than almost any investment. Clearing it is usually the best "return" you can get.' },
-
-    { id: 'familyCrisis', crisis: true,
-      cond: function (s) { return s.family < 25; },
-      title: 'Home feels tense',
-      text: function () { return 'Money worries and long hours are showing at home. Your spouse says the children barely see you.'; },
-      options: [
-        { label: 'Take two weeks\' leave and a family trip: ₹1.5 lakh', chips: function (s) { return payParts(plan(s, 150000)).concat(['Family mood +++']); },
-          go: function (s) { spend(s, 150000, 0.16); fam(s, 16); return 'A houseboat in Kerala. Nobody checks a phone for three days.'; } },
-        { label: 'Make Sundays family days, no exceptions', chips: function () { return ['No cost', 'Family mood ++']; },
-          go: function (s) { fam(s, 9); return 'It takes a few weeks to stick. Then it becomes the best day of the week.'; } },
-        { label: 'Push through. It will settle.', chips: function () { return ['No cost', 'Family mood −']; },
-          go: function (s) { fam(s, -3); return 'It doesn\'t settle on its own. It rarely does.'; } }
-      ],
-      why: 'Money is a tool for the life you want. A plan your family resents won\'t last, however good it looks on paper.' }
-  ];
-
-  // ---------- flow ----------
-  function chapterAt(age) { var c = 0; for (var i = 0; i < CHAPTERS.length; i++) if (age >= CHAPTERS[i].from) c = i; return c; }
-
-  // Advance years until a card is due. Returns the card, or null at the end.
-  function next(s) {
-    for (;;) {
-      var crisis = CARDS.filter(function (c) { return c.crisis && !s.seen[c.id + s.age] && s.age - s.lastCrisis >= 5 && c.cond(s); })[0];
-      if (crisis) { s.seen[crisis.id + s.age] = true; s.lastCrisis = s.age; return crisis; }
-      var due = CARDS.filter(function (c) { return !c.crisis && c.age === s.age && !s.seen[c.id] && (!c.cond || c.cond(s)); })[0];
-      if (due) { s.seen[due.id] = true; if (due.enter) due.enter(s); return due; }
-      if (s.age >= END) return null;
-      if (s.retired === false && s.age >= RETIRE) { s.retired = true; }
+  /* ---------- a whole life, or up to an age (decisions at that age applied) ---------- */
+  function run(inp, seed, decisions, until) {
+    var s = init(inp, seed); decisions = decisions || [];
+    s.hist.push({ age: s.age, money: liquid(s), net: net(s) });
+    while (true) {
+      for (var i = 0; i < decisions.length; i++) {
+        var d = decisions[i]; if (d.age !== s.age) continue;
+        var c = CARDS[d.id], o = c && c.opts[d.opt]; if (!o) continue;
+        var v = o.input ? clamp(+d.amt || 0, 0, Math.max(0, o.input.max(s))) : undefined;
+        s.outcomes[d.age] = o.apply(s, v);
+      }
+      if ((until != null && s.age >= until) || s.age >= END) return s;
       year(s);
     }
   }
-  function choose(s, card, i) {
-    var before = { bank: bank(s), pot: s.pot, debt: debt(s), family: s.family };
-    var res = card.info ? (card.apply(s), '') : card.options[i].go(s);
-    if (!card.info) s.moments.push({ key: 'choice', card: card.id, age: s.age, pick: i });
-    return { text: res, delta: { bank: bank(s) - before.bank, pot: s.pot - before.pot, debt: debt(s) - before.debt, family: s.family - before.family } };
+  function at(s, age) { for (var i = 0; i < s.hist.length; i++) if (s.hist[i].age === age) return s.hist[i]; return s.hist[s.hist.length - 1]; }
+  function lastsTo(s) { return s.runOut == null ? END : s.runOut; }
+  function inputMax(card, i, s) { var o = card.opts[i]; return o.input ? Math.max(0, o.input.max(s)) : 0; }
+  function inputDef(card, i, s) { var o = card.opts[i]; if (!o.input) return 0; var m = Math.max(0, o.input.max(s)); return Math.min(m, rnd(clamp(o.input.def(s), 0, m), 1000)); }
+  function chips(card, i, s, v) { return card.opts[i].chip(s, v); }
+
+  /* ---------- the ending ---------- */
+  function outcome(inp, seed, decisions) {
+    var s = run(inp, seed, decisions), st = at(s, inp.stop);
+    return { s: s, money: st.money, lastsTo: lastsTo(s), at80: at(s, Math.min(80, END)).net, hist: s.hist };
+  }
+  function matters(inp, seed, decisions) {
+    var base = outcome(inp, seed, decisions).at80;
+    return decisions.map(function (d) {
+      var c = CARDS[d.id], best = null;
+      var pre = run(inp, seed, decisions.filter(function (x) { return x.age < d.age; }), d.age);
+      c.opts.forEach(function (o, i) {
+        if (i === d.opt) return;
+        var alt = decisions.map(function (x) { return x === d ? { age: x.age, id: x.id, opt: i, amt: o.input ? inputDef(c, i, pre) : undefined } : x; });
+        var diff = base - outcome(inp, seed, alt).at80;
+        if (!best || Math.abs(diff) > Math.abs(best.diff)) best = { diff: diff, alt: o.lb };
+      });
+      return { id: d.id, age: d.age, picked: c.opts[d.opt].lb, alt: best.alt, diff: best.diff };
+    }).sort(function (a, b) { return Math.abs(b.diff) - Math.abs(a.diff); }).slice(0, 3);
+  }
+  function archetype(inp, o) {
+    var s = o.s;
+    if (s.lost > Math.max(inp.pay * 8, Math.abs(o.money) * 0.15)) return ['Trusting, and it cost you', 'Your biggest losses came from people and promises, not markets.'];
+    if (s.defaulted) return ['Borrowed time', 'Card interest at 45% a year did more damage than any one choice.'];
+    if (o.lastsTo < 78) return ['Running short too soon', 'You lived well while working. The later years pay for it.'];
+    if (o.lastsTo >= END) return ['Your money outlives you', 'You built more than you will spend.'];
+    if (s.house > 0) return ['Settled and steady', 'A home of your own, and money that mostly lasts.'];
+    return ['A good life with a thin margin', 'It works, but one more bad year would hurt.'];
   }
 
-  function ending(s) {
-    var n = net(s), m = monthlySpend(s), inc = income(s), out = [];
-    var potGrowth = s.potGrowth;
-    if (s.flags.sold) {
-      var gap = s.soldShadow - s.soldCash;
-      out.push({ text: 'At 33 you sold your investments in the fall. Had you held, that ' + L(s.soldAmt) + ' would have grown to about ' + L(s.soldShadow) + ' by 70, instead of ' + L(s.soldCash) + ' in the bank.', amt: -gap, tone: 'bad' });
-    }
-    if (s.flags.boughtDip) out.push({ text: 'At 33 you added money while markets were down, and kept your monthly plan going.', amt: Math.max(0, potGrowth * 0.1), tone: 'good' });
-    if (s.lifeSpent > 0 && s.life >= 1) out.push({ text: 'Your lifestyle choices cost about ' + L(s.lifeSpent) + ' over the years, compared with living simply. Whether that was worth it is your call.', amt: -s.lifeSpent * 0.5, tone: 'mid' });
-    if (s.interest > 300000) {
-      var top1 = Object.keys(s.intBy).sort(function (a, b) { return s.intBy[b] - s.intBy[a]; })[0];
-      var home = top1 === 'Home loan';
-      out.push({ text: 'You paid about ' + L(s.interest) + ' in loan interest over your life, most of it on ' + (top1 === 'Card and personal loans' ? 'card and personal loans at 24%' : 'the ' + top1.toLowerCase()) + '.' + (home ? ' A home loan buys you a home, so that is a fair trade if you planned for it.' : ''), amt: home ? -s.interest * 0.4 : -s.interest, tone: home ? 'mid' : 'bad' });
-    }
-    if (potGrowth > 300000) out.push({ text: 'Your regular investing grew by about ' + L(potGrowth) + ' on top of what you put in. That growth is the reward for sitting through the bad years.', amt: potGrowth, tone: 'good' });
-    if (s.flags.fatherSafety > 0 && !s.flags.fatherLoan) out.push({ text: 'At 39 your safety fund paid for your father\'s surgery, so you didn\'t need a loan.', amt: 600000, tone: 'good' });
-    if (s.flags.fatherLoan > 0) out.push({ text: 'At 39 you borrowed ' + L(s.flags.fatherLoan) + ' for your father\'s surgery, because there was no safety fund to draw on.', amt: -s.flags.fatherLoan, tone: 'bad' });
-    s.moments.forEach(function (mo) { if (mo.key !== 'choice') out.push(mo); });
-    out.sort(function (a, b) { return Math.abs(b.amt) - Math.abs(a.amt); });
-    var top = out.slice(0, 3);
-
-    var losses = (s.flags.tipLoss || 0) + (s.flags.scamLoss || 0);
-    var t;
-    if (losses > 1000000) t = { name: 'Trusting, and it cost you', line: 'A promise of easy money took a big bite out of what you had built. You are far from alone: fraud aimed at veterans is common, and it usually arrives through people we trust.' };
-    else if (s.interest > 10000000) t = { name: 'Borrowed time', line: 'Loans paid for a lot of your life, and the interest came to more than a flat would cost. Most of it traces back to a few early choices: the car, the wedding, and spending that ran ahead of pay.' };
-    else if (n > 25000000 && s.family >= 55) t = { name: 'The steady hand', line: 'You kept your spending sensible, stayed calm when things went wrong and protected the basics. Your family felt looked after along the way.' };
-    else if (n > 25000000) t = { name: 'Rich on paper, tired at home', line: 'Your money did very well. Your family paid a price in time and attention. That trade is worth a conversation at home.' };
-    else if (s.family >= 70 && n < 8000000) t = { name: 'A full house, a thin cushion', line: 'Your family had a good life and good memories. Retirement money is tighter than it could be, so the later years need care.' };
-    else if (n < 3000000) t = { name: 'Running close to the edge', line: 'The money got stretched thin. Most of it traces back to a few big choices, which is good news: those are fixable in real life.' };
-    else t = { name: 'Finding your balance', line: 'Some choices paid off, some cost you. That is what most real careers look like.' };
-
-    var protect = s.protect || { savings: 0, term: false, mixed: false };
-    return { net: n, house: s.house, monthlyIn: inc, monthlyOut: m + emis(s), family: s.family, title: t, top: top, protect: protect, hist: s.hist, flags: s.flags };
+  /* ---------- banded values for counting visits ---------- */
+  function band(x, edges, labels) { for (var i = 0; i < edges.length; i++) if (x < edges[i]) return labels[i]; return labels[labels.length - 1]; }
+  function bands(inp) {
+    return {
+      age_band: band(inp.age, [25, 35, 45, 55], ['18-24', '25-34', '35-44', '45-54', '55+']),
+      pay_band: band(inp.pay, [25000, 50000, 100000, 200000], ['<25k', '25-50k', '50k-1L', '1-2L', '2L+']),
+      save_ratio_band: band(inp.pay ? inp.save / inp.pay : 0, [0.05, 0.15, 0.3], ['<5%', '5-15%', '15-30%', '30%+']),
+      has_loans: inp.emi > 0, health_cover: inp.health > 0, life_cover: inp.life > 0
+    };
   }
+  function netBand(x) { return band(x, [0, 1e6, 5e6, 1e7, 5e7], ['negative', '<10L', '10-50L', '50L-1Cr', '1-5Cr', '5Cr+']); }
 
-  var API = { newGame: newGame, next: next, choose: choose, ending: ending, CHAPTERS: CHAPTERS, chapterAt: chapterAt,
-    bank: bank, debt: debt, net: net, monthlySpend: monthlySpend, income: income, emis: emis, fmtL: fmtL, LIFE: LIFE, LIFENAME: LIFENAME, START: START, END: END, RETIRE: RETIRE };
-  if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.Postings = API;
-})(this);
+  return { CARDS: CARDS, ORDER: ORDER, DECISIONS: DECISIONS, END: END, EXAMPLE: EXAMPLE,
+    defaults: defaults, validate: validate, schedule: schedule, lastAge: lastAge, run: run, at: at, lastsTo: lastsTo,
+    liquid: liquid, owed: owed, net: net, emiNow: emiNow, chips: chips, inputMax: inputMax, inputDef: inputDef,
+    outcome: outcome, matters: matters, archetype: archetype, bands: bands, netBand: netBand,
+    inr: inr, short: short, commas: commas, rnd: rnd, clamp: clamp };
+});

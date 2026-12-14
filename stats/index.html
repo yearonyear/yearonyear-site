@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Visitor numbers | Year on Year</title>
+<link rel="preload" href="../assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <style>
 :root{--green:#144c30;--green2:#1f6b45;--gold:#b8892b;--gold-d:#8f6f22;--cream:#faf7ee;--ink:#1d2a24;--muted:#56645d;--line:#e6dfca;--s1:#2e7d52;--s2:#c08a24}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--cream)}
-h1,h2{font-family:Georgia,serif;color:var(--green);font-weight:normal}h1{font-size:1.8rem;margin:0}h2{font-size:1.25rem;margin:0 0 12px}
+h1,h2{font-family:Fraunces,Georgia,serif;color:var(--green);font-weight:normal}h1{font-size:1.8rem;margin:0}h2{font-size:1.25rem;margin:0 0 12px}
 .wrap{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
 .top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
 form,.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 input,select,button{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff}
 button{background:var(--green);color:#fff;border-color:var(--green);cursor:pointer;font-weight:600}button.alt{background:#fff;color:var(--green)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:10px 0 18px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.kpi b{display:block;font:2rem Georgia,serif;color:var(--green)}.kpi span{color:var(--muted);font-size:.85rem}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.kpi b{display:block;font:2rem Fraunces,Georgia,serif;color:var(--green)}.kpi span{color:var(--muted);font-size:.85rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
 .card.wide{grid-column:1/-1}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow:auto}
@@ -27,7 +29,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}td{padding:6px 4px;bor
 details summary{cursor:pointer;font-weight:600;color:var(--green2);margin:6px 0}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,.61,.36,1)}}
 </style>
-<style>.reveal,.reveal *{opacity:1!important;transform:none!important}</style></head>
+</head>
 <body>
 <div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: version 7. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
 <div class="wrap">

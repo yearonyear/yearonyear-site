@@ -662,3 +662,14 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px}
 .two b{font-size:1.3rem;line-height:1.25;white-space:nowrap}
 .gcard{padding:18px 16px}
 }
+/* v10: what's on your mind (home hero) */
+.mind{margin:6px 0 0;max-width:560px}
+.mind .mq{font-family:Fraunces,Georgia,serif;color:var(--gold-l)!important;font-size:1.15rem!important;margin:0 0 12px!important}
+.mind a:not(.inl){display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;margin:0 0 10px;border:1px solid rgba(227,196,126,.35);border-radius:14px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none;font-weight:500;transition:background .6s var(--calm),border-color .6s var(--calm),transform .6s var(--calm)}
+.mind a:not(.inl):hover,.mind a:not(.inl):focus-visible{background:rgba(255,255,255,.12);border-color:var(--gold-l);transform:translateX(3px)}
+.mind a i{font-style:normal;color:var(--gold-l)}
+.mind .mplay{font-size:.95rem!important;margin:14px 0 0!important}
+.mind .mplay a{display:inline!important;padding:0!important;margin:0!important;border:0!important;background:none!important;color:var(--gold-l)!important;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.mind .mplay a:hover{transform:none!important}
+.hfig .y26{border-top:1px solid var(--line);padding-top:8px}
+@media (prefers-reduced-motion:reduce){.mind a{transition:none}}

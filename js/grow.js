@@ -120,7 +120,7 @@
       var missed = []; for (var y = 2009; y < 2009 + away; y++) missed.push(y + ' (' + (D.eq[y - D.y0] >= 0 ? '+' : '') + Math.round(D.eq[y - D.y0] * 100) + '%)');
       var gap = a[a.length - 1] - b[b.length - 1];
       $('gySay').innerHTML = gap > a[a.length - 1] * 0.03 ? 'Ravi missed ' + esc(missed.join(', ')) + '. That one decision left him <b>' + rs(gap) + '</b> behind Meena by the end of ' + END + ', though they saved exactly the same.' :
-        'This time Ravi came out almost level, because he also happened to miss a bad year. Nobody knows in advance which years those will be, which is why staying put is the safer bet.';
+        'This time Ravi came out almost level, because he also happened to miss a bad year. Nobody knows in advance which years those will be, which is why most people do better not trying to time it.';
       drawChart(S, a, b);
       if (user) { clearTimeout(tm); tm = setTimeout(function () { if (sends < 3) { sends++; T('grow_stay', { start: S, away: away }); } }, 2000); }
     }
@@ -154,7 +154,7 @@
     function draw() {
       var F = window.yoyFit ? yoyFit(chart, 560, 230) : [560, 230], data = view === 'year' ? yearly : tens, n = data.length, W = F[0], H = F[1], L = 40, Rm = 8, Tp = 12, Bm = 26;
       var hi = .8, lo = -.6, X = function (k) { return L + k * (W - L - Rm) / n; }, bw = (W - L - Rm) / n * .72, Yy = function (v) { return Tp + (hi - v) / (hi - lo) * (H - Tp - Bm); };
-      var svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': view === 'year' ? 'Nifty 50 return in each year from ' + D.y0 + ' to ' + END + '. Five years were negative.' : 'Nifty 50 average yearly return over every ten-year stretch. None was negative.' });
+      var svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': view === 'year' ? 'Nifty 50 return in each year from ' + D.y0 + ' to ' + END + '. Five years were negative.' : 'Nifty 50 average yearly return over every ten-year stretch from 2000. The stretches overlap. None was negative in these past years.' });
       [-.5, 0, .5].forEach(function (v) { mk('line', { x1: L, x2: W - Rm, y1: Yy(v), y2: Yy(v), stroke: v === 0 ? '#9aa69f' : '#ece6d4' }, svg); var t = mk('text', { x: L - 6, y: Yy(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#56645d' }, svg); t.textContent = Math.round(v * 100) + '%'; });
       data.forEach(function (p, k) {
         var y0 = Yy(Math.max(0, p.v)), h = Math.abs(Yy(p.v) - Yy(0)), r = mk('rect', { x: X(k) + 1, y: y0, width: bw, height: Math.max(1, h), rx: 2, fill: p.v < 0 ? '#b4442f' : '#2e7d52' }, svg);
@@ -167,7 +167,7 @@
       if (!reduce) requestAnimationFrame(function () { requestAnimationFrame(function () { svg.querySelectorAll('rect').forEach(function (r) { r.style.transform = 'scaleY(1)'; }); }); });
       var negs = data.filter(function (p) { return p.v < 0; }).length;
       $('glSay').innerHTML = view === 'year' ? 'Looked at year by year, shares fell in <b>' + negs + ' of ' + n + '</b> years, once by 51%. Each red bar is a year that felt like a disaster.' :
-        'Looked at ten years at a time, shares grew in <b>all ' + n + '</b> stretches. The worst, 2008 to 2017, still grew about ' + Math.round(Math.min.apply(null, tens.map(function (p) { return p.v; })) * 100) + '% a year, though a little less than prices rose that decade.';
+        'Looked at ten years at a time, shares grew in <b>all ' + n + '</b> of these past stretches, which overlap, so they are not ' + n + ' separate decades. The worst, 2008 to 2017, still grew about ' + Math.round(Math.min.apply(null, tens.map(function (p) { return p.v; })) * 100) + '% a year, though a little less than prices rose that decade.';
     }
     box.querySelectorAll('[data-view]').forEach(function (b) {
       b.addEventListener('click', function () { view = b.dataset.view; box.querySelectorAll('[data-view]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); draw(); T('grow_look', { view: view }); });

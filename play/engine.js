@@ -18,7 +18,7 @@
      Sources: NSE Nifty 50 TRI (calendar years); RBI Handbook of Statistics: term deposit rates, CPI-IW
      (financial years). Average about 5.6% a year, swinging about 13%. */
   var RET_YEAR0 = 2000;
-  var RETS = [-0.0573, -0.0698, 0.0245, 0.358, 0.0463, 0.1709, 0.1613, 0.2455, -0.279, 0.272, 0.0219, -0.1469, 0.0816, -0.0117, 0.1372, -0.0262, 0.0167, 0.1525, -0.0002, 0.0227, 0.0538, 0.0977, -0.0024, 0.0763, 0.05, 0.0616];
+  var RETS = [-0.0573, -0.0698, 0.0245, 0.358, 0.0463, 0.1715, 0.1619, 0.2426, -0.2796, 0.272, 0.0219, -0.1469, 0.0816, -0.0117, 0.1372, -0.0262, 0.0167, 0.1525, -0.0002, 0.0227, 0.0538, 0.0977, -0.0024, 0.0763, 0.0469, 0.0645];
   var END = 100, DECISIONS = 6;
 
   function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -32,6 +32,9 @@
   function inr(n) { return (n < -0.5 ? '−' : '') + '₹' + commas(n); }
   function short(n) {
     var neg = n < -0.5, a = Math.abs(n), s;
+    /* round first, so ₹99.7 lakh reads as ₹1 crore, not ₹100 lakh */
+    if (a >= 1e5 && a < 1e7 && Math.round(a / 1e5) >= 100) a = 1e7;
+    if (a >= 99500 && a < 1e5) a = 1e5;
     if (a >= 1e7) s = (a / 1e7).toFixed(a >= 1e8 ? 0 : 1).replace(/\.0$/, '') + ' crore';
     else if (a >= 1e5) s = (a / 1e5).toFixed(a >= 1e6 ? 0 : 1).replace(/\.0$/, '') + ' lakh';
     else return inr(rnd(n, a >= 10000 ? 1000 : 100));
@@ -189,7 +192,7 @@
     text: function () { return 'A cousin\'s finance company pays 2% a month. Relatives say it has paid on time for years.'; },
     opts: [
       { lb: 'Put in', input: { def: scheme, max: pot },
-        chip: function (s, v) { return chipCash(s, v).concat(['2% a month is 24% a year']); },
+        chip: function (s, v) { return chipCash(s, v).concat(['2% a month is about 27% a year']); },
         apply: function (s, v) { if (!(v > 0)) return 'You put in nothing after all.'; payCash(s, v); var yrs = 2 + Math.floor(roll(s.seed, 'schemeYrs') * 3), back = roll(s.seed, 'schemeBack') < 0.4 ? 0.2 : 0;
           s.income.push({ from: s.age, to: s.age + yrs, amt: v * 0.02, fixed: true }); s.lost += v * (1 - back);
           if (back) s.lumps.push({ age: s.age + yrs, amt: -v * back / Math.pow(1 + INFL, yrs), text: '' });

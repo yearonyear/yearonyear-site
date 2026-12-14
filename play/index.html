@@ -881,6 +881,10 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     return m.map(function (x) {
       var amt = S(Math.abs(x.diff)), sm = Math.abs(x.diff) < 10000, lt = laterOf(s, x), tn = C.tone(x.id), kick = (G.CARDS[x.id] || {}).kick || '';
       var t = sm ? 'Little difference either way.' : x.diff > 0 ? amt + ' better at 80 than “' + x.alt + '”.' : '“' + x.alt + '” would leave ' + amt + ' more at 80.';
+      if (x.id === 'cover' && x.diff < 0 && !sm) {
+        var ci = -1, hi = -1; dec.forEach(function (d, k) { if (d && d.id === 'cover') ci = k; if (d && d.id === 'hospital') hi = k; });
+        if (!(hi > ci && ci >= 0)) t += ' Only because no hospital bill came in this life.';
+      }
       return '<li class="' + (sm ? 'eq' : x.diff > 0 ? 'up' : 'dn') + '"><span class="ag ev' + (tn === 'ok' ? '' : ' ' + tn) + '">' + C.icon(x.id) + '</span><div class="mt"><span class="kk">' + esc(kick) + ' · age ' + x.age + '</span><b>You chose “' + esc(x.picked) + '”</b>' + (lt.text ? '<span class="lat">' + esc(lt.text) + '</span>' : '') + '<span class="tt">' + esc(t) + '</span><span class="db"><i style="--w:' + Math.max(3, Math.abs(x.diff) / top * 100).toFixed(1) + '%"></i></span></div></li>';
     }).join('');
   }

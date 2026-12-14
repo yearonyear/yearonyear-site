@@ -358,6 +358,8 @@ button.opt:not(:disabled):active{transform:scale(.98)}
 .pbar button:hover{background:var(--green2);color:#fff}
 .pchg{max-width:720px;margin:0 auto 14px;background:#fff;border:1px solid var(--gold-l);border-radius:14px;padding:14px}
 .pchg h3{font-size:1.05rem;margin:0 0 4px}
+.pkeep{margin-top:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 16px;font-weight:600;font-size:.88rem}
+.pkeep:hover{border-color:var(--green2)}
 .went{margin:12px auto 0;max-width:380px;text-align:left;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 14px;font-size:.88rem;animation:sIn .9s var(--ease) var(--l1,2.4s) both}
 .went h4{margin:0 0 6px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-l);font-weight:700}
 .went dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:0}
@@ -624,11 +626,12 @@ main{padding-bottom:64px}
   function planBar() {
     var pb = $('pbar'), work = cur.age < inp.stop; $('pchg').hidden = true;
     if (cur.safe) { pb.innerHTML = '<span>Your investments are in <b>safe deposits</b>.</span>'; pb.hidden = false; return; }
-    pb.innerHTML = '<span>' + (work ? 'Your ' + esc(G.inr(inp.save)) + ' a month goes into' : 'Your investments are in') + ' <b>' + esc(G.PLAN_SHORT[cur.plan]) + '</b>.</span><button type="button" id="pChange">Change</button>';
+    pb.innerHTML = '<span>' + (work ? 'Your ' + esc(G.inr(inp.save)) + ' a month goes into' : 'Your investments are in') + ' <b>' + esc(G.PLAN_NAME[cur.plan]) + '</b>.</span><button type="button" id="pChange">Change</button>';
     pb.hidden = false;
     $('pChange').addEventListener('click', function () {
-      var bx = $('pchg'); bx.innerHTML = '<h3>Where should it go from now?</h3><p class="ph">The money already invested moves with it.</p><div class="pl">' + planList('plan2', cur.plan) + '</div><p class="pnote">What each did from 2000 to 2025, after rising prices, before tax and fees. The past does not promise the future.</p>';
+      var bx = $('pchg'); bx.innerHTML = '<h3>Where should it go from now?</h3><p class="ph">The money already invested moves with it.</p><div class="pl">' + planList('plan2', cur.plan) + '</div><p class="pnote">What each did from 2000 to 2025, after rising prices, before tax and fees. The past does not promise the future.</p><button type="button" class="pkeep" id="pKeep">Keep it as it is</button>';
       bx.hidden = false; pb.hidden = true;
+      $('pKeep').addEventListener('click', function () { bx.hidden = true; pb.hidden = false; focusEl($('pChange')); });
       wirePlans(bx, function (v) {
         var age = sched[idx].age; inp.plans = (inp.plans || []).filter(function (x) { return x.age !== age; });
         var was = G.run(Object.assign({}, inp), seed, dec, age).plan; if (v !== was) inp.plans.push({ age: age, plan: v });

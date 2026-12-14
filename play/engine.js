@@ -1,6 +1,6 @@
 /* Life in Rupees: a quick money game played with your own numbers. Year on Year LLP.
    Pure and deterministic: run(input, seed, decisions) always gives the same life.
-   Every amount is in today's rupees. Investment returns are made up, for learning only. */
+   Every amount is in today's rupees. Investment returns replay India's real years, 2000 to 2025, for learning only. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.LifeGame = factory();
@@ -13,9 +13,12 @@
   var HOUSE = 0.01;    // homes: a little ahead of prices
   var CARD_M = 0.0375 * 1.18; // card interest 3.75% a month plus 18% tax on it, added to the balance each month
   var CARD = Math.pow(1 + CARD_M, 12) - 1; // about 68% a year in practice
-  /* made-up yearly returns after rising prices: about 4% a year on average, swinging about 12%.
-     Roughly a mix of shares and deposits, before tax and fees. */
-  var RETS = [-0.2, -0.1, -0.03, 0.03, 0.06, 0.08, 0.1, 0.13, 0.17, 0.24];
+  /* Real yearly returns after rising prices, 2000 to 2025: half in 1-3 year bank deposits, half in the
+     Nifty 50 Total Return Index, rebalanced each year, measured against CPI-IW. Before tax and fees.
+     Sources: NSE Nifty 50 TRI (calendar years); RBI Handbook of Statistics: term deposit rates, CPI-IW
+     (financial years). Average about 5.6% a year, swinging about 13%. */
+  var RET_YEAR0 = 2000;
+  var RETS = [-0.0573, -0.0698, 0.0245, 0.358, 0.0463, 0.1709, 0.1613, 0.2455, -0.279, 0.272, 0.0219, -0.1469, 0.0816, -0.0117, 0.1372, -0.0262, 0.0167, 0.1525, -0.0002, 0.0227, 0.0538, 0.0977, -0.0024, 0.0763, 0.05, 0.0616];
   var END = 100, DECISIONS = 6;
 
   function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -65,7 +68,10 @@
   }
 
   /* ---------- state ---------- */
-  function market(seed) { var r = mulberry(hash('mkt' + seed)), out = []; for (var i = 0; i <= END; i++) out.push(RETS[Math.floor(r() * RETS.length)]); return out; }
+  function marketStart(seed) { return Math.floor(mulberry(hash('mkt' + seed))() * RETS.length); }
+  // replays real years in order from a lucky or unlucky starting year, wrapping round after 2025
+  function market(seed) { var st = marketStart(seed), out = []; for (var i = 0; i <= END; i++) out.push(RETS[(st + i) % RETS.length]); return out; }
+  function marketYear(seed) { return RET_YEAR0 + marketStart(seed); }
   function init(inp, seed) {
     var s = { inp: inp, seed: seed, age: inp.age, pay: inp.pay, lastPay: inp.pay, spend: inp.spend, save: inp.save,
       bank: inp.savings, pot: 0, safe: false, house: 0, rent: 0, card: 0, short: 0,
@@ -514,7 +520,7 @@
   }
   function netBand(x) { return band(x, [0, 1e6, 5e6, 1e7, 5e7], ['negative', '<10L', '10-50L', '50L-1Cr', '1-5Cr', '5Cr+']); }
 
-  return { CARDS: CARDS, ORDER: ORDER, DECISIONS: DECISIONS, END: END, EXAMPLE: EXAMPLE,
+  return { marketYear: marketYear, CARDS: CARDS, ORDER: ORDER, DECISIONS: DECISIONS, END: END, EXAMPLE: EXAMPLE,
     defaults: defaults, validate: validate, schedule: schedule, lastAge: lastAge, run: run, at: at, lastsTo: lastsTo,
     liquid: liquid, owed: owed, net: net, emiNow: emiNow, chips: chips, inputMax: inputMax, inputDef: inputDef,
     outcome: outcome, matters: matters, archetype: archetype, bands: bands, netBand: netBand,

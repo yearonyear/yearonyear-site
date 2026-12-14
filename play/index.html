@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Life in Rupees: a money game with your own numbers | Year on Year LLP</title>
-<meta name="description" content="Six choices, one life, about two minutes. Put in your own pay and saving, make the calls, then drag the numbers and watch your future change. Free, made-up returns, nothing to sign up for.">
+<link rel="preload" href="/assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<meta name="description" content="Six choices, one life, about two minutes. Put in your own pay and saving, make the calls, then drag the numbers and watch your future change. Markets replay India's real years. Free, nothing to sign up for.">
 <meta name="theme-color" content="#144c30">
 <link rel="canonical" href="https://yearonyear.in/play/">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -21,16 +23,16 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
-h1,h2,h3,.serif{font-family:Georgia,"Source Serif Pro","Times New Roman",serif;color:var(--green);line-height:1.2;margin:0}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;color:var(--green);line-height:1.2;margin:0}
 button,input{font:inherit}
 button{cursor:pointer}
 a{color:var(--green2)}
 :focus-visible{outline:3px solid var(--gold-l);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:rgba(250,247,238,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--green);font-family:Georgia,serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--green);font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem}
 .brand img{width:30px;height:30px}
-.gt{font-family:Georgia,serif;color:var(--gold-d);font-size:1rem}
+.gt{font-family:Fraunces,Georgia,serif;color:var(--gold-d);font-size:1rem}
 .pbtn{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.88rem;transition:background .2s,color .2s}
 .pbtn:hover{background:var(--green);color:#fff}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
@@ -72,7 +74,7 @@ a{color:var(--green2)}
 .mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .m{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 8px;min-width:0;transition:border-color .3s}
 .m .l{font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m .v{font-family:Georgia,serif;font-size:.92rem;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m .v{font-family:Fraunces,Georgia,serif;font-size:.92rem;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m.neg .v{color:var(--bad)}
 .m .bar{height:4px;border-radius:2px;background:#eee6d1;margin-top:3px;overflow:hidden}
 .m .bar i{display:block;height:100%;width:60%;background:linear-gradient(90deg,var(--gold),var(--good));transition:width .6s var(--ease)}
@@ -114,7 +116,7 @@ a{color:var(--green2)}
 .look{background:linear-gradient(160deg,var(--green),var(--green3));color:#dfeae3;border-radius:16px;padding:16px;margin:0 0 16px}
 .look h3{color:#fff;font-size:1.1rem;margin-bottom:8px}
 .look .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.look b{display:block;font-family:Georgia,serif;color:#fff;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.look b{display:block;font-family:Fraunces,Georgia,serif;color:#fff;font-size:1.15rem;font-variant-numeric:tabular-nums}
 .look span{font-size:.78rem;color:#b9cdbf}
 
 .opt.typed{cursor:default;display:block}
@@ -131,7 +133,7 @@ a{color:var(--green2)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .beat .in{max-width:440px;width:100%;text-align:center}
 .beat .k{color:var(--gold-l);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
-.beat .age{font-family:Georgia,serif;font-size:clamp(2.6rem,11vw,4rem);color:#fff;font-variant-numeric:tabular-nums;margin:4px 0 10px}
+.beat .age{font-family:Fraunces,Georgia,serif;font-size:clamp(2.6rem,11vw,4rem);color:#fff;font-variant-numeric:tabular-nums;margin:4px 0 10px}
 .beat ul{list-style:none;padding:0;margin:0 0 12px;text-align:left}
 .beat li{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;margin-bottom:6px;font-size:.95rem;color:#fff}
 .beat .inv{font-size:.88rem}
@@ -182,6 +184,15 @@ a{color:var(--green2)}
   .m .v{font-size:.84rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,.61,.36,1)}}
+.howto{margin:-8px 0 20px;padding:12px 14px;background:#f4efe1;border-radius:12px;max-width:620px}
+.howto .hlab{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold-d,#8f6f22);margin-bottom:6px}
+.howto ol{list-style:none;counter-reset:h;margin:0;padding:0;display:grid;gap:7px;font-size:.92rem;line-height:1.4}
+.howto li{counter-increment:h;position:relative;padding-left:29px}
+.howto li::before{content:counter(h);position:absolute;left:0;top:-1px;width:21px;height:21px;border-radius:50%;background:#b8892b;color:#fff;font-weight:700;font-size:.72rem;display:inline-flex;align-items:center;justify-content:center}
+.mhelp{font-size:.76rem;color:var(--muted);margin:6px 0 0;line-height:1.45}
+.rd{margin:10px 0 0;padding:9px 12px;background:#edf4ef;border-left:3px solid #1f6b45;border-radius:8px;font-size:.86rem;line-height:1.5}
+.rd b{color:#144c30}
 </style>
 <script src="/js/track.js" defer></script>
 </head>
@@ -196,6 +207,7 @@ a{color:var(--green2)}
   <div class="k">A two-minute money game</div>
   <h1 id="st">Life in Rupees</h1>
   <p class="lead">Six choices, one life, your own numbers.</p>
+  <div class="howto"><span class="hlab">How it works</span><ol><li>Put in your age, your pay and what you save each month</li><li>Life happens. Make six quick choices, the way you really would</li><li>See where your money ends up, then try different choices</li></ol></div>
   <form class="form" id="setupForm" novalidate>
     <div class="grid">
       <div class="f"><label for="fAge">Your age</label><input id="fAge" type="number" inputmode="numeric" min="18" max="60" step="1" value="27"></div>
@@ -214,7 +226,7 @@ a{color:var(--green2)}
         <div class="f"><label for="fLife">Life cover</label><div class="money"><input id="fLife" inputmode="numeric" autocomplete="off"></div></div>
       </div>
     </details>
-    <p class="note">Today's rupees. Your numbers stay on this page; we count only rough ranges.</p>
+    <p class="note">All amounts are in today's rupees.</p>
     <p class="err" id="setupErr" role="alert"></p>
     <div class="sbtns">
       <button class="go" id="start" type="submit">Start</button>
@@ -233,6 +245,7 @@ a{color:var(--green2)}
         <div class="m" id="mOwe"><div class="l">Owed</div><div class="v">₹0</div><span class="d" aria-hidden="true"></span></div>
         <div class="m" id="mPeace"><div class="l">Calm</div><div class="v">60</div><div class="bar"><i></i></div><span class="d" aria-hidden="true"></span></div>
       </div>
+      <p class="mhelp">Savings is cash you can use. Investments is money put to work. Owed is your loans. Calm is how settled life feels, out of 100.</p>
     </div>
   </div>
   <div class="stage" id="stage" aria-live="polite"></div>
@@ -340,7 +353,7 @@ a{color:var(--green2)}
   }
   function dots() {
     [].forEach.call($('dots').children, function (el, i) { el.className = i < idx ? 'done' : i === idx ? 'on' : ''; });
-    $('step').textContent = 'Choice ' + (idx + 1) + ' of ' + sched.length;
+    $('step').textContent = 'Choice ' + (idx + 1) + ' of ' + sched.length; var mh = d.querySelector('.mhelp'); if (mh) mh.hidden = idx > 0;
   }
 
   /* ---------- a decision ---------- */
@@ -403,7 +416,7 @@ a{color:var(--green2)}
     $('bAge').textContent = a + ' → ' + (final ? inp.stop : b);
     if (final) { var stopS = G.run(inp, seed, dec, inp.stop); $('bAge').textContent = a < inp.stop ? a + ' → ' + inp.stop : 'Age ' + a + ' on'; after = stopS.age > a ? stopS : after; }
     $('bList').innerHTML = lines.map(function (l) { return '<li>' + esc(l.text) + '</li>'; }).join('');
-    $('bInv').textContent = (before.pot > 0 || after.pot > 0) && !final ? 'Investments ' + S(before.pot) + ' → ' + S(after.pot) + ' (made-up returns)' : '';
+    $('bInv').textContent = (before.pot > 0 || after.pot > 0) && !final ? 'Investments ' + S(before.pot) + ' → ' + S(after.pot) + ' (real past years)' : '';
     var ms = reduce ? 2200 : (lines.length ? 2600 : 1500);
     var bar = $('bBar'); bar.style.transition = 'none'; bar.style.width = '0';
     $('beat').hidden = false; d.querySelector('#beat .skip').hidden = idx > 0;
@@ -461,7 +474,7 @@ a{color:var(--green2)}
     BASE = o; END_IN = Object.assign({}, inp); slid = {};
     var h = '<div class="k">Your life in rupees</div><h1 id="eT" tabindex="-1" class="' + (hd.neg ? 'neg' : '') + '">' + esc(hd.h) + '</h1><p class="line" id="eLine">' + esc(hd.l) + '</p>';
     h += '<p class="arch"><b>' + esc(arch[0]) + '.</b> ' + esc(arch[1]) + '</p>';
-    h += '<div class="panel"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div></div>';
+    h += '<div class="panel"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div><p class="rd"><b>How to read it:</b> the green line is what you have at each age: savings plus investments, minus loans, not counting a home. The gold dot is the age you stop work. If the line drops below the red dashed line, you owe more than you have.</p></div>';
     h += '<div class="panel"><h3>Drag to try other numbers <span class="diff" id="eDiff" hidden></span></h3>';
     sliders(inp).forEach(function (z) {
       h += '<div class="sl"><div class="row"><label for="s_' + z.k + '">' + esc(z.lb) + '</label><output id="o_' + z.k + '" for="s_' + z.k + '">' + esc(z.f(inp[z.k])) + '</output></div><input type="range" id="s_' + z.k + '" min="' + z.min + '" max="' + Math.round(z.max) + '" step="' + z.step + '" value="' + inp[z.k] + '"></div>';
@@ -469,7 +482,7 @@ a{color:var(--green2)}
     h += '<p class="lo" id="eLeft"></p><p class="lo">Same luck, same choices.</p></div>';
     h += '<div class="panel"><h3>Choices that mattered</h3><ul class="mom" id="eMom">' + momHtml(G.matters(inp, seed, dec)) + '</ul></div>';
     h += '<div class="btns"><button class="b1" type="button" id="eSame">Same luck, different choices</button><button class="b2" type="button" id="eNew">Play with new luck</button><button class="b3" type="button" id="eNums">Change my numbers</button></div>';
-    h += '<p class="disc">A game, not advice. Returns are made up.</p><p class="disc"><a href="/">Back to Year on Year</a></p>';
+    h += '<p class="disc">Your markets followed India\'s real years from ' + G.marketYear(seed) + ' onward: half bank deposits, half the Nifty 50 index, after rising prices. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="/">Back to Year on Year</a></p>';
     $('endIn').innerHTML = h;
     $('game').hidden = true; $('end').hidden = false; window.scrollTo(0, 0);
     leftLine(END_IN);

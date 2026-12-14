@@ -1,0 +1,133 @@
+/* Year on Year: the home page pictures. Data: js/data.js (NSE Indices, RBI).
+   1. What ₹1 lakh put away in 2000 became, as cash, a bank FD, gold or Nifty 50 shares.
+      "On paper" shows the rupees a passbook or statement would show. "What it buys" takes out
+      price rises (CPI-IW), so it shows the same money in 2000's buying power.
+   2. A ₹100 note that shrinks as prices rise, 2000 to 2025. */
+(function () {
+  var Y = window.Y, D = window.YOY_DATA; if (!Y || !D) return;
+  var mk = Y.mk, rs = Y.rs, reduce = Y.reduce, NY = D.eq.length, END = D.y0 + NY - 1;
+  var S = [{ k: 'eq', t: 'Nifty 50 shares', c: '#1d6b45', w: 3.2 }, { k: 'gold', t: 'Gold', c: '#c8962e', w: 2.6 }, { k: 'fd', t: 'Bank FD', c: '#2f6f9f', w: 2.6 }, { k: 'cash', t: 'Cash at home', c: '#c0492f', w: 2.4 }];
+  /* nominal values, and the price level, at each year end */
+  var N = {}, P = [1]; S.forEach(function (s) { N[s.k] = [100000]; });
+  var g = { eq: 1, gold: 1, fd: 1, cash: 1 }, p = 1;
+  for (var i = 0; i < NY; i++) {
+    g.eq *= 1 + D.eq[i]; g.gold *= 1 + D.gold[i]; g.fd *= 1 + D.fd[i]; p *= 1 + D.cpi[i]; P.push(p);
+    S.forEach(function (s) { N[s.k].push(100000 * g[s.k]); });
+  }
+  var PX = P[NY];
+  document.querySelectorAll('[data-rate=cpiX]').forEach(function (el) { el.textContent = PX.toFixed(1); });
+
+  /* ---------- 1. the chart ---------- */
+  var fig = document.getElementById('hFig'), box = document.getElementById('hChart');
+  if (fig && box) (function () {
+    var W = 460, H = 300, L = 40, Rm = 118, Tp = 16, Bm = 28, pw = W - L - Rm, ph = H - Tp - Bm;
+    var X = function (k) { return L + k / NY * pw; };
+    var svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img' });
+    var grid = mk('g', {}, svg), lines = mk('g', {}, svg), labs = mk('g', {}, svg), hov = mk('g', { opacity: 0 }, svg);
+    var a = mk('text', { x: L, y: H - 6, 'font-size': 11, fill: '#6b776f' }, svg); a.textContent = D.y0;
+    var b = mk('text', { x: L + pw, y: H - 6, 'font-size': 11, fill: '#6b776f', 'text-anchor': 'end' }, svg); b.textContent = END;
+    var paths = {}, lab = {};
+    S.forEach(function (s) {
+      paths[s.k] = mk('path', { fill: 'none', stroke: s.c, 'stroke-width': s.w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, lines);
+      var gl = mk('g', {}, labs);
+      var t1 = mk('text', { x: L + pw + 10, 'font-size': 13, 'font-weight': 700, fill: s.c }, gl);
+      var t2 = mk('text', { x: L + pw + 10, 'font-size': 11, fill: '#56645d' }, gl); t2.textContent = s.t;
+      lab[s.k] = { v: t1, n: t2 };
+    });
+    var vline = mk('line', { y1: Tp, y2: Tp + ph, stroke: '#1d2a24', 'stroke-opacity': .25, 'stroke-dasharray': '2 4' }, hov);
+    var dots = {}; S.forEach(function (s) { dots[s.k] = mk('circle', { r: 4.5, fill: '#fff', stroke: s.c, 'stroke-width': 2.4 }, hov); });
+    box.appendChild(svg);
+    var read = document.createElement('p'); read.className = 'hread'; box.appendChild(read);
+
+    var t = 0, cur = null;                       /* t: 0 = on paper, 1 = what it buys */
+    function val(k, i) { return N[k][i] / Math.pow(P[i], t); }
+    function top() { return 3000000 * Math.pow(700000 / 3000000, t); }
+    function step(tp) { return tp > 1800000 ? 1000000 : tp > 900000 ? 500000 : 200000; }
+    function Yy(v) { return Tp + (1 - v / top()) * ph; }
+    function draw() {
+      while (grid.firstChild) grid.removeChild(grid.firstChild);
+      var tp = top(), st = step(tp);
+      for (var v = 0; v <= tp + 1; v += st) {
+        var y = Yy(v);
+        mk('line', { x1: L, x2: L + pw, y1: y, y2: y, stroke: v === 0 ? '#d9cfb3' : '#efe8d6' }, grid);
+        var tx = mk('text', { x: L - 6, y: y + 4, 'font-size': 10.5, fill: '#8a948e', 'text-anchor': 'end' }, grid);
+        tx.textContent = v === 0 ? '0' : '₹' + (v / 100000) + 'L';
+      }
+      var ends = [];
+      S.forEach(function (s) {
+        var d = ''; for (var i = 0; i <= NY; i++) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Yy(val(s.k, i)).toFixed(1);
+        paths[s.k].setAttribute('d', d);
+        lab[s.k].v.textContent = rs(val(s.k, NY));
+        ends.push({ k: s.k, y: Yy(val(s.k, NY)) });
+      });
+      ends.sort(function (x, y) { return x.y - y.y; });
+      if (ends[0].y < Tp + 6) ends[0].y = Tp + 6;
+      for (var j = 1; j < ends.length; j++) { if (ends[j].y - ends[j - 1].y < 30) ends[j].y = ends[j - 1].y + 30; }
+      var over = ends[ends.length - 1].y + 16 - (H - 4); if (over > 0) ends.forEach(function (e) { e.y -= over; });
+      ends.forEach(function (e) { lab[e.k].v.setAttribute('y', e.y); lab[e.k].n.setAttribute('y', e.y + 13); });
+      if (cur != null) hover(cur);
+    }
+    function hover(i) {
+      cur = i; var x = X(i); vline.setAttribute('x1', x); vline.setAttribute('x2', x);
+      S.forEach(function (s) { dots[s.k].setAttribute('cx', x); dots[s.k].setAttribute('cy', Yy(val(s.k, i))); });
+      read.innerHTML = '<b>' + (i === 0 ? 'Start of ' + D.y0 : 'End of ' + (D.y0 + i - 1)) + '</b>' + S.map(function (s) { return '<span style="color:' + s.c + '">' + s.t.replace('Nifty 50 ', '').replace(' at home', '') + ' ' + rs(val(s.k, i)) + '</span>'; }).join('');
+    }
+    svg.addEventListener('pointermove', function (e) {
+      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W;
+      var i = Math.max(0, Math.min(NY, Math.round((x - L) / pw * NY))); hov.setAttribute('opacity', 1); hover(i);
+    });
+    svg.addEventListener('pointerleave', function () { hov.setAttribute('opacity', 0); cur = null; read.innerHTML = 'Each line starts at \u20b91 lakh in 2000.'; });
+    read.innerHTML = 'Each line starts at \u20b91 lakh in 2000.';
+
+    var say = document.getElementById('hSay'), capT = document.getElementById('hCapT'), btns = fig.querySelectorAll('.seg2 button');
+    function words() {
+      var fd = N.fd[NY];
+      if (t < .5) {
+        capT.textContent = 'What it shows in ' + END + ':';
+        say.innerHTML = 'On paper, a bank FD turned it into <b>' + rs(fd) + '</b> and Nifty 50 shares into <b>' + rs(N.eq[NY]) + '</b>. Now tap <b>What it buys</b>.';
+      } else {
+        capT.textContent = 'What it buys in ' + END + ':';
+        say.innerHTML = 'Prices rose ' + PX.toFixed(1) + ' times. So the FD’s ' + rs(fd) + ' buys what <b>' + rs(fd / PX) + '</b> bought in ' + D.y0 + ', and cash at home lost about ' + Math.round((1 - 1 / PX) * 100) + '% of what it could buy.';
+      }
+    }
+    svg.setAttribute('aria-label', '₹1 lakh put away in ' + D.y0 + ', value at the end of ' + END + '. On paper: shares ' + rs(N.eq[NY]) + ', gold ' + rs(N.gold[NY]) + ', bank FD ' + rs(N.fd[NY]) + ', cash ' + rs(N.cash[NY]) + '. In ' + D.y0 + ' buying power: shares ' + rs(N.eq[NY] / PX) + ', gold ' + rs(N.gold[NY] / PX) + ', bank FD ' + rs(N.fd[NY] / PX) + ', cash ' + rs(N.cash[NY] / PX) + '.');
+    function go(m) {
+      btns.forEach(function (bt) { bt.setAttribute('aria-pressed', String(+bt.dataset.m === m)); });
+      fig.classList.remove('nudge');
+      var from = t, to = m; if (from === to) return;
+      if (reduce) { t = to; draw(); words(); return; }
+      var t0 = null; cancelAnimationFrame(go.r); clearTimeout(go.w);
+      go.r = requestAnimationFrame(function f(ts) { if (!t0) t0 = ts; var q = Math.min(1, (ts - t0) / 1600), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+        t = from + (to - from) * e; draw(); if (q < 1) go.r = requestAnimationFrame(f); else { t = to; draw(); words(); } });
+      go.w = setTimeout(words, 800);
+    }
+    btns.forEach(function (bt) { bt.addEventListener('click', function () { go(+bt.dataset.m); Y.T('home_mode', { m: bt.dataset.m === '1' ? 'buys' : 'paper' }); }); });
+    draw(); words();
+    if (reduce) return;
+    var len = 1400;
+    S.forEach(function (s, n) { var pth = paths[s.k]; pth.style.strokeDasharray = len; pth.style.strokeDashoffset = len; pth.style.transition = 'stroke-dashoffset 2.4s cubic-bezier(.22,.61,.36,1) ' + (n * 200) + 'ms'; });
+    labs.style.opacity = 0; labs.style.transition = 'opacity .9s ease 2.1s';
+    Y.onView(box, function () {
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        S.forEach(function (s) { paths[s.k].style.strokeDashoffset = 0; }); labs.style.opacity = 1;
+        setTimeout(function () { S.forEach(function (s) { paths[s.k].style.strokeDasharray = 'none'; paths[s.k].style.transition = 'none'; }); if (t === 0) fig.classList.add('nudge'); }, 3200);
+      }); });
+    }, .25);
+  })();
+
+  /* ---------- 2. the ₹100 note ---------- */
+  var vis = document.getElementById('noteVis'), note = document.getElementById('rNote'), nv = document.getElementById('nVal'), ny = document.getElementById('nYear'), buys = document.getElementById('nBuys');
+  if (vis && note) {
+    if (buys) buys.textContent = '₹' + Math.round(100 / PX);
+    var show = function (v, yr) { note.style.transform = 'scale(' + Math.sqrt(1 / v).toFixed(4) + ')'; nv.textContent = Math.round(100 / v); ny.textContent = yr; };
+    if (reduce) { show(PX, END); vis.classList.add('done'); return; }
+    show(1, D.y0);
+    Y.onView(vis, function () {
+      var t0 = null, ms = 4200;
+      requestAnimationFrame(function f(ts) { if (!t0) t0 = ts; var q = Math.min(1, (ts - t0) / ms), e = 1 - Math.pow(1 - q, 2), x = e * NY, i = Math.min(NY - 1, Math.floor(x)), fr = x - i;
+        var v = P[i] * Math.pow(P[i + 1] / P[i], fr);
+        show(v, D.y0 + Math.min(NY - 1, Math.floor(x)));
+        if (q < 1) requestAnimationFrame(f); else { show(PX, END); vis.classList.add('done'); } });
+    }, .45);
+  }
+})();

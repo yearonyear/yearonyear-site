@@ -91,7 +91,6 @@
   function net(s) { return s.bank + s.pot + s.house - owed(s) - s.short; }
   function calm(s, d) { s.peace = clamp(s.peace + d, 0, 100); }
   function note(s, age, text) { s.log.push({ age: age, text: text }); }
-  function cushion(s) { return s.spend * 2; }
   function emiFor(p, rate, yrs) { var r = rate / 12, n = yrs * 12; return r < 1e-6 ? p / n : p * r / (1 - Math.pow(1 + r, -n)); }
   function addLoan(s, name, amt, rate, yrs) { if (amt <= 0) return 0; var e = emiFor(amt, rate, yrs); s.loans.push({ name: name, bal: amt, rate: rate, emi: e, k: 0 }); return e; }
 
@@ -100,8 +99,8 @@
   function planCash(s, amt) { var b = Math.max(0, Math.min(amt, s.bank)), r = amt - b, p = Math.max(0, Math.min(r, s.pot)); r = Math.max(0, r - p);
     var lim = Math.max(0, s.lastPay * 3 - s.card), c = Math.min(r, lim); return { bank: b, pot: p, card: c, loan: r - c }; }
   function payCash(s, amt) { if (!(amt > 0)) return; var pl = planCash(s, amt); s.bank -= pl.bank; s.pot -= pl.pot; s.card += pl.card; addLoan(s, 'Personal loan', pl.loan, 0.14, 5); }
-  /* pay from savings above a small cushion, borrow the rest */
-  function planLoan(s, amt) { var b = Math.max(0, Math.min(amt, s.bank - cushion(s))); return { bank: b, loan: amt - b }; }
+  /* "on a loan" means the whole amount is borrowed and savings stay put, like the education loan */
+  function planLoan(s, amt) { return { bank: 0, loan: Math.max(0, amt) }; }
   function payLoan(s, amt, name, rate, yrs) { var pl = planLoan(s, amt); s.bank -= pl.bank; addLoan(s, name, pl.loan, rate, yrs); }
 
   function bad(t) { return { t: t, bad: true }; }
@@ -409,6 +408,7 @@
       if (L.amt > 0) payCash(s, L.amt); else if (L.amt < 0) s.bank -= L.amt;
       if (L.text) note(s, age, L.text);
     });
+    if (age === s.inp.stop) note(s, age, 'You stopped working at ' + age + '. From here, savings pay the bills first.');
     if (s.officeOnly && !w) { s.health = 0; s.officeOnly = false; }
     /* loans: pay each month what is due, never more, and count it in today's rupees */
     var emiY = 0;

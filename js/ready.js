@@ -39,8 +39,9 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
     if(c.health==='self'){if(!b.cov)return cost;var paid=Math.min(b.cov,cost*.9);return cost-paid}
     if(c.health==='parent'){if(b.par&&b.cov)return cost-Math.min(b.cov,cost*.9);return cost}
     return cost}
-  function cushion(){var b=base(),m=b.ess?b.sav/b.ess:0;cush.textContent='Your savings would cover about '+(m>=10?Math.round(m):m.toFixed(1))+' months of essentials.';
-    var have=left===null?b.sav:left;var w=b.sav?Math.max(0,have/Math.max(b.sav,1))*100:0;bar.style.width=Math.max(2,Math.min(100,w))+'%';bar.style.background=w>50?'#2e7d52':w>20?'#c08a24':'#b4442f'}
+  function mo(m){return m>=10?Math.round(m):m.toFixed(1)}
+  function cushion(){var b=base(),m=b.ess?b.sav/b.ess:0,have=left===null?b.sav:left;
+    cush.textContent=left===null||have===b.sav?'Your savings would cover about '+mo(m)+' months of essentials.':have<=0?'Your savings are used up for this year. Before the surprises, they covered about '+mo(m)+' months.':'What is left would cover about '+mo(b.ess?have/b.ess:0)+' months of essentials, down from '+mo(m)+'.';var w=b.sav?Math.max(0,have/Math.max(b.sav,1))*100:0;bar.style.width=Math.max(2,Math.min(100,w))+'%';bar.style.background=w>50?'#2e7d52':w>20?'#c08a24':'#b4442f'}
   function shuffle(){deck=D.slice();for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t}}
   function start(){left=null;drawn=[];shuffle();cushion();
     tbl.innerHTML='<div class="deckbtn"><div class="stack"><i></i><i></i><i>?</i></div><p><b>Eight surprises in the deck.</b><br>Draw one and see how this year goes.</p><button type="button" class="btn sm" id="draw">Draw a surprise</button></div>';

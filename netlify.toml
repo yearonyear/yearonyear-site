@@ -1,6 +1,6 @@
 [build]
   # Copy only the public pages into dist, so package files and function code are never published.
-  command = "rm -rf dist && mkdir dist && cp -r index.html grow goals time-machine ready safe puzzles about play privacy disclaimer stats assets css js favicon.ico favicon-32.png apple-touch-icon.png robots.txt sitemap.xml dist/"
+  command = "node checks/keep-links.mjs && rm -rf dist && mkdir dist && cp -r index.html grow goals time-machine ready safe puzzles about play privacy disclaimer stats assets css js favicon.ico favicon-32.png apple-touch-icon.png robots.txt sitemap.xml dist/"
   publish = "dist"
   functions = "netlify/functions"
 

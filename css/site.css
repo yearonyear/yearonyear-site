@@ -761,3 +761,13 @@ html{scroll-behavior:smooth}
 .thab{margin:0 0 14px;padding-left:20px}.thab li{margin:6px 0}
 .trap .tbtn{margin-top:16px}
 @media(prefers-reduced-motion:reduce){.tmsg.in{animation:none}.tmarks i{transition:none}}
+
+/* founder cards: full portrait beside the story */
+#about .people{grid-template-columns:1fr;max-width:940px;gap:28px}
+.person{padding:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,320px) 1fr;align-items:stretch}
+.person .face{display:block;aspect-ratio:3/4;background:#33483f;align-self:start}
+.person .face img{width:100%;height:100%;object-fit:cover;display:block}
+.person .pin{padding:30px 32px;align-self:center}
+.person .story{margin:12px 0 16px;color:var(--ink);font-size:1.02rem;line-height:1.75}
+.person .creds{padding-top:12px}
+@media (max-width:700px){.person{grid-template-columns:1fr}.person .pin{padding:24px 22px 26px}}

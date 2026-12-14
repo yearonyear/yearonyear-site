@@ -137,6 +137,7 @@ a{color:var(--green2)}
 .beat ul{list-style:none;padding:0;margin:0 0 12px;text-align:left}
 .beat li{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;margin-bottom:6px;font-size:.95rem;color:#fff}
 .beat .inv{font-size:.88rem}
+.beat .inv,.beat .bgo{animation:sIn .9s var(--ease) var(--l1,2.4s) both}
 .beat .skip{display:block;margin-top:14px;font-size:.76rem;color:#b9cdbf}
 .beat .bar{height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin-top:14px;overflow:hidden}
 .beat .bar i{display:block;height:100%;width:0;background:var(--gold-l)}
@@ -324,8 +325,8 @@ button.opt:not(:disabled):active{transform:scale(.98)}
 .yb.dn i{grid-row:4;align-self:start;border-radius:1px 1px 3px 3px;background:#e59a86;transform-origin:50% 0}
 .yb.fk i{background:#a9b5ad}
 .yb em{grid-row:3;align-self:center;font-style:normal;font-size:.62rem;color:#b9cdbf;text-align:center;line-height:1;white-space:nowrap}
-.yb b{grid-row:1;align-self:end;margin:0 -14px;font-size:.68rem;color:#fff;text-align:center;white-space:nowrap;line-height:1.2}
-.yb.dn b{grid-row:5;align-self:start}
+.yb b{grid-row:2;align-self:end;margin:0 -14px calc(var(--h) + 3px);animation:sIn .8s var(--ease) calc(var(--i) * 220ms + 1.2s) both;font-size:.68rem;color:#fff;text-align:center;white-space:nowrap;line-height:1.2}
+.yb.dn b{grid-row:4;align-self:start;margin:calc(var(--h) + 3px) -14px 0}
 @keyframes yUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .ycap{font-size:.74rem;color:#b9cdbf;margin:0 0 12px;line-height:1.4}
 .beat li{display:flex;align-items:center;gap:10px;animation:sIn .9s var(--ease) calc(var(--i) * 450ms + var(--l0, 1.2s)) both}
@@ -650,7 +651,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     var hi = ys.reduce(function (m, q) { return q.r > m.r ? q : m; }, ys[0]), lo = ys.reduce(function (m, q) { return q.r < m.r ? q : m; }, ys[0]);
     var h = '<div class="ybars">' + ys.map(function (q, k) {
       var tag = (q === hi && q.r > 0.08) || (q === lo && q.r < -0.05) ? '<b>' + (q.r > 0 ? '+' : '−') + Math.round(Math.abs(q.r) * 100) + '%</b>' : '';
-      return '<span class="yb ' + (q.r >= 0 ? 'up' : 'dn') + (q.real ? '' : ' fk') + '" style="--h:' + (Math.abs(q.r) / mx * 100).toFixed(0) + '%;--i:' + k + '" title="' + (q.real ? q.y : 'After the crash') + ': ' + (Math.abs(q.r) < 0.0005 ? '' : q.r >= 0 ? '+' : '−') + (Math.abs(q.r) * 100).toFixed(1) + '%">' + tag + '<i></i><em>' + (q.real ? '’' + String(q.y).slice(2) : '·') + '</em></span>';
+      return '<span class="yb ' + (q.r >= 0 ? 'up' : 'dn') + (q.real ? '' : ' fk') + '" style="--h:' + Math.max(2, Math.abs(q.r) / mx * 38).toFixed(1) + 'px;--i:' + k + '" title="' + (q.real ? q.y : 'After the crash') + ': ' + (Math.abs(q.r) < 0.0005 ? '' : q.r >= 0 ? '+' : '−') + (Math.abs(q.r) * 100).toFixed(1) + '%">' + tag + '<i></i><em>' + (q.real ? '’' + String(q.y).slice(2) : '·') + '</em></span>';
     }).join('') + '</div>';
     if (capShown) return h + (fake ? '<p class="ycap">Grey bars follow the made-up crash.</p>' : '');
     capShown = true;
@@ -668,7 +669,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     if (!$('bYrs').innerHTML) lastYs = [];
     var shownTo = final ? Math.max(a, inp.stop) : b;
     if (final && !(a < inp.stop)) { $('bYr').textContent = ''; } else countAge(a, shownTo, lastYs);
-    var l0 = Math.min(3.4, 1 + (lastYs.length || 0) * 0.24); $('bList').style.setProperty('--l0', l0 + 's');
+    var l0 = Math.min(3.4, 1 + (lastYs.length || 0) * 0.24); $('bList').style.setProperty('--l0', l0 + 's'); $('beat').style.setProperty('--l1', (l0 + $('bList').children.length * 0.45 + 0.5).toFixed(2) + 's');
     var bigs = $('bList').querySelectorAll('li.big .ev');
     [].forEach.call(bigs, function (e, k) { setTimeout(function () { if (!$('beat').hidden) sparks(e); }, l0 * 1000 + 800 + (+e.parentNode.style.getPropertyValue('--i') || 0) * 450 + k * 150); });
     $('bInv').textContent = (before.pot > 0 || after.pot > 0) && !final ? 'Invested ' + S(before.pot) + ' → ' + S(after.pot) : '';

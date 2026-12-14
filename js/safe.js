@@ -9,7 +9,7 @@
     { id: 'alert', kind: 'SMS', from: 'AX-YRBANK', text: '₹2,450 spent on your card ending 4417 at a grocery store on 12 Dec. Not you? Call the number on the back of your card.', trap: false,
       tell: 'It asks you for nothing, and it sends you to the number printed on your own card, not one inside the message. That’s how real alerts read.' },
     { id: 'otpcall', kind: 'Phone call', from: 'Unknown number', text: '“Sir, I’m calling from your bank’s card team. Your card will be blocked today. Please read me the 6-digit OTP we just sent, so I can stop it.”', trap: true,
-      tell: 'Banks never ask for your OTP, PIN, CVV or password. That is the RBI’s own rule. An OTP works like your signature on a payment: whoever has it can spend your money.' },
+      tell: 'Banks never ask for your OTP, PIN, CVV or password. The RBI says so plainly. An OTP works like your signature on a payment: whoever has it can spend your money.' },
     { id: 'otpself', kind: 'SMS', from: 'AD-YRBANK', note: 'You have just opened your bank app and tapped Log in. A second later this arrives:', text: '482913 is your OTP to log in to the YourBank app. Never share it with anyone, including bank staff.', trap: false,
       tell: 'You started it, it came at once, and you type it into your own app. That is exactly what an OTP is for. The danger starts only when someone else asks you for it.' },
     { id: 'upi', kind: 'UPI app', from: 'Request from “Refund Desk”', text: 'Receive ₹5,000 cashback. Enter your UPI PIN to receive the money.', trap: true,

@@ -103,16 +103,35 @@
     }
     btns.forEach(function (bt) { bt.addEventListener('click', function () { go(+bt.dataset.m); Y.T('home_mode', { m: bt.dataset.m === '1' ? 'buys' : 'paper' }); }); });
     draw(); words();
+    /* guess first, then the lines draw: guessing before seeing makes the answer stick */
+    var gbox = document.getElementById('hGuess'), res = document.getElementById('hRes'), shown = false;
+    fig.classList.add('guessing');
+    function reveal(pick) {
+      if (shown) return; shown = true; fig.classList.remove('guessing'); if (gbox) gbox.hidden = true;
+      if (pick && res) {
+        var rank = S.slice().sort(function (x, y) { return N[y.k][NY] - N[x.k][NY]; }), best = rank[0], second = rank[1];
+        var lc = function (k) { return { cash: 'cash at home', fd: 'a bank FD', gold: 'gold', eq: 'Nifty 50 shares' }[k]; };
+        res.innerHTML = pick === best.k ? 'Good guess. ' + best.t + ' grew the most, to <b>' + rs(N[best.k][NY]) + '</b>, with ' + lc(second.k) + ' close behind at ' + rs(N[second.k][NY]) + '.'
+          : 'You picked ' + lc(pick) + ', which reached <b>' + rs(N[pick][NY]) + '</b>. ' + best.t + ' grew the most, to <b>' + rs(N[best.k][NY]) + '</b>. A wrong guess is fine: it is how this sticks.';
+        res.hidden = false;
+      }
+      draw0();
+    }
+    if (gbox) {
+      gbox.querySelectorAll('[data-k]').forEach(function (bt) { bt.addEventListener('click', function () { reveal(bt.dataset.k); }); });
+      gbox.querySelector('.gskip').addEventListener('click', function () { reveal(null); });
+    }
     if (reduce) return;
     var len = 1400;
     S.forEach(function (s, n) { var pth = paths[s.k]; pth.style.strokeDasharray = len; pth.style.strokeDashoffset = len; pth.style.transition = 'stroke-dashoffset 2.4s cubic-bezier(.22,.61,.36,1) ' + (n * 200) + 'ms'; });
     labs.style.opacity = 0; labs.style.transition = 'opacity .9s ease 2.1s';
-    Y.onView(box, function () {
+    function draw0() {
+      if (reduce) return;
       requestAnimationFrame(function () { requestAnimationFrame(function () {
         S.forEach(function (s) { paths[s.k].style.strokeDashoffset = 0; }); labs.style.opacity = 1;
         setTimeout(function () { S.forEach(function (s) { paths[s.k].style.strokeDasharray = 'none'; paths[s.k].style.transition = 'none'; }); if (t === 0) fig.classList.add('nudge'); }, 3200);
       }); });
-    }, .25);
+    }
   })();
 
   /* ---------- 2. the ₹100 note ---------- */

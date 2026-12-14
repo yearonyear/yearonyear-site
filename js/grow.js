@@ -42,7 +42,7 @@
       shown = true; btn.hidden = true; g.disabled = true; box.classList.add('shown');
       var eq = fvm(M, EQ_REAL, 20), off = Math.abs(+g.value - eq) / eq;
       $('gcVerdict').textContent = off <= .1 ? 'Close. Most people guess much lower.' : +g.value < eq ? 'Most people guess low, like you did. The real number:' : 'You guessed high. The real number:';
-      $('gcMore').hidden = false; draw(20, +g.value);
+      $('gcMore').hidden = false; out.classList.add('gfirst'); draw(20, +g.value); setTimeout(function () { out.classList.remove('gfirst'); }, 2400);
       T('grow_guess', { guess: +g.value, answer: Math.round(eq) });
     });
     yr.addEventListener('input', function () {

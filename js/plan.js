@@ -1,4 +1,4 @@
-/* Year on Year: goal picker, goal projections, debt planner, money time machine and "your money picture".
+/* Year on Year: goal picker, goal projections, debt planner and money time machine.
    Projections replay India's real years (js/data.js) in blocks of five, a thousand times, so a result
    shows a range of outcomes rather than one hopeful number. Everything is in today's rupees, before tax. */
 (function () {
@@ -66,7 +66,7 @@
     picture();
   }
   d.querySelectorAll('[data-goal]').forEach(function (b) {
-    b.addEventListener('click', function () { pickGoal(b.dataset.goal, b.closest('#plan') ? 'plan' : 'hero'); });
+    b.addEventListener('click', function () { pickGoal(b.dataset.goal, 'plan'); });
   });
 
   /* ---------- replays of India's past ---------- */
@@ -113,6 +113,48 @@
     });
   }
   window.YOY.project = project; window.YOY.replay = replay;
+
+  /* ---------- money time machine ---------- */
+  var tm = $('tm');
+  if (tm) {
+    var yr = $('tmYear'), yv = $('tmYearV'), guessBox = $('tmGuess'), bars = $('tmBars'), tmSay = $('tmSay'), guessed = null;
+    var ITEMS = [{ k: 'cash', t: 'Cash in a locker' }, { k: 'fd', t: 'Bank FD, interest left in' }, { k: 'gold', t: 'Gold' }, { k: 'eq', t: 'Nifty 50 shares, dividends left in' }];
+    function grow(y) {
+      var s = y - D.y0, o = { cash: 1, fd: 1, gold: 1, eq: 1, cpi: 1 };
+      for (var i = s; i < NY; i++) { o.fd *= 1 + D.fd[i]; o.gold *= 1 + D.gold[i]; o.eq *= 1 + D.eq[i]; o.cpi *= 1 + D.cpi[i]; }
+      return o;
+    }
+    window.YOY.grow = grow;
+    function paintTm(animate) {
+      var y = +yr.value; yv.textContent = y;
+      $('tmQ').textContent = 'You put away ' + R + '1 lakh at the start of ' + y + '. By the end of 2025, which grew the most?';
+      if (guessed === null) return;
+      var g = grow(y), max = Math.max(g.fd, g.gold, g.eq, 1), win = ['fd', 'gold', 'eq'].sort(function (a, b) { return g[b] - g[a]; })[0];
+      bars.hidden = false;
+      bars.innerHTML = ITEMS.map(function (it) {
+        return '<div class="tb' + (it.k === win ? ' win' : '') + (it.k === guessed ? ' you' : '') + '"><span class="tl">' + esc(it.t) + (it.k === guessed ? ' <em>your guess</em>' : '') + '</span><div class="tt"><i data-w="' + (g[it.k] / max * 100).toFixed(1) + '"></i></div><b data-v="' + (g[it.k] * 100000) + '"></b></div>';
+      }).join('');
+      bars.querySelectorAll('i').forEach(function (i, n) { if (reduce || !animate) i.style.width = i.dataset.w + '%'; else { i.style.transitionDelay = (n * 140) + 'ms'; setTimeout(function () { i.style.width = i.dataset.w + '%'; }, 40); } });
+      bars.querySelectorAll('b[data-v]').forEach(function (b) { b._v = 100000; glide(b, +b.dataset.v, rs, animate ? 1400 : 500); });
+      var right = guessed === win, keep = 100000 / g.cpi;
+      var worst = null; for (var i = y - D.y0; i < NY; i++) if (worst === null || D.eq[i] < D.eq[worst]) worst = i;
+      var shareNote = D.eq[worst] < 0 ? 'The worst year for shares in this stretch was ' + (D.y0 + worst) + ', when they fell ' + Math.round(-D.eq[worst] * 100) + '%.' : 'Shares rose every single year in this stretch, which is unusual.';
+      tmSay.innerHTML = (animate ? (right ? '<b>You called it.</b> ' : '<b>Not quite.</b> ') : '') +
+        'Prices rose ' + (g.cpi < 1.5 ? 'about <b>' + Math.round((g.cpi - 1) * 100) + '%</b>' : 'about <b>' + g.cpi.toFixed(1) + ' times</b>') + ' over these years, so the ' + R + '1 lakh in the locker now buys what about <b>' + rs(keep) + '</b> bought in ' + y + '. ' +
+        (win === 'gold' ? 'Gold grew the most from this year. It can also stall: from 2013 to 2018 it ended lower than it started. ' : win === 'eq' ? 'Shares grew the most from this year. ' : 'Deposits grew the most from this year. ') + shareNote;
+      state.tm = { y: y, win: win, right: right }; picture();
+    }
+    yr.addEventListener('input', function () { paintTm(false); });
+    yr.addEventListener('change', function () { if (guessed !== null) T('tm_year', { year: +yr.value }); });
+    guessBox.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        guessBox.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        var first = guessed === null; guessed = b.dataset.k; paintTm(true);
+        T('tm_guess', { year: +yr.value, guess: guessed, right: state.tm && state.tm.right ? 1 : 0, first: first ? 1 : 0 });
+      });
+    });
+    paintTm(false);
+  }
 
   /* ---------- the planner ---------- */
   var plan = $('plan'); if (!plan) return;
@@ -173,27 +215,25 @@
       outW.innerHTML = WAYS.map(function (wy) {
         return '<button type="button" class="way" data-way="' + wy.k + '" aria-pressed="false"><span class="wt">' + esc(wy.t) + '</span><span class="ws">' + esc(wy.s) + '</span>' +
           '<span class="wc"><b class="wn" id="wc_' + wy.k + '">0</b><small> in 100</small></span><span class="wl">past replays reach your goal</span>' +
-          '<span class="wm">Middle result <b id="wm_' + wy.k + '"></b></span><span class="wm">A bad stretch <b id="wb_' + wy.k + '"></b></span>' +
-          '<span class="wneed" id="wn_' + wy.k + '"></span></button>';
+          '<span class="wm">Middle result <b id="wm_' + wy.k + '"></b></span><span class="wm">A bad stretch <b id="wb_' + wy.k + '"></b></span></button>';
       }).join('');
       outW.querySelectorAll('.way').forEach(function (b) { b.addEventListener('click', function () { way = b.dataset.way; markWay(); drawChart(); T('plan_way', { way: way, goal: state.goal || 'learn' }); }); });
     }
     res.forEach(function (r) {
       glide($('wc_' + r.k), r.chance, function (v) { return String(Math.round(v)); }, 900);
       $('wm_' + r.k).textContent = rs(r.mid); $('wb_' + r.k).textContent = rs(r.bad);
-      $('wn_' + r.k).textContent = r.chance >= 90 ? 'You\'re there in 9 of 10 replays.' : 'For 9 in 10: ' + rs(r.need90) + ' a month';
     });
     markWay(); say.innerHTML = insight(cur.x, res);
   }
   function markWay() { outW.querySelectorAll('.way').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.way === way ? 'true' : 'false'); }); }
   function insight(x, res) {
-    var f = res[0], m = res[1], e = res[2], best = res.slice().sort(function (a, b) { return b.chance - a.chance; })[0];
-    if (x.n <= 3) return 'For money you need within ' + x.n + (x.n === 1 ? ' year' : ' years') + ', the past favours the calm route. Shares can fall hard in a single year: the Nifty 50 lost 51% in 2008. Deposits reach your goal in <b>' + f.chance + ' of 100</b> replays here.';
+    var f = res[0], m = res[1], e = res[2], yrs = x.n + (x.n === 1 ? ' year' : ' years');
+    if (x.n <= 3) return f.chance >= 90 ? 'For money you need within ' + yrs + ', bank deposits are the calm route, and here they get you there in <b>' + f.chance + ' of 100</b> replays. Shares can fall hard in a single year: the Nifty 50 lost 51% in 2008.' :
+      'For money you need within ' + yrs + ', bank deposits are the calm route, because shares can fall hard in a single year (51% in 2008). To get there with deposits in 9 of 10 replays, you\'d put aside about <b>' + rs(f.need90) + '</b> a month.';
     if (f.chance >= 90) return 'Even plain bank deposits get you there in <b>' + f.chance + ' of 100</b> replays. When the steady route is enough, there\'s no need to take more risk.';
-    if (best.chance === 0 || best.need90 > x.monthly * 3 && best.chance < 25) return 'At this pace the goal is out of reach in most replays. Saving <b>' + rs(Math.min(m.need90, e.need90)) + '</b> a month, giving it more years, or a smaller target would change that. Try the sliders.';
-    return 'Shares reached your goal in <b>' + e.chance + ' of 100</b> replays and deposits in <b>' + f.chance + '</b>. The catch: in a bad stretch, shares left you with ' + rs(e.bad) + ', and you don\'t get to choose your years.';
+    if (m.need90 > x.monthly * 3 && e.chance < 25) return 'At this pace the goal is out of reach in most replays. Saving about <b>' + rs(Math.min(m.need90, e.need90)) + '</b> a month, giving it more years, or a smaller target would change that.';
+    return 'With half and half, putting aside about <b>' + rs(m.need90) + '</b> a month got you there in 9 of 10 replays. Shares alone did it in ' + e.chance + ' of 100, but in a bad stretch they left you with ' + rs(e.bad) + ', and nobody gets to choose their years.';
   }
-
   /* fan chart: the middle 80% of replays, a few single replays, the middle path and your goal */
   var NS = 'http://www.w3.org/2000/svg';
   function mk(tag, at, parent) { var n = d.createElementNS(NS, tag); for (var k in at) n.setAttribute(k, at[k]); if (parent) parent.appendChild(n); return n; }
@@ -261,67 +301,10 @@
       if ($('dN2')) glide($('dN2'), n2, function (v) { return Math.round(v) + ' months'; }, 800);
     }
     state.debt = { B: B, n1: n1, n2: n2, saved: isFinite(i1) && isFinite(i2) ? i1 - i2 : 0, E: E }; picture();
-    clearTimeout(dt); dt = setTimeout(function () { if (!first && dsends < 3) { dsends++; T('debt_calc', { owe: B, rate: dec($('dRate')), pay: M, extra: E }); } }, 2500);
+    var rate = dec($('dRate')); clearTimeout(dt); dt = setTimeout(function () { if (!first && dsends < 3) { dsends++; T('debt_calc', { owe: B, rate: rate, pay: M, extra: E }); } }, 2500);
   }
 
-  /* ---------- money time machine ---------- */
-  var tm = $('tm');
-  if (tm) {
-    var yr = $('tmYear'), yv = $('tmYearV'), guessBox = $('tmGuess'), bars = $('tmBars'), tmSay = $('tmSay'), guessed = null;
-    var ITEMS = [{ k: 'cash', t: 'Cash in a locker' }, { k: 'fd', t: 'Bank FD, interest left in' }, { k: 'gold', t: 'Gold' }, { k: 'eq', t: 'Nifty 50 shares, dividends left in' }];
-    function grow(y) {
-      var s = y - D.y0, o = { cash: 1, fd: 1, gold: 1, eq: 1, cpi: 1 };
-      for (var i = s; i < NY; i++) { o.fd *= 1 + D.fd[i]; o.gold *= 1 + D.gold[i]; o.eq *= 1 + D.eq[i]; o.cpi *= 1 + D.cpi[i]; }
-      return o;
-    }
-    window.YOY.grow = grow;
-    function paintTm(animate) {
-      var y = +yr.value; yv.textContent = y;
-      $('tmQ').textContent = 'You put away ' + R + '1 lakh at the start of ' + y + '. By the end of 2025, which grew the most?';
-      if (guessed === null) return;
-      var g = grow(y), max = Math.max(g.fd, g.gold, g.eq, 1), win = ['fd', 'gold', 'eq'].sort(function (a, b) { return g[b] - g[a]; })[0];
-      bars.hidden = false;
-      bars.innerHTML = ITEMS.map(function (it) {
-        return '<div class="tb' + (it.k === win ? ' win' : '') + (it.k === guessed ? ' you' : '') + '"><span class="tl">' + esc(it.t) + (it.k === guessed ? ' <em>your guess</em>' : '') + '</span><div class="tt"><i data-w="' + (g[it.k] / max * 100).toFixed(1) + '"></i></div><b data-v="' + (g[it.k] * 100000) + '"></b></div>';
-      }).join('');
-      bars.querySelectorAll('i').forEach(function (i, n) { if (reduce || !animate) i.style.width = i.dataset.w + '%'; else { i.style.transitionDelay = (n * 140) + 'ms'; setTimeout(function () { i.style.width = i.dataset.w + '%'; }, 40); } });
-      bars.querySelectorAll('b[data-v]').forEach(function (b) { b._v = 100000; glide(b, +b.dataset.v, rs, animate ? 1400 : 500); });
-      var right = guessed === win, keep = 100000 / g.cpi;
-      var worst = null; for (var i = y - D.y0; i < NY; i++) if (worst === null || D.eq[i] < D.eq[worst]) worst = i;
-      var shareNote = D.eq[worst] < 0 ? 'The worst year for shares in this stretch was ' + (D.y0 + worst) + ', when they fell ' + Math.round(-D.eq[worst] * 100) + '%.' : 'Shares rose every single year in this stretch, which is unusual.';
-      tmSay.innerHTML = (animate ? (right ? '<b>You called it.</b> ' : '<b>Not quite.</b> ') : '') +
-        'Prices rose ' + (g.cpi < 1.5 ? 'about <b>' + Math.round((g.cpi - 1) * 100) + '%</b>' : 'about <b>' + g.cpi.toFixed(1) + ' times</b>') + ' over these years, so the ' + R + '1 lakh in the locker now buys what about <b>' + rs(keep) + '</b> bought in ' + y + '. ' +
-        (win === 'gold' ? 'Gold grew the most from this year. It can also stall: from 2013 to 2018 it ended lower than it started. ' : win === 'eq' ? 'Shares grew the most from this year. ' : 'Deposits grew the most from this year. ') + shareNote;
-      state.tm = { y: y, win: win, right: right }; picture();
-    }
-    yr.addEventListener('input', function () { paintTm(false); });
-    yr.addEventListener('change', function () { if (guessed !== null) T('tm_year', { year: +yr.value }); });
-    guessBox.querySelectorAll('button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        guessBox.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        var first = guessed === null; guessed = b.dataset.k; paintTm(true);
-        T('tm_guess', { year: +yr.value, guess: guessed, right: state.tm && state.tm.right ? 1 : 0, first: first ? 1 : 0 });
-      });
-    });
-    paintTm(false);
-  }
-
-  /* ---------- your money picture ---------- */
-  d.addEventListener('yoy:pz', function (e) { state.pz = e.detail; picture(); });
-  d.addEventListener('yoy:sim', function (e) { state.sim = e.detail; picture(); });
-  function picture() {
-    var box = $('picList'); if (!box) return; var li = [];
-    if (state.goal) li.push(['Your goal', GOALS[state.goal].t]);
-    if (state.plan && state.goal && GOALS[state.goal].kind !== 'debt') {
-      var r = state.plan.res, wy = r.filter(function (x) { return x.k === way; })[0] || r[1], nm = WAYS.filter(function (w) { return w.k === wy.k; })[0].t;
-      li.push(['Your plan', wy.chance >= 90 ? nm + ' got there in ' + wy.chance + ' of 100 replays of India\'s past' : 'About ' + rs(wy.need90) + ' a month in ' + nm.toLowerCase() + ' for a 9-in-10 chance']);
-    }
-    if (state.debt && state.goal === 'debt' && isFinite(state.debt.n1)) li.push(['Debt-free', state.debt.E > 0 && isFinite(state.debt.n2) ? 'In ' + state.debt.n2 + ' months with the extra ' + rs(state.debt.E) + ', saving ' + rs(state.debt.saved) : 'In ' + state.debt.n1 + ' months']);
-    if (state.sim) li.push(['Your safety net', state.sim.months >= 6 ? 'About ' + state.sim.months.toFixed(1) + ' months of essentials. That\'s a strong cushion.' : 'About ' + state.sim.months.toFixed(1) + ' months of essentials. Six is a calm target.']);
-    if (state.pz != null) li.push(['Money puzzles', state.pz + ' of 5 close']);
-    if (state.tm) li.push(['Time machine', 'From ' + state.tm.y + ', ' + ({ fd: 'bank deposits', gold: 'gold', eq: 'shares' })[state.tm.win] + ' grew the most']);
-    $('picEmpty').hidden = li.length > 0;
-    box.innerHTML = li.map(function (x) { return '<li><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></li>'; }).join('');
-  }
-  loadPlan('learn'); $('planGoal').textContent = 'Pick a goal, or try this one';
+  function picture() {}
+  var q = ''; try { q = new URLSearchParams(location.search).get('g') || ''; } catch (e) {}
+  if (GOALS[q]) pickGoal(q, 'link'); else { loadPlan('learn'); $('planGoal').textContent = 'Pick a goal, or try this one'; }
 })();

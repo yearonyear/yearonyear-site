@@ -30,6 +30,8 @@ export function interestsOf(e) {
   if (e.n === 'tm_guess' || e.n === 'plan_way') out.push('Growing money');
   if (e.n === 'game_end') out.push('Planning a whole life');
   if (e.n === 'hero_calc') out.push('Lifetime earnings');
+  if (e.n === 'grow_guess' || e.n === 'grow_years' || e.n === 'grow_step' || e.n === 'grow_stay' || e.n === 'grow_look') out.push('Growing money');
+  if (e.n === 'grow_stay' || e.n === 'grow_look') out.push('Staying calm in a fall');
   return out;
 }
 
@@ -39,7 +41,7 @@ export async function summarise(records, days) {
   const pages = {}, refs = {}, countries = {}, devices = {}, utm = {}, langs = {};
   const sections = {}, depth = {}, stay = {}, evCount = {}, evProps = {};
   const sessions = {}, nums = {}, rows = [];
-  const INPUT_EVENTS = new Set(['hero_calc', 'puzzle_answer', 'puzzle_own', 'sim_draw', 'sim_scam', 'game_setup', 'game_end', 'goal_pick', 'plan_calc', 'debt_calc', 'tm_guess']);
+  const INPUT_EVENTS = new Set(['hero_calc', 'puzzle_answer', 'puzzle_own', 'sim_draw', 'sim_scam', 'game_setup', 'game_end', 'goal_pick', 'plan_calc', 'debt_calc', 'tm_guess', 'grow_guess', 'grow_step', 'grow_stay']);
   const interests = {};
   for (const r of records) {
     const d = (r.t || '').slice(0, 10);

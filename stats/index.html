@@ -68,7 +68,7 @@ function render(){
   h+=chart(data.daily);
   h+='<div class="grid" style="margin-top:14px">'+table(data.interests,'What visitors care about','Read from what each visit chose to play with: the goal they tried, the puzzles they answered, the tools they used. Nobody is asked. Each visit counts once per interest.')+'</div>';
   h+='<div class="grid" style="margin-top:14px">'+table(data.pages,'Pages')+table(data.referrers,'Where visitors came from')+table(data.sections,'Sections people reached','Each visit counted once per section')+table(data.scroll,'How far people scrolled')+table(data.timeOnPage,'Time on a page')+table(data.devices,'Devices')+table(data.countries,'Countries')+table(data.campaigns,'Campaign links (utm)')+table(data.events,'Everything people did')+'</div>';
-  var NM={plan_calc:'Goal planner',debt_calc:'Debt planner',tm_guess:'Time machine',hero_calc:'Lifetime earnings box',puzzle_answer:'Puzzle guesses',puzzle_own:'Puzzles: own numbers',sim_draw:'Surprise check',sim_scam:'Scam card',game_setup:'Game: numbers entered',game_end:'Game: end'};
+  var NM={grow_guess:'Grow: growth guess',grow_step:'Grow: raise each year',grow_stay:'Grow: sitting still',plan_calc:'Goal planner',debt_calc:'Debt planner',tm_guess:'Time machine',hero_calc:'Lifetime earnings box',puzzle_answer:'Puzzle guesses',puzzle_own:'Puzzles: own numbers',sim_draw:'Surprise check',sim_scam:'Scam card',game_setup:'Game: numbers entered',game_end:'Game: end'};
   var nu=data.numbers||{},nn=Object.keys(nu);
   function n0(x){return typeof x==='number'?x.toLocaleString('en-IN'):'-'}
   if(nn.length){h+='<h2 style="margin-top:24px">Numbers people typed</h2><p class="muted">Middle half means half of all entries fall between these two numbers.</p><div class="grid">';

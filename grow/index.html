@@ -48,14 +48,14 @@
 <p class="lead reveal">Before growing money, it helps to see how much passes through your hands.</p>
 <div class="reveal"><div class="hook" aria-live="polite">
 <h2>How much will you earn in your working life?</h2>
-<div class="fields f3">
+<div class="howto"><span class="hlab">How to use it</span><ol><li>Type your age, monthly take-home pay and yearly raise</li><li>Rough numbers are fine</li></ol></div><div class="fields f3">
 <div><label for="hAge">Your age</label><input class="nb" id="hAge" inputmode="numeric" value="28" autocomplete="off"></div>
 <div><label for="hPay">Monthly take-home pay</label><div class="money"><span>&#8377;</span><input class="nb" id="hPay" inputmode="numeric" value="50,000" autocomplete="off"></div></div>
 <div><label for="hRaise">Yearly raise</label><div class="money pct"><input class="nb" id="hRaise" inputmode="decimal" value="8" autocomplete="off"><span>%</span></div></div>
 </div>
 <div class="big" id="hOut">&#8377;0</div>
 <div class="ebars" id="hBars" aria-hidden="true"></div>
-<p class="elegend" aria-hidden="true"><i class="k1"></i>Pay each year <i class="k2"></i>10% of it, if saved</p>
+<p class="elegend" aria-hidden="true"><i class="k1"></i>Pay each year <i class="k2"></i>10% of it, if saved</p><p class="readit"><b>How to read it:</b> each bar is one year of your pay, from now until 60. Bars get taller as your raises add up. The gold top of each bar is the 10% you could keep.</p>
 <p id="hLine"></p>
 <ul class="hsay" id="hSay"></ul>
 <p class="sm">Take-home pay &times; 12, rising by your raise every year, until 60. Aon's salary survey puts the average raise at Indian companies at about 9% (8.9% in 2025, <a href="https://www.aon.com/apac/in-the-press/asia-newsroom/2026/aon-survey-projects-slight-uptick-in-salaries-in-india-2026" target="_blank" rel="noopener">source</a>), though many jobs give less. "Today's prices" assumes prices rise 6% a year, close to India's average from 2000 to 2025 (CPI-IW, RBI).</p>
@@ -67,7 +67,7 @@
 <p class="lead reveal">Most people picture money growing in a straight line. It doesn't, and that one mistake costs people more than any bad investment.</p>
 <div class="gcard reveal" id="gCompound" aria-live="polite">
 <h3>Put away &#8377;5,000 a month for 20 years. That's &#8377;12 lakh of your own money. If it grew the way Nifty 50 shares did from 2000 to 2025, what would it be worth?</h3>
-<p class="hint">In today's rupees, so the &#8377;5,000 rises with prices and the answer buys what it would today.</p>
+<p class="hint">In <button type="button" class="term" data-term="today">today's rupees</button>, so the &#8377;5,000 rises with prices and the answer buys what it would today.</p><div class="howto"><span class="hlab">How to use it</span><ol><li>Drag the slider to your guess</li><li>Tap <b>Show me</b></li><li>Then try other lengths of time</li></ol></div>
 <label for="gcGuess">Your guess</label><div class="guessv" id="gcGuessV"></div>
 <input type="range" id="gcGuess" min="1200000" max="4000000" step="50000" value="1600000">
 <div class="ends"><span>&#8377;12 lakh</span><span>&#8377;40 lakh</span></div>
@@ -83,13 +83,13 @@
 <div class="cnum reveal">3</div><h2 class="reveal">Save a little more with every raise</h2>
 <p class="lead reveal">Cutting what you spend today hurts. Saving part of a raise you haven't got used to spending hardly does. In a US study, people who agreed to this went from saving 3.5% of their pay to 13.6% in under four years, and most stayed with it.</p>
 <div class="gcard reveal" id="gStep">
-<label for="gsMonthly">Start with <b id="gsMonthlyV"></b></label>
+<div class="howto"><span class="hlab">How to use it</span><ol><li>Drag to pick a monthly amount</li><li>Tap how much to raise it each year</li><li>Watch the gap between the two grow</li></ol></div><label for="gsMonthly">Start with <b id="gsMonthlyV"></b></label>
 <input type="range" id="gsMonthly" min="1000" max="50000" step="500" value="3000">
 <p class="seg-l">Each year, raise it by</p>
 <div class="gchips seg" role="group" aria-label="Raise each year by"><button type="button" data-step="0" aria-pressed="false">0%</button><button type="button" data-step="5" aria-pressed="false">5%</button><button type="button" data-step="10" aria-pressed="true">10%</button><button type="button" data-step="15" aria-pressed="false">15%</button></div>
 <div class="two"><div><span>Same amount for 20 years</span><b id="gsFlat">&#8377;0</b></div><div class="up"><span id="gsUpL">Raised 10% every year</span><b id="gsUp">&#8377;0</b></div></div>
 <div class="pchart" id="gsChart"></div>
-<p class="legend"><i class="k3"></i>Same amount <i class="k1"></i>Raised every year</p>
+<p class="legend"><i class="k3"></i>Same amount <i class="k1"></i>Raised every year</p><p class="readit"><b>How to read it:</b> the gold area is what you build saving the same amount every month for 20 years. The green area is what you build by raising it a little each year. The space between them is the extra you get for almost no pain.</p>
 <p class="gsay" id="gsSay"></p>
 <p class="hint">After 20 years, in today's rupees, if it grew like Nifty 50 shares did on average from 2000 to 2025 (<span data-rate="eq"></span> a year before tax) while prices rose <span data-rate="cpi"></span> a year.</p>
 </div>
@@ -98,13 +98,13 @@
 
 <section class="chap alt-bg"><div class="wrap">
 <div class="cnum reveal">4</div><h2 class="reveal">The hardest part is sitting still</h2>
-<p class="lead reveal">Meena and Ravi each put &#8377;5,000 a month into Nifty 50 shares. In 2008 shares fell 51%. Meena kept going. Ravi sold everything at the end of 2008, moved to a bank FD and came back later. This uses India's real years.</p>
+<p class="lead reveal">Meena and Ravi each put &#8377;5,000 a month into Nifty 50 shares. In 2008 shares fell 51%. Meena kept going. Ravi sold everything at the end of 2008, moved to a <button type="button" class="term" data-term="fd">bank FD</button> and came back later. This uses India's real years.</p>
 <div class="gcard reveal" id="gStay" aria-live="polite">
-<div class="row2"><div><label for="gyStart">They both started in <b id="gyStartV">2005</b></label><input type="range" id="gyStart" min="2000" max="2007" step="1" value="2005"></div>
+<div class="howto"><span class="hlab">How to use it</span><ol><li>Pick the year they both started</li><li>Pick how long Ravi stayed away</li><li>Compare where each ended up</li></ol></div><div class="row2"><div><label for="gyStart">They both started in <b id="gyStartV">2005</b></label><input type="range" id="gyStart" min="2000" max="2007" step="1" value="2005"></div>
 <div><p class="seg-l">Ravi stayed away for</p><div class="gchips seg" role="group" aria-label="Years Ravi stayed away"><button type="button" data-away="1" aria-pressed="true">1 year</button><button type="button" data-away="2" aria-pressed="false">2 years</button><button type="button" data-away="3" aria-pressed="false">3 years</button></div></div></div>
 <div class="two"><div class="up"><span>Meena, who stayed</span><b id="gyStayV">&#8377;0</b></div><div class="alt"><span>Ravi, who sold in 2008</span><b id="gyLeaveV">&#8377;0</b></div></div>
 <div class="pchart" id="gyChart"></div>
-<p class="legend"><i class="k1"></i>Meena <i class="k2"></i>Ravi. Each put in <b id="gyPut"></b>. Values at the end of 2025, before tax.</p>
+<p class="readit"><b>How to read it:</b> the solid green line is Meena, who kept going. The dotted gold line is Ravi. The shaded strip is 2008, the crash. See how the gap opens after he sells and never closes.</p><p class="legend"><i class="k1"></i>Meena <i class="k2"></i>Ravi. Each put in <b id="gyPut"></b>. Values at the end of 2025, before tax.</p>
 <p class="gsay" id="gySay"></p>
 </div>
 <p class="small reveal">This isn't only an Indian story. Over the ten years to 2025, US fund investors earned 8.7% a year while their funds returned 9.9%, mostly from buying and selling at the wrong times (Morningstar, Mind the Gap 2026).</p>
@@ -114,9 +114,9 @@
 <div class="cnum reveal">5</div><h2 class="reveal">Look less, feel calmer</h2>
 <p class="lead reveal">A loss hurts about twice as much as the same gain feels good (Tversky and Kahneman, 1992). So the more often you check, the more pain you feel, even when the long run is fine.</p>
 <div class="gcard reveal" id="gLook" aria-live="polite">
-<div class="gchips seg" role="group" aria-label="How often you look"><button type="button" data-view="year" aria-pressed="true">Every year</button><button type="button" data-view="ten" aria-pressed="false">Every 10 years</button></div>
+<div class="howto"><span class="hlab">How to use it</span><ol><li>Tap <b>Every year</b> and look at the red bars</li><li>Then tap <b>Every 10 years</b></li></ol></div><div class="gchips seg" role="group" aria-label="How often you look"><button type="button" data-view="year" aria-pressed="true">Every year</button><button type="button" data-view="ten" aria-pressed="false">Every 10 years</button></div>
 <div class="pchart" id="glChart"></div>
-<p class="gsay" id="glSay"></p>
+<p class="readit"><b>How to read it:</b> each bar is how much shares grew in that stretch. Bars above the middle line are gains. Bars below it, in red, are losses.</p><p class="gsay" id="glSay"></p>
 </div>
 <p class="small reveal">Nifty 50 Total Return Index, calendar years, before tax. In one experiment, people who saw their results less often were willing to invest more: 67% of their money against 51% (Gneezy and Potters, 1997).</p>
 </div></section>

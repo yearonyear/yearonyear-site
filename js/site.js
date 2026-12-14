@@ -39,6 +39,33 @@
   function mk(tag, at, parent) { var n = d.createElementNS(NS, tag); for (var k in at) n.setAttribute(k, at[k]); if (parent) parent.appendChild(n); return n; }
   w.Y = { reduce: reduce, fmt: fmt, R: R, T: T, onView: onView, num: num, money: money, rs: rs, esc: esc, payBand: payBand, ageBand: ageBand, glide: glide, mk: mk };
 
+
+  /* money words: tap a dotted word to see what it means, in plain language */
+  var DEF = {
+    nifty: 'Nifty 50 is a list of India’s 50 biggest companies on the stock market. Its number shows how their shares are doing together. An index fund lets you own a small piece of all 50.',
+    fd: 'A bank FD (fixed deposit): you leave money with a bank for a fixed time, and it pays you a fixed rate of interest.',
+    prices: 'Prices rising, or inflation: most things cost a little more each year, so the same ₹100 buys a little less each year.',
+    today: 'In today’s rupees: amounts in the future are shown as what they would buy today, so a big future number doesn’t fool you.',
+    replay: 'A replay: we take India’s real years from 2000 to 2025, shuffle their order, and run your plan through them. We do it a thousand times to see good, middle and bad outcomes.',
+    middle: 'Middle result: half the replays ended higher than this, and half ended lower.',
+    bad: 'A bad stretch: only 1 in 10 replays ended lower than this.',
+    rebalance: 'Half and half, rebalanced yearly: once a year, money is moved between the FD and shares so it is back to half in each.',
+    dividends: 'Dividends: part of a company’s profit paid to the people who own its shares. Here they are put back in.',
+    compound: 'Compounding: your money earns something, then those earnings earn too. That is why growth speeds up the longer you wait.',
+    cover: 'Health cover: health insurance. It pays hospital bills for the year, up to this amount.',
+    essentials: 'Essentials: what you must pay every month whatever happens, like rent, EMIs, food, school fees and bills.'
+  };
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button.term'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var open = b.getAttribute('aria-expanded') === 'true', box = b._def;
+    if (open) { if (box) box.remove(); b._def = null; b.setAttribute('aria-expanded', 'false'); return; }
+    var t = DEF[b.dataset.term]; if (!t) return;
+    box = d.createElement('span'); box.className = 'tdef'; box.setAttribute('role', 'note'); box.textContent = t;
+    b.insertAdjacentElement('afterend', box); b._def = box; b.setAttribute('aria-expanded', 'true');
+    T('term_open', { t: b.dataset.term });
+  });
+  d.querySelectorAll('button.term').forEach(function (b) { b.type = 'button'; b.setAttribute('aria-expanded', 'false'); });
   var h = d.getElementById('hdr');
   if (h) addEventListener('scroll', function () { h.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
   d.querySelectorAll('.reveal').forEach(function (el) {

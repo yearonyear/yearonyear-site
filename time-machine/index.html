@@ -31,7 +31,7 @@
 <script src="../js/plan.js" defer></script>
 </head>
 <body>
-<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: version 7. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
+<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: version 8. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
 <header id="hdr"><div class="wrap nav">
 <a class="brand" href="../index.html" aria-label="Year on Year home"><img src="../assets/logo-mark.svg" alt="" width="38" height="38"><span>Year on Year</span></a>
 <nav aria-label="Main"><a href="../grow/index.html">Grow</a><a href="../goals/index.html">Goals</a><a href="../time-machine/index.html" class="wide" aria-current="page">Time machine</a><a href="../play/index.html">Game</a><a href="../about/index.html" class="wide">About</a></nav>
@@ -44,10 +44,10 @@
 </div></section>
 <section id="tm" class="pbody"><div class="wrap">
 <div class="tmc reveal" aria-live="polite">
-<div class="tmy"><label for="tmYear">Start of</label><output id="tmYearV" for="tmYear">2010</output><input type="range" id="tmYear" min="2000" max="2024" step="1" value="2010"></div>
+<div class="howto"><span class="hlab">How to use it</span><ol><li>Slide to a year you remember</li><li>Tap the one you think grew most</li><li>Move the year again to compare</li></ol></div><div class="tmy"><label for="tmYear">Start of</label><output id="tmYearV" for="tmYear">2010</output><input type="range" id="tmYear" min="2000" max="2024" step="1" value="2010"></div>
 <h3 id="tmQ"></h3>
 <div class="tmg" id="tmGuess"><button type="button" data-k="fd" aria-pressed="false">Bank FD</button><button type="button" data-k="gold" aria-pressed="false">Gold</button><button type="button" data-k="eq" aria-pressed="false">Nifty 50 shares</button><button type="button" data-k="cash" aria-pressed="false">Cash in a locker</button></div>
-<div class="tmbars" id="tmBars" hidden></div>
+<div class="tmbars" id="tmBars" hidden></div><p class="readit" id="tmRead" hidden><b>How to read it:</b> each bar is &#8377;1 lakh put in one place at the start of that year. The longer the bar, the more it is worth at the end of 2025. A <button type="button" class="term" data-term="fd">bank FD</button> adds interest. <button type="button" class="term" data-term="nifty">Nifty 50</button> shares include <button type="button" class="term" data-term="dividends">dividends</button>. Cash in a locker never changes, but <button type="button" class="term" data-term="prices">rising prices</button> make it buy less.</p>
 <p class="tmsay" id="tmSay"></p>
 <p class="small">Before tax, with interest and dividends left in. Shares: NSE Nifty 50 Total Return Index, calendar years. Deposits, gold and prices: RBI Handbook of Statistics, financial years, so the years line up to within about three months.</p>
 </div></section>

@@ -185,11 +185,19 @@ a{color:var(--green2)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,.61,.36,1)}}
+.howto{margin:-8px 0 20px;padding:12px 14px;background:#f4efe1;border-radius:12px;max-width:620px}
+.howto .hlab{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold-d,#8f6f22);margin-bottom:6px}
+.howto ol{list-style:none;counter-reset:h;margin:0;padding:0;display:grid;gap:7px;font-size:.92rem;line-height:1.4}
+.howto li{counter-increment:h;display:flex;gap:8px;align-items:flex-start}
+.howto li::before{content:counter(h);flex:none;width:21px;height:21px;border-radius:50%;background:#b8892b;color:#fff;font-weight:700;font-size:.72rem;display:inline-flex;align-items:center;justify-content:center}
+.mhelp{font-size:.76rem;color:var(--muted);margin:6px 0 0;line-height:1.45}
+.rd{margin:10px 0 0;padding:9px 12px;background:#edf4ef;border-left:3px solid #1f6b45;border-radius:8px;font-size:.86rem;line-height:1.5}
+.rd b{color:#144c30}
 </style>
 <script src="../js/track.js" defer></script>
 </head>
 <body>
-<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: version 7. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
+<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: version 8. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
 <header class="top">
 <a class="brand" href="../index.html"><img src="../assets/logo-mark.svg" alt="" width="30" height="30">Year on Year</a>
 <span class="gt">Life in Rupees</span>
@@ -200,6 +208,7 @@ a{color:var(--green2)}
   <div class="k">A two-minute money game</div>
   <h1 id="st">Life in Rupees</h1>
   <p class="lead">Six choices, one life, your own numbers.</p>
+  <div class="howto"><span class="hlab">How it works</span><ol><li>Put in your age, your pay and what you save each month</li><li>Life happens. Make six quick choices, the way you really would</li><li>See where your money ends up, then try different choices</li></ol></div>
   <form class="form" id="setupForm" novalidate>
     <div class="grid">
       <div class="f"><label for="fAge">Your age</label><input id="fAge" type="number" inputmode="numeric" min="18" max="60" step="1" value="27"></div>
@@ -237,6 +246,7 @@ a{color:var(--green2)}
         <div class="m" id="mOwe"><div class="l">Owed</div><div class="v">₹0</div><span class="d" aria-hidden="true"></span></div>
         <div class="m" id="mPeace"><div class="l">Calm</div><div class="v">60</div><div class="bar"><i></i></div><span class="d" aria-hidden="true"></span></div>
       </div>
+      <p class="mhelp">Savings is cash you can use. Investments is money put to work. Owed is your loans. Calm is how settled life feels, out of 100.</p>
     </div>
   </div>
   <div class="stage" id="stage" aria-live="polite"></div>
@@ -344,7 +354,7 @@ a{color:var(--green2)}
   }
   function dots() {
     [].forEach.call($('dots').children, function (el, i) { el.className = i < idx ? 'done' : i === idx ? 'on' : ''; });
-    $('step').textContent = 'Choice ' + (idx + 1) + ' of ' + sched.length;
+    $('step').textContent = 'Choice ' + (idx + 1) + ' of ' + sched.length; var mh = d.querySelector('.mhelp'); if (mh) mh.hidden = idx > 0;
   }
 
   /* ---------- a decision ---------- */
@@ -465,7 +475,7 @@ a{color:var(--green2)}
     BASE = o; END_IN = Object.assign({}, inp); slid = {};
     var h = '<div class="k">Your life in rupees</div><h1 id="eT" tabindex="-1" class="' + (hd.neg ? 'neg' : '') + '">' + esc(hd.h) + '</h1><p class="line" id="eLine">' + esc(hd.l) + '</p>';
     h += '<p class="arch"><b>' + esc(arch[0]) + '.</b> ' + esc(arch[1]) + '</p>';
-    h += '<div class="panel"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div></div>';
+    h += '<div class="panel"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div><p class="rd"><b>How to read it:</b> the green line is what you have at each age: savings plus investments, minus loans, not counting a home. The gold dot is the age you stop work. If the line drops below the red dashed line, you owe more than you have.</p></div>';
     h += '<div class="panel"><h3>Drag to try other numbers <span class="diff" id="eDiff" hidden></span></h3>';
     sliders(inp).forEach(function (z) {
       h += '<div class="sl"><div class="row"><label for="s_' + z.k + '">' + esc(z.lb) + '</label><output id="o_' + z.k + '" for="s_' + z.k + '">' + esc(z.f(inp[z.k])) + '</output></div><input type="range" id="s_' + z.k + '" min="' + z.min + '" max="' + Math.round(z.max) + '" step="' + z.step + '" value="' + inp[z.k] + '"></div>';

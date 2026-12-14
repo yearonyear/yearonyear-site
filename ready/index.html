@@ -30,7 +30,7 @@
 <script src="../js/ready.js" defer></script>
 </head>
 <body>
-<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: version 7. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
+<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: version 8. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
 <header id="hdr"><div class="wrap nav">
 <a class="brand" href="../index.html" aria-label="Year on Year home"><img src="../assets/logo-mark.svg" alt="" width="38" height="38"><span>Year on Year</span></a>
 <nav aria-label="Main"><a href="../grow/index.html">Grow</a><a href="../goals/index.html">Goals</a><a href="../time-machine/index.html" class="wide">Time machine</a><a href="../play/index.html">Game</a><a href="../about/index.html" class="wide">About</a></nav>
@@ -42,7 +42,7 @@
 <p class="lead reveal">Put in your numbers, then draw a surprise. These are things that happen to real families every week. Draw again to see what two in one year would do.</p>
 </div></section>
 <section id="surprise" class="pbody"><div class="wrap">
-<div class="sim reveal">
+<div class="howto"><span class="hlab">How to use it</span><ol><li>Put in your pay, <button type="button" class="term" data-term="essentials">essentials</button> and savings. Rough numbers are fine</li><li>Tap <b>Draw a surprise</b></li><li>Draw again to see two surprises in one year</li></ol></div><div class="sim reveal">
 <div class="you">
 <div class="row"><label for="sPay">Monthly take-home pay</label><div class="money"><span>&#8377;</span><input class="nb" id="sPay" inputmode="numeric" value="50,000" autocomplete="off"></div></div>
 <div class="row"><label for="sEss">Monthly essentials (rent, EMIs, food, fees, bills)</label><div class="money"><span>&#8377;</span><input class="nb" id="sEss" inputmode="numeric" value="35,000" autocomplete="off"></div></div>
@@ -50,7 +50,7 @@
 <div class="row"><label for="sCov">Health cover for your family (0 if none)</label><div class="money"><span>&#8377;</span><input class="nb" id="sCov" inputmode="numeric" value="5,00,000" autocomplete="off"></div>
 <label class="tg"><input type="checkbox" id="sPar"> It covers my parents too</label></div>
 <div class="meter" aria-hidden="true"><i id="sBar" style="width:100%;background:#2e7d52"></i></div>
-<div class="log" id="sCush">Your savings would cover about 2.9 months of essentials.</div>
+<p class="readit"><b>How to read it:</b> the bar is your savings. It shrinks as surprises use them up: green while more than half is left, then amber, then red. <button type="button" class="term" data-term="cover">Health cover</button> pays part of hospital bills.</p><div class="log" id="sCush">Your savings would cover about 2.9 months of essentials.</div>
 </div>
 <div class="table" id="sTable"></div>
 </div>

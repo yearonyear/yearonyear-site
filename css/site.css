@@ -599,3 +599,20 @@ details.sources[open] summary{margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){.way .wbar i{transition:none}}
 @media(max-width:560px){.way{padding:14px 16px}.way .wc b{font-size:1.9rem}}
 @media(max-width:520px){.out3{grid-template-columns:1fr 1fr}.out3 div:nth-child(3){grid-column:1/-1}}
+/* v8: simple guidance. "How to use it" steps, "How to read it" notes, and money words you can tap */
+.howto{margin:0 0 18px;padding:12px 14px;background:#f4efe1;border-radius:12px;color:var(--ink)}
+.howto .hlab{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold-d);margin-bottom:6px}
+.howto ol{list-style:none;counter-reset:h;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.9rem;line-height:1.4}
+.howto li{counter-increment:h;display:flex;align-items:flex-start;gap:8px}
+.howto li::before{content:counter(h);flex:none;width:21px;height:21px;margin-top:-1px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;font-size:.72rem;display:inline-flex;align-items:center;justify-content:center}
+.howto.on-dark{background:rgba(255,255,255,.08);color:#e7efe9}.howto.on-dark .hlab{color:var(--gold-l)}
+.readit{margin:12px 0 6px;padding:10px 12px 10px 14px;background:#edf4ef;border-left:3px solid var(--green2);border-radius:8px;font-size:.88rem;line-height:1.55;color:var(--ink)}
+.readit>b:first-child{color:var(--green)}
+.hero.home.dark .hfig p.readit{color:var(--ink);font-size:.86rem}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;border-bottom:1.5px dotted var(--gold);text-align:inherit}
+.term::after{content:"?";display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;margin-left:3px;border-radius:50%;background:#efe5c9;color:var(--gold-d);font-size:.62rem;font-weight:700;vertical-align:2px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.term[aria-expanded=true]{border-bottom-style:solid}
+.tdef{display:block;margin:6px 0 8px;padding:9px 11px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;font-size:.85rem;line-height:1.5;color:var(--ink);font-weight:400;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;animation:tdin .35s var(--calm)}
+@keyframes tdin{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tdef{animation:none}}
+@media(max-width:640px){.howto ol{flex-direction:column;gap:7px}}

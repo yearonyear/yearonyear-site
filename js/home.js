@@ -76,8 +76,8 @@
       var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W;
       var i = Math.max(0, Math.min(NY, Math.round((x - L) / pw * NY))); hov.setAttribute('opacity', 1); hover(i);
     });
-    svg.addEventListener('pointerleave', function () { hov.setAttribute('opacity', 0); cur = null; read.innerHTML = 'Touch the chart to see any year.'; });
-    read.innerHTML = 'Touch the chart to see any year.';
+    svg.addEventListener('pointerleave', function () { hov.setAttribute('opacity', 0); cur = null; read.innerHTML = 'Each line starts at \u20b91 lakh in 2000.'; });
+    read.innerHTML = 'Each line starts at \u20b91 lakh in 2000.';
 
     var say = document.getElementById('hSay'), capT = document.getElementById('hCapT'), btns = fig.querySelectorAll('.seg2 button');
     function words() {

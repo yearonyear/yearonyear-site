@@ -131,6 +131,7 @@
       if (guessed === null) return;
       var g = grow(y), max = Math.max(g.fd, g.gold, g.eq, 1), win = ['fd', 'gold', 'eq'].sort(function (a, b) { return g[b] - g[a]; })[0];
       bars.hidden = false;
+      if ($('tmRead')) $('tmRead').hidden = false;
       bars.innerHTML = ITEMS.map(function (it) {
         return '<div class="tb' + (it.k === win ? ' win' : '') + (it.k === guessed ? ' you' : '') + '"><span class="tl">' + esc(it.t) + (it.k === guessed ? ' <em>your guess</em>' : '') + '</span><div class="tt"><i data-w="' + (g[it.k] / max * 100).toFixed(1) + '"></i></div><b data-v="' + (g[it.k] * 100000) + '"></b></div>';
       }).join('');

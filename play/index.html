@@ -174,6 +174,58 @@ a{color:var(--green2)}
 .b2,.b3{border:1.5px solid var(--green);background:#fff;color:var(--green)}
 .disc{font-size:.8rem;color:var(--muted);text-align:center;margin-top:12px}
 
+/* end: a warm look back */
+.ehero{position:relative;padding:6px 0 4px}
+.ehero::before{content:"";position:absolute;left:50%;top:-30px;width:min(520px,96%);height:230px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 40%,rgba(227,196,126,.38),rgba(227,196,126,0) 68%);z-index:-1;pointer-events:none}
+.ehero > *{position:relative}
+.tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:4px 0 14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:132px}
+.tile .tl{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--gold-d)}
+.tile .tv{font-family:Fraunces,Georgia,serif;font-size:1.55rem;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.15}
+.tile .tv.neg{color:var(--bad)}
+.tile .ts{font-size:.78rem;color:var(--muted);line-height:1.35}
+.tile .ring{width:84px;height:84px}
+.mkt{font-size:.88rem;margin:8px 0 0;min-height:1.4em;color:var(--ink)}
+.mkt b{color:var(--green)}
+#eChart .mk{cursor:pointer}
+#eChart .mk circle{transition:fill .25s,stroke-width .25s}
+#eChart .mk:hover circle,#eChart .mk.on circle{fill:#e3f1e8;stroke-width:2.4}
+#eChart .mk:focus{outline:none}#eChart .mk:focus-visible circle{stroke:#b8892b;stroke-width:3}
+.sc{background:linear-gradient(180deg,#f3f9f4,#fff 70%);border-color:#cfe3d5}
+.sc .sct{margin:0 0 10px;font-size:.95rem}
+.scb .r{display:grid;grid-template-columns:118px 1fr auto;gap:10px;align-items:center;font-size:.86rem;margin:6px 0}
+.scb .tk{height:14px;background:#f1ece0;border-radius:7px;overflow:hidden}
+.scb i{display:block;height:100%;width:var(--w);background:#2e7d52;border-radius:7px}
+.scb i.o{background:#9aa79f}
+.scb b{font-variant-numeric:tabular-nums;color:var(--green)}
+.b2.sm{border-radius:10px;padding:9px 14px;font-weight:700;margin-top:8px}
+.mom li{display:flex;gap:12px;align-items:flex-start}
+.mom .ag{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#f4efe1;color:var(--gold-d);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-variant-numeric:tabular-nums}
+.mom .mt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.mom .kk{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.mom .tt{font-size:.9rem;color:var(--ink)}
+.mom .db{display:block;height:6px;background:#f1ece0;border-radius:3px;overflow:hidden;margin-top:4px}
+.mom .db i{display:block;height:100%;width:var(--w);border-radius:3px;background:#2e7d52}
+.mom li.dn .db i{background:#c08a24}.mom li.eq .db i{background:#c8cfc9}
+.hope{font-family:Fraunces,Georgia,serif;color:var(--green);text-align:center;font-size:1.12rem;line-height:1.45;max-width:520px;margin:20px auto 4px}
+@keyframes eUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes eGlow{from{opacity:0;transform:translateX(-50%) scale(.85)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes eFade{from{opacity:0}to{opacity:1}}
+@keyframes ePop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes eRing{from{stroke-dashoffset:var(--L)}}
+@keyframes eGrowX{from{width:0}}
+.end.first .ehero::before{animation:eGlow 2.4s cubic-bezier(.22,.61,.36,1) both}
+.end.first .ehero .k,.end.first .ehero h1,.end.first .ehero .line,.end.first .ehero .arch{animation:eUp .9s cubic-bezier(.22,.61,.36,1) both}
+.end.first .ehero h1{animation-delay:.12s}.end.first .ehero .line{animation-delay:.3s}.end.first .ehero .arch{animation-delay:.45s}
+.end.first .tile{animation:eUp .9s cubic-bezier(.22,.61,.36,1) both}
+.end.first .tile:nth-child(1){animation-delay:.5s}.end.first .tile:nth-child(2){animation-delay:.65s}.end.first .tile:nth-child(3){animation-delay:.8s}
+.end.first .tile .rf{animation:eRing 1.8s cubic-bezier(.22,.61,.36,1) .9s both}
+.end.first #eChart .ar{animation:eFade 1.6s ease 1s both}
+.end.first #eChart .mk,.end.first #eChart .pk,.end.first #eChart .sd{transform-box:fill-box;transform-origin:center;animation:ePop .6s cubic-bezier(.22,.61,.36,1) both}
+.end.first #eChart .pk{animation-delay:2.1s}.end.first #eChart .sd{animation-delay:1.9s}
+.end.first .scb i{animation:eGrowX 1.4s cubic-bezier(.22,.61,.36,1) .6s both}
+.end.first .mom .db i{animation:eGrowX 1.2s cubic-bezier(.22,.61,.36,1) .8s both}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}.tiles .tile:first-child{grid-column:1/-1;min-height:0}.tile .tv{font-size:1.35rem}.scb .r{grid-template-columns:96px 1fr auto;font-size:.8rem}.mom .ag{width:34px;height:34px;font-size:.84rem}}
 @media(max-width:560px){
   .grid{grid-template-columns:1fr}
   .btns{grid-template-columns:1fr}
@@ -434,27 +486,41 @@ a{color:var(--green2)}
   d.addEventListener('keydown', function (e) { if (beatDone && !$('beat').hidden && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) { e.preventDefault(); beatDone(); } });
 
   /* ---------- the end ---------- */
-  function chart(o, base, stop) {
-    var vw = document.documentElement.clientWidth || 640, W = vw < 700 ? Math.max(280, vw - 76) : 640, H = W < 640 ? Math.round(230 * Math.max(0.8, W / 640)) : 230, P = { l: 56, r: 10, t: 12, b: 26 }, h = o.hist, a0 = h[0].age, a1 = h[h.length - 1].age;
-    var vals = h.map(function (x) { return x.money; }).concat(base ? base.hist.map(function (x) { return x.money; }) : []);
+  var NS = 'http://www.w3.org/2000/svg';
+  function chart(o, base, stop, x) {
+    var vw = document.documentElement.clientWidth || 640, W = vw < 700 ? Math.max(280, vw - 76) : 640, H = W < 640 ? Math.round(240 * Math.max(0.8, W / 640)) : 240, P = { l: 56, r: 12, t: 16, b: 26 }, h = o.hist, a0 = h[0].age, a1 = h[h.length - 1].age;
+    var vals = h.map(function (q) { return q.money; }).concat(base ? base.hist.map(function (q) { return q.money; }) : []);
     var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(1, Math.max.apply(null, vals));
     var X = function (a) { return P.l + (a - a0) / Math.max(1, a1 - a0) * (W - P.l - P.r); };
     var Y = function (v) { return P.t + (hi - v) / (hi - lo) * (H - P.t - P.b); };
-    var line = function (hs) { return hs.map(function (x) { return X(x.age).toFixed(1) + ',' + Y(x.money).toFixed(1); }).join(' '); };
+    var pts = function (hs) { return hs.map(function (q) { return X(q.age).toFixed(1) + ',' + Y(q.money).toFixed(1); }).join(' '); };
     var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Your money by age, from ' + a0 + ' to ' + a1 + '. Highest ' + esc(S(hi)) + '.">';
+    g += '<defs><linearGradient id="eGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e7d52" stop-opacity=".32"/><stop offset="1" stop-color="#2e7d52" stop-opacity="0"/></linearGradient></defs>';
     /* short labels so a minus sign is never cut off on a phone */
-    var yl = function (v) { var a = Math.abs(v), m = v < 0 ? '\u2212' : ''; if (a < 1000) return '\u20b90'; return m + '\u20b9' + (a >= 1e7 ? (a / 1e7).toFixed(1).replace(/\.0$/, '') + ' Cr' : a >= 1e5 ? Math.round(a / 1e5) + ' L' : Math.round(a / 1e3) + 'k'); };
-    (lo < 0 ? [hi, 0, lo] : [hi, (hi + lo) / 2, lo]).forEach(function (v) { g += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#e6dfca"/><text x="' + (P.l - 6) + '" y="' + (Y(v) + 4) + '" font-size="11" text-anchor="end" fill="#56645d">' + esc(yl(v)) + '</text>'; });
+    var yl = function (v) { var a = Math.abs(v), m = v < 0 ? '−' : ''; if (a < 1000) return '₹0'; return m + '₹' + (a >= 1e7 ? (a / 1e7).toFixed(1).replace(/\.0$/, '') + ' Cr' : a >= 1e5 ? Math.round(a / 1e5) + ' L' : Math.round(a / 1e3) + 'k'); };
+    (lo < 0 ? [hi, 0, lo] : [hi, (hi + lo) / 2, lo]).forEach(function (v) { g += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#efe9d8"/><text x="' + (P.l - 6) + '" y="' + (Y(v) + 4) + '" font-size="11" text-anchor="end" fill="#56645d">' + esc(yl(v)) + '</text>'; });
     if (lo < 0) g += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="#b4442f" stroke-dasharray="4 4"/>';
-    if (stop > a0 && stop < a1) g += '<line x1="' + X(stop) + '" x2="' + X(stop) + '" y1="' + P.t + '" y2="' + (H - P.b) + '" stroke="#b8892b" stroke-dasharray="3 4"/><text x="' + (X(stop) - 5) + '" y="' + (H - P.b - 6) + '" font-size="11" text-anchor="end" fill="#8f6f22" stroke="#fff" stroke-width="3" paint-order="stroke">stop work</text>';
-    if (base) g += '<polyline points="' + line(base.hist) + '" fill="none" stroke="#9aa79f" stroke-width="2" stroke-dasharray="5 5"/>';
-    g += '<polyline points="' + line(h) + '" fill="none" stroke="#144c30" stroke-width="2.6" stroke-linejoin="round"/>';
-    var sp = G.at(o.s, stop); g += '<circle cx="' + X(stop) + '" cy="' + Y(sp.money) + '" r="5" fill="#b8892b"/>';
+    /* the working years get a soft warm band, so the shape of a life is easy to see */
+    if (stop > a0) g += '<rect class="wk" x="' + X(a0) + '" y="' + P.t + '" width="' + Math.max(0, X(Math.min(stop, a1)) - X(a0)) + '" height="' + (H - P.t - P.b) + '" fill="#fbf4e2"/><text x="' + (X(a0) + 6) + '" y="' + (P.t + 13) + '" font-size="10.5" fill="#8f6f22" letter-spacing=".06em">WORKING YEARS</text>';
+    if (stop > a0 && stop < a1) g += '<line x1="' + X(stop) + '" x2="' + X(stop) + '" y1="' + P.t + '" y2="' + (H - P.b) + '" stroke="#b8892b" stroke-dasharray="3 4"/>';
+    if (base) g += '<polyline points="' + pts(base.hist) + '" fill="none" stroke="#9aa79f" stroke-width="2" stroke-dasharray="5 5"/>';
+    var y0 = Y(Math.max(lo, 0)).toFixed(1);
+    g += '<polygon class="ar" points="' + X(a0).toFixed(1) + ',' + y0 + ' ' + pts(h) + ' ' + X(a1).toFixed(1) + ',' + y0 + '" fill="url(#eGr)"/>';
+    g += '<polyline class="ln" points="' + pts(h) + '" fill="none" stroke="#144c30" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>';
+    /* highest point: a small gold ring */
+    var pk = h.reduce(function (m, q) { return q.money > m.money ? q : m; }, h[0]);
+    if (pk.money > 0) g += '<circle class="pk" cx="' + X(pk.age) + '" cy="' + Y(pk.money) + '" r="6" fill="none" stroke="#b8892b" stroke-width="2"/>';
+    var sp = G.at(o.s, stop); g += '<circle class="sd" cx="' + X(stop) + '" cy="' + Y(sp.money) + '" r="5" fill="#b8892b"/>';
+    /* each choice you made, as a numbered dot on the line */
+    (x || []).forEach(function (dd, i) {
+      if (dd.age < a0 || dd.age > a1) return; var q = G.at(o.s, dd.age);
+      g += '<g class="mk" data-i="' + i + '" tabindex="0" role="button" aria-label="Choice ' + (i + 1) + ' at age ' + dd.age + '" style="animation-delay:' + (1.2 + i * 0.18).toFixed(2) + 's"><circle cx="' + X(dd.age) + '" cy="' + Y(q.money) + '" r="9" fill="#fff" stroke="#1f6b45" stroke-width="1.6"/><text x="' + X(dd.age) + '" y="' + (Y(q.money) + 3.6) + '" font-size="10" font-weight="700" text-anchor="middle" fill="#144c30">' + (i + 1) + '</text></g>';
+    });
     for (var a = Math.ceil(a0 / 10) * 10; a <= a1; a += 10) g += '<text x="' + X(a) + '" y="' + (H - 8) + '" font-size="11" text-anchor="middle" fill="#56645d">' + a + '</text>';
     return g + '</svg>';
   }
   function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); }
-  var END_IN = null, BASE = null, slid = {};
+  var END_IN = null, BASE = null, slid = {}, LASTM = [];
   function headline(o, x) {
     var neg = o.money < 0;
     var h = neg ? 'You stop work at ' + x.stop + ' owing ' + S(-o.money) : S(o.money) + ' when you stop work at ' + x.stop;
@@ -472,27 +538,93 @@ a{color:var(--green2)}
       { k: 'raise', lb: 'Yearly raise', min: 0, max: 8, step: 0.5, f: function (v) { return v + '%'; } }
     ];
   }
+  /* years the money carries you after work stops, out of the years up to 100 */
+  function carry(o, x) { var tot = Math.max(1, G.END - x.stop), yrs = o.money < 0 || o.lastsTo <= x.stop + 1 ? 0 : Math.min(G.END, o.lastsTo) - x.stop; return { yrs: yrs, tot: tot, all: o.lastsTo >= G.END && o.money >= 0 }; }
+  function tiles(o, x, m) {
+    var c = carry(o, x), best = (m || []).filter(function (q) { return q.diff >= 10000; }).sort(function (a, b) { return b.diff - a.diff; })[0];
+    var r = 34, L = 2 * Math.PI * r, f = c.yrs / c.tot;
+    var ring = '<svg class="ring" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="' + r + '" fill="none" stroke="#efe9d8" stroke-width="8"/><circle class="rf" cx="42" cy="42" r="' + r + '" fill="none" stroke="' + (f >= 0.6 ? '#2e7d52' : f >= 0.3 ? '#c08a24' : '#b4442f') + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + L.toFixed(1) + '" stroke-dashoffset="' + (L * (1 - f)).toFixed(1) + '" style="--L:' + L.toFixed(1) + '" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="#144c30">' + (c.all ? '100+' : c.yrs + ' yrs') + '</text></svg>';
+    return '<div class="tile"><span class="tl">When you stop at ' + x.stop + '</span><b class="tv cnt' + (o.money < 0 ? ' neg' : '') + '" data-v="' + Math.round(o.money) + '">' + esc(S(o.money)) + '</b><span class="ts">savings and investments, less loans</span></div>' +
+      '<div class="tile tr">' + ring + '<span class="ts">' + (c.all ? 'your money carries you past 100' : c.yrs ? 'years your money carries you after work' : 'your money runs out as work stops') + '</span></div>' +
+      (best ? '<div class="tile tb"><span class="tl">Your best choice</span><b class="tv cnt" data-v="' + Math.round(best.diff) + '" data-p="+">+' + esc(S(best.diff)) + '</b><span class="ts">by 80, from “' + esc(best.picked) + '” at ' + best.age + '</span></div>' :
+      '<div class="tile"><span class="tl">At 80</span><b class="tv' + (o.at80 < 0 ? ' neg' : '') + '">' + esc(S(o.at80)) + '</b><span class="ts">everything you own, home included, less loans</span></div>');
+  }
+  /* one small, realistic change, tried on the same life */
+  function small(x) {
+    var mn = Math.round(x.pay * 0.25 / 500) * 500, mx = Math.max(x.pay * 0.6, x.save * 1.5);
+    var step = Math.max(1000, Math.round(x.pay * 0.05 / 500) * 500); step = Math.min(step, x.spend - mn, Math.floor((mx - x.save) / 500) * 500);
+    if (step < 500) return null;
+    var nx = Object.assign({}, x, { save: x.save + step, spend: x.spend - step }), a = G.outcome(x, seed, dec), b = G.outcome(nx, seed, dec);
+    if (b.money - a.money < 10000) return null;
+    return { step: step, nx: nx, a: a, b: b, pct: Math.round(step / x.pay * 100) };
+  }
+  function smallHtml(sc, x) {
+    if (!sc) return '';
+    var top = Math.max(1, sc.a.money, sc.b.money), w = function (v) { return Math.max(2, v / top * 100).toFixed(1); };
+    var last = function (o) { return o.money < 0 || o.lastsTo <= x.stop + 1 ? 'runs out as work stops' : o.lastsTo >= G.END ? 'lasts past 100' : 'lasts until about ' + o.lastsTo; };
+    var t = 'Move ' + G.inr(sc.step) + ' a month from spending to saving, about ' + sc.pct + '% of your pay. In this same life you stop work with ' + S(sc.b.money - sc.a.money) + ' more, and the money ' + last(sc.b) + (last(sc.a) !== last(sc.b) ? ' instead of ' + last(sc.a).replace(/^lasts /, '').replace(/^runs out as work stops$/, 'running out') : '') + '.';
+    return '<div class="panel sc" id="eSc"><h3>One small change</h3><p class="sct">' + esc(t) + '</p><div class="scb"><div class="r"><span>Your game</span><div class="tk"><i class="o" style="--w:' + w(sc.a.money) + '%"></i></div><b>' + esc(S(sc.a.money)) + '</b></div><div class="r"><span>With the change</span><div class="tk"><i style="--w:' + w(sc.b.money) + '%"></i></div><b>' + esc(S(sc.b.money)) + '</b></div></div><button type="button" class="b2 sm" id="eTry">Try it on the sliders</button></div>';
+  }
+  function countUp(root) {
+    root.querySelectorAll('.cnt').forEach(function (el) {
+      var to = +el.dataset.v; if (reduce || to <= 0) return; var t1 = null, ms = 1500;
+      el.textContent = (el.dataset.p || '') + S(0);
+      function step(t) { if (!t1) t1 = t; var p = Math.min(1, (t - t1) / ms), e = 1 - Math.pow(1 - p, 3); el.textContent = (el.dataset.p || '') + S(p < 1 ? Math.round(to * e / 1000) * 1000 : to); if (p < 1) requestAnimationFrame(step); }
+      setTimeout(function () { requestAnimationFrame(step); }, 350);
+    });
+  }
+  function wireMarks() {
+    var box = $('eChart'), tx = $('eMk'); if (!box || !tx) return;
+    box.querySelectorAll('.mk').forEach(function (m) {
+      function say() {
+        var dd = dec[+m.dataset.i], c = dd && G.CARDS[dd.id]; if (!c) return;
+        box.querySelectorAll('.mk.on').forEach(function (z) { z.classList.remove('on'); }); m.classList.add('on');
+        var res = BASE && BASE.s.outcomes ? BASE.s.outcomes[dd.age] : '';
+        tx.innerHTML = '<b>Age ' + dd.age + ' · ' + esc(c.kick) + '.</b> You chose “' + esc(c.opts[dd.opt].lb) + '”. ' + esc(res || '');
+      }
+      m.addEventListener('click', say);
+      m.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); say(); } });
+    });
+  }
   function finish() {
     var o = G.outcome(inp, seed, dec), arch = G.archetype(inp, o), hd = headline(o, inp);
     BASE = o; END_IN = Object.assign({}, inp); slid = {};
-    var h = '<div class="k">Your life in rupees</div><h1 id="eT" tabindex="-1" class="' + (hd.neg ? 'neg' : '') + '">' + esc(hd.h) + '</h1><p class="line" id="eLine">' + esc(hd.l) + '</p>';
-    h += '<p class="arch"><b>' + esc(arch[0]) + '.</b> ' + esc(arch[1]) + '</p>';
-    h += '<div class="panel"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div><p class="rd"><b>How to read it:</b> the green line is what you have at each age: savings plus investments, minus loans, not counting a home. The gold dot is the age you stop work. If the line drops below the red dashed line, you owe more than you have.</p></div>';
-    h += '<div class="panel"><h3>Drag to try other numbers <span class="diff" id="eDiff" hidden></span></h3>';
+    var sc = small(inp), mm = G.matters(inp, seed, dec); LASTM = mm;
+    var h = '<div class="ehero"><div class="k">Your life in rupees</div><h1 id="eT" tabindex="-1" class="' + (hd.neg ? 'neg' : '') + '">' + esc(hd.h) + '</h1><p class="line" id="eLine">' + esc(hd.l) + '</p>';
+    h += '<p class="arch"><b>' + esc(arch[0]) + '.</b> ' + esc(arch[1]) + '</p></div>';
+    h += '<div class="tiles" id="eTiles">' + tiles(o, inp, mm) + '</div>';
+    h += '<div class="panel"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop, dec) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div><p class="mkt" id="eMk">Tap a numbered dot to see the choice you made at that age.</p><p class="rd"><b>How to read it:</b> the green line is what you have at each age: savings plus investments, minus loans, not counting a home. The shaded part is your working years, and the gold dot is the age you stop. The gold ring marks your highest point. If the line drops below the red dashed line, you owe more than you have.</p></div>';
+    h += smallHtml(sc, inp);
+    h += '<div class="panel"><h3>Choices that mattered</h3><ul class="mom" id="eMom">' + momHtml(mm) + '</ul></div>';
+    h += '<div class="panel" id="eSl"><h3>Drag to try other numbers <span class="diff" id="eDiff" hidden></span></h3>';
     sliders(inp).forEach(function (z) {
       h += '<div class="sl"><div class="row"><label for="s_' + z.k + '">' + esc(z.lb) + '</label><output id="o_' + z.k + '" for="s_' + z.k + '">' + esc(z.f(inp[z.k])) + '</output></div><input type="range" id="s_' + z.k + '" min="' + z.min + '" max="' + Math.round(z.max) + '" step="' + z.step + '" value="' + inp[z.k] + '"></div>';
     });
     h += '<p class="lo" id="eLeft"></p><p class="lo">Same luck, same choices.</p></div>';
-    h += '<div class="panel"><h3>Choices that mattered</h3><ul class="mom" id="eMom">' + momHtml(G.matters(inp, seed, dec)) + '</ul></div>';
+    h += '<p class="hope">This was one possible life, played on past years. Your real one is still being written, and it changes the same way: one small choice at a time.</p>';
     h += '<div class="btns"><button class="b1" type="button" id="eSame">Same luck, different choices</button><button class="b2" type="button" id="eNew">Play with new luck</button><button class="b3" type="button" id="eNums">Change my numbers</button></div>';
     h += '<p class="disc">Your markets followed India\'s real years from ' + G.marketYear(seed) + ' onward, wrapping back to 2000 after 2025: half bank deposits, half the Nifty 50 index, after rising prices. The crash card is made up, to show how a sudden fall feels. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="../index.html">Back to Year on Year</a></p>';
-    $('endIn').innerHTML = h;
+    var root = $('endIn'); root.innerHTML = h;
     $('game').hidden = true; $('end').hidden = false; window.scrollTo(0, 0);
+    if (!reduce) {
+      $('end').classList.add('first');
+      var ln = root.querySelector('#eChart .ln');
+      if (ln && ln.getTotalLength) { var len = ln.getTotalLength() || 900; ln.style.strokeDasharray = len; ln.style.strokeDashoffset = len; requestAnimationFrame(function () { requestAnimationFrame(function () { ln.style.transition = 'stroke-dashoffset 1.9s cubic-bezier(.22,.61,.36,1) .3s'; ln.style.strokeDashoffset = 0; }); });
+        setTimeout(function () { ln.style.transition = ''; ln.style.strokeDasharray = ''; ln.style.strokeDashoffset = ''; }, 2600); }
+      countUp(root.querySelector('#eTiles'));
+      setTimeout(function () { $('end').classList.remove('first'); }, 4200);
+    }
+    wireMarks();
     leftLine(END_IN);
     sliders(inp).forEach(function (z) {
       var el = $('s_' + z.k);
       el.addEventListener('input', function () { END_IN[z.k] = +el.value; $('o_' + z.k).textContent = z.f(+el.value); if (!slid[z.k]) { slid[z.k] = 1; T('game_slider', { field: z.k }); } relive(false); });
       el.addEventListener('change', function () { relive(true); });
+    });
+    if (sc) $('eTry').addEventListener('click', function () {
+      ['save', 'spend'].forEach(function (k) { END_IN[k] = sc.nx[k]; var el = $('s_' + k); el.value = sc.nx[k]; $('o_' + k).textContent = G.inr(sc.nx[k]); });
+      T('game_small_change', { step: sc.step }); relive(true);
+      var p = $('eSl'); if (p && p.scrollIntoView) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     });
     T('game_end', { archetype: slug(arch[0]), net_band: G.netBand(o.money), money_at_stop: Math.round(o.money / 1000) * 1000, lasts_to: o.lastsTo >= G.END ? '100+' : String(o.lastsTo), cards: dec.length, seconds: Math.round((Date.now() - t0) / 1000) });
     $('eSame').addEventListener('click', function () { T('game_replay', { mode: 'same_luck' }); begin(Object.assign({}, END_IN), seed); });
@@ -506,24 +638,28 @@ a{color:var(--green2)}
     el.textContent = left >= 0 ? G.inr(left) + ' spare a month, kept in the bank.' : 'That is ' + G.inr(-left) + ' more than your pay leaves, so only what is left gets saved.';
   }
   function momHtml(m) {
+    var top = Math.max(1, Math.max.apply(null, m.map(function (x) { return Math.abs(x.diff); })));
     return m.map(function (x) {
-      var amt = S(Math.abs(x.diff));
-      var t = Math.abs(x.diff) < 10000 ? 'Little difference either way.' : x.diff > 0 ? amt + ' better at 80 than "' + x.alt + '".' : '"' + x.alt + '" would leave ' + amt + ' more at 80.';
-      return '<li>Age ' + x.age + ': <b>' + esc(x.picked) + '</b>. ' + esc(t) + '</li>';
+      var amt = S(Math.abs(x.diff)), sm = Math.abs(x.diff) < 10000, c = G.CARDS[x.id];
+      var t = sm ? 'Little difference either way.' : x.diff > 0 ? amt + ' better at 80 than “' + x.alt + '”.' : '“' + x.alt + '” would leave ' + amt + ' more at 80.';
+      return '<li class="' + (sm ? 'eq' : x.diff > 0 ? 'up' : 'dn') + '"><span class="ag">' + x.age + '</span><div class="mt"><span class="kk">' + esc(c ? c.kick : '') + '</span><b>' + esc(x.picked) + '</b><span class="tt">' + esc(t) + '</span><span class="db"><i style="--w:' + Math.max(3, Math.abs(x.diff) / top * 100).toFixed(1) + '%"></i></span></div></li>';
     }).join('');
   }
   function relive(full) {
     var o = G.outcome(END_IN, seed, dec), hd = headline(o, END_IN), same = JSON.stringify(END_IN) === JSON.stringify(inp);
     var t = $('eT'); t.textContent = hd.h; t.className = hd.neg ? 'neg' : '';
     $('eLine').textContent = hd.l;
-    $('eChart').innerHTML = chart(o, same ? null : BASE, END_IN.stop);
+    $('eChart').innerHTML = chart(o, same ? null : BASE, END_IN.stop, same ? dec : null);
+    $('eMk').hidden = !same; if (same) wireMarks();
+    if (full) LASTM = G.matters(END_IN, seed, dec);
+    $('eTiles').innerHTML = tiles(o, END_IN, LASTM);
     $('eLeg').hidden = same;
     var dif = o.money - BASE.money, el = $('eDiff');
     el.hidden = same || Math.abs(dif) < 1000;
     el.className = 'diff ' + (dif >= 0 ? 'up' : 'dn');
     el.textContent = (dif >= 0 ? '+' : '−') + S(Math.abs(dif)) + ' vs your game';
     leftLine(END_IN);
-    if (full) $('eMom').innerHTML = momHtml(G.matters(END_IN, seed, dec));
+    if (full) $('eMom').innerHTML = momHtml(LASTM);
   }
 })();
 </script>

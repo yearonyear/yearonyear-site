@@ -435,7 +435,7 @@ a{color:var(--green2)}
 
   /* ---------- the end ---------- */
   function chart(o, base, stop) {
-    var vw = document.documentElement.clientWidth || 640, W = vw < 700 ? Math.max(280, vw - 76) : 640, H = W < 640 ? Math.round(230 * Math.max(0.8, W / 640)) : 230, P = { l: 50, r: 10, t: 12, b: 26 }, h = o.hist, a0 = h[0].age, a1 = h[h.length - 1].age;
+    var vw = document.documentElement.clientWidth || 640, W = vw < 700 ? Math.max(280, vw - 76) : 640, H = W < 640 ? Math.round(230 * Math.max(0.8, W / 640)) : 230, P = { l: 56, r: 10, t: 12, b: 26 }, h = o.hist, a0 = h[0].age, a1 = h[h.length - 1].age;
     var vals = h.map(function (x) { return x.money; }).concat(base ? base.hist.map(function (x) { return x.money; }) : []);
     var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(1, Math.max.apply(null, vals));
     var X = function (a) { return P.l + (a - a0) / Math.max(1, a1 - a0) * (W - P.l - P.r); };

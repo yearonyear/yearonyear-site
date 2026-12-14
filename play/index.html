@@ -495,7 +495,7 @@ main{padding-bottom:64px}
     if (raw0.savings == null) asm.push('you have ' + G.inr(df.savings) + ' saved');
     if (raw0.health == null) asm.push(df.health ? 'work gives you ' + G.short(df.health) + ' health cover' : 'you have no health cover');
     asm.push('your pay rises ' + df.raise + '% a year');
-    $('left').innerHTML = (left > 0 ? 'Leaves <b>' + esc(G.inr(left)) + '</b> a month to live on.' : '') + '<span class="asm">The game also takes it that ' + esc(asm.length > 1 ? asm.slice(0, -1).join(', ') + ' and ' + asm[asm.length - 1] : asm[0]) + '. You can change these under Add more detail.</span>';
+    $('left').innerHTML = (left > 0 ? 'Leaves <b>' + esc(G.inr(left)) + '</b> a month to live on.' : '') + '<span class="asm">The game also assumes ' + esc(asm.length > 1 ? asm.slice(0, -1).join(', ') + ' and ' + asm[asm.length - 1] : asm[0]) + '. You can change these under Add more detail.</span>';
     $('fSav').placeholder = G.commas(df.savings); $('fStop').placeholder = String(df.stop);
     $('fLoan').placeholder = '0'; $('fEmi').placeholder = '0'; $('fLife').placeholder = '0';
     $('fHealth').placeholder = G.commas(df.health);

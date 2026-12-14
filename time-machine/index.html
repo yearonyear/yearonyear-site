@@ -17,17 +17,18 @@
 <meta property="og:title" content="Money time machine: what grew the most since your year">
 <meta property="og:description" content="Pick a year from 2000. Guess whether cash, a bank FD, gold or Nifty 50 shares grew the most, then see what really happened in India.">
 <meta property="og:url" content="https://yearonyear.in/time-machine/">
-<meta property="og:image" content="https://yearonyear.in/assets/og-image-v2.png">
+<meta property="og:image" content="https://yearonyear.in/assets/og-tm.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Money time machine: what grew the most since your year">
 <meta name="twitter:description" content="Pick a year from 2000. Guess whether cash, a bank FD, gold or Nifty 50 shares grew the most, then see what really happened in India.">
-<meta name="twitter:image" content="https://yearonyear.in/assets/og-image-v2.png">
+<meta name="twitter:image" content="https://yearonyear.in/assets/og-tm.png">
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/track.js" defer></script>
 <script src="/js/site.js" defer></script>
 <script src="/js/data.js" defer></script>
+<script src="/js/share.js" defer></script>
 <script src="/js/plan.js" defer></script>
 </head>
 <body>
@@ -48,6 +49,7 @@
 <div class="tmg" id="tmGuess"><button type="button" data-k="fd" aria-pressed="false">Bank FD</button><button type="button" data-k="gold" aria-pressed="false">Gold</button><button type="button" data-k="eq" aria-pressed="false">Nifty 50 shares</button><button type="button" data-k="cash" aria-pressed="false">Cash in a locker</button></div>
 <div class="tmbars" id="tmBars" hidden></div><p class="readit" id="tmRead" hidden><b>How to read it:</b> each bar is &#8377;1 lakh put in one place at the start of that year. The longer the bar, the more it is worth at the end of 2025. A <button type="button" class="term" data-term="fd">bank FD</button> adds interest. <button type="button" class="term" data-term="nifty">Nifty 50</button> shares include <button type="button" class="term" data-term="dividends">dividends</button>. Cash in a locker never changes, but <button type="button" class="term" data-term="prices">rising prices</button> make it buy less.</p>
 <p class="tmsay" id="tmSay"></p>
+<div id="tmShare" hidden></div>
 <p class="small">Before tax, with interest and dividends left in. Shares: NSE Nifty 50 Total Return Index, calendar years. Deposits, gold and prices: RBI Handbook of Statistics, financial years, so the years line up to within about three months.</p>
 </div></section>
 <section class="nextup"><div class="wrap"><p class="eyebrow">Where to next</p><div class="nlinks"><a href="/grow/" data-track="next_grow"><b>Grow your money</b><span>Why do the first few years feel so slow?</span></a><a href="/goals/" data-track="next_goals"><b>Plan something you want</b><span>Would your plan get there? See it played forward</span></a><a href="/play/" data-track="next_play"><b>Play your life forward</b><span>Two minutes. Where does your money end up?</span></a></div></div></section>

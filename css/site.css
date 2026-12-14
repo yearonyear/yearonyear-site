@@ -603,8 +603,8 @@ details.sources[open] summary{margin-bottom:6px}
 .howto{margin:0 0 18px;padding:12px 14px;background:#f4efe1;border-radius:12px;color:var(--ink)}
 .howto .hlab{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold-d);margin-bottom:6px}
 .howto ol{list-style:none;counter-reset:h;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.9rem;line-height:1.4}
-.howto li{counter-increment:h;display:flex;align-items:flex-start;gap:8px}
-.howto li::before{content:counter(h);flex:none;width:21px;height:21px;margin-top:-1px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;font-size:.72rem;display:inline-flex;align-items:center;justify-content:center}
+.howto li{counter-increment:h;position:relative;padding-left:29px}
+.howto li::before{content:counter(h);position:absolute;left:0;top:-1px;width:21px;height:21px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;font-size:.72rem;display:inline-flex;align-items:center;justify-content:center}
 .howto.on-dark{background:rgba(255,255,255,.08);color:#e7efe9}.howto.on-dark .hlab{color:var(--gold-l)}
 .readit{margin:12px 0 6px;padding:10px 12px 10px 14px;background:#edf4ef;border-left:3px solid var(--green2);border-radius:8px;font-size:.88rem;line-height:1.55;color:var(--ink)}
 .readit>b:first-child{color:var(--green)}

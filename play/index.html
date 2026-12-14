@@ -188,8 +188,8 @@ a{color:var(--green2)}
 .howto{margin:-8px 0 20px;padding:12px 14px;background:#f4efe1;border-radius:12px;max-width:620px}
 .howto .hlab{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold-d,#8f6f22);margin-bottom:6px}
 .howto ol{list-style:none;counter-reset:h;margin:0;padding:0;display:grid;gap:7px;font-size:.92rem;line-height:1.4}
-.howto li{counter-increment:h;display:flex;gap:8px;align-items:flex-start}
-.howto li::before{content:counter(h);flex:none;width:21px;height:21px;border-radius:50%;background:#b8892b;color:#fff;font-weight:700;font-size:.72rem;display:inline-flex;align-items:center;justify-content:center}
+.howto li{counter-increment:h;position:relative;padding-left:29px}
+.howto li::before{content:counter(h);position:absolute;left:0;top:-1px;width:21px;height:21px;border-radius:50%;background:#b8892b;color:#fff;font-weight:700;font-size:.72rem;display:inline-flex;align-items:center;justify-content:center}
 .mhelp{font-size:.76rem;color:var(--muted);margin:6px 0 0;line-height:1.45}
 .rd{margin:10px 0 0;padding:9px 12px;background:#edf4ef;border-left:3px solid #1f6b45;border-radius:8px;font-size:.86rem;line-height:1.5}
 .rd b{color:#144c30}

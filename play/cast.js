@@ -111,24 +111,24 @@
 
   /* who brings each card, what they say, and how they look after each choice */
   var SCENES = {
-    layoff: { who: 'farah', mood: 'sad', say: 'I am so sorry. The company is cutting jobs, and yours is one of them.', after: ['sad', 'sad', 'calm'] },
+    layoff: { who: 'farah', mood: 'sad', say: 'I\'m so sorry. The company is cutting jobs, and yours is one of them.', after: ['sad', 'sad', 'calm'] },
     parent: { who: 'maa', mood: 'worried', say: 'The doctor saw Papa today. He needs heart surgery, soon.', after: ['happy', 'happy', 'worried'] },
     hospital: { who: 'iyer', mood: 'calm', say: 'The tests are clear. You need an operation, and sooner is better.', after: ['calm', 'happy', 'worried'] },
     tip: { who: 'vikram', mood: 'happy', say: 'Join this group! I doubled my money in three months.', after: ['happy', 'happy', 'sad'], group: 'Sure Profit Club' },
-    trip: { who: 'zoya', mood: 'happy', say: 'We are finally doing it: one week abroad, all of us. You are in, right?', after: ['happy', 'happy', 'sad'] },
+    trip: { who: 'zoya', mood: 'happy', say: 'We\'re finally doing it: one week abroad, all of us. You\'re in, right?', after: ['happy', 'happy', 'sad'] },
     scheme: { who: 'sunil', mood: 'happy', say: 'Why keep money in a bank? Our company pays 2% every month, never missed once.', after: ['happy', 'happy', 'sad'] },
     wedding: { who: 'maa', mood: 'happy', say: 'Both families are so excited. Everyone is asking about the hall.', after: ['happy', 'happy', 'worried', 'happy'] },
     car: { who: 'car', say: 'Drive home today. Just 10% down, easy EMIs.' },
-    home: { who: 'home', say: 'A sunny 2BHK, ready to move in. The bank loan is arranged on the spot.' },
-    college: { who: 'anu', mood: 'happy', say: 'I got in! It is the college I wanted. Can we manage it?', after: ['happy', 'happy', 'sad'] },
-    sister: { who: 'meera', mood: 'happy', say: 'It is fixed, December! Maa and Papa wanted me to ask you first.', after: ['happy', 'sad', 'calm'] },
+    home: { who: 'home', say: 'A sunny 2BHK, ready to move in. We\'ll arrange the bank loan on the spot.' },
+    college: { who: 'anu', mood: 'happy', say: 'I got in! It\'s the college I wanted. Can we manage it?', after: ['happy', 'happy', 'sad'] },
+    sister: { who: 'meera', mood: 'happy', say: 'It\'s fixed, December! Maa and Papa wanted me to ask you first.', after: ['happy', 'sad', 'calm'] },
     crash: { who: 'news', say: 'Markets fall 35% in a few weeks. Experts say it could get worse.' },
-    job: { who: 'offer', say: 'We would love to have you. 40% more pay, starting next month.' },
-    course: { who: 'farah', mood: 'calm', say: 'There is an evening course that could put you up for promotion.', after: ['happy', 'happy', 'calm'] },
+    job: { who: 'offer', say: 'We\'d love to have you. 40% more pay, starting next month.' },
+    course: { who: 'farah', mood: 'calm', say: 'There\'s an evening course that could put you up for promotion.', after: ['happy', 'happy', 'calm'] },
     cover: { who: 'cover', say: 'Office cover ends the day the job ends. Your own policy stays with you.' },
     bonus: { who: 'farah', mood: 'happy', say: 'A great year. Your bonus is in this month\'s pay.', after: ['happy', 'happy', 'happy'] },
     side: { who: 'kabir', mood: 'happy', say: 'A cloud kitchen, you and me. Orders are booming in our area.', after: ['happy', 'happy', 'sad'] },
-    friend: { who: 'ravi', mood: 'worried', say: 'I hate asking. The shop is in trouble, and the bank will not help.', after: ['happy', 'calm', 'sad'] },
+    friend: { who: 'ravi', mood: 'worried', say: 'I hate asking. The shop\'s in trouble, and the bank won\'t help.', after: ['happy', 'calm', 'sad'] },
     retire: { who: 'you', mood: 'calm', say: 'The last day at work. From now on, savings pay for every month.', after: ['calm', 'happy', 'happy'] },
     kidflat: { who: 'anu', mood: 'happy', say: 'I found a flat I love. Could you help with the down payment?', after: ['happy', 'calm', 'sad'] }
   };

@@ -288,14 +288,14 @@ a{color:var(--green2)}
 .beat .bh{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 8px}
 .beat .bh .av{width:64px;height:64px;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
 .beat .age{margin:0}
-.ybars{display:flex;align-items:stretch;gap:5px;height:96px;margin:6px 0 2px}
-.yb{position:relative;flex:1;max-width:30px}
-.yb i{position:absolute;left:0;right:0;bottom:calc(50% + 6px);height:calc(var(--h) * .38);min-height:2px;border-radius:3px 3px 1px 1px;background:#7fc79c;transform-origin:50% 100%;animation:yUp .55s var(--ease) calc(var(--i) * 90ms + .2s) both}
-.yb.dn i{bottom:auto;top:calc(50% - 6px);border-radius:1px 1px 3px 3px;background:#e59a86;transform-origin:50% 0}
+.ybars{display:flex;justify-content:center;gap:6px;margin:8px auto 4px}
+.yb{flex:1 1 0;max-width:32px;min-width:0;display:grid;grid-template-rows:16px 38px 16px 38px 16px}
+.yb i{grid-row:2;align-self:end;height:var(--h);min-height:2px;border-radius:3px 3px 1px 1px;background:#7fc79c;transform-origin:50% 100%;animation:yUp .55s var(--ease) calc(var(--i) * 90ms + .2s) both}
+.yb.dn i{grid-row:4;align-self:start;border-radius:1px 1px 3px 3px;background:#e59a86;transform-origin:50% 0}
 .yb.fk i{background:#a9b5ad}
-.yb em{position:absolute;left:-4px;right:-4px;top:calc(50% - 6px);transform:translateY(-50%);font-style:normal;font-size:.6rem;color:#b9cdbf;text-align:center;line-height:1}
-.yb b{position:absolute;left:-12px;right:-12px;top:0;font-size:.66rem;color:#fff;text-align:center}
-.yb.dn b{top:auto;bottom:0}
+.yb em{grid-row:3;align-self:center;font-style:normal;font-size:.62rem;color:#b9cdbf;text-align:center;line-height:1;white-space:nowrap}
+.yb b{grid-row:1;align-self:end;margin:0 -14px;font-size:.68rem;color:#fff;text-align:center;white-space:nowrap;line-height:1.2}
+.yb.dn b{grid-row:5;align-self:start}
 @keyframes yUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .ycap{font-size:.74rem;color:#b9cdbf;margin:0 0 12px;line-height:1.4}
 .beat li{display:flex;align-items:center;gap:10px;animation:sIn .45s var(--ease) calc(var(--i) * 160ms + .5s) both}
@@ -304,7 +304,7 @@ a{color:var(--green2)}
 .bgo:hover{background:#ecd39a}
 .mom .ag.av{width:44px;height:44px;background:none}
 .mom .lat{font-size:.9rem;color:var(--green2);font-style:italic}
-@media(max-width:560px){.av{width:46px;height:46px}.life{max-width:none;margin:0 8px}.lk{width:44px;height:44px}.ybars{gap:3px}.mom .ag.av{width:38px;height:38px}}
+@media(max-width:560px){.av{width:46px;height:46px}.life{max-width:none;margin:0 8px}.lk{width:44px;height:44px}.ybars{gap:4px}.mom .ag.av{width:38px;height:38px}}
 </style>
 <script src="/js/track.js" defer></script>
 <script src="/js/step.js" defer></script>
@@ -584,7 +584,7 @@ a{color:var(--green2)}
     var hi = ys.reduce(function (m, q) { return q.r > m.r ? q : m; }, ys[0]), lo = ys.reduce(function (m, q) { return q.r < m.r ? q : m; }, ys[0]);
     var h = '<div class="ybars">' + ys.map(function (q, k) {
       var tag = (q === hi && q.r > 0.08) || (q === lo && q.r < -0.05) ? '<b>' + (q.r > 0 ? '+' : '−') + Math.round(Math.abs(q.r) * 100) + '%</b>' : '';
-      return '<span class="yb ' + (q.real ? (q.r >= 0 ? 'up' : 'dn') : 'fk') + '" style="--h:' + (Math.abs(q.r) / mx * 100).toFixed(0) + '%;--i:' + k + '" title="' + (q.real ? q.y : 'After the crash') + ': ' + (q.r >= 0 ? '+' : '−') + (Math.abs(q.r) * 100).toFixed(1) + '%">' + tag + '<i></i><em>' + (q.real ? '’' + String(q.y).slice(2) : '·') + '</em></span>';
+      return '<span class="yb ' + (q.r >= 0 ? 'up' : 'dn') + (q.real ? '' : ' fk') + '" style="--h:' + (Math.abs(q.r) / mx * 100).toFixed(0) + '%;--i:' + k + '" title="' + (q.real ? q.y : 'After the crash') + ': ' + (q.r >= 0 ? '+' : '−') + (Math.abs(q.r) * 100).toFixed(1) + '%">' + tag + '<i></i><em>' + (q.real ? '’' + String(q.y).slice(2) : '·') + '</em></span>';
     }).join('') + '</div>';
     if (capShown) return h + (fake ? '<p class="ycap">Grey bars follow the made-up crash.</p>' : '');
     capShown = true;

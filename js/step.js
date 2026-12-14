@@ -36,7 +36,7 @@
     '.ystep .ys-s{margin:0;font-family:Fraunces,Georgia,serif;font-size:1.18rem;color:#144c30;line-height:1.55}' +
     '.ystep select,.ystep input{font:inherit;font-size:1rem;color:#144c30;background:#fff;border:1px solid #d9cfae;border-radius:8px;padding:3px 6px;margin:2px 2px;max-width:100%}' +
     '.ystep input{width:6.6em;text-align:right}.ystep select:focus-visible,.ystep input:focus-visible,.ystep button:focus-visible{outline:2px solid #b8892b;outline-offset:2px}' +
-    '.ystep .ys-d{margin:8px 0 0;color:#1f6b45;font-weight:600}.ystep .ys-w{margin:6px 0 0;font-size:.92rem;color:#56645d}' +
+    '.ystep .ys-n{white-space:nowrap}.ystep .ys-d{margin:8px 0 0;color:#1f6b45;font-weight:600}.ystep .ys-w{margin:6px 0 0;font-size:.92rem;color:#56645d}' +
     '.ystep .ys-a{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0 0}' +
     '.ystep button.ys-b{padding:10px 20px;border-radius:10px;border:2px solid #144c30;background:#144c30;color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:background .45s,transform .45s}' +
     '.ystep button.ys-b:hover{background:#1f6b45}.ystep .ys-ok{margin:0;font-size:.95rem;color:#1f6b45}.ystep .ys-ok b{color:#144c30}' +
@@ -64,7 +64,7 @@
     var m = { el: el, s: s, edited: false }; M[o.from] = m;
     el.className = 'ystep'; el.hidden = false;
     el.innerHTML = '<p class="ys-k">Your one small step</p>' +
-      '<p class="ys-s">When <select aria-label="When">' + TRIG.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>'; }).join('') + '</select>, I will <span class="ys-v"></span> ₹<input inputmode="numeric" autocomplete="off" aria-label="Amount in rupees"> <span class="ys-t"></span>.</p>' +
+      '<p class="ys-s">When <select aria-label="When">' + TRIG.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>'; }).join('') + '</select>, I will <span class="ys-v"></span> <span class="ys-n">₹<input inputmode="numeric" autocomplete="off" aria-label="Amount in rupees"></span> <span class="ys-t"></span>.</p>' +
       '<p class="ys-d" aria-live="polite"></p>' +
       '<p class="ys-w">People who decide the when and the how much ahead of time are much more likely to follow through.</p>' +
       '<div class="ys-a"><button type="button" class="ys-b">Keep this step</button><p class="ys-ok" aria-live="polite"></p></div>';

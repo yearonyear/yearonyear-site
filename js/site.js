@@ -110,7 +110,7 @@
   }
   (function () {
     var w = (location.search.match(/[?&]w=([a-z]+)/) || [])[1], ph = d.querySelector('.phead .wrap, .hero .wrap');
-    var M = { grow: 'You said your savings never seem to grow. You are not doing anything wrong: money grows slowly at first. The short version below shows why, in a minute.',
+    var M = { grow: 'You said your savings never seem to grow. The short version below shows why, in a minute, and what helps.',
       goal: 'You have something you want to afford. Pick it below and put in rough numbers. You will see what it takes, and a steady way to get there.',
       debt: 'A heavy loan or card is one of the most common money worries. Put in what you owe and what you pay, and see how much sooner a little extra could clear it.',
       ready: 'Worrying about a sudden big bill is normal. Here you can see, calmly, what one would do to your savings, and how big a cushion would cover it.' };

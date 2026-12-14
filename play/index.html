@@ -144,6 +144,7 @@ a{color:var(--green2)}
 /* end */
 .end{max-width:720px;padding:26px 16px 70px}
 .end .k{color:var(--gold-d);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:center}
+#eT:focus{outline:none}
 .end h1{text-align:center;font-size:clamp(1.9rem,6.5vw,2.7rem);margin:8px 0 6px;font-variant-numeric:tabular-nums}
 .end h1.neg{color:var(--bad)}
 .end .line{text-align:center;color:var(--muted);margin:0 auto 6px;font-size:1.05rem}
@@ -505,11 +506,11 @@ a{color:var(--green2)}
     if (stop > a0 && stop < a1) g += '<line x1="' + X(stop) + '" x2="' + X(stop) + '" y1="' + P.t + '" y2="' + (H - P.b) + '" stroke="#b8892b" stroke-dasharray="3 4"/>';
     if (base) g += '<polyline points="' + pts(base.hist) + '" fill="none" stroke="#9aa79f" stroke-width="2" stroke-dasharray="5 5"/>';
     var y0 = Y(Math.max(lo, 0)).toFixed(1);
-    g += '<polygon class="ar" points="' + X(a0).toFixed(1) + ',' + y0 + ' ' + pts(h) + ' ' + X(a1).toFixed(1) + ',' + y0 + '" fill="url(#eGr)"/>';
+    g += '<polygon class="ar" points="' + X(a0).toFixed(1) + ',' + y0 + ' ' + pts(h.map(function (q) { return { age: q.age, money: Math.max(0, q.money) }; })) + ' ' + X(a1).toFixed(1) + ',' + y0 + '" fill="url(#eGr)"/>';
     g += '<polyline class="ln" points="' + pts(h) + '" fill="none" stroke="#144c30" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>';
     /* highest point: a small gold ring */
     var pk = h.reduce(function (m, q) { return q.money > m.money ? q : m; }, h[0]);
-    if (pk.money > 0) g += '<circle class="pk" cx="' + X(pk.age) + '" cy="' + Y(pk.money) + '" r="6" fill="none" stroke="#b8892b" stroke-width="2"/>';
+    if (pk.money > 0 && Math.abs(pk.age - stop) > 1) g += '<circle class="pk" cx="' + X(pk.age) + '" cy="' + Y(pk.money) + '" r="6" fill="none" stroke="#b8892b" stroke-width="2"/>';
     var sp = G.at(o.s, stop); g += '<circle class="sd" cx="' + X(stop) + '" cy="' + Y(sp.money) + '" r="5" fill="#b8892b"/>';
     /* each choice you made, as a numbered dot on the line */
     (x || []).forEach(function (dd, i) {
@@ -593,7 +594,7 @@ a{color:var(--green2)}
     var h = '<div class="ehero"><div class="k">Your life in rupees</div><h1 id="eT" tabindex="-1" class="' + (hd.neg ? 'neg' : '') + '">' + esc(hd.h) + '</h1><p class="line" id="eLine">' + esc(hd.l) + '</p>';
     h += '<p class="arch"><b>' + esc(arch[0]) + '.</b> ' + esc(arch[1]) + '</p></div>';
     h += '<div class="tiles" id="eTiles">' + tiles(o, inp, mm) + '</div>';
-    h += '<div class="panel"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop, dec) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div><p class="mkt" id="eMk">Tap a numbered dot to see the choice you made at that age.</p><p class="rd"><b>How to read it:</b> the green line is what you have at each age: savings plus investments, minus loans, not counting a home. The shaded part is your working years, and the gold dot is the age you stop. The gold ring marks your highest point. If the line drops below the red dashed line, you owe more than you have.</p></div>';
+    h += '<div class="panel"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop, dec) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div><p class="mkt" id="eMk">Tap a numbered dot to see the choice you made at that age.</p><p class="rd"><b>How to read it:</b> the green line is what you have at each age: savings plus investments, minus loans, not counting a home. The shaded part is your working years, and the gold dot is the age you stop. A gold ring, when there is one, marks your highest point. If the line drops below the red dashed line, you owe more than you have.</p></div>';
     h += smallHtml(sc, inp);
     h += '<div class="panel"><h3>Choices that mattered</h3><ul class="mom" id="eMom">' + momHtml(mm) + '</ul></div>';
     h += '<div class="panel" id="eSl"><h3>Drag to try other numbers <span class="diff" id="eDiff" hidden></span></h3>';

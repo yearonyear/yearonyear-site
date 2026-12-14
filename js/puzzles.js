@@ -9,7 +9,7 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
   var P=[
    {id:'rate',q:'A loan app says its rate is "only 2% a month". You borrow '+R+'10,000, pay nothing back for a year, and each month\'s interest is added to what you owe. How much do you owe after 12 months?',
     min:11000,max:16000,step:100,start:12000,ans:10000*Math.pow(1.02,12),show:function(v){return R+fmt.format(Math.round(v))},
-    judge:function(g,a){var off=Math.abs(g-a);return off<=100?['good','Spot on',true]:off<=250?['mid','Close',true]:['far','Off by '+R+fmt.format(Math.round(off/10)*10),false]},
+    judge:function(g,a){var off=Math.abs(g-a);return off<=100?['good','Spot on',true]:off<=250?['mid','Close',true]:['far','Off by '+R+fmt.format(Math.round(off)),false]},
     answer:'₹12,682',why:'Not ₹12,400. Each month\'s 2% is charged on last month\'s interest too. "2% a month" sounds small, but it works out to about 27% a year once it builds up.',
     fact:'Since 1 October 2024, banks and NBFCs must give you a Key Facts Statement before you sign a personal, vehicle, home or other retail loan. It shows the yearly cost with all charges included, called the APR, so you can compare loans on one number (RBI circular, 15 April 2024). Credit cards are not covered.',
     own:[['You borrow',10000,'m'],['Rate a month (%)',2,'p'],['Months',12,'y']],ownCalc:function(v){if(v[0]<=0)return 'Type what you borrow.';var x=v[0]*Math.pow(1+v[1]/100,v[2]),yr=(Math.pow(1+v[1]/100,12)-1)*100;return 'After '+v[2]+(v[2]===1?' month':' months')+' you owe '+rs(x)+'. '+v[1]+'% a month works out to about '+(Math.round(yr*10)/10)+'% a year.'}},

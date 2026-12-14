@@ -593,3 +593,8 @@ details.sources[open] summary{margin-bottom:6px}
 .phead .eyebrow{color:var(--gold-l)}
 .phead .lead{color:#c6d8cd}
 @media(max-width:640px){.phead{padding:40px 0 32px}}
+/* v7: a small meter under each goal option's chance */
+.way .wbar{display:block;height:6px;border-radius:6px;background:#efe9d8;margin:2px 0 10px;overflow:hidden}
+.way .wbar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--green2));transition:width 1.1s var(--calm)}
+@media(prefers-reduced-motion:reduce){.way .wbar i{transition:none}}
+@media(max-width:560px){.way{padding:14px 16px}.way .wc b{font-size:1.9rem}}

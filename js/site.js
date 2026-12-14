@@ -81,7 +81,7 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); early.unobserve(e.target); } });
   }, { rootMargin: '0px 0px 8% 0px', threshold: 0 }) : null;
   d.querySelectorAll('.reveal').forEach(function (el) {
-    if (!early || el.getBoundingClientRect().top < vh * .9) { el.classList.add('in'); return; }
+    if (!early || el.getBoundingClientRect().top < vh * .9) { el.style.transition = 'none'; el.classList.add('in'); void el.offsetWidth; requestAnimationFrame(function () { el.style.transition = ''; }); return; }
     var sib = el.parentNode ? [].filter.call(el.parentNode.children, function (c) { return c.classList && c.classList.contains('reveal'); }) : [], i = sib.indexOf(el);
     if (i > 0 && !reduce) el.style.transitionDelay = Math.min(i * 60, 180) + 'ms';
     early.observe(el);

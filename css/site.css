@@ -579,3 +579,11 @@ h1,h2,h3{font-weight:600;letter-spacing:-.01em}
 .nstage{height:160px}
 }
 @media(prefers-reduced-motion:reduce){.nudge .seg2 button[data-m="1"]{animation:none}.ebars i{transition:none}}
+.hero.home.dark .hfig p{color:#56645d;font-size:.82rem}
+.hero.home.dark .hfig p.hmsg{color:var(--green);font-size:1rem}
+.hero.home.dark .hfig p.hread{color:#6b776f;font-size:.8rem}
+.nbuy{font-size:1.15rem;color:var(--ink);margin:14px 0 0;font-weight:600}
+.nbuy b{font-family:Fraunces,Georgia,serif;font-size:1.6rem;color:var(--red);font-variant-numeric:tabular-nums}
+details.sources summary{cursor:pointer;font-weight:600;color:var(--muted)}
+details.sources[open] summary{margin-bottom:6px}
+@media(max-width:640px){.stats{gap:10px}.stat{display:grid;grid-template-columns:104px 1fr;gap:2px 14px;align-items:center;padding:16px 18px}.stat .num{grid-row:1/3;font-size:2.1rem}.stat .lbl{font-size:.88rem;line-height:1.4;margin:0}.stat .src{font-size:.75rem}}

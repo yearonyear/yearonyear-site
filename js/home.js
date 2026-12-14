@@ -83,10 +83,10 @@
     function words() {
       var fd = N.fd[NY];
       if (t < .5) {
-        capT.textContent = 'What it shows in ' + END + ':';
+        capT.textContent = 'What it shows at the end of ' + END + ':';
         say.innerHTML = 'On paper, a bank FD turned it into <b>' + rs(fd) + '</b> and Nifty 50 shares into <b>' + rs(N.eq[NY]) + '</b>. Now tap <b>What it buys</b>.';
       } else {
-        capT.textContent = 'What it buys in ' + END + ':';
+        capT.textContent = 'What it buys at the end of ' + END + ':';
         say.innerHTML = 'Prices rose ' + PX.toFixed(1) + ' times. So the FD’s ' + rs(fd) + ' buys what <b>' + rs(fd / PX) + '</b> bought in ' + D.y0 + ', and cash at home lost about ' + Math.round((1 - 1 / PX) * 100) + '% of what it could buy.';
       }
     }

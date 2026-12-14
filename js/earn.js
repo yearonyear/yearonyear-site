@@ -10,9 +10,9 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
     if(age<15||age>=60){if(bx)bx.innerHTML='';cur=null;o.textContent=R+'0';l.textContent=age>=60?'This adds up the years left until 60, so it is for people under 60.':'Please type an age of 15 or more.';say.innerHTML='';return}
     var yrs=60-age,tot=0,real=0;for(var t=0;t<yrs;t++){tot+=pay*12*Math.pow(1+r,t);real+=pay*12*Math.pow((1+r)/1.06,t)}
     glideTo(tot);bars(pay,r,yrs,age);
-    l.textContent='That is every rupee your job will pay you in the next '+yrs+' years, until 60. It is the biggest sum of money you will ever handle, and almost nobody adds it up.';
+    l.textContent='That is every rupee your job will pay you in the next '+(yrs===1?'year':yrs+' years')+', until 60. It is the biggest sum of money you will ever handle, and almost nobody adds it up.';
     say.innerHTML='<li>In today\'s prices it is worth about <b>'+rs(real)+'</b>, because prices rise too.</li>'+
-      '<li>Save just 10% of every pay and you put aside <b>'+rs(tot*.1)+'</b> over your working life.</li>'+
+      '<li>Save just 10% of every pay and you put aside <b>'+rs(real*.1)+'</b> over your working life, also in today\'s prices.</li>'+
       '<li>A '+R+'200 a day habit, like snacks or cabs, adds up to <b>'+rs(200*365*yrs)+'</b> at today\'s prices.</li>';
   }
   var bx=document.getElementById('hBars');
@@ -22,7 +22,7 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
     else{var tmp=document.createElement('div');tmp.innerHTML=h;[].forEach.call(tmp.children,function(c,i){bx.children[i].style.height=c.style.height;bx.children[i].title=c.title})}}
   function user(){calc();clearTimeout(tm);tm=setTimeout(function(){if(sends<3&&num(a)&&num(p)){sends++;T('hero_calc',{age:num(a),pay:num(p),raise_pct:parseFloat(g.value)||0,pay_band:payBand(num(p))})}},2500)}
   a.addEventListener('input',function(){a.value=a.value.replace(/[^0-9]/g,'').slice(0,2);user()});money(p,user);
-  g.addEventListener('input',function(){g.value=g.value.replace(/[^0-9.]/g,'').slice(0,4);user()});calc();
+  g.addEventListener('input',function(){g.value=g.value.replace(/[^0-9.]/g,'').slice(0,4);if(parseFloat(g.value)>30)g.value='30';user()});calc();
 })();
 
 })();

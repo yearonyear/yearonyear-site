@@ -4,19 +4,19 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
 /* puzzles */
 (function(){
   function fv(P,r,n){return P*Math.pow(1+r/100,n)}
-  function cardMonths(B,pm,r){r=r/100;if(pm<=B*r)return Infinity;return -Math.log(1-r*B/pm)/Math.log(1+r)}
-  function sip(m,rate,months){var i=Math.pow(1+rate/100,1/12)-1;return m*((Math.pow(1+i,months)-1)/i)}
+  function cardMonths(B,pm,r){r=r/100;if(B<=0)return 0;if(pm<=0)return Infinity;if(r<=0)return B/pm;if(pm<=B*r)return Infinity;return -Math.log(1-r*B/pm)/Math.log(1+r)}
+  function sip(m,rate,months){var i=Math.pow(1+rate/100,1/12)-1;if(i<=0)return m*months;return m*((Math.pow(1+i,months)-1)/i)}
   var P=[
    {id:'compound',q:'You put '+R+'1,00,000 in a deposit that pays 10% a year, and leave the interest in. How much is there after 5 years?',
     min:120000,max:220000,step:1000,start:150000,ans:fv(100000,10,5),show:function(v){return R+fmt.format(Math.round(v))},
     answer:'₹1,61,051',why:'Not ₹1,50,000. Each year\'s interest starts earning interest too. That same force works for you in savings and against you in loans.',
     fact:'In a national survey of about 75,000 Indian adults, only 6 in 100 got a compound interest question right (NCFE, 2019).',
-    own:[['Amount',100000,'m'],['Rate a year (%)',10,'p'],['Years',5,'y']],ownCalc:function(v){var x=fv(v[0],v[1],v[2]);return 'After '+v[2]+' years: '+rs(x)+'. The interest on interest alone is '+rs(x-v[0]-v[0]*v[1]/100*v[2])+'.'}},
+    own:[['Amount',100000,'m'],['Rate a year (%)',10,'p'],['Years',5,'y']],ownCalc:function(v){var x=fv(v[0],v[1],v[2]);return 'After '+v[2]+(v[2]===1?' year: ':' years: ')+rs(x)+'. The interest on interest alone is '+rs(x-v[0]-v[0]*v[1]/100*v[2])+'.'}},
    {id:'card',q:'You owe '+R+'50,000 on a credit card that charges 3.75% a month. You pay '+R+'2,500 every month and spend nothing more on it. How many months until it\'s cleared?',
     min:6,max:60,step:1,start:20,ans:cardMonths(50000,2500,3.75),show:function(v){return Math.round(v)+' months'},
     answer:'About 38 months, and about ₹44,000 extra in interest',why:'At 3.75% a month, ₹1,875 of your first ₹2,500 goes to interest. Only ₹625 reduces what you owe.',
     fact:'3.75% a month (45% a year) is the rate HDFC Bank publishes for most of its credit cards. GST at 18% is charged on the interest on top, so the real cost is higher.',
-    own:[['You owe',50000,'m'],['You pay each month',2500,'m'],['Monthly charge (%)',3.75,'p']],ownCalc:function(v){var n=cardMonths(v[0],v[1],v[2]);if(!isFinite(n))return 'At this payment the interest is bigger than what you pay, so the balance never goes down.';return 'Cleared in about '+Math.ceil(n)+' months. Extra paid in interest: about '+rs(n*v[1]-v[0])+'.'}},
+    own:[['You owe',50000,'m'],['You pay each month',2500,'m'],['Monthly charge (%)',3.75,'p']],ownCalc:function(v){var n=cardMonths(v[0],v[1],v[2]);if(v[0]<=0)return 'Type what you owe to see how long it takes to clear.';if(v[1]<=0)return 'Type what you pay each month.';if(!isFinite(n))return 'At this payment the interest is bigger than what you pay, so the balance never goes down.';var c=Math.max(1,Math.ceil(n));return 'Cleared in about '+c+(c===1?' month.':' months.')+' Extra paid in interest: about '+rs(n*v[1]-v[0])+'.'}},
    {id:'early',q:'Asha invests '+R+'5,000 a month from 25 to 35, then stops. Ravi starts at 35 and invests '+R+'5,000 a month until 60. Both earn the same 10% a year. Who has more at 60?',
     opts:['Asha','Ravi','About the same'],right:0,
     answer:'Asha, with about ₹1.08 crore against Ravi\'s ₹62 lakh',why:'Asha put in ₹6 lakh. Ravi put in ₹15 lakh. Asha\'s money simply had ten more years to grow. Starting early beats putting in more.',
@@ -30,7 +30,7 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
   function ownHtml(p){return '<details class="own"><summary>Try your own numbers</summary><div class="fields">'+p.own.map(function(o,i){return '<div><label for="ow'+i+'">'+o[0]+'</label>'+(o[2]==='m'?'<div class="money"><span>₹</span><input class="nb" id="ow'+i+'" inputmode="numeric" value="'+fmt.format(o[1])+'"></div>':'<input class="nb" id="ow'+i+'" inputmode="decimal" value="'+o[1]+'">')+'</div>'}).join('')+'</div><div class="res" id="owRes"></div></details>'}
   function wireOwn(p){
     var ins=p.own.map(function(o,i){return document.getElementById('ow'+i)}),out=document.getElementById('owRes'),tm=null,sends=0;
-    function go(){var v=ins.map(function(el,i){return p.own[i][2]==='m'?num(el):parseFloat(el.value)||0});out.textContent=p.ownCalc(v);
+    function go(){var v=ins.map(function(el,i){var x=p.own[i][2]==='m'?num(el):parseFloat(el.value)||0;if(!isFinite(x)||x<0)x=0;return p.own[i][2]==='p'?Math.min(x,100):p.own[i][2]==='y'?Math.max(1,Math.min(60,Math.round(x))):Math.min(x,99999999999)});out.textContent=p.ownCalc(v);
       clearTimeout(tm);tm=setTimeout(function(){if(sends<3){sends++;var pr={id:p.id};v.forEach(function(x,i){pr['v'+(i+1)]=x});T('puzzle_own',pr)}},2500)}
     ins.forEach(function(el,i){if(p.own[i][2]==='m')money(el,go);else el.addEventListener('input',go)});
     out.textContent=p.ownCalc(p.own.map(function(o){return o[1]}));

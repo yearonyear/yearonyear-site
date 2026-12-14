@@ -13,14 +13,18 @@
   function dec(el) { var v = parseFloat((el.value || '').replace(/[^0-9.]/g, '')); return isFinite(v) ? v : 0; }
   function money(el, cb) {
     el.addEventListener('input', function () {
-      var n = num(el), p = el.value.length - (el.selectionStart || 0);
+      var n = Math.min(num(el), 99999999999), p = el.value.length - (el.selectionStart || 0);
       el.value = n ? fmt.format(n) : ''; var c = Math.max(0, el.value.length - p);
       try { el.setSelectionRange(c, c); } catch (_) {} cb();
     });
   }
   function rs(x) {
-    x = Math.round(x); var a = Math.abs(x), s = x < 0 ? '-' : '';
-    if (a >= 1e7) return s + R + (a / 1e7).toFixed(a >= 1e9 ? 0 : 2).replace(/\.00$/, '') + ' crore';
+    x = Math.round(x); var a = Math.abs(x), s = x < 0 ? '\u2212' : '';
+    if (!isFinite(x)) return '\u2014';
+    /* round first, so \u20b999.97 lakh reads as \u20b91 crore, not \u20b9100 lakh */
+    if (a >= 1e5 && a < 1e7 && Math.round(a / 1e4) >= 1000) a = 1e7;
+    if (a >= 1e9) return s + R + fmt.format(Math.round(a / 1e7)) + ' crore';
+    if (a >= 1e7) return s + R + (a / 1e7).toFixed(2).replace(/\.?0+$/, '') + ' crore';
     if (a >= 1e5) return s + R + (a / 1e5).toFixed(a >= 1e6 ? 1 : 2).replace(/\.?0+$/, '') + ' lakh';
     return s + R + fmt.format(Math.round(a / 100) * 100);
   }
@@ -127,7 +131,7 @@
     window.YOY.grow = grow;
     function paintTm(animate) {
       var y = +yr.value; yv.textContent = y;
-      $('tmQ').textContent = 'You put away ' + R + '1 lakh at the start of ' + y + '. By the end of 2025, which grew the most?';
+      $('tmQ').textContent = 'You put away ' + R + '1 lakh at the start of ' + y + '. By the end of ' + (D.y0 + D.eq.length - 1) + ', which grew the most?';
       if (guessed === null) return;
       var g = grow(y), max = Math.max(g.fd, g.gold, g.eq, 1), win = ['fd', 'gold', 'eq'].sort(function (a, b) { return g[b] - g[a]; })[0];
       bars.hidden = false;
@@ -142,7 +146,7 @@
       var shareNote = D.eq[worst] < 0 ? 'The worst year for shares in this stretch was ' + (D.y0 + worst) + ', when they fell ' + Math.round(-D.eq[worst] * 100) + '%.' : 'Shares rose every single year in this stretch, which is unusual.';
       tmSay.innerHTML = (animate ? (right ? '<b>You called it.</b> ' : '<b>Not quite.</b> ') : '') +
         'Prices rose ' + (g.cpi < 1.5 ? 'about <b>' + Math.round((g.cpi - 1) * 100) + '%</b>' : 'about <b>' + g.cpi.toFixed(1) + ' times</b>') + ' over these years, so the ' + R + '1 lakh in the locker now buys what about <b>' + rs(keep) + '</b> bought in ' + y + '. ' +
-        (win === 'gold' ? 'Gold grew the most from this year. It can also stall: from 2013 to 2018 it ended lower than it started. ' : win === 'eq' ? 'Shares grew the most from this year. ' : 'Deposits grew the most from this year. ') + shareNote;
+        (win === 'gold' ? 'Gold grew the most from this year. It can also go nowhere for years: it was lower at the end of 2017 than at the start of 2013. ' : win === 'eq' ? 'Shares grew the most from this year. ' : 'Deposits grew the most from this year. ') + shareNote;
       state.tm = { y: y, win: win, right: right }; picture();
     }
     yr.addEventListener('input', function () { paintTm(false); });
@@ -169,8 +173,9 @@
   function slider(id, min, max, step, val) { return '<input type="range" class="pr" id="' + id + 'R" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '" aria-label="Adjust">'; }
   function link(id, kind, fn) {
     var el = $(id), rg = $(id + 'R');
-    if (kind === 'm') money(el, function () { if (rg) rg.value = num(el); fn(); }); else el.addEventListener('input', function () { el.value = el.value.replace(kind === 'p' ? /[^0-9.]/g : /[^0-9]/g, '').slice(0, 5); if (rg) rg.value = kind === 'p' ? dec(el) : num(el); fn(); });
+    if (kind === 'm') money(el, function () { if (rg) rg.value = num(el); fn(); }); else el.addEventListener('input', function () { el.value = el.value.replace(kind === 'p' ? /[^0-9.]/g : /[^0-9]/g, '').slice(0, 5); if (rg && +el.value > +rg.max) el.value = rg.max; if (rg) rg.value = kind === 'p' ? dec(el) : num(el); fn(); });
     if (rg) rg.addEventListener('input', function () { el.value = kind === 'm' ? fmt.format(+rg.value) : rg.value; fn(); });
+    if (kind === 'y' && rg) el.addEventListener('change', function () { if (+el.value < +rg.min) { el.value = rg.min; rg.value = rg.min; fn(); } });
   }
 
   function loadPlan(g) {
@@ -202,10 +207,10 @@
   }
   function run(first) {
     var x = inputs();
-    if (x.kind === 'retire') { var hh = $('pSpendH') || null; $('planNeed').hidden = false;
+    if (x.kind === 'retire' && x.spend > 0) { var hh = $('pSpendH') || null; $('planNeed').hidden = false;
       $('planNeed').innerHTML = 'To pay yourself <b>' + rs(x.spend) + '</b> a month for 25 years after you stop, you\'d need about <b>' + rs(x.cost) + '</b> in today\'s rupees, if that money then earns a little more than prices rise, as bank deposits did from 2000 to 2025.'; }
     else $('planNeed').hidden = true;
-    if (!x.cost) { outW.innerHTML = ''; say.textContent = 'Type what it costs today.'; return; }
+    if (!x.cost) { outW.innerHTML = ''; cur = null; chartBox.innerHTML = ''; say.textContent = x.kind === 'retire' ? 'Type the monthly spending you want.' : 'Type what it costs today.'; return; }
     var res = project(x.cost, x.n, x.saved, x.monthly); cur = { x: x, res: res };
     paintWays(res, first);
     clearTimeout(tmr); tmr = setTimeout(function () { drawChart(); if (!first && sends < 3) { sends++; T('plan_calc', { goal: x.goal, cost: x.cost, years: x.n, saved: x.saved, monthly: x.monthly }); } }, first ? 0 : 320);
@@ -277,30 +282,32 @@
   function loadDebt() {
     $('planWaysWrap').hidden = true; $('debtWrap').hidden = false; $('planNeed').hidden = true;
     form.innerHTML = field('dOwe', 'You owe', 300000, 'm') +
-      '<div class="pf"><label for="dRate">Interest a year (%)</label><input class="nb" id="dRate" inputmode="decimal" value="53.1" autocomplete="off"><span class="chips"><button type="button" data-r="53.1">Credit card</button><button type="button" data-r="14">Personal loan</button><button type="button" data-r="9">Home loan</button></span><span class="hint">A card at 45% a year, plus 18% GST on the interest, costs about 53% a year.</span></div>' +
+      '<div class="pf"><label for="dRate">Interest a year (%)</label><input class="nb" id="dRate" inputmode="decimal" value="53.1" autocomplete="off"><span class="chips"><button type="button" data-r="53.1">Credit card</button><button type="button" data-r="14">Personal loan</button><button type="button" data-r="9">Home loan</button></span><span class="hint">A card charges about 3.75% a month, plus 18% GST on the interest. That is 53% a year as a simple rate, and about 68% once it builds up month on month.</span></div>' +
       field('dPay', 'You pay each month', 15000, 'm') + slider('dPay', 1000, 200000, 500, 15000) +
       field('dExtra', 'Extra you could add each month', 3000, 'm') + slider('dExtra', 0, 50000, 500, 3000);
     ['dOwe', 'dPay', 'dExtra'].forEach(function (id) { link(id, 'm', runDebt); });
-    $('dRate').addEventListener('input', function () { $('dRate').value = $('dRate').value.replace(/[^0-9.]/g, '').slice(0, 5); runDebt(); });
+    $('dRate').addEventListener('input', function () { var dv = $('dRate').value.replace(/[^0-9.]/g, '').slice(0, 5); if (parseFloat(dv) > 100) dv = '100'; $('dRate').value = dv; runDebt(); });
     form.querySelectorAll('[data-r]').forEach(function (b) { b.addEventListener('click', function () { $('dRate').value = b.dataset.r; runDebt(); }); });
     runDebt(true);
   }
-  function months(B, r, M) { if (B <= 0) return 0; if (M <= B * r) return Infinity; return Math.ceil(-Math.log(1 - r * B / M) / Math.log(1 + r)); }
+  function months(B, r, M) { if (B <= 0) return 0; if (M <= 0) return Infinity; if (r <= 0) return Math.ceil(B / M); if (M <= B * r) return Infinity; return Math.ceil(-Math.log(1 - r * B / M) / Math.log(1 + r)); }
   function interest(B, r, M) { var n = months(B, r, M); if (!isFinite(n)) return Infinity; var b = B, paid = 0; for (var i = 0; i < n; i++) { var pay = Math.min(M, b * (1 + r)); paid += pay; b = b * (1 + r) - pay; } return paid - B; }
   var dt = null, dsends = 0;
   function runDebt(first) {
-    var B = num($('dOwe')), r = dec($('dRate')) / 1200, M = num($('dPay')), E = num($('dExtra'));
+    var B = num($('dOwe')), r = Math.min(100, dec($('dRate')) || 0) / 1200, M = num($('dPay')), E = num($('dExtra'));
+    var mo = function (n) { n = Math.round(n); return n === 1 ? '1 month' : n + ' months'; }, ex = function (n) { return R + fmt.format(n); };
     var n1 = months(B, r, M), n2 = months(B, r, M + E), i1 = interest(B, r, M), i2 = interest(B, r, M + E), out = $('debtOut');
     var when = function (n) { var t = new Date(); t.setMonth(t.getMonth() + n); return t.toLocaleString('en-IN', { month: 'long', year: 'numeric' }); };
     if (!B) { out.innerHTML = '<p>Type what you owe.</p>'; return; }
+    if (!M) { out.innerHTML = '<p>Type what you pay each month.</p>'; return; }
     if (!isFinite(n1)) {
       out.innerHTML = '<div class="dbig bad">Never, at this payment</div><p>The interest each month is about <b>' + rs(B * r) + '</b>, more than you pay, so the balance keeps growing. Paying <b>' + rs(Math.ceil(B * r * 1.3 / 500) * 500) + '</b> a month would start bringing it down.</p>';
     } else {
-      out.innerHTML = '<div class="dgrid"><div><span>Paying ' + rs(M) + ' a month</span><b class="dbig" id="dN1"></b><small>debt-free by ' + esc(when(n1)) + '</small><small>Interest paid: ' + rs(i1) + '</small></div>' +
-        (E > 0 && isFinite(n2) ? '<div class="better"><span>Adding ' + rs(E) + ' a month</span><b class="dbig" id="dN2"></b><small>debt-free by ' + esc(when(n2)) + '</small><small>Interest paid: ' + rs(i2) + '</small></div>' : '') + '</div>' +
-        (E > 0 && isFinite(n2) ? '<p class="dsave">The extra ' + rs(E) + ' a month makes you debt-free <b>' + (n1 - n2) + ' months sooner</b> and keeps <b>' + rs(i1 - i2) + '</b> of interest in your pocket.</p>' : '');
-      glide($('dN1'), n1, function (v) { return Math.round(v) + ' months'; }, 800);
-      if ($('dN2')) glide($('dN2'), n2, function (v) { return Math.round(v) + ' months'; }, 800);
+      out.innerHTML = '<div class="dgrid"><div><span>Paying ' + ex(M) + ' a month</span><b class="dbig" id="dN1"></b><small>debt-free by ' + esc(when(n1)) + '</small><small>Interest paid: ' + rs(i1) + '</small></div>' +
+        (E > 0 && isFinite(n2) ? '<div class="better"><span>Adding ' + ex(E) + ' a month</span><b class="dbig" id="dN2"></b><small>debt-free by ' + esc(when(n2)) + '</small><small>Interest paid: ' + rs(i2) + '</small></div>' : '') + '</div>' +
+        (E > 0 && isFinite(n2) && n1 - n2 > 0 ? '<p class="dsave">The extra ' + ex(E) + ' a month makes you debt-free <b>' + mo(n1 - n2) + ' sooner</b> and keeps <b>' + rs(i1 - i2) + '</b> of interest in your pocket.</p>' : '');
+      glide($('dN1'), n1, mo, 800);
+      if ($('dN2')) glide($('dN2'), n2, mo, 800);
     }
     state.debt = { B: B, n1: n1, n2: n2, saved: isFinite(i1) && isFinite(i2) ? i1 - i2 : 0, E: E }; picture();
     var rate = dec($('dRate')); clearTimeout(dt); dt = setTimeout(function () { if (!first && dsends < 3) { dsends++; T('debt_calc', { owe: B, rate: rate, pay: M, extra: E }); } }, 2500);

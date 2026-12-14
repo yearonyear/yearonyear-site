@@ -502,7 +502,7 @@ a{color:var(--green2)}
   function leftLine(x) {
     var left = x.pay - x.save - x.spend - x.emi, el = $('eLeft');
     el.className = 'lo' + (left < 0 ? ' neg' : '');
-    el.textContent = left >= 0 ? G.inr(left) + ' spare a month, kept in the bank.' : G.inr(-left) + ' short a month, on the card at 45% plus tax.';
+    el.textContent = left >= 0 ? G.inr(left) + ' spare a month, kept in the bank.' : 'That is ' + G.inr(-left) + ' more than your pay leaves, so only what is left gets saved.';
   }
   function momHtml(m) {
     return m.map(function (x) {

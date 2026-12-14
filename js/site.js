@@ -20,14 +20,18 @@
   function num(el) { return parseInt(((el && el.value) || '').replace(/[^0-9]/g, ''), 10) || 0; }
   function money(el, cb) {
     el.addEventListener('input', function () {
-      var n = num(el), p = el.value.length - (el.selectionStart || 0);
+      var n = Math.min(num(el), 99999999999), p = el.value.length - (el.selectionStart || 0);
       el.value = n ? fmt.format(n) : ''; var c = Math.max(0, el.value.length - p);
       try { el.setSelectionRange(c, c); } catch (_) {} cb();
     });
   }
   function rs(x) {
-    x = Math.round(x); var a = Math.abs(x), s = x < 0 ? '-' : '';
-    if (a >= 1e7) return s + R + (a / 1e7).toFixed(a >= 1e9 ? 0 : 2).replace(/\.00$/, '') + ' crore';
+    x = Math.round(x); var a = Math.abs(x), s = x < 0 ? '\u2212' : '';
+    if (!isFinite(x)) return '\u2014';
+    /* round first, so \u20b999.97 lakh reads as \u20b91 crore, not \u20b9100 lakh */
+    if (a >= 1e5 && a < 1e7 && Math.round(a / 1e4) >= 1000) a = 1e7;
+    if (a >= 1e9) return s + R + fmt.format(Math.round(a / 1e7)) + ' crore';
+    if (a >= 1e7) return s + R + (a / 1e7).toFixed(2).replace(/\.?0+$/, '') + ' crore';
     if (a >= 1e5) return s + R + (a / 1e5).toFixed(a >= 1e6 ? 1 : 2).replace(/\.?0+$/, '') + ' lakh';
     return s + R + fmt.format(a);
   }

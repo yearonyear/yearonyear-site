@@ -138,7 +138,7 @@
     [/^Your closest friend/, 'Ravi'], [/^Your friend/, 'Ravi'], [/^Your father/, 'Papa'], [/^Your sister/, 'Meera'],
     [/^A cousin's finance company/, 'Sunil\'s finance company'], [/^The cousin's company/, 'Sunil\'s company'],
     [/^A friend wants to start a cloud kitchen with you/, 'Kabir wants to start a cloud kitchen with you'], [/^The cloud kitchen/, 'Kabir\'s cloud kitchen'],
-    [/^Your grown child/, 'Anu'], [/^Your child gets/, 'Anu gets'], [/A colleague says they doubled their money\./, 'Vikram swears it doubled the money he put in.'],
+    [/^Your grown child/, 'Anu'], [/^Your child gets/, 'Anu gets'], [/A colleague says they doubled their money\./, 'Vikram swears it doubled the money he put in.'], [/^Your colleague calls you scared\./, 'Vikram calls you scared.'],
     [/^Friends plan/, 'Zoya and the college gang plan']
   ];
   function named(t) { t = String(t || ''); NAMES.forEach(function (n) { t = t.replace(n[0], n[1]); }); return t; }

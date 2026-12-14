@@ -771,3 +771,7 @@ html{scroll-behavior:smooth}
 .person .story{margin:12px 0 16px;color:var(--ink);font-size:1.02rem;line-height:1.75}
 .person .creds{padding-top:12px}
 @media (max-width:700px){.person{grid-template-columns:1fr}.person .pin{padding:24px 22px 26px}}
+
+footer .social{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:14px 0 0;font-size:.9rem;color:#c9d8ce}
+footer .social a{margin:0}
+.follow{text-align:center;font-size:.92rem;color:var(--muted,#5b6b63);margin:12px 0 0}

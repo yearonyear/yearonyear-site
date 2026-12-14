@@ -291,9 +291,9 @@
         apply: function (s) { crashHit(s); s.bank += s.pot; s.pot = 0; s.pause = 3; calm(s, 6); return 'You sleep better tonight.'; } },
       { lb: 'Hold, pause investing', chip: function () { return ['Pause for 2 years']; },
         apply: function (s) { crashHit(s); s.pause = 2; calm(s, -3); return 'You stop opening the app.'; } },
-      { lb: 'Keep going, and add', input: { def: function (s) { return rnd(Math.max(0, Math.min(s.bank * 0.5, s.lastPay * 3)), 1000); }, max: function (s) { return Math.max(0, s.bank); } },
+      { lb: 'Keep going, and add', input: { def: function (s) { return rnd(Math.max(0, Math.min(s.bank * 0.5, s.lastPay * 3)), 1000); }, max: function (s) { return Math.max(0, s.bank); }, none: { lb: 'Keep going', chip: 'No spare cash to add' } },
         chip: function (s, v) { return [short(v) + ' from savings']; },
-        apply: function (s, v) { crashHit(s); v = Math.min(v || 0, Math.max(0, s.bank)); s.bank -= v; s.pot += v; calm(s, -6); return 'Everyone thinks you are mad.'; } }
+        apply: function (s, v) { crashHit(s); v = Math.min(v || 0, Math.max(0, s.bank)); if (v < 1000) { calm(s, -4); return 'You hold your nerve and keep investing.'; } s.bank -= v; s.pot += v; calm(s, -6); return 'Everyone thinks you are mad.'; } }
     ] });
 
   card({ id: 'job', cat: 'other', kick: 'Work', win: [21, 55], need: function (inp, a) { return a < inp.stop - 2; },
@@ -487,6 +487,8 @@
     var s = run(inp, seed, decisions), st = at(s, inp.stop);
     return { s: s, money: st.money, lastsTo: lastsTo(s), at80: at(s, Math.min(80, END)).net, hist: s.hist };
   }
+  /* a typed choice with nothing to type shows its plain name */
+  function optLb(c, i, amt) { var o = c.opts[i]; return o.input && o.input.none && !(amt >= 1000) ? o.input.none.lb : o.lb; }
   function matters(inp, seed, decisions) {
     var base = outcome(inp, seed, decisions).at80;
     return decisions.map(function (d) {
@@ -496,9 +498,9 @@
         if (i === d.opt) return;
         var alt = decisions.map(function (x) { return x === d ? { age: x.age, id: x.id, opt: i, amt: o.input ? inputDef(c, i, pre) : undefined } : x; });
         var diff = base - outcome(inp, seed, alt).at80;
-        if (!best || Math.abs(diff) > Math.abs(best.diff)) best = { diff: diff, alt: o.lb };
+        if (!best || Math.abs(diff) > Math.abs(best.diff)) best = { diff: diff, alt: optLb(c, i, alt.filter(function (x) { return x.age === d.age; })[0].amt) };
       });
-      return { id: d.id, age: d.age, picked: c.opts[d.opt].lb, alt: best.alt, diff: best.diff };
+      return { id: d.id, age: d.age, picked: optLb(c, d.opt, d.amt), alt: best.alt, diff: best.diff };
     }).sort(function (a, b) { return Math.abs(b.diff) - Math.abs(a.diff); }).slice(0, 3);
   }
   function archetype(inp, o) {
@@ -526,6 +528,6 @@
   return { marketYear: marketYear, CARDS: CARDS, ORDER: ORDER, DECISIONS: DECISIONS, END: END, EXAMPLE: EXAMPLE,
     defaults: defaults, validate: validate, schedule: schedule, lastAge: lastAge, run: run, at: at, lastsTo: lastsTo,
     liquid: liquid, owed: owed, net: net, emiNow: emiNow, chips: chips, inputMax: inputMax, inputDef: inputDef,
-    outcome: outcome, matters: matters, archetype: archetype, bands: bands, netBand: netBand,
+    outcome: outcome, matters: matters, optLb: optLb, archetype: archetype, bands: bands, netBand: netBand,
     inr: inr, short: short, commas: commas, rnd: rnd, clamp: clamp };
 });

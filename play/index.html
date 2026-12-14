@@ -420,7 +420,10 @@ a{color:var(--green2)}
     h += '<div class="kick">' + esc(c.kick) + ' · age ' + sl.age + '</div>';
     h += '<p class="txt" id="cardTxt" tabindex="-1">' + esc(c.text(cur)) + '</p><div class="opts" role="group" aria-label="Your choices">';
     c.opts.forEach(function (o, i) {
-      if (o.input) {
+      var nn = o.input && o.input.none && G.inputMax(c, i, cur) < 1000;
+      if (nn) {
+        h += '<button class="opt" type="button" data-i="' + i + '"><span class="lb">' + esc(o.input.none.lb) + '</span><span class="ch">' + chipsHtml([o.input.none.chip]) + '</span></button>';
+      } else if (o.input) {
         var v = G.inputDef(c, i, cur), mx = G.inputMax(c, i, cur);
         h += '<div class="opt typed" data-i="' + i + '"><label class="lb" for="amt">' + esc(o.lb) + '</label><div class="row"><div class="money"><input id="amt" inputmode="numeric" autocomplete="off" value="' + G.commas(v) + '" data-max="' + Math.round(mx) + '"></div><button class="pk" type="button">Choose</button></div>';
         h += '<span class="ch" data-c="' + i + '">' + chipsHtml(G.chips(c, i, cur, v)) + '</span></div>';
@@ -444,7 +447,7 @@ a{color:var(--green2)}
   }
   function typedVal() { var ai = $('amt'), v = parseR(ai.value); return Math.max(0, Math.min(+ai.getAttribute('data-max'), v == null ? 0 : v)); }
   function pick(i) {
-    var sl = sched[idx], c = G.CARDS[sl.id], o = c.opts[i], v = o.input ? typedVal() : undefined;
+    var sl = sched[idx], c = G.CARDS[sl.id], o = c.opts[i], v = o.input ? ($('amt') ? typedVal() : 0) : undefined;
     if ($('stage').querySelector('.result')) return;
     dec.push({ age: sl.age, id: sl.id, opt: i, amt: v });
     T('game_card', { card_id: sl.id, choice_index: i, age: sl.age });
@@ -582,7 +585,7 @@ a{color:var(--green2)}
         var dd = dec[+m.dataset.i], c = dd && G.CARDS[dd.id]; if (!c) return;
         box.querySelectorAll('.mk.on').forEach(function (z) { z.classList.remove('on'); }); m.classList.add('on');
         var res = BASE && BASE.s.outcomes ? BASE.s.outcomes[dd.age] : '';
-        tx.innerHTML = '<b>Age ' + dd.age + ' · ' + esc(c.kick) + '.</b> You chose “' + esc(c.opts[dd.opt].lb) + '”. ' + esc(res || '');
+        tx.innerHTML = '<b>Age ' + dd.age + ' · ' + esc(c.kick) + '.</b> You chose “' + esc(G.optLb(c, dd.opt, dd.amt)) + '”. ' + esc(res || '');
       }
       m.addEventListener('click', say);
       m.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); say(); } });

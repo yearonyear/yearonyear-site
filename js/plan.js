@@ -295,7 +295,7 @@
   }
   function months(B, r, M) { if (B <= 0) return 0; if (M <= 0) return Infinity; if (r <= 0) return Math.ceil(B / M); if (M <= B * r) return Infinity; return Math.ceil(-Math.log(1 - r * B / M) / Math.log(1 + r)); }
   function interest(B, r, M) { var n = months(B, r, M); if (!isFinite(n)) return Infinity; var b = B, paid = 0; for (var i = 0; i < n; i++) { var pay = Math.min(M, b * (1 + r)); paid += pay; b = b * (1 + r) - pay; } return paid - B; }
-  var dt = null, dsends = 0;
+  var dt = null, dsends = 0, dGrow = true;
   function runDebt(first) {
     var B = num($('dOwe')), r = Math.min(100, dec($('dRate')) || 0) / 1200, M = num($('dPay')), E = num($('dExtra'));
     var mo = function (n) { n = Math.round(n); return n === 1 ? '1 month' : n + ' months'; }, ex = function (n) { return R + fmt.format(n); };
@@ -308,7 +308,9 @@
     } else {
       out.innerHTML = '<div class="dgrid"><div><span>Paying ' + ex(M) + ' a month</span><b class="dbig" id="dN1"></b><small>debt-free by ' + esc(when(n1)) + '</small><small>Interest paid: ' + rs(i1) + '</small></div>' +
         (E > 0 && isFinite(n2) ? '<div class="better"><span>Adding ' + ex(E) + ' a month</span><b class="dbig" id="dN2"></b><small>debt-free by ' + esc(when(n2)) + '</small><small>Interest paid: ' + rs(i2) + '</small></div>' : '') + '</div>' +
+        (E > 0 && isFinite(n2) && n1 - n2 > 0 ? '<div class="dtl' + (dGrow ? ' grow' : '') + '" aria-hidden="true"><div class="r"><span>Paying ' + ex(M) + '</span><div class="tk"><i style="--w:100%"></i></div><b>' + mo(n1) + '</b></div><div class="r ok"><span>With the extra</span><div class="tk"><i style="--w:' + Math.max(3, n2 / n1 * 100).toFixed(1) + '%"></i></div><b>' + mo(n2) + '</b></div></div>' : '') +
         (E > 0 && isFinite(n2) && n1 - n2 > 0 ? '<p class="dsave">The extra ' + ex(E) + ' a month makes you debt-free <b>' + mo(n1 - n2) + ' sooner</b> and keeps <b>' + rs(i1 - i2) + '</b> of interest in your pocket.</p>' : '');
+      if (out.querySelector('.dtl')) dGrow = false;
       glide($('dN1'), n1, mo, 800);
       if ($('dN2')) glide($('dN2'), n2, mo, 800);
     }

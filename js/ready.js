@@ -4,7 +4,7 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
 /* surprise simulator */
 (function(){
   if(!document.getElementById('sPay'))return;var pay=document.getElementById('sPay'),ess=document.getElementById('sEss'),sav=document.getElementById('sSav'),cov=document.getElementById('sCov'),par=document.getElementById('sPar');
-  var bar=document.getElementById('sBar'),cush=document.getElementById('sCush'),tbl=document.getElementById('sTable');
+  var cel=document.getElementById('sCells'),pth=document.getElementById('sPath'),cush=document.getElementById('sCush'),tbl=document.getElementById('sTable');
   var D=[
    {id:'hospital',tag:'Health',t:'Someone in your family needs five days in hospital',cost:300000,health:'self',note:'Health cover pays most of it, up to your cover amount. Some things, like consumables and room-rent limits, often aren\'t covered. We\'ve assumed 10% of the bill is yours to pay.'},
    {id:'parent',tag:'Family',t:'Your father needs heart surgery',cost:400000,health:'parent',note:'Many family policies don\'t include parents. If yours doesn\'t, the whole bill is yours.'},
@@ -41,7 +41,19 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
     return cost}
   function mo(m){return m>=10?Math.round(m):m.toFixed(1)}
   function cushion(){var b=base(),m=b.ess?b.sav/b.ess:0,have=left===null?b.sav:left;
-    cush.textContent=!b.ess?'Type your monthly essentials to see how long your savings would last.':left===null||have===b.sav?'Your savings would cover about '+mo(m)+' months of essentials.':have<=0?'Your savings are used up for this year. Before the surprises, they covered about '+mo(m)+' months.':'What is left would cover about '+mo(b.ess?have/b.ess:0)+' months of essentials, down from '+mo(m)+'.';var w=b.sav?Math.max(0,have/Math.max(b.sav,1))*100:0;bar.style.width=Math.max(2,Math.min(100,w))+'%';bar.style.background=w>50?'#2e7d52':w>20?'#c08a24':'#b4442f'}
+    cush.textContent=!b.ess?'Type your monthly essentials to see how long your savings would last.':left===null||have===b.sav?'Your savings would cover about '+mo(m)+' months of essentials.':have<=0?'Your savings are used up for this year. Before the surprises, they covered about '+mo(m)+' months.':'What is left would cover about '+mo(b.ess?have/b.ess:0)+' months of essentials, down from '+mo(m)+'.';var ml=b.ess?Math.max(0,have)/b.ess:0;cells(ml);path(b,Math.max(0,have))}
+  /* six blocks, one per month of essentials; they fill and empty calmly */
+  function cells(ml){if(!cel)return;var fresh=!cel.children.length;if(fresh){var h='';for(var i=0;i<6;i++)h+='<span><i></i></span>';cel.innerHTML=h+'<em></em>'}
+    var col=ml>=3?'#2e7d52':ml>=1?'#c08a24':'#b4442f';function put(){[].forEach.call(cel.querySelectorAll('span i'),function(x,i){x.style.width=Math.max(0,Math.min(1,ml-i))*100+'%';x.style.background=col;x.style.transitionDelay=reduce?'0s':(i*90)+'ms'})}
+    if(fresh&&!reduce)setTimeout(put,120);else put();
+    cel.querySelector('em').textContent=ml>6?'+'+mo(ml-6)+' months more':''}
+  /* the way to six months, in plain arithmetic: no growth assumed */
+  function path(b,have){if(!pth)return;var need=b.ess*6-have,spare=b.pay-b.ess;
+    if(!b.ess||!b.pay){pth.hidden=true;return}pth.hidden=false;
+    if(need<=0){pth.innerHTML='<b>Six months covered.</b> That is a strong cushion, and it is what keeps a bad month from becoming a bad year.';return}
+    if(spare<=0){pth.innerHTML='Your essentials take all of your pay right now. Even '+rs(1000)+' a month set aside starts the cushion.';return}
+    var put=Math.max(500,Math.round(spare/2/500)*500),n=Math.ceil(need/put),t=new Date();t.setMonth(t.getMonth()+n);
+    pth.innerHTML='Setting aside <b>'+rs(put)+'</b> a month, half of what is left after essentials, would fill all six blocks in about <b>'+(n===1?'1 month':n+' months')+'</b>, by '+esc(t.toLocaleString('en-IN',{month:'long',year:'numeric'}))+'.'}
   function shuffle(){deck=D.slice();for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t}}
   function start(){left=null;drawn=[];shuffle();cushion();
     tbl.innerHTML='<div class="deckbtn"><div class="stack"><i></i><i></i><i>?</i></div><p><b>Eight surprises in the deck.</b><br>Draw one and see how this year goes.</p><button type="button" class="btn sm" id="draw">Draw a surprise</button></div>';

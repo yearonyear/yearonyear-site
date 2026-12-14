@@ -56,6 +56,7 @@
       what: 'Something you want', cost: 1000000, years: 10, saved: 0, monthly: 6000, way: 'mix' }
   };
   var ORDER = ['safety', 'home', 'edu', 'debt', 'retire', 'learn'];
+  var SRC0 = '';
   var state = { goal: null, plan: null, debt: null, pz: null, sim: null, tm: null };
   window.YOY = window.YOY || {}; window.YOY.state = state;
 
@@ -197,6 +198,7 @@
     ['pSpend', 'pCost', 'pSaved', 'pMonthly'].forEach(function (id) { if ($(id)) link(id, 'm', run); });
     link('pYears', 'y', run);
     $('planWaysWrap').hidden = false; $('debtWrap').hidden = true;
+    if (SRC0 && $('planSrc')) $('planSrc').textContent = SRC0;
     run(true);
   }
   function inputs() {
@@ -281,6 +283,7 @@
   /* ---------- debt planner ---------- */
   function loadDebt() {
     $('planWaysWrap').hidden = true; $('debtWrap').hidden = false; $('planNeed').hidden = true;
+    if ($('planSrc')) { if (!SRC0) SRC0 = $('planSrc').textContent; $('planSrc').textContent = 'Interest is worked out month by month on what you still owe. Your card or loan may charge differently, so check your statement for the exact rate and any fees.'; }
     form.innerHTML = field('dOwe', 'You owe', 300000, 'm') +
       '<div class="pf"><label for="dRate">Interest a year (%)</label><input class="nb" id="dRate" inputmode="decimal" value="53.1" autocomplete="off"><span class="chips"><button type="button" data-r="53.1">Credit card</button><button type="button" data-r="14">Personal loan</button><button type="button" data-r="9">Home loan</button></span><span class="hint">A card charges about 3.75% a month, plus 18% GST on the interest. That is 53% a year as a simple rate, and about 68% once it builds up month on month.</span></div>' +
       field('dPay', 'You pay each month', 15000, 'm') + slider('dPay', 1000, 200000, 500, 15000) +

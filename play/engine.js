@@ -282,7 +282,7 @@
     ] });
 
   function college(s) { return clamp(rnd(s.lastPay * 25, 10000), 600000, 6000000); }
-  card({ id: 'college', cat: 'big', kick: 'Your child', win: [38, 64],
+  card({ id: 'college', cat: 'big', kick: 'Your child', win: [38, 60], need: function (inp, a) { return a < inp.stop; },
     text: function (s) { return 'Your child gets into a private college: ' + short(college(s)) + ' for four years. A good government one costs ' + short(college(s) * 0.15) + '.'; },
     opts: [
       { lb: 'Private, from savings', chip: function (s) { return chipCash(s, college(s)); },
@@ -356,7 +356,7 @@
 
   function prem(age) { return clamp(rnd(18000 + (age - 30) * 1000, 500), 12000, 75000); }
   card({ id: 'cover', cat: 'other', kick: 'Health cover', win: [21, 62], need: function (inp, a) { return a < inp.stop; },
-    text: function (s) { return 'Office health cover ends with the job. Your own ₹10 lakh family cover costs ' + inr(prem(s.age)) + ' a year, more as you age.'; },
+    text: function (s) { return 'Office health cover lasts only while you work there. Your own ₹10 lakh family cover costs ' + inr(prem(s.age)) + ' a year, more as you age.'; },
     opts: [
       { lb: 'Buy ₹10 lakh', chip: function (s) { return [inr(prem(s.age)) + ' a year']; }, apply: function (s) { s.premium = 1; s.health = Math.max(s.health, 1000000); calm(s, 5); return 'One less worry.'; } },
       { lb: 'Buy ₹5 lakh', chip: function (s) { return [inr(rnd(prem(s.age) * 0.6, 100)) + ' a year']; }, apply: function (s) { s.premium = 0.6; s.health = Math.max(s.health, 500000); calm(s, 3); return 'Some cover, a lower price.'; } },
@@ -553,8 +553,8 @@
     var s = o.s;
     if (s.lost > Math.max(inp.pay * 8, Math.abs(o.money) * 0.15)) return ['Promises cost the most', 'The biggest losses came from schemes and loans to people, not from markets.'];
     if (s.defaulted) return ['Interest did the damage', 'Card and loan interest cost more than any one choice.'];
-    if (o.lastsTo < 78) return ['The money runs out early', 'The working years go fine. The money runs out around ' + Math.max(inp.stop, o.lastsTo) + ', with years still to go.'];
-    if (o.lastsTo >= END) return ['Your money outlives you', 'You built more than you will spend.'];
+    if (o.lastsTo < 78) return ['The money runs out early', 'Work goes fine, but on these years the money is gone by about ' + Math.max(inp.stop, o.lastsTo) + '.'];
+    if (o.lastsTo >= END) return ['The money lasts', 'On these years, there is still money left at 100.'];
     if (s.house > 0) return ['Settled and steady', 'A home of your own, and money that mostly lasts.'];
     return ['A good life with a thin margin', 'It works, but one more bad year would hurt.'];
   }

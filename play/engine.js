@@ -34,6 +34,7 @@
     var neg = n < -0.5, a = Math.abs(n), s;
     /* round first, so ₹99.7 lakh reads as ₹1 crore, not ₹100 lakh */
     if (a >= 1e5 && a < 1e7 && Math.round(a / 1e5) >= 100) a = 1e7;
+    if (a >= 99500 && a < 1e5) a = 1e5;
     if (a >= 1e7) s = (a / 1e7).toFixed(a >= 1e8 ? 0 : 1).replace(/\.0$/, '') + ' crore';
     else if (a >= 1e5) s = (a / 1e5).toFixed(a >= 1e6 ? 0 : 1).replace(/\.0$/, '') + ' lakh';
     else return inr(rnd(n, a >= 10000 ? 1000 : 100));
@@ -191,7 +192,7 @@
     text: function () { return 'A cousin\'s finance company pays 2% a month. Relatives say it has paid on time for years.'; },
     opts: [
       { lb: 'Put in', input: { def: scheme, max: pot },
-        chip: function (s, v) { return chipCash(s, v).concat(['2% a month is 24% a year']); },
+        chip: function (s, v) { return chipCash(s, v).concat(['2% a month is about 27% a year']); },
         apply: function (s, v) { if (!(v > 0)) return 'You put in nothing after all.'; payCash(s, v); var yrs = 2 + Math.floor(roll(s.seed, 'schemeYrs') * 3), back = roll(s.seed, 'schemeBack') < 0.4 ? 0.2 : 0;
           s.income.push({ from: s.age, to: s.age + yrs, amt: v * 0.02, fixed: true }); s.lost += v * (1 - back);
           if (back) s.lumps.push({ age: s.age + yrs, amt: -v * back / Math.pow(1 + INFL, yrs), text: '' });

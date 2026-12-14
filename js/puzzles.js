@@ -19,7 +19,7 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
     own:[['You owe',50000,'m'],['You pay each month',2500,'m'],['Monthly charge (%)',3.75,'p']],ownCalc:function(v){var n=cardMonths(v[0],v[1],v[2]);if(v[0]<=0)return 'Type what you owe to see how long it takes to clear.';if(v[1]<=0)return 'Type what you pay each month.';if(!isFinite(n))return 'At this payment the interest is bigger than what you pay, so the balance never goes down.';var c=Math.max(1,Math.ceil(n));return 'Cleared in about '+c+(c===1?' month.':' months.')+' Extra paid in interest: about '+rs(n*v[1]-v[0])+'.'}},
    {id:'early',q:'Asha invests '+R+'5,000 a month from 25 to 35, then stops. Ravi starts at 35 and invests '+R+'5,000 a month until 60. Both earn the same 10% a year. Who has more at 60?',
     opts:['Asha','Ravi','About the same'],right:0,
-    answer:'Asha, with about ₹1.08 crore against Ravi\'s ₹62 lakh',why:'Asha put in ₹6 lakh. Ravi put in ₹15 lakh. Asha\'s money simply had ten more years to grow. Starting early beats putting in more.',
+    answer:'Asha, with about ₹1.08 crore against Ravi\'s ₹61.7 lakh',why:'Asha put in ₹6 lakh. Ravi put in ₹15 lakh. Asha\'s money simply had ten more years to grow. Starting early beats putting in more.',
     fact:'10% keeps the arithmetic simple. From 2000 to 2025, the Nifty 50 with dividends grew about 13% a year and bank FDs about 7%, before tax. Shares fell in 5 of those 26 years, once by 51%.',
     own:[['Monthly amount',5000,'m'],['Return a year (%)',10,'p']],ownCalc:function(v){var a=sip(v[0],v[1],120)*Math.pow(1+v[1]/100,25),b=sip(v[0],v[1],300);return 'Asha: '+rs(a)+' from '+rs(v[0]*120)+' put in. Ravi: '+rs(b)+' from '+rs(v[0]*300)+' put in.'}}
   ];

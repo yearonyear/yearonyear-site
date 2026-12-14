@@ -416,7 +416,7 @@ a{color:var(--green2)}
     $('bAge').textContent = a + ' → ' + (final ? inp.stop : b);
     if (final) { var stopS = G.run(inp, seed, dec, inp.stop); $('bAge').textContent = a < inp.stop ? a + ' → ' + inp.stop : 'Age ' + a + ' on'; after = stopS.age > a ? stopS : after; }
     $('bList').innerHTML = lines.map(function (l) { return '<li>' + esc(l.text) + '</li>'; }).join('');
-    $('bInv').textContent = (before.pot > 0 || after.pot > 0) && !final ? 'Invested ' + S(before.pot) + ' → ' + S(after.pot) + ' (real past years)' : '';
+    $('bInv').textContent = (before.pot > 0 || after.pot > 0) && !final ? 'Invested ' + S(before.pot) + ' → ' + S(after.pot) + ' (past years)' : '';
     var ms = reduce ? 2200 : (lines.length ? 2600 : 1500);
     var bar = $('bBar'); bar.style.transition = 'none'; bar.style.width = '0';
     $('beat').hidden = false; d.querySelector('#beat .skip').hidden = idx > 0;
@@ -484,7 +484,7 @@ a{color:var(--green2)}
     h += '<p class="lo" id="eLeft"></p><p class="lo">Same luck, same choices.</p></div>';
     h += '<div class="panel"><h3>Choices that mattered</h3><ul class="mom" id="eMom">' + momHtml(G.matters(inp, seed, dec)) + '</ul></div>';
     h += '<div class="btns"><button class="b1" type="button" id="eSame">Same luck, different choices</button><button class="b2" type="button" id="eNew">Play with new luck</button><button class="b3" type="button" id="eNums">Change my numbers</button></div>';
-    h += '<p class="disc">Your markets followed India\'s real years from ' + G.marketYear(seed) + ' onward: half bank deposits, half the Nifty 50 index, after rising prices. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="/">Back to Year on Year</a></p>';
+    h += '<p class="disc">Your markets followed India\'s real years from ' + G.marketYear(seed) + ' onward, wrapping back to 2000 after 2025: half bank deposits, half the Nifty 50 index, after rising prices. The crash card is made up, to show how a sudden fall feels. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="/">Back to Year on Year</a></p>';
     $('endIn').innerHTML = h;
     $('game').hidden = true; $('end').hidden = false; window.scrollTo(0, 0);
     leftLine(END_IN);

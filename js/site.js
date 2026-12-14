@@ -58,7 +58,7 @@
     fd: 'A bank FD (fixed deposit): you leave money with a bank for a fixed time, and it pays you a fixed rate of interest.',
     prices: 'Prices rising, or inflation: most things cost a little more each year, so the same ₹100 buys a little less each year.',
     today: 'In today’s rupees: amounts in the future are shown as what they would buy today, so a big future number doesn’t fool you.',
-    replay: 'A replay: we take India’s real years from 2000 to 2025, shuffle their order, and run your plan through them. We do it a thousand times to see good, middle and bad outcomes.',
+    replay: 'A replay: we run your plan through India’s real years from 2000 to 2025, five years at a time, each time from a different starting year. We do it a thousand times to see good, middle and bad outcomes.',
     middle: 'Middle result: half the replays ended higher than this, and half ended lower.',
     bad: 'A bad stretch: only 1 in 10 replays ended lower than this.',
     rebalance: 'Half and half, rebalanced yearly: once a year, money is moved between the FD and shares so it is back to half in each.',

@@ -235,9 +235,9 @@
   function markWay() { outW.querySelectorAll('.way').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.way === way ? 'true' : 'false'); }); }
   function insight(x, res) {
     var f = res[0], m = res[1], e = res[2], yrs = x.n + (x.n === 1 ? ' year' : ' years');
-    if (x.n <= 3) return f.chance >= 90 ? 'For money you need within ' + yrs + ', bank deposits are the calm route, and here they get you there in <b>' + f.chance + ' of 100</b> replays. Shares can fall hard in a single year: the Nifty 50 lost 51% in 2008.' :
+    if (x.n <= 3) return f.chance >= 90 ? 'For money you need within ' + yrs + ', bank deposits are the calm route, and here they got there in <b>' + f.chance + ' of 100</b> replays. Shares can fall hard in a single year: the Nifty 50 lost 51% in 2008.' :
       'For money you need within ' + yrs + ', bank deposits are the calm route, because shares can fall hard in a single year (51% in 2008). To get there with deposits in 9 of 10 replays, you\'d put aside about <b>' + rs(f.need90) + '</b> a month.';
-    if (f.chance >= 90) return 'Even plain bank deposits get you there in <b>' + f.chance + ' of 100</b> replays. When the steady route is enough, there\'s no need to take more risk.';
+    if (f.chance >= 90) return 'Even plain bank deposits got there in <b>' + f.chance + ' of 100</b> replays. When the steady route is enough, there\'s no need to take more risk.';
     if (m.need90 > x.monthly * 3 && e.chance < 25) return 'At this pace the goal is out of reach in most replays. Saving about <b>' + rs(Math.min(m.need90, e.need90)) + '</b> a month, giving it more years, or a smaller target would change that.';
     return 'With half and half, putting aside about <b>' + rs(m.need90) + '</b> a month got you there in 9 of 10 replays. Shares alone did it in ' + e.chance + ' of 100, but in a bad stretch they left you with ' + rs(e.bad) + ', and nobody gets to choose their years.';
   }

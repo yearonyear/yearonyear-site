@@ -85,8 +85,8 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
       else if(after===0&&share>0){st='Savings used up';cls='mid';lesson='This took everything you had saved. The next surprise this year would go on a card or a loan.'}
       else if(after>=0){st='Handled, but tight';cls='mid';lesson='You\'d get through, with less than three months of essentials left. One more surprise this year would hurt.'}
       else{st='You\'d have to borrow';cls='bad';
-        var r=.0375*1.18,n=surplus>short*r?Math.ceil(-Math.log(1-r*short/surplus)/Math.log(1+r)):Infinity,intr=isFinite(n)?n*surplus-short:null;
-        lesson='You\'d be short by '+rs(short)+'. On a credit card at 45% a year plus GST, paying it back from your monthly surplus of '+rs(surplus)+(isFinite(n)?' takes about '+n+' months and costs about '+rs(intr)+' in interest.':' wouldn\'t even cover the interest, so the debt would keep growing.')}
+        var r=.0375*1.18,n=Infinity,intr=null;if(surplus>short*r){var bal=short,paid=0;n=0;while(bal>0.5&&n<600){bal*=1+r;var p1=Math.min(surplus,bal);bal-=p1;paid+=p1;n++}intr=paid-short}
+        lesson='You\'d be short by '+rs(short)+'. On a credit card at 45% a year plus GST, paying it back from your monthly surplus of '+rs(surplus)+(isFinite(n)?' takes about '+n+(n===1?' month':' months')+' and costs about '+rs(intr)+' in interest.':' wouldn\'t even cover the interest, so the debt would keep growing.')}
       var six=coveredCount(bb);
       document.getElementById('sOut').innerHTML='<div class="out3"><div><b>'+rs(share)+'</b><span>Your share of this</span></div><div><b>'+(after>=0?rs(after):R+'0')+'</b><span>Savings left</span></div><div><b class="status '+cls+'">'+st+'</b><span>'+(after<0?'Short by '+rs(short):after===0&&share>0?'Nothing left for essentials':!bb.ess?'Add your essentials to see months left':(months>=10?Math.round(months):months.toFixed(1))+' months of essentials left')+'</span></div></div>'+(noLesson?'':'<div class="lesson">'+esc(lesson)+' With six months of essentials saved ('+rs(bb.ess*6)+'), you\'d handle '+six+' of these 8 surprises without borrowing.</div>');
       return after}

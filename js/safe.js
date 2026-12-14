@@ -40,15 +40,18 @@
   }
   function end() {
     var said = score === M.length ? 'All five. You’d be hard to fool.' : score >= 3 ? score + ' of 5. You’re careful, and now you know the rest too.' : score + ' of 5. Now you know the signs, and that’s what counts.';
-    var share = 'https://wa.me/?text=' + encodeURIComponent('Can you spot the money scam? Five messages, one minute: https://yearonyear.in/safe/');
     box.innerHTML = marks() + '<h2 class="tend">' + esc(said) + '</h2>' +
       '<p class="tsub">Three habits that stop almost every one of these:</p><ol class="thab">' +
       '<li><b>Slow down.</b> A message that rushes or scares you is your signal to stop.</li>' +
       '<li><b>Keep your OTP, PIN and CVV to yourself.</b> Your bank will never ask for them.</li>' +
       '<li><b>Look it up yourself.</b> Use the number on your card or the official app, never one inside a message.</li></ol>' +
       '<div class="lesson"><b>If money does go:</b> call <a href="tel:1930">1930</a> straight away, or report it at cybercrime.gov.in. The sooner you report, the better the chance of stopping it.</div>' +
-      '<div class="tbtn"><a class="btn sm" href="' + share + '" target="_blank" rel="noopener" data-track="safe_share">Send this check to family</a><button type="button" class="btn sm alt tagain">Try again</button></div>';
+      '<div class="tbtn"><button type="button" class="btn sm alt tagain">Try again</button></div><div class="tshare"></div>';
     T('safe_end', { score: score });
+    var sc = score;
+    if (window.yoyShare) yoyShare.mount(box.querySelector('.tshare'), { from: 'safe', path: '/safe/', title: 'Send it to someone you look out for',
+      why: 'Scam messages often reach parents and grandparents first. One minute here could save them a lot.',
+      result: 'Include my score', text: function (r) { return 'Can you tell which money messages are scams? Five real-looking messages, one minute.' + (r ? ' I got ' + sc + ' of 5.' : ''); } });
     box.querySelector('.tagain').addEventListener('click', function () { i = 0; score = 0; picks = []; show(); });
   }
   show();

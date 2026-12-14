@@ -74,7 +74,7 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
         T('sim_scam',{variant:sc.id,choice:j,safe:safe?1:0});
         var after=out(pickShare,start1,safe);left=after;cushion();T('sim_result',{id:c.id,outcome:safe?'good':after>=0?'mid':'bad',n:drawn.length});
         var head=safe?'You kept your money. This is exactly the right move.':sc.lost[j===0?0:1];
-        document.getElementById('sFlags').innerHTML='<div class="lesson"><b>'+esc(head)+'</b><ul class="flags">'+sc.flags.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul></div><p class="log">If it ever happens, call 1930 or report it at cybercrime.gov.in straight away. The sooner it is reported, the better the chance the money can be stopped.</p>';
+        document.getElementById('sFlags').innerHTML='<div class="lesson"><b>'+esc(head)+'</b><ul class="flags">'+sc.flags.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul></div><p class="log">If it ever happens, call 1930 or report it at cybercrime.gov.in straight away. The sooner it is reported, the better the chance the money can be stopped. <a href="/safe/" data-track="ready_safe">Practise with five more messages</a>.</p>';
         document.getElementById('sAct').hidden=false;wireActs();
       })});
       return}

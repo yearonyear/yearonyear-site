@@ -740,3 +740,24 @@ html{scroll-behavior:smooth}
 @keyframes yoyGrowX{from{width:0}}
 @media(max-width:560px){.dtl .r{grid-template-columns:84px 1fr auto;font-size:.8rem}.pzmarks i{width:46px;height:46px;font-size:1.3rem}}
 @media(prefers-reduced-motion:reduce){.mcells span i{transition:none}.mpath,.pzmarks i,.verdict.good,.dtl.grow i{animation:none}}
+/* v11: spot the trap */
+.trap{max-width:620px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 24px;box-shadow:0 10px 30px rgba(20,76,48,.06)}
+.tmarks{display:flex;gap:8px;margin:0 0 12px}.tmarks i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .6s var(--calm)}
+.tmarks i.now{background:var(--gold-l)}.tmarks i.ok{background:#2e7d52}.tmarks i.no{background:#c08a24}
+.trap .tn{margin:0 0 8px;font-size:.85rem;color:var(--muted);font-weight:600}
+.trap .tnote{margin:0 0 8px;font-size:.95rem;color:var(--muted);font-style:italic}
+.tmsg{background:#f1efe6;border-radius:4px 18px 18px 18px;padding:14px 16px;margin:0 0 16px;max-width:92%}
+.tmsg.in{animation:tIn .7s var(--calm) both}@keyframes tIn{from{opacity:0;transform:translateY(8px)}}
+.tmsg .tk{display:block;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--gold-d);margin-bottom:4px}
+.tmsg p{margin:0;font-size:1.05rem;line-height:1.55;color:var(--ink)}
+.trap .tbtn{display:flex;flex-wrap:wrap;gap:10px}
+.trap .tbtn .btn{margin:0}.trap .btn.ok{background:#fff;color:var(--green);border-color:var(--green)}
+.trap .btn.bad{background:#fff;color:#9a3b25;border-color:#c56a4f}
+.trap .btn.pick.ok{background:var(--green);color:#fff}.trap .btn.pick.bad{background:#b4442f;border-color:#b4442f;color:#fff}
+.trap .btn[disabled]{cursor:default}.trap .btn[disabled]:not(.pick){opacity:.45}
+.trap .lesson p{margin:6px 0 0}.trap .lesson.tr{border-left-color:#c56a4f}.trap .lesson.sf{border-left-color:#2e7d52}
+.trap .tnext{margin-top:14px}
+.trap .tend{font-size:1.5rem;margin:4px 0 10px}.trap .tsub{margin:0 0 6px;font-weight:600}
+.thab{margin:0 0 14px;padding-left:20px}.thab li{margin:6px 0}
+.trap .tbtn{margin-top:16px}
+@media(prefers-reduced-motion:reduce){.tmsg.in{animation:none}.tmarks i{transition:none}}

@@ -335,7 +335,7 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 .hero .wa{margin:16px 0 0;font-size:.95rem}
 .hero .wa a{font-weight:700}
 .contact .sm{font-size:.85rem;color:var(--muted)}
-#puz{scroll-margin-top:84px}
+#puz,#trap{scroll-margin-top:84px}
 .scam .say{background:#fff;border-left:4px solid #b4442f;border-radius:8px;padding:12px 14px;margin:10px 0 14px;font-size:.98rem}
 .scam .opts{margin-bottom:6px}
 .flags{margin:8px 0 0;padding-left:18px;font-size:.92rem}
@@ -761,3 +761,9 @@ html{scroll-behavior:smooth}
 .thab{margin:0 0 14px;padding-left:20px}.thab li{margin:6px 0}
 .trap .tbtn{margin-top:16px}
 @media(prefers-reduced-motion:reduce){.tmsg.in{animation:none}.tmarks i{transition:none}}
+
+/* founder bios */
+#about .people{grid-template-columns:1fr;max-width:760px}
+.person .bio{margin-top:16px}
+.person .bio p{margin:0 0 14px;color:var(--ink,#1d2a22);font-size:1rem;line-height:1.7}
+.person .bio p:last-child{margin-bottom:0}

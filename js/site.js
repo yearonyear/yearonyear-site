@@ -20,14 +20,18 @@
   function num(el) { return parseInt(((el && el.value) || '').replace(/[^0-9]/g, ''), 10) || 0; }
   function money(el, cb) {
     el.addEventListener('input', function () {
-      var n = num(el), p = el.value.length - (el.selectionStart || 0);
+      var n = Math.min(num(el), 99999999999), p = el.value.length - (el.selectionStart || 0);
       el.value = n ? fmt.format(n) : ''; var c = Math.max(0, el.value.length - p);
       try { el.setSelectionRange(c, c); } catch (_) {} cb();
     });
   }
   function rs(x) {
-    x = Math.round(x); var a = Math.abs(x), s = x < 0 ? '-' : '';
-    if (a >= 1e7) return s + R + (a / 1e7).toFixed(a >= 1e9 ? 0 : 2).replace(/\.00$/, '') + ' crore';
+    x = Math.round(x); var a = Math.abs(x), s = x < 0 ? '\u2212' : '';
+    if (!isFinite(x)) return '\u2014';
+    /* round first, so \u20b999.97 lakh reads as \u20b91 crore, not \u20b9100 lakh */
+    if (a >= 1e5 && a < 1e7 && Math.round(a / 1e4) >= 1000) a = 1e7;
+    if (a >= 1e9) return s + R + fmt.format(Math.round(a / 1e7)) + ' crore';
+    if (a >= 1e7) return s + R + (a / 1e7).toFixed(2).replace(/\.?0+$/, '') + ' crore';
     if (a >= 1e5) return s + R + (a / 1e5).toFixed(a >= 1e6 ? 1 : 2).replace(/\.?0+$/, '') + ' lakh';
     return s + R + fmt.format(a);
   }
@@ -54,7 +58,7 @@
     fd: 'A bank FD (fixed deposit): you leave money with a bank for a fixed time, and it pays you a fixed rate of interest.',
     prices: 'Prices rising, or inflation: most things cost a little more each year, so the same ₹100 buys a little less each year.',
     today: 'In today’s rupees: amounts in the future are shown as what they would buy today, so a big future number doesn’t fool you.',
-    replay: 'A replay: we take India’s real years from 2000 to 2025, shuffle their order, and run your plan through them. We do it a thousand times to see good, middle and bad outcomes.',
+    replay: 'A replay: we run your plan through India’s real years from 2000 to 2025, five years at a time, each time from a different starting year. We do it a thousand times to see good, middle and bad outcomes.',
     middle: 'Middle result: half the replays ended higher than this, and half ended lower.',
     bad: 'A bad stretch: only 1 in 10 replays ended lower than this.',
     rebalance: 'Half and half, rebalanced yearly: once a year, money is moved between the FD and shares so it is back to half in each.',
@@ -104,6 +108,17 @@
     d.addEventListener('click', function (e) { if (!mm.contains(e.target)) shut(); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
   }
+  (function () {
+    var w = (location.search.match(/[?&]w=([a-z]+)/) || [])[1], ph = d.querySelector('.phead .wrap, .hero .wrap');
+    var M = { grow: 'You said your savings never seem to grow. Nothing is wrong with you: money grows slowly at first, then faster. The short version below shows why, in a minute, and what helps.',
+      goal: 'You have something you want to afford. Pick it below and put in rough numbers. You will see what it takes, and a steady way to get there.',
+      debt: 'A heavy loan or card is one of the most common money worries. Put in what you owe and what you pay, and see how much sooner a little extra could clear it.',
+      ready: 'Worrying about a sudden big bill is normal. Here you can see, calmly, what one would do to your savings, and how big a cushion would cover it.' };
+    if (!w || !M[w] || !ph) return;
+    var p = d.createElement('p'); p.className = 'worry'; p.textContent = M[w];
+    /* the worry line takes the place of the general lead, so the page opens on what they came for */
+    var lead = ph.querySelector('.lead'); if (lead) { lead.parentNode.insertBefore(p, lead.nextSibling); lead.hidden = true; } else ph.appendChild(p);
+  })();
   d.querySelectorAll('[data-count]').forEach(function (el) {
     var to = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length, suf = el.dataset.suffix || '';
     function paint(v) { el.innerHTML = (dec ? v.toFixed(dec) : fmt.format(Math.round(v))) + '<small>' + suf + '</small>'; }

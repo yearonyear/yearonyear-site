@@ -4,7 +4,9 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
 /* surprise simulator */
 (function(){
   if(!document.getElementById('sPay'))return;var pay=document.getElementById('sPay'),ess=document.getElementById('sEss'),sav=document.getElementById('sSav'),cov=document.getElementById('sCov'),par=document.getElementById('sPar');
-  var bar=document.getElementById('sBar'),cush=document.getElementById('sCush'),tbl=document.getElementById('sTable');
+  var cel=document.getElementById('sCells'),pth=document.getElementById('sPath'),cush=document.getElementById('sCush'),tbl=document.getElementById('sTable');
+  var stp=window.yoyStep?yoyStep.mount(document.getElementById('sStep'),{from:'ready',kind:'cushion',amt:5000}):null;
+  function step(o){if(stp)yoyStep.set('ready',o)}
   var D=[
    {id:'hospital',tag:'Health',t:'Someone in your family needs five days in hospital',cost:300000,health:'self',note:'Health cover pays most of it, up to your cover amount. Some things, like consumables and room-rent limits, often aren\'t covered. We\'ve assumed 10% of the bill is yours to pay.'},
    {id:'parent',tag:'Family',t:'Your father needs heart surgery',cost:400000,health:'parent',note:'Many family policies don\'t include parents. If yours doesn\'t, the whole bill is yours.'},
@@ -18,7 +20,7 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
   var SC=[
    {id:'digital_arrest',t:'A video call from someone in police uniform',say:'"This is the Cyber Crime branch. A parcel in your name with drugs and fake passports has been seized. You are under digital arrest. Stay on this call, tell no one, and move your savings to a safe account for checking. You will get it back in 24 hours."',
     opts:['Move the money to clear your name','Stay on the call and ask for their ID card','Hang up and call 1930'],safe:2,
-    loss:function(b,have){return Math.min(5000000,Math.max(200000,have*.9))},
+    loss:function(b,have){return Math.min(5000000,Math.max(have*.9,Math.min(have,200000)))},
     lost:['You moved your savings. The "officer" stops answering.','They show an ID card and an arrest warrant on screen. Both are fake, and after three hours of pressure you pay.'],
     flags:['Police, CBI, ED and customs do not arrest anyone on a video call. The Indian Cyber Crime Coordination Centre says so plainly.','No agency moves your money to a "safe account" to check it.','"Stay on the call and tell no one" is how they stop you asking for help.']},
    {id:'kyc_link',t:'An SMS that looks like it is from your bank',say:'"Dear customer, your account will be BLOCKED today due to pending KYC. Update now: bit.ly/kyc-upd8"',
@@ -28,7 +30,7 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
     flags:['Banks do not send KYC links by SMS or WhatsApp.','Never share an OTP. It is the key that lets money leave your account.','Check only in your bank\'s own app, at the branch, or on the number printed on your card.']},
    {id:'task_job',t:'A WhatsApp message offering a part-time job',say:'"Earn '+R+'3,000 a day liking YouTube videos from home!" They pay you '+R+'150, then '+R+'600. Then a "prepaid task" asks you to put in '+R+'10,000 to unlock '+R+'14,000.',
     opts:['Put in the '+R+'10,000. The payouts were real','Ask to withdraw what you have earned first','Leave the group and block the number'],safe:2,
-    loss:function(){return 100000},
+    loss:function(b,have){return Math.min(100000,Math.max(have,10000))},
     lost:['The next task needs '+R+'25,000, then '+R+'65,000 to "release" everything. You never see any of it again.','Withdrawing needs a "tax" of '+R+'20,000 first. You pay, then they ask for more, until '+R+'1 lakh is gone.'],
     flags:['The small early payments are bait, paid from other people\'s money.','No real job asks you to pay before you are paid.','A fee or "tax" to withdraw means the money is already gone.']}
   ];
@@ -41,7 +43,19 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
     return cost}
   function mo(m){return m>=10?Math.round(m):m.toFixed(1)}
   function cushion(){var b=base(),m=b.ess?b.sav/b.ess:0,have=left===null?b.sav:left;
-    cush.textContent=left===null||have===b.sav?'Your savings would cover about '+mo(m)+' months of essentials.':have<=0?'Your savings are used up for this year. Before the surprises, they covered about '+mo(m)+' months.':'What is left would cover about '+mo(b.ess?have/b.ess:0)+' months of essentials, down from '+mo(m)+'.';var w=b.sav?Math.max(0,have/Math.max(b.sav,1))*100:0;bar.style.width=Math.max(2,Math.min(100,w))+'%';bar.style.background=w>50?'#2e7d52':w>20?'#c08a24':'#b4442f'}
+    cush.textContent=!b.ess?'Type your monthly essentials to see how long your savings would last.':left===null||have===b.sav?'Your savings would cover about '+mo(m)+' months of essentials.':have<=0?'Your savings are used up for this year. Before the surprises, they covered about '+mo(m)+' months.':'What is left would cover about '+mo(b.ess?have/b.ess:0)+' months of essentials, down from '+mo(m)+'.';var ml=b.ess?Math.max(0,have)/b.ess:0;cells(ml);path(b,Math.max(0,have))}
+  /* six blocks, one per month of essentials; they fill and empty calmly */
+  function cells(ml){if(!cel)return;var fresh=!cel.children.length;if(fresh){var h='';for(var i=0;i<6;i++)h+='<span><i></i></span>';cel.innerHTML=h+'<em></em>'}
+    var col=ml>=3?'#2e7d52':ml>=1?'#c08a24':'#b4442f';function put(){[].forEach.call(cel.querySelectorAll('span i'),function(x,i){x.style.width=Math.max(0,Math.min(1,ml-i))*100+'%';x.style.background=col;x.style.transitionDelay=reduce?'0s':(i*90)+'ms'})}
+    if(fresh&&!reduce)setTimeout(put,120);else put();
+    cel.querySelector('em').textContent=ml>6?'+'+mo(ml-6)+' months more':''}
+  /* the way to six months, in plain arithmetic: no growth assumed */
+  function path(b,have){if(!pth)return;var need=b.ess*6-have,spare=b.pay-b.ess;
+    if(!b.ess||!b.pay){pth.hidden=true;return}pth.hidden=false;
+    if(need<=0){step({kind:'grow',amt:spare>0?Math.max(500,Math.round(spare/4/500)*500):1000});pth.innerHTML='<b>Six months covered.</b> That is a strong cushion, and it is what keeps a bad month from becoming a bad year.';return}
+    if(spare<=0){step({kind:'cushion',amt:1000});pth.innerHTML='Your essentials take all of your pay right now. Even '+rs(1000)+' a month set aside starts the cushion.';return}
+    var put=Math.max(500,Math.round(spare/2/500)*500),n=Math.ceil(need/put),t=new Date();t.setMonth(t.getMonth()+n);step({kind:'cushion',amt:put});
+    pth.innerHTML='Setting aside <b>'+rs(put)+'</b> a month (about '+R+fmt.format(put/30<100?Math.max(5,Math.round(put/30/5)*5):Math.round(put/30/10)*10)+' a day), half of what is left after essentials, would fill all six blocks in about <b>'+(n===1?'1 month':n+' months')+'</b>, by '+esc(t.toLocaleString('en-IN',{month:'long',year:'numeric'}))+'.'}
   function shuffle(){deck=D.slice();for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t}}
   function start(){left=null;drawn=[];shuffle();cushion();
     tbl.innerHTML='<div class="deckbtn"><div class="stack"><i></i><i></i><i>?</i></div><p><b>Eight surprises in the deck.</b><br>Draw one and see how this year goes.</p><button type="button" class="btn sm" id="draw">Draw a surprise</button></div>';
@@ -81,13 +95,14 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
   function out(share,start0,noLesson){
       var bb=base(),after=start0-share,surplus=Math.max(0,bb.pay-bb.ess);
       var short=Math.max(0,-after),months=bb.ess?Math.max(0,after)/bb.ess:0,st,cls,lesson;
-      if(after>=bb.ess*3){st='Handled';cls='good';lesson='You\'d be fine. A safety fund is what makes a bad week stay a bad week.'}
+      if(after===0&&share>0){st='Savings used up';cls='mid';lesson='This took everything you had saved. The next surprise this year would go on a card or a loan.'}
+      else if(after>=bb.ess*3){st='Handled';cls='good';lesson='You\'d be fine. A safety fund is what makes a bad week stay a bad week.'}
       else if(after>=0){st='Handled, but tight';cls='mid';lesson='You\'d get through, with less than three months of essentials left. One more surprise this year would hurt.'}
       else{st='You\'d have to borrow';cls='bad';
-        var r=.0375*1.18,n=surplus>short*r?Math.ceil(-Math.log(1-r*short/surplus)/Math.log(1+r)):Infinity,intr=isFinite(n)?n*surplus-short:null;
-        lesson='You\'d be short by '+rs(short)+'. On a credit card at 45% a year plus GST, paying it back from your monthly surplus of '+rs(surplus)+(isFinite(n)?' takes about '+n+' months and costs about '+rs(intr)+' in interest.':' wouldn\'t even cover the interest, so the debt would keep growing.')}
+        var r=.0375*1.18,n=Infinity,intr=null;if(surplus>short*r){var bal=short,paid=0;n=0;while(bal>0.5&&n<600){bal*=1+r;var p1=Math.min(surplus,bal);bal-=p1;paid+=p1;n++}intr=paid-short}
+        lesson='You\'d be short by '+rs(short)+'. On a credit card at 45% a year plus GST, paying it back from your monthly surplus of '+rs(surplus)+(isFinite(n)?' takes about '+n+(n===1?' month':' months')+' and costs about '+rs(intr)+' in interest.':' wouldn\'t even cover the interest, so the debt would keep growing.')}
       var six=coveredCount(bb);
-      document.getElementById('sOut').innerHTML='<div class="out3"><div><b>'+rs(share)+'</b><span>Your share of this</span></div><div><b>'+(after>=0?rs(after):R+'0')+'</b><span>Savings left</span></div><div><b class="status '+cls+'">'+st+'</b><span>'+(after>=0?(months>=10?Math.round(months):months.toFixed(1))+' months of essentials left':'Short by '+rs(short))+'</span></div></div>'+(noLesson?'':'<div class="lesson">'+esc(lesson)+' With six months of essentials saved ('+rs(bb.ess*6)+'), you\'d handle '+six+' of these 8 surprises without borrowing.</div>');
+      document.getElementById('sOut').innerHTML='<div class="out3"><div><b>'+rs(share)+'</b><span>Your share of this</span></div><div><b>'+(after>=0?rs(after):R+'0')+'</b><span>Savings left</span></div><div><b class="status '+cls+'">'+st+'</b><span>'+(after<0?'Short by '+rs(short):after===0&&share>0?'Nothing left for essentials':!bb.ess?'Add your essentials to see months left':(months>=10?Math.round(months):months.toFixed(1))+' months of essentials left')+'</span></div></div>'+(noLesson?'':'<div class="lesson">'+esc(lesson)+(bb.ess>0?' With six months of essentials saved ('+rs(bb.ess*6)+'), you\'d handle '+six+' of these 8 surprises without borrowing.':'')+'</div>');
       return after}
   [pay,ess,sav,cov].forEach(function(el){money(el,function(){cushion()})});
   par.addEventListener('change',function(){});

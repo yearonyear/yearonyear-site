@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/track.js" defer></script>
 <script src="/js/site.js" defer></script>
+<script src="/js/step.js" defer></script>
 <script src="/js/data.js" defer></script>
 <script src="/js/earn.js" defer></script>
 <script src="/js/grow.js" defer></script>
@@ -40,10 +41,17 @@
 <section class="phead"><div class="wrap">
 <div class="eyebrow reveal">Grow your money</div>
 <h1 class="reveal">Money grows slowly, then fast</h1>
-<p class="lead reveal">What you earn, how long you leave it, and whether you can sit still when things look bad decide more than any tip. Five short ideas, each with India's real numbers.</p>
+<p class="lead reveal">If you have saved for years and it still feels small, nothing is wrong with you. Money grows slowly at first and faster later. Five short ideas, with India's real numbers, show what makes the difference.</p>
+<div class="short reveal"><p class="sh">The short version, in one minute</p><ol>
+<li><a href="#c1">Your lifetime pay is a huge sum. Saving a small share of it adds up.</a></li>
+<li><a href="#c2">Growth is slow for years, then speeds up. Time matters more than the amount.</a></li>
+<li><a href="#c3">Save a little more each time your pay rises, and you barely feel it.</a></li>
+<li><a href="#c4">Selling in a crash is what hurts most. Sitting still is the hard part.</a></li>
+<li><a href="#c5">Checking less often makes it easier to stay calm.</a></li>
+</ol><p class="sm">Tap any line to try it with your own numbers.</p></div>
 </div></section>
 
-<section class="chap"><div class="wrap">
+<section class="chap" id="c1"><div class="wrap">
 <div class="cnum reveal">1</div><h2 class="reveal">The biggest sum you will ever handle</h2>
 <p class="lead reveal">Before growing money, it helps to see how much passes through your hands.</p>
 <div class="reveal"><div class="hook" aria-live="polite">
@@ -62,7 +70,7 @@
 </div></div>
 </div></section>
 
-<section class="chap alt-bg"><div class="wrap">
+<section class="chap alt-bg" id="c2"><div class="wrap">
 <div class="cnum reveal">2</div><h2 class="reveal">Guess what time does</h2>
 <p class="lead reveal">Most people picture money growing in a straight line. It doesn't, and that one mistake costs people more than any bad investment.</p>
 <div class="gcard reveal" id="gCompound" aria-live="polite">
@@ -79,7 +87,7 @@
 <p class="small reveal">Shares grew about <span data-rate="eqreal"></span> a year more than prices from 2000 to 2025, and bank deposits about <span data-rate="fdreal"></span> (NSE Nifty 50 Total Return Index; RBI deposit rates and CPI-IW). Real years were bumpier than this average. Thinking growth is a straight line is so common that economists have a name for it, exponential growth bias (Stango and Zinman, 2009).</p>
 </div></section>
 
-<section class="chap"><div class="wrap">
+<section class="chap" id="c3"><div class="wrap">
 <div class="cnum reveal">3</div><h2 class="reveal">Save a little more with every raise</h2>
 <p class="lead reveal">Cutting what you spend today hurts. Saving part of a raise you haven't got used to spending hardly does. In a US study, people who agreed to this went from saving 3.5% of their pay to 13.6% in under four years, and most stayed with it.</p>
 <div class="gcard reveal" id="gStep">
@@ -89,14 +97,15 @@
 <div class="gchips seg" role="group" aria-label="Raise each year by"><button type="button" data-step="0" aria-pressed="false">0%</button><button type="button" data-step="5" aria-pressed="false">5%</button><button type="button" data-step="10" aria-pressed="true">10%</button><button type="button" data-step="15" aria-pressed="false">15%</button></div>
 <div class="two"><div><span>Same amount for 20 years</span><b id="gsFlat">&#8377;0</b></div><div class="up"><span id="gsUpL">Raised 10% every year</span><b id="gsUp">&#8377;0</b></div></div>
 <div class="pchart" id="gsChart"></div>
-<p class="legend"><i class="k3"></i>Same amount <i class="k1"></i>Raised every year</p><p class="readit"><b>How to read it:</b> the gold area is what you build saving the same amount every month for 20 years. The green area is what you build by raising it a little each year. The space between them is the extra you get for almost no pain.</p>
+<p class="legend"><i class="k3"></i>Same amount <i class="k1"></i>Raised every year</p><p class="readit"><b>How to read it:</b> the gold area is what you build saving the same amount every month for 20 years. The green area is what you build by raising it a little each year. The space between them is what small yearly raises added in these past years. Real returns go up and down.</p>
 <p class="gsay" id="gsSay"></p>
 <p class="hint">After 20 years, in today's rupees, if it grew like Nifty 50 shares did on average from 2000 to 2025 (<span data-rate="eq"></span> a year before tax) while prices rose <span data-rate="cpi"></span> a year.</p>
 </div>
 <p class="small reveal">Making it happen by itself on payday matters as much as the amount. When a US company made saving automatic for new staff, the share who saved went from 37% to 86% (Madrian and Shea, 2001). The raise idea is from Thaler and Benartzi (2004), "Save More Tomorrow".</p>
+<div id="gsStep" hidden></div>
 </div></section>
 
-<section class="chap alt-bg"><div class="wrap">
+<section class="chap alt-bg" id="c4"><div class="wrap">
 <div class="cnum reveal">4</div><h2 class="reveal">The hardest part is sitting still</h2>
 <p class="lead reveal">Meena and Ravi each put &#8377;5,000 a month into Nifty 50 shares. In 2008 shares fell 51%. Meena kept going. Ravi sold everything at the end of 2008, moved to a <button type="button" class="term" data-term="fd">bank FD</button> and came back later. This uses India's real years.</p>
 <div class="gcard reveal" id="gStay" aria-live="polite">
@@ -104,13 +113,13 @@
 <div><p class="seg-l">Ravi stayed away for</p><div class="gchips seg" role="group" aria-label="Years Ravi stayed away"><button type="button" data-away="1" aria-pressed="true">1 year</button><button type="button" data-away="2" aria-pressed="false">2 years</button><button type="button" data-away="3" aria-pressed="false">3 years</button></div></div></div>
 <div class="two"><div class="up"><span>Meena, who stayed</span><b id="gyStayV">&#8377;0</b></div><div class="alt"><span>Ravi, who sold in 2008</span><b id="gyLeaveV">&#8377;0</b></div></div>
 <div class="pchart" id="gyChart"></div>
-<p class="legend"><i class="k1"></i>Meena <i class="k2"></i>Ravi</p><p class="readit"><b>How to read it:</b> the solid green line is Meena, who kept going. The dotted gold line is Ravi. The shaded strip is 2008, the crash. See how the gap opens after he sells and never closes. Each put in <b id="gyPut"></b>, and values are at the end of 2025, before tax.</p>
+<p class="legend"><i class="k1"></i>Meena <i class="k2"></i>Ravi</p><p class="readit"><b>How to read it:</b> the solid green line is Meena, who kept going. The dotted gold line is Ravi. The shaded strip is 2008, the crash. See how the gap opens after he sells. Each put in <b id="gyPut"></b>, and values are at the end of 2025, before tax.</p>
 <p class="gsay" id="gySay"></p>
 </div>
 <p class="small reveal">This isn't only an Indian story. Over the ten years to 2025, US fund investors earned 8.7% a year while their funds returned 9.9%, mostly from buying and selling at the wrong times (Morningstar, Mind the Gap 2026).</p>
 </div></section>
 
-<section class="chap"><div class="wrap">
+<section class="chap" id="c5"><div class="wrap">
 <div class="cnum reveal">5</div><h2 class="reveal">Look less, feel calmer</h2>
 <p class="lead reveal">A loss hurts about twice as much as the same gain feels good (Tversky and Kahneman, 1992). So the more often you check, the more pain you feel, even when the long run is fine.</p>
 <div class="gcard reveal" id="gLook" aria-live="polite">
@@ -133,7 +142,7 @@
 <li>Gneezy and Potters (1997), "An experiment on risk taking and evaluation periods", Quarterly Journal of Economics.</li>
 </ol></div>
 </div></section>
-<section class="nextup"><div class="wrap"><p class="eyebrow">Where to next</p><div class="nlinks"><a href="/goals/" data-track="next_goals"><b>Plan something you want</b><span>See your own goal played forward</span></a><a href="/time-machine/" data-track="next_time_machine"><b>Money time machine</b><span>Go back to a year you remember</span></a><a href="/play/" data-track="next_play"><b>Play your life forward</b><span>A two-minute game</span></a></div></div></section>
+<section class="nextup"><div class="wrap"><p class="eyebrow">Where to next</p><div class="nlinks"><a href="/goals/" data-track="next_goals"><b>Plan something you want</b><span>Would your plan get there? See it played forward</span></a><a href="/time-machine/" data-track="next_time_machine"><b>Money time machine</b><span>Pick a year you remember. Guess what grew the most</span></a><a href="/play/" data-track="next_play"><b>Play your life forward</b><span>Two minutes. Where does your money end up?</span></a></div></div></section>
 
 </main>
 

@@ -18,7 +18,7 @@
      Sources: NSE Nifty 50 TRI (calendar years); RBI Handbook of Statistics: term deposit rates, CPI-IW
      (financial years). Average about 5.6% a year, swinging about 13%. */
   var RET_YEAR0 = 2000;
-  var RETS = [-0.0573, -0.0698, 0.0245, 0.358, 0.0463, 0.1709, 0.1613, 0.2455, -0.279, 0.272, 0.0219, -0.1469, 0.0816, -0.0117, 0.1372, -0.0262, 0.0167, 0.1525, -0.0002, 0.0227, 0.0538, 0.0977, -0.0024, 0.0763, 0.05, 0.0616];
+  var RETS = [-0.0573, -0.0698, 0.0245, 0.358, 0.0463, 0.1715, 0.1619, 0.2426, -0.2796, 0.272, 0.0219, -0.1469, 0.0816, -0.0117, 0.1372, -0.0262, 0.0167, 0.1525, -0.0002, 0.0227, 0.0538, 0.0977, -0.0024, 0.0763, 0.0469, 0.0645];
   var END = 100, DECISIONS = 6;
 
   function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -32,6 +32,9 @@
   function inr(n) { return (n < -0.5 ? '−' : '') + '₹' + commas(n); }
   function short(n) {
     var neg = n < -0.5, a = Math.abs(n), s;
+    /* round first, so ₹99.7 lakh reads as ₹1 crore, not ₹100 lakh */
+    if (a >= 1e5 && a < 1e7 && Math.round(a / 1e5) >= 100) a = 1e7;
+    if (a >= 99500 && a < 1e5) a = 1e5;
     if (a >= 1e7) s = (a / 1e7).toFixed(a >= 1e8 ? 0 : 1).replace(/\.0$/, '') + ' crore';
     else if (a >= 1e5) s = (a / 1e5).toFixed(a >= 1e6 ? 0 : 1).replace(/\.0$/, '') + ' lakh';
     else return inr(rnd(n, a >= 10000 ? 1000 : 100));
@@ -105,8 +108,8 @@
 
   function bad(t) { return { t: t, bad: true }; }
   function chipCash(s, amt) { var p = planCash(s, amt);
-    if (p.loan > 0) return [bad(short(p.loan) + ' personal loan at 14%')];
-    if (p.card > 0) return [bad(short(p.card) + ' on the card at 45% plus tax')];
+    if (p.loan > 0) return [bad('Savings fall short: ' + short(p.loan) + ' on a personal loan at 14%')];
+    if (p.card > 0) return [bad('Savings fall short: ' + short(p.card) + ' on the card at 45% plus tax')];
     if (p.pot > 0) return [short(amt) + (p.bank > 0 ? ', partly from investments' : ' from investments')];
     return [amt > 0 ? short(amt) + ' from savings' : 'Nothing to pay']; }
   function chipLoan(s, amt, rate, yrs) { var p = planLoan(s, amt); if (p.loan > 0) return [bad('EMI ' + inr(rnd(emiFor(p.loan, rate, yrs), 100)) + ' for ' + yrs + ' years')]; return [short(amt) + ' from savings']; }
@@ -189,7 +192,7 @@
     text: function () { return 'A cousin\'s finance company pays 2% a month. Relatives say it has paid on time for years.'; },
     opts: [
       { lb: 'Put in', input: { def: scheme, max: pot },
-        chip: function (s, v) { return chipCash(s, v).concat(['2% a month is 24% a year']); },
+        chip: function (s, v) { return chipCash(s, v).concat(['2% a month is about 27% a year']); },
         apply: function (s, v) { if (!(v > 0)) return 'You put in nothing after all.'; payCash(s, v); var yrs = 2 + Math.floor(roll(s.seed, 'schemeYrs') * 3), back = roll(s.seed, 'schemeBack') < 0.4 ? 0.2 : 0;
           s.income.push({ from: s.age, to: s.age + yrs, amt: v * 0.02, fixed: true }); s.lost += v * (1 - back);
           if (back) s.lumps.push({ age: s.age + yrs, amt: -v * back / Math.pow(1 + INFL, yrs), text: '' });
@@ -288,9 +291,9 @@
         apply: function (s) { crashHit(s); s.bank += s.pot; s.pot = 0; s.pause = 3; calm(s, 6); return 'You sleep better tonight.'; } },
       { lb: 'Hold, pause investing', chip: function () { return ['Pause for 2 years']; },
         apply: function (s) { crashHit(s); s.pause = 2; calm(s, -3); return 'You stop opening the app.'; } },
-      { lb: 'Keep going, and add', input: { def: function (s) { return rnd(Math.max(0, Math.min(s.bank * 0.5, s.lastPay * 3)), 1000); }, max: function (s) { return Math.max(0, s.bank); } },
+      { lb: 'Keep going, and add', input: { def: function (s) { return rnd(Math.max(0, Math.min(s.bank * 0.5, s.lastPay * 3)), 1000); }, max: function (s) { return Math.max(0, s.bank); }, none: { lb: 'Keep going', chip: 'No spare cash to add' } },
         chip: function (s, v) { return [short(v) + ' from savings']; },
-        apply: function (s, v) { crashHit(s); v = Math.min(v || 0, Math.max(0, s.bank)); s.bank -= v; s.pot += v; calm(s, -6); return 'Everyone thinks you are mad.'; } }
+        apply: function (s, v) { crashHit(s); v = Math.min(v || 0, Math.max(0, s.bank)); if (v < 1000) { calm(s, -4); return 'You hold your nerve and keep investing.'; } s.bank -= v; s.pot += v; calm(s, -6); return 'Everyone thinks you are mad.'; } }
     ] });
 
   card({ id: 'job', cat: 'other', kick: 'Work', win: [21, 55], need: function (inp, a) { return a < inp.stop - 2; },
@@ -484,6 +487,8 @@
     var s = run(inp, seed, decisions), st = at(s, inp.stop);
     return { s: s, money: st.money, lastsTo: lastsTo(s), at80: at(s, Math.min(80, END)).net, hist: s.hist };
   }
+  /* a typed choice with nothing to type shows its plain name */
+  function optLb(c, i, amt) { var o = c.opts[i]; return o.input && o.input.none && !(amt >= 1000) ? o.input.none.lb : o.lb; }
   function matters(inp, seed, decisions) {
     var base = outcome(inp, seed, decisions).at80;
     return decisions.map(function (d) {
@@ -493,9 +498,9 @@
         if (i === d.opt) return;
         var alt = decisions.map(function (x) { return x === d ? { age: x.age, id: x.id, opt: i, amt: o.input ? inputDef(c, i, pre) : undefined } : x; });
         var diff = base - outcome(inp, seed, alt).at80;
-        if (!best || Math.abs(diff) > Math.abs(best.diff)) best = { diff: diff, alt: o.lb };
+        if (!best || Math.abs(diff) > Math.abs(best.diff)) best = { diff: diff, alt: optLb(c, i, alt.filter(function (x) { return x.age === d.age; })[0].amt) };
       });
-      return { id: d.id, age: d.age, picked: c.opts[d.opt].lb, alt: best.alt, diff: best.diff };
+      return { id: d.id, age: d.age, picked: optLb(c, d.opt, d.amt), alt: best.alt, diff: best.diff };
     }).sort(function (a, b) { return Math.abs(b.diff) - Math.abs(a.diff); }).slice(0, 3);
   }
   function archetype(inp, o) {
@@ -523,6 +528,6 @@
   return { marketYear: marketYear, CARDS: CARDS, ORDER: ORDER, DECISIONS: DECISIONS, END: END, EXAMPLE: EXAMPLE,
     defaults: defaults, validate: validate, schedule: schedule, lastAge: lastAge, run: run, at: at, lastsTo: lastsTo,
     liquid: liquid, owed: owed, net: net, emiNow: emiNow, chips: chips, inputMax: inputMax, inputDef: inputDef,
-    outcome: outcome, matters: matters, archetype: archetype, bands: bands, netBand: netBand,
+    outcome: outcome, matters: matters, optLb: optLb, archetype: archetype, bands: bands, netBand: netBand,
     inr: inr, short: short, commas: commas, rnd: rnd, clamp: clamp };
 });

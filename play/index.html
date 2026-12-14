@@ -249,6 +249,7 @@ a{color:var(--green2)}
 .rd b{color:#144c30}
 </style>
 <script src="../js/track.js" defer></script>
+<script src="../js/step.js" defer></script>
 </head>
 <body>
 <div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: version 10. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
@@ -438,7 +439,7 @@ a{color:var(--green2)}
     var ai = $('amt');
     if (ai) {
       var ti = +ai.closest('.typed').getAttribute('data-i');
-      var upd = function () { var v = typedVal(); $('stage').querySelector('[data-c="' + ti + '"]').innerHTML = chipsHtml(G.chips(c, ti, cur, v)); };
+      var upd = function () { var v = typedVal(), raw = parseR(ai.value), l = G.chips(c, ti, cur, v); if (raw != null && raw > v) l = ['Most you can put in: ' + G.short(v)].concat(l); $('stage').querySelector('[data-c="' + ti + '"]').innerHTML = chipsHtml(l); };
       ai.addEventListener('input', upd);
       ai.addEventListener('blur', function () { ai.value = G.commas(typedVal()); upd(); });
       ai.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); pick(ti); } });
@@ -568,7 +569,8 @@ a{color:var(--green2)}
     if (!sc) return '';
     var top = Math.max(1, sc.a.money, sc.b.money), w = function (v) { return Math.max(2, v / top * 100).toFixed(1); };
     var last = function (o) { return o.money < 0 || o.lastsTo <= x.stop + 1 ? 'runs out as work stops' : o.lastsTo >= G.END ? 'lasts past 100' : 'lasts until about ' + o.lastsTo; };
-    var t = 'Move ' + G.inr(sc.step) + ' a month from spending to saving, about ' + sc.pct + '% of your pay. In this same life you stop work with ' + S(sc.b.money - sc.a.money) + ' more, and the money ' + last(sc.b) + (last(sc.a) !== last(sc.b) ? ' instead of ' + last(sc.a).replace(/^lasts /, '').replace(/^runs out as work stops$/, 'running out') : '') + '.';
+    var pd = sc.step / 30, pdr = pd < 100 ? Math.max(5, Math.round(pd / 5) * 5) : Math.round(pd / 10) * 10;
+    var t = 'Move ' + G.inr(sc.step) + ' a month from spending to saving. That\'s about ' + G.inr(pdr) + ' a day, or ' + sc.pct + '% of your pay. In this same life you stop work with ' + S(sc.b.money - sc.a.money) + ' more, and the money ' + last(sc.b) + (last(sc.a) !== last(sc.b) ? ' instead of ' + last(sc.a).replace(/^lasts /, '').replace(/^runs out as work stops$/, 'running out') : '') + '.';
     return '<div class="panel sc" id="eSc"><h3>One small change</h3><p class="sct">' + esc(t) + '</p><div class="scb"><div class="r"><span>Your game</span><div class="tk"><i class="o" style="--w:' + w(sc.a.money) + '%"></i></div><b>' + esc(S(sc.a.money)) + '</b></div><div class="r"><span>With the change</span><div class="tk"><i style="--w:' + w(sc.b.money) + '%"></i></div><b>' + esc(S(sc.b.money)) + '</b></div></div><button type="button" class="b2 sm" id="eTry">Try it on the sliders</button></div>';
   }
   function countUp(root) {
@@ -600,7 +602,7 @@ a{color:var(--green2)}
     h += '<p class="arch"><b>' + esc(arch[0]) + '.</b> ' + esc(arch[1]) + '</p></div>';
     h += '<div class="tiles" id="eTiles">' + tiles(o, inp, mm) + '</div>';
     h += '<div class="panel"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop, dec) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div><p class="mkt" id="eMk">Tap a numbered dot to see the choice you made at that age.</p><p class="rd"><b>How to read it:</b> the green line is what you have at each age: savings plus investments, minus loans, not counting a home. The shaded part is your working years, and the gold dot is the age you stop. A gold ring, when there is one, marks your highest point. If the line drops below the red dashed line, you owe more than you have.</p></div>';
-    h += smallHtml(sc, inp);
+    h += smallHtml(sc, inp) + '<div id="eStep"></div>';
     h += '<div class="panel"><h3>Choices that mattered</h3><ul class="mom" id="eMom">' + momHtml(mm) + '</ul></div>';
     h += '<div class="panel" id="eSl"><h3>Drag to try other numbers <span class="diff" id="eDiff" hidden></span></h3>';
     sliders(inp).forEach(function (z) {
@@ -621,6 +623,7 @@ a{color:var(--green2)}
       setTimeout(function () { $('end').classList.remove('first'); }, 4200);
     }
     wireMarks();
+    if (window.yoyStep) yoyStep.mount($('eStep'), { from: 'play', kind: 'save', amt: sc ? sc.step : Math.max(500, Math.round(inp.pay * 0.03 / 500) * 500) });
     leftLine(END_IN);
     sliders(inp).forEach(function (z) {
       var el = $('s_' + z.k);

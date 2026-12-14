@@ -108,8 +108,8 @@
 
   function bad(t) { return { t: t, bad: true }; }
   function chipCash(s, amt) { var p = planCash(s, amt);
-    if (p.loan > 0) return [bad(short(p.loan) + ' personal loan at 14%')];
-    if (p.card > 0) return [bad(short(p.card) + ' on the card at 45% plus tax')];
+    if (p.loan > 0) return [bad('Savings fall short: ' + short(p.loan) + ' on a personal loan at 14%')];
+    if (p.card > 0) return [bad('Savings fall short: ' + short(p.card) + ' on the card at 45% plus tax')];
     if (p.pot > 0) return [short(amt) + (p.bank > 0 ? ', partly from investments' : ' from investments')];
     return [amt > 0 ? short(amt) + ' from savings' : 'Nothing to pay']; }
   function chipLoan(s, amt, rate, yrs) { var p = planLoan(s, amt); if (p.loan > 0) return [bad('EMI ' + inr(rnd(emiFor(p.loan, rate, yrs), 100)) + ' for ' + yrs + ' years')]; return [short(amt) + ' from savings']; }

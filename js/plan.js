@@ -216,7 +216,7 @@
     var res = project(x.cost, x.n, x.saved, x.monthly); cur = { x: x, res: res };
     paintWays(res, first);
     clearTimeout(tmr); tmr = setTimeout(function () { drawChart(); if (!first && sends < 3) { sends++; T('plan_calc', { goal: x.goal, cost: x.cost, years: x.n, saved: x.saved, monthly: x.monthly }); } }, first ? 0 : 320);
-    state.plan = { goal: x.goal, cost: x.cost, n: x.n, res: res }; picture();
+    state.plan = { goal: x.goal, cost: x.cost, n: x.n, res: res }; picture(); if (x.monthly > 0) step(x.goal, x.monthly);
   }
   function paintWays(res, first) {
     if (!outW.children.length || first) {
@@ -309,16 +309,19 @@
       out.innerHTML = '<div class="dgrid"><div><span>Paying ' + ex(M) + ' a month</span><b class="dbig" id="dN1"></b><small>debt-free by ' + esc(when(n1)) + '</small><small>Interest paid: ' + rs(i1) + '</small></div>' +
         (E > 0 && isFinite(n2) ? '<div class="better"><span>Adding ' + ex(E) + ' a month</span><b class="dbig" id="dN2"></b><small>debt-free by ' + esc(when(n2)) + '</small><small>Interest paid: ' + rs(i2) + '</small></div>' : '') + '</div>' +
         (E > 0 && isFinite(n2) && n1 - n2 > 0 ? '<div class="dtl' + (dGrow ? ' grow' : '') + '" aria-hidden="true"><div class="r"><span>Paying ' + ex(M) + '</span><div class="tk"><i style="--w:100%"></i></div><b>' + mo(n1) + '</b></div><div class="r ok"><span>With the extra</span><div class="tk"><i style="--w:' + Math.max(3, n2 / n1 * 100).toFixed(1) + '%"></i></div><b>' + mo(n2) + '</b></div></div>' : '') +
-        (E > 0 && isFinite(n2) && n1 - n2 > 0 ? '<p class="dsave">The extra ' + ex(E) + ' a month makes you debt-free <b>' + mo(n1 - n2) + ' sooner</b> and keeps <b>' + rs(i1 - i2) + '</b> of interest in your pocket.</p>' : '');
+        (E > 0 && isFinite(n2) && n1 - n2 > 0 ? '<p class="dsave">The extra ' + ex(E) + ' a month (about ' + ex(E / 30 < 100 ? Math.max(5, Math.round(E / 30 / 5) * 5) : Math.round(E / 30 / 10) * 10) + ' a day) makes you debt-free <b>' + mo(n1 - n2) + ' sooner</b> and keeps <b>' + rs(i1 - i2) + '</b> of interest in your pocket.</p>' : '');
       if (out.querySelector('.dtl')) dGrow = false;
       glide($('dN1'), n1, mo, 800);
       if ($('dN2')) glide($('dN2'), n2, mo, 800);
     }
-    state.debt = { B: B, n1: n1, n2: n2, saved: isFinite(i1) && isFinite(i2) ? i1 - i2 : 0, E: E }; picture();
+    state.debt = { B: B, n1: n1, n2: n2, saved: isFinite(i1) && isFinite(i2) ? i1 - i2 : 0, E: E }; picture(); step('debt', E > 0 ? E : Math.max(500, Math.round(M * 0.1 / 500) * 500));
     var rate = dec($('dRate')); clearTimeout(dt); dt = setTimeout(function () { if (!first && dsends < 3) { dsends++; T('debt_calc', { owe: B, rate: rate, pay: M, extra: E }); } }, 2500);
   }
 
   function picture() {}
+  var LBL = { home: 'a home of my own', edu: "my child's education", retire: 'my retirement', learn: 'something I want' };
+  var stp = window.yoyStep && $('planStep') ? yoyStep.mount($('planStep'), { from: 'goals', kind: 'goal', label: LBL.learn, amt: 5000, g: 'learn' }) : null;
+  function step(g, amt) { if (!stp) return; yoyStep.set('goals', g === 'safety' ? { kind: 'cushion', amt: amt, g: g } : g === 'debt' ? { kind: 'loan', amt: amt, g: g } : { kind: 'goal', label: LBL[g] || LBL.learn, amt: amt, g: g }); }
   var q = ''; try { q = new URLSearchParams(location.search).get('g') || ''; } catch (e) {}
   if (GOALS[q]) pickGoal(q, 'link'); else { loadPlan('learn'); $('planGoal').textContent = 'Pick a goal, or try this one'; }
 })();

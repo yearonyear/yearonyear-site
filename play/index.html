@@ -287,11 +287,11 @@ button.opt:not(:disabled):active{transform:scale(.98)}
 .m .v{transition:font-variation-settings .3s}
 .m.hit .v{font-weight:700}
 /* v15: how it feels */
-.m .sky{position:absolute;top:4px;right:5px;width:17px;height:17px;color:#b8892c;transition:color .5s}
+.m .sky{position:absolute;bottom:11px;right:6px;width:17px;height:17px;color:#b8892c;transition:color .5s}
 .m .sky svg{width:100%;height:100%;display:block}
 .m .sky.k2{color:#8a8f98}.m .sky.k3{color:#9b4630}
 .m .sky.turn{animation:pop .5s var(--ease)}
-#mPeace .l{padding-right:16px}
+
 .scene.jolt .who{animation:jolt .5s var(--ease) .35s both}
 @keyframes jolt{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 .result.worse .res{border-left-color:#c27a63}
@@ -329,7 +329,6 @@ button.opt:not(:disabled):active{transform:scale(.98)}
 .beat li{display:flex;align-items:center;gap:10px;animation:sIn .45s var(--ease) calc(var(--i) * 160ms + .5s) both}
 .beat li .ev{background:rgba(255,255,255,.12);color:#cfe6d6}.beat li .ev.good{background:rgba(230,198,120,.2);color:var(--gold-l)}
 .beat li.big{background:rgba(230,198,120,.14)}
-.beat li.loss{background:rgba(214,120,95,.2)}.beat li.loss .ev{color:#f3ad96;background:rgba(214,120,95,.22)}
 .spark{position:fixed;z-index:61;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--gold-l);pointer-events:none}
 .bgo{margin-top:16px;border:0;background:var(--gold-l);color:var(--green3);font-weight:700;padding:12px 30px;border-radius:12px;font-size:1rem}
 .bgo:hover{background:#ecd39a}
@@ -523,7 +522,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     cur = G.run(inp, seed, dec, sl.age);
     meters(cur); dots();
     var h = '<article class="card scene' + (sl.cat === 'crisis' ? ' crisis' : '') + (reduce ? '' : ' enter' + (tn === 'bad' ? ' jolt' : '')) + '">';
-    h += '<div class="who"><span class="ev' + (tn === 'ok' ? '' : ' ' + tn) + '">' + C.icon(sl.id) + '</span><div class="wn"><span class="kick">Age ' + sl.age + '</span><b>' + esc(c.kick) + '</b></div></div>';
+    h += '<div class="who"><span class="ev' + (tn === 'ok' ? '' : ' ' + tn) + '">' + C.icon(sl.id) + '</span><div class="wn"><span class="kick">Age ' + sl.age + '</span><b>' + esc(C.name(sl.id) || c.kick) + '</b></div></div>';
     h += '<p class="txt" id="cardTxt" tabindex="-1">' + esc(c.text(cur)) + '</p><div class="opts" role="group" aria-label="Your choices">';
     c.opts.forEach(function (o, i) {
       var nn = o.input && o.input.none && G.inputMax(c, i, cur) < 1000;
@@ -649,7 +648,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     var hi = ys.reduce(function (m, q) { return q.r > m.r ? q : m; }, ys[0]), lo = ys.reduce(function (m, q) { return q.r < m.r ? q : m; }, ys[0]);
     var h = '<div class="ybars">' + ys.map(function (q, k) {
       var tag = (q === hi && q.r > 0.08) || (q === lo && q.r < -0.05) ? '<b>' + (q.r > 0 ? '+' : '−') + Math.round(Math.abs(q.r) * 100) + '%</b>' : '';
-      return '<span class="yb ' + (q.r >= 0 ? 'up' : 'dn') + (q.real ? '' : ' fk') + '" style="--h:' + (Math.abs(q.r) / mx * 100).toFixed(0) + '%;--i:' + k + '" title="' + (q.real ? q.y : 'After the crash') + ': ' + (q.r >= 0 ? '+' : '−') + (Math.abs(q.r) * 100).toFixed(1) + '%">' + tag + '<i></i><em>' + (q.real ? '’' + String(q.y).slice(2) : '·') + '</em></span>';
+      return '<span class="yb ' + (q.r >= 0 ? 'up' : 'dn') + (q.real ? '' : ' fk') + '" style="--h:' + (Math.abs(q.r) / mx * 100).toFixed(0) + '%;--i:' + k + '" title="' + (q.real ? q.y : 'After the crash') + ': ' + (Math.abs(q.r) < 0.0005 ? '' : q.r >= 0 ? '+' : '−') + (Math.abs(q.r) * 100).toFixed(1) + '%">' + tag + '<i></i><em>' + (q.real ? '’' + String(q.y).slice(2) : '·') + '</em></span>';
     }).join('') + '</div>';
     if (capShown) return h + (fake ? '<p class="ycap">Grey bars follow the made-up crash.</p>' : '');
     capShown = true;
@@ -663,7 +662,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     $('bAge').textContent = a + ' → ' + (final ? inp.stop : b);
     if (final) { var stopS = G.run(inp, seed, dec, inp.stop); to = Math.max(a, inp.stop); $('bAge').textContent = a < inp.stop ? a + ' → ' + inp.stop : 'Age ' + a + ' on'; $('bYrs').innerHTML = a < inp.stop ? yearsHtml(a, inp.stop, before, stopS) : ''; after = stopS.age > a ? stopS : after; }
     else $('bYrs').innerHTML = yearsHtml(a, b, before, after);
-    $('bList').innerHTML = lines.map(function (l, k) { return '<li style="--i:' + k + '"' + (l.big ? ' class="big"' : C.tone(l.k) === 'bad' ? ' class="loss"' : '') + '><span class="ev sm' + (l.big || l.k === 'pay' ? ' good' : '') + '">' + C.icon(l.k) + '</span><span>' + esc(l.text) + '</span></li>'; }).join('');
+    $('bList').innerHTML = lines.map(function (l, k) { return '<li style="--i:' + k + '"' + (l.big ? ' class="big"' : '') + '><span class="ev sm' + (l.big || l.k === 'pay' ? ' good' : '') + '">' + C.icon(l.k) + '</span><span>' + esc(l.text) + '</span></li>'; }).join('');
     if (!$('bYrs').innerHTML) lastYs = [];
     var shownTo = final ? Math.max(a, inp.stop) : b;
     if (final && !(a < inp.stop)) { $('bYr').textContent = ''; } else countAge(a, shownTo, lastYs);
@@ -793,22 +792,24 @@ button.opt:not(:disabled):active{transform:scale(.98)}
       s0 = G.run(inp, seed, dec.slice(0, i), dec[i].age); s1 = G.run(inp, seed, dec.slice(0, i + 1), dec[i].age);
       pts.push({ id: dec[i].id, age: dec[i].age, a: s0.peace, b: s1.peace });
     }
-    var end = G.run(inp, seed, dec, inp.stop).peace, low = pts[0], lift = null;
-    pts.forEach(function (q) { if (q.b < low.b) low = q; if (q.b - q.a >= 3 && (!lift || q.b - q.a > lift.b - lift.a)) lift = q; });
-    var W = 320, H = 92, x0 = 14, x1 = W - 14, ages = pts.map(function (q) { return q.age; }).concat([inp.stop]),
+    var lastP = pts[pts.length - 1], endAge = Math.max(inp.stop, lastP.age), extra = endAge > lastP.age,
+      end = extra ? G.run(inp, seed, dec, endAge).peace : lastP.b, low = null, lift = null;
+    pts.forEach(function (q) { var dd = q.b - q.a; if (dd <= -4 && (!low || dd < low.b - low.a)) low = q; if (dd >= 4 && (!lift || dd > lift.b - lift.a)) lift = q; });
+    var W = 320, H = 92, x0 = 14, x1 = W - 14, ages = pts.map(function (q) { return q.age; }).concat(extra ? [endAge] : []),
       aMin = ages[0], aMax = Math.max(ages[ages.length - 1], aMin + 1),
       X = function (a) { return x0 + (a - aMin) / (aMax - aMin) * (x1 - x0); }, Y = function (v) { return 10 + (100 - v) / 100 * (H - 26); },
-      ser = pts.map(function (q) { return [X(q.age), Y(q.b)]; }).concat([[X(inp.stop), Y(end)]]);
+      ser = pts.map(function (q) { return [X(q.age), Y(q.b)]; }).concat(extra ? [[X(endAge), Y(end)]] : []);
     var dPath = ser.map(function (p, k) { return (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
     var g = '<svg class="fl" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="How settled life felt after each choice, out of 100">';
     [70, 30].forEach(function (v) { g += '<line class="g" x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/>'; });
     g += '<path class="ar" d="' + dPath + ' L' + ser[ser.length - 1][0].toFixed(1) + ' ' + (H - 16) + ' L' + ser[0][0].toFixed(1) + ' ' + (H - 16) + 'Z"/><path class="ln2" d="' + dPath + '"/>';
-    g += '<circle cx="' + X(low.age).toFixed(1) + '" cy="' + Y(low.b).toFixed(1) + '" r="4.5" fill="#9b4630"/><circle cx="' + ser[ser.length - 1][0].toFixed(1) + '" cy="' + ser[ser.length - 1][1].toFixed(1) + '" r="5" fill="#b8892c"/>';
-    g += '<text x="' + x0 + '" y="' + (H - 3) + '">Age ' + aMin + '</text><text x="' + x1 + '" y="' + (H - 3) + '" text-anchor="end">Age ' + inp.stop + '</text></svg>';
+    if (low) g += '<circle cx="' + X(low.age).toFixed(1) + '" cy="' + Y(low.b).toFixed(1) + '" r="4.5" fill="#9b4630"/>';
+    g += '<circle cx="' + ser[ser.length - 1][0].toFixed(1) + '" cy="' + ser[ser.length - 1][1].toFixed(1) + '" r="5" fill="#b8892c"/>';
+    g += '<text x="' + x0 + '" y="' + (H - 3) + '">Age ' + aMin + '</text><text x="' + x1 + '" y="' + (H - 3) + '" text-anchor="end">Age ' + endAge + '</text></svg>';
     var K = function (id) { return C.name(id) || (G.CARDS[id] || {}).kick || ''; }, wx = function (v) { var k = C.sky(v); return '<span class="wx k' + k.b + '">' + k.svg + '</span>'; };
-    var li = '<li><span class="ev sm bad">' + C.icon(low.id) + '</span><span><b>Hardest moment:</b> ' + esc(K(low.id)) + ', age ' + low.age + '. Calm fell to ' + Math.round(low.b) + '.</span></li>';
-    if (lift && lift.id !== low.id) li += '<li><span class="ev sm good">' + C.icon(lift.id) + '</span><span><b>Biggest relief:</b> ' + esc(K(lift.id)) + ', age ' + lift.age + '. Calm rose to ' + Math.round(lift.b) + '.</span></li>';
-    li += '<li><span class="ev sm good">' + C.icon('retire') + '</span><span><b>At ' + inp.stop + ':</b> ' + wx(end) + ' ' + C.sky(end).word.toLowerCase() + ', calm ' + Math.round(end) + ' out of 100.</span></li>';
+    var li = low ? '<li><span class="ev sm bad">' + C.icon(low.id) + '</span><span><b>Hardest moment:</b> ' + esc(K(low.id)) + ', age ' + low.age + '. Calm fell from ' + Math.round(low.a) + ' to ' + Math.round(low.b) + '.</span></li>' : '';
+    if (lift) li += '<li><span class="ev sm good">' + C.icon(lift.id) + '</span><span><b>Biggest relief:</b> ' + esc(K(lift.id)) + ', age ' + lift.age + '. Calm rose from ' + Math.round(lift.a) + ' to ' + Math.round(lift.b) + '.</span></li>';
+    li += '<li><span class="ev sm good">' + C.icon('retire') + '</span><span><b>At ' + endAge + ':</b> ' + wx(end) + ' ' + C.sky(end).word.toLowerCase() + ', calm ' + Math.round(end) + ' out of 100.</span></li>';
     return '<div class="panel feel"><h3>How it felt</h3>' + g + '<ul>' + li + '</ul></div>';
   }
   function finish() {

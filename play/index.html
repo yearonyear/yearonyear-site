@@ -435,16 +435,18 @@ a{color:var(--green2)}
 
   /* ---------- the end ---------- */
   function chart(o, base, stop) {
-    var vw = document.documentElement.clientWidth || 640, W = vw < 700 ? Math.max(280, vw - 76) : 640, H = W < 640 ? Math.round(230 * Math.max(0.8, W / 640)) : 230, P = { l: 56, r: 10, t: 12, b: 26 }, h = o.hist, a0 = h[0].age, a1 = h[h.length - 1].age;
+    var vw = document.documentElement.clientWidth || 640, W = vw < 700 ? Math.max(280, vw - 76) : 640, H = W < 640 ? Math.round(230 * Math.max(0.8, W / 640)) : 230, P = { l: 50, r: 10, t: 12, b: 26 }, h = o.hist, a0 = h[0].age, a1 = h[h.length - 1].age;
     var vals = h.map(function (x) { return x.money; }).concat(base ? base.hist.map(function (x) { return x.money; }) : []);
     var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(1, Math.max.apply(null, vals));
     var X = function (a) { return P.l + (a - a0) / Math.max(1, a1 - a0) * (W - P.l - P.r); };
     var Y = function (v) { return P.t + (hi - v) / (hi - lo) * (H - P.t - P.b); };
     var line = function (hs) { return hs.map(function (x) { return X(x.age).toFixed(1) + ',' + Y(x.money).toFixed(1); }).join(' '); };
     var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Your money by age, from ' + a0 + ' to ' + a1 + '. Highest ' + esc(S(hi)) + '.">';
-    [hi, (hi + lo) / 2, lo].forEach(function (v) { g += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#e6dfca"/><text x="' + (P.l - 6) + '" y="' + (Y(v) + 4) + '" font-size="11" text-anchor="end" fill="#56645d">' + esc(S(v)) + '</text>'; });
+    /* short labels so a minus sign is never cut off on a phone */
+    var yl = function (v) { var a = Math.abs(v), m = v < 0 ? '\u2212' : ''; if (a < 1000) return '\u20b90'; return m + '\u20b9' + (a >= 1e7 ? (a / 1e7).toFixed(1).replace(/\.0$/, '') + ' Cr' : a >= 1e5 ? Math.round(a / 1e5) + ' L' : Math.round(a / 1e3) + 'k'); };
+    (lo < 0 ? [hi, 0, lo] : [hi, (hi + lo) / 2, lo]).forEach(function (v) { g += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#e6dfca"/><text x="' + (P.l - 6) + '" y="' + (Y(v) + 4) + '" font-size="11" text-anchor="end" fill="#56645d">' + esc(yl(v)) + '</text>'; });
     if (lo < 0) g += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="#b4442f" stroke-dasharray="4 4"/>';
-    if (stop > a0 && stop < a1) g += '<line x1="' + X(stop) + '" x2="' + X(stop) + '" y1="' + P.t + '" y2="' + (H - P.b) + '" stroke="#b8892b" stroke-dasharray="3 4"/><text x="' + (X(stop) + 5) + '" y="' + (P.t + 11) + '" font-size="11" fill="#8f6f22">stop work</text>';
+    if (stop > a0 && stop < a1) g += '<line x1="' + X(stop) + '" x2="' + X(stop) + '" y1="' + P.t + '" y2="' + (H - P.b) + '" stroke="#b8892b" stroke-dasharray="3 4"/><text x="' + (X(stop) - 5) + '" y="' + (H - P.b - 6) + '" font-size="11" text-anchor="end" fill="#8f6f22" stroke="#fff" stroke-width="3" paint-order="stroke">stop work</text>';
     if (base) g += '<polyline points="' + line(base.hist) + '" fill="none" stroke="#9aa79f" stroke-width="2" stroke-dasharray="5 5"/>';
     g += '<polyline points="' + line(h) + '" fill="none" stroke="#144c30" stroke-width="2.6" stroke-linejoin="round"/>';
     var sp = G.at(o.s, stop); g += '<circle cx="' + X(stop) + '" cy="' + Y(sp.money) + '" r="5" fill="#b8892b"/>';

@@ -408,6 +408,7 @@
       if (L.amt > 0) payCash(s, L.amt); else if (L.amt < 0) s.bank -= L.amt;
       if (L.text) note(s, age, L.text);
     });
+    if (age === s.inp.stop) note(s, age, 'You stopped working at ' + age + '. From here, savings pay the bills first.');
     if (s.officeOnly && !w) { s.health = 0; s.officeOnly = false; }
     /* loans: pay each month what is due, never more, and count it in today's rupees */
     var emiY = 0;

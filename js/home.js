@@ -20,7 +20,7 @@
   /* ---------- 1. the chart ---------- */
   var fig = document.getElementById('hFig'), box = document.getElementById('hChart');
   if (fig && box) (function () {
-    var W = 460, H = 300, L = 40, Rm = 118, Tp = 16, Bm = 28, pw = W - L - Rm, ph = H - Tp - Bm;
+    var F = window.yoyFit ? yoyFit(box, 460, 300) : [460, 300], W = F[0], H = F[1], L = 40, Rm = W < 400 ? 100 : 118, Tp = 16, Bm = 28, pw = W - L - Rm, ph = H - Tp - Bm;
     var X = function (k) { return L + k / NY * pw; };
     var svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img' });
     var grid = mk('g', {}, svg), lines = mk('g', {}, svg), labs = mk('g', {}, svg), hov = mk('g', { opacity: 0 }, svg);

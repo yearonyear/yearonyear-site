@@ -9,6 +9,14 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { fn(); io.disconnect(); } }); }, { threshold: th || .25 });
     io.observe(el);
   }
+  /* Draw charts at their real width on phones, so labels stay readable. */
+  w.yoyFit = function (el, W, H) {
+    if (!el) return [W, H];
+    var cs = getComputedStyle(el), cw = el.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    if (!cw || cw >= W) return [W, H];
+    var nw = Math.max(280, Math.round(cw));
+    return [nw, Math.round(H * Math.max(0.78, nw / W))];
+  };
   function num(el) { return parseInt(((el && el.value) || '').replace(/[^0-9]/g, ''), 10) || 0; }
   function money(el, cb) {
     el.addEventListener('input', function () {
@@ -68,11 +76,34 @@
   d.querySelectorAll('button.term').forEach(function (b) { b.type = 'button'; b.setAttribute('aria-expanded', 'false'); });
   var h = d.getElementById('hdr');
   if (h) addEventListener('scroll', function () { h.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
+  /* Show what is already on screen at once; fade the rest in a little before it scrolls into view. */
+  var vh = w.innerHeight || 700, early = 'IntersectionObserver' in w ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); early.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px 8% 0px', threshold: 0 }) : null;
   d.querySelectorAll('.reveal').forEach(function (el) {
+    if (!early || el.getBoundingClientRect().top < vh * .9) { el.classList.add('in'); return; }
     var sib = el.parentNode ? [].filter.call(el.parentNode.children, function (c) { return c.classList && c.classList.contains('reveal'); }) : [], i = sib.indexOf(el);
-    if (i > 0 && !reduce) el.style.transitionDelay = Math.min(i * 90, 360) + 'ms';
-    onView(el, function () { el.classList.add('in'); }, .12);
+    if (i > 0 && !reduce) el.style.transitionDelay = Math.min(i * 60, 180) + 'ms';
+    early.observe(el);
   });
+  /* Phone menu: every page in one tap, built from the footer links so paths stay right. */
+  var nav = d.querySelector('header nav'), fl = d.querySelector('footer .links');
+  if (nav && fl && h) {
+    var mb = d.createElement('button'), mm = d.createElement('div'), here = location.pathname.replace(/index\.html$/, '');
+    mb.type = 'button'; mb.className = 'menub'; mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-controls', 'mmenu');
+    mb.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Menu';
+    mm.className = 'mmenu'; mm.id = 'mmenu';
+    [].forEach.call(fl.querySelectorAll('a'), function (a) {
+      var c = a.cloneNode(true), p = c.pathname.replace(/index\.html$/, '');
+      if (p === here) c.setAttribute('aria-current', 'page');
+      mm.appendChild(c);
+    });
+    nav.appendChild(mb); h.appendChild(mm);
+    function shut() { mm.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); }
+    mb.addEventListener('click', function (e) { e.stopPropagation(); var o = !mm.classList.contains('open'); mm.classList.toggle('open', o); mb.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) T('menu_open', {}); });
+    d.addEventListener('click', function (e) { if (!mm.contains(e.target)) shut(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+  }
   d.querySelectorAll('[data-count]').forEach(function (el) {
     var to = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length, suf = el.dataset.suffix || '';
     function paint(v) { el.innerHTML = (dec ? v.toFixed(dec) : fmt.format(Math.round(v))) + '<small>' + suf + '</small>'; }

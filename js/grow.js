@@ -68,10 +68,10 @@
     }
     var ch = $('gsChart'), svg = null, pa, pb, la, lb, gy;
     function chart(m0, s) {
-      if (!ch) return; var W = 460, H = 200, L = 6, Rm = 6, Tp = 14, Bm = 22, a = yearly(m0, 0), b = yearly(m0, s), mx = Math.max(b[N], a[N]) * 1.06;
+      if (!ch) return; var F = svg ? [+svg.getAttribute('data-w'), +svg.getAttribute('data-h')] : (window.yoyFit ? yoyFit(ch, 460, 200) : [460, 200]), W = F[0], H = F[1], L = 6, Rm = 6, Tp = 14, Bm = 22, a = yearly(m0, 0), b = yearly(m0, s), mx = Math.max(b[N], a[N]) * 1.06;
       var X = function (k) { return L + k / N * (W - L - Rm); }, Yy = function (v) { return Tp + (1 - v / mx) * (H - Tp - Bm); };
       if (!svg) {
-        svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
+        svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', 'data-w': W, 'data-h': H });
         gy = mk('g', {}, svg);
         pb = mk('path', { fill: 'rgba(29,107,69,.16)', stroke: '#1d6b45', 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, svg);
         pa = mk('path', { fill: 'rgba(200,150,46,.22)', stroke: '#c8962e', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, svg);
@@ -125,7 +125,7 @@
       if (user) { clearTimeout(tm); tm = setTimeout(function () { if (sends < 3) { sends++; T('grow_stay', { start: S, away: away }); } }, 2000); }
     }
     function drawChart(S, a, b) {
-      var W = 560, H = 220, L = 58, Rm = 12, Tp = 14, Bm = 28, n = a.length, top = Math.max.apply(null, a.concat(b)) * 1.08;
+      var F = window.yoyFit ? yoyFit($('gyChart'), 560, 220) : [560, 220], W = F[0], H = F[1], L = 58, Rm = 12, Tp = 14, Bm = 28, n = a.length, top = Math.max.apply(null, a.concat(b)) * 1.08;
       var X = function (k) { return L + k / (n - 1) * (W - L - Rm); }, Yy = function (v) { return Tp + (1 - v / top) * (H - Tp - Bm); };
       var svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Meena and Ravi\'s savings from ' + S + ' to ' + END + '. Meena ends with ' + rs(a[n - 1]) + ', Ravi with ' + rs(b[n - 1]) + '.' });
       [0, .5, 1].forEach(function (f) { mk('line', { x1: L, x2: W - Rm, y1: Yy(top * f), y2: Yy(top * f), stroke: '#ece6d4' }, svg); var t = mk('text', { x: L - 8, y: Yy(top * f) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#56645d' }, svg); t.textContent = rs(top * f); });
@@ -152,7 +152,7 @@
     var yearly = D.eq.map(function (r, i) { return { l: String(D.y0 + i), v: r }; });
     var tens = []; for (var s = 0; s + 10 <= NY; s++) { var g = 1; for (var i = s; i < s + 10; i++) g *= 1 + D.eq[i]; tens.push({ l: (D.y0 + s) + '-' + String(D.y0 + s + 9).slice(2), v: Math.pow(g, .1) - 1 }); }
     function draw() {
-      var data = view === 'year' ? yearly : tens, n = data.length, W = 560, H = 230, L = 40, Rm = 8, Tp = 12, Bm = 26;
+      var F = window.yoyFit ? yoyFit(chart, 560, 230) : [560, 230], data = view === 'year' ? yearly : tens, n = data.length, W = F[0], H = F[1], L = 40, Rm = 8, Tp = 12, Bm = 26;
       var hi = .8, lo = -.6, X = function (k) { return L + k * (W - L - Rm) / n; }, bw = (W - L - Rm) / n * .72, Yy = function (v) { return Tp + (hi - v) / (hi - lo) * (H - Tp - Bm); };
       var svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': view === 'year' ? 'Nifty 50 return in each year from ' + D.y0 + ' to ' + END + '. Five years were negative.' : 'Nifty 50 average yearly return over every ten-year stretch. None was negative.' });
       [-.5, 0, .5].forEach(function (v) { mk('line', { x1: L, x2: W - Rm, y1: Yy(v), y2: Yy(v), stroke: v === 0 ? '#9aa69f' : '#ece6d4' }, svg); var t = mk('text', { x: L - 6, y: Yy(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#56645d' }, svg); t.textContent = Math.round(v * 100) + '%'; });

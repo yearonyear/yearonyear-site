@@ -241,7 +241,7 @@
   function mk(tag, at, parent) { var n = d.createElementNS(NS, tag); for (var k in at) n.setAttribute(k, at[k]); if (parent) parent.appendChild(n); return n; }
   function drawChart() {
     if (!cur) return; var x = cur.x, wy = WAYS.filter(function (w) { return w.k === way; })[0];
-    var rp = replay(x.n, wy.w, true), n = x.n, W = 560, H = 250, L = 64, Rm = 14, Tp = 16, Bm = 30;
+    var F = window.yoyFit ? yoyFit(chartBox, 560, 250) : [560, 250], rp = replay(x.n, wy.w, true), n = x.n, W = F[0], H = F[1], L = 64, Rm = 14, Tp = 16, Bm = 30;
     var ser = [], lo = [], mid = [], hi = [];
     for (var k = 0; k <= n; k++) {
       var vals = [];

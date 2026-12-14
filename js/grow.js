@@ -55,6 +55,7 @@
   (function () {
     var box = $('gStep'); if (!box) return;
     var m = $('gsMonthly'), mv = $('gsMonthlyV'), step = 10, out = $('gsOut'), tm = null, sends = 0, N = 20;
+    if (window.yoyStep) yoyStep.mount($('gsStep'), { from: 'grow', kind: 'grow', amt: +m.value });
     function sim(m0, s) {
       /* nominal: saving rises by s each year; grows like shares did on average; result in today's rupees */
       var i = Math.pow(1 + EQ_NOM, 1 / 12) - 1, v = 0, amt = m0;
@@ -83,6 +84,7 @@
     }
     function run(user) {
       var m0 = +m.value; mv.textContent = R + fmt.format(m0) + ' a month';
+      if (window.yoyStep) yoyStep.set('grow', { amt: m0 });
       var a = sim(m0, 0), b = sim(m0, step / 100);
       tick($('gsFlat'), a.today); tick($('gsUp'), b.today); chart(m0, step / 100);
       $('gsUpL').textContent = step ? 'Raised ' + step + '% every year' : 'Raised 0% every year';

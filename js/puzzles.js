@@ -7,11 +7,12 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
   function cardMonths(B,pm,r){r=r/100;if(B<=0)return 0;if(pm<=0)return Infinity;if(r<=0)return B/pm;if(pm<=B*r)return Infinity;return -Math.log(1-r*B/pm)/Math.log(1+r)}
   function sip(m,rate,months){var i=Math.pow(1+rate/100,1/12)-1;if(i<=0)return m*months;return m*((Math.pow(1+i,months)-1)/i)}
   var P=[
-   {id:'compound',q:'You put '+R+'1,00,000 in a deposit that pays 10% a year, and leave the interest in. How much is there after 5 years?',
-    min:120000,max:220000,step:1000,start:150000,ans:fv(100000,10,5),show:function(v){return R+fmt.format(Math.round(v))},
-    answer:'₹1,61,051',why:'Not ₹1,50,000. Each year\'s interest starts earning interest too. That same force works for you in savings and against you in loans.',
-    fact:'In a national survey of about 75,000 Indian adults, only 6 in 100 got a compound interest question right (NCFE, 2019).',
-    own:[['Amount',100000,'m'],['Rate a year (%)',10,'p'],['Years',5,'y']],ownCalc:function(v){var x=fv(v[0],v[1],v[2]);return 'After '+v[2]+(v[2]===1?' year: ':' years: ')+rs(x)+'. The interest on interest alone is '+rs(x-v[0]-v[0]*v[1]/100*v[2])+'.'}},
+   {id:'rate',q:'A loan app says its rate is "only 2% a month". You borrow '+R+'10,000, pay nothing back for a year, and each month\'s interest is added to what you owe. How much do you owe after 12 months?',
+    min:11000,max:16000,step:100,start:12000,ans:10000*Math.pow(1.02,12),show:function(v){return R+fmt.format(Math.round(v))},
+    judge:function(g,a){var off=Math.abs(g-a);return off<=100?['good','Spot on',true]:off<=250?['mid','Close',true]:['far','Off by '+R+fmt.format(Math.round(off/10)*10),false]},
+    answer:'₹12,682',why:'Not ₹12,400. Each month\'s 2% is charged on last month\'s interest too. "2% a month" sounds small, but it works out to about 27% a year once it builds up.',
+    fact:'Since 1 October 2024, banks and NBFCs must give you a Key Facts Statement before you sign a personal, vehicle, home or other retail loan. It shows the yearly cost with all charges included, called the APR, so you can compare loans on one number (RBI circular, 15 April 2024). Credit cards are not covered.',
+    own:[['You borrow',10000,'m'],['Rate a month (%)',2,'p'],['Months',12,'y']],ownCalc:function(v){if(v[0]<=0)return 'Type what you borrow.';var x=v[0]*Math.pow(1+v[1]/100,v[2]),yr=(Math.pow(1+v[1]/100,12)-1)*100;return 'After '+v[2]+(v[2]===1?' month':' months')+' you owe '+rs(x)+'. '+v[1]+'% a month works out to about '+(Math.round(yr*10)/10)+'% a year.'}},
    {id:'card',q:'You owe '+R+'50,000 on a credit card that charges 3.75% a month. You pay '+R+'2,500 every month and spend nothing more on it. How many months until it\'s cleared?',
     min:6,max:60,step:1,start:20,ans:cardMonths(50000,2500,3.75),show:function(v){return Math.round(v)+' months'},
     answer:'About 38 months, and about ₹44,000 extra in interest',why:'At 3.75% a month, ₹1,875 of your first ₹2,500 goes to interest. Only ₹625 reduces what you owe.',
@@ -45,7 +46,7 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
     h+='<div id="rv"></div></div>';body.innerHTML=h;
     if(p.opts){body.querySelectorAll('.opts button').forEach(function(b){b.addEventListener('click',function(){if(body.querySelector('.opts button.pick'))return;b.classList.add('pick');var ok=+b.dataset.j===p.right;reveal(p,ok?['good','Right',true]:['far','Not quite',false],null)})})}
     else{var g=document.getElementById('pg');g.addEventListener('input',function(){document.getElementById('pgv').textContent=p.show(+g.value)});
-      document.getElementById('lock').addEventListener('click',function(){g.disabled=true;this.remove();reveal(p,verdict(+g.value,p.ans),+g.value)})}
+      document.getElementById('lock').addEventListener('click',function(){g.disabled=true;this.remove();reveal(p,(p.judge||verdict)(+g.value,p.ans),+g.value)})}
   }
   function reveal(p,v,guess){
     res[k]=v[2];paintDots();T('puzzle_answer',{id:p.id,result:v[2]?'close':'far',verdict:v[1].replace(/[0-9]+%/,'x%'),guess:guess===null?String(v[1]):Math.round(guess)});

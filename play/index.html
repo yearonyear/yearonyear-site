@@ -16,7 +16,9 @@
 <meta property="og:title" content="Life in Rupees: a money game with your own numbers">
 <meta property="og:description" content="Six choices, one life, about two minutes. See where your own numbers take you.">
 <meta property="og:url" content="https://yearonyear.in/play/">
-<meta property="og:image" content="https://yearonyear.in/assets/og-image-v2.png">
+<meta property="og:image" content="https://yearonyear.in/assets/og-play.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--green:#144c30;--green2:#1f6b45;--green3:#0d3521;--gold:#b8892b;--gold-l:#e3c47e;--gold-d:#8f6f22;--cream:#faf7ee;--ink:#1d2a24;--muted:#56645d;--line:#e6dfca;--good:#2e7d52;--bad:#b4442f;--ease:cubic-bezier(.2,.7,.2,1)}
@@ -341,6 +343,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
 </style>
 <script src="/js/track.js" defer></script>
 <script src="/js/step.js" defer></script>
+<script src="/js/share.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -788,6 +791,44 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     });
   }
   /* how it felt: calm after each choice, the hardest moment, the best lift, and the end */
+  var FEEL = null;
+  /* a picture of how this life felt, for sharing: the result's name and its weather, never any amounts */
+  function shareCard(arch) {
+    return new Promise(function (done) {
+      try {
+        var W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+        var x = cv.getContext('2d'); if (!x || !cv.toBlob || !FEEL) return done(null);
+        var serif = (document.fonts && document.fonts.check && document.fonts.check('600 40px Fraunces')) ? 'Fraunces, Georgia, serif' : 'Georgia, serif', sans = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+        function wrap(t, maxW, y, lh) { var ws = String(t).split(' '), line = ''; ws.forEach(function (w0) { var tt = line ? line + ' ' + w0 : w0; if (x.measureText(tt).width > maxW && line) { x.fillText(line, 90, y); y += lh; line = w0; } else line = tt; }); if (line) { x.fillText(line, 90, y); y += lh; } return y; }
+        x.fillStyle = '#f7f4ec'; x.fillRect(0, 0, W, H); x.fillStyle = '#144c30'; x.fillRect(0, 0, W, 16);
+        x.fillStyle = '#8f6f22'; x.font = '700 30px ' + sans; x.fillText('LIFE IN RUPEES', 90, 140);
+        x.fillStyle = '#4a5852'; x.font = '400 46px ' + serif; x.fillText('My life came out', 90, 236);
+        x.fillStyle = '#144c30'; x.font = '600 92px ' + serif; var y = wrap(arch[0], 900, 350, 104);
+        x.fillStyle = '#3d4a44'; x.font = '400 38px ' + sans; y = wrap(arch[1], 900, y + 10, 52);
+        var top = Math.max(y + 70, 640);
+        x.fillStyle = '#8f6f22'; x.font = '700 28px ' + sans; x.fillText('HOW IT FELT, CHOICE BY CHOICE', 90, top);
+        var cells = FEEL.pts.map(function (q) { return { p: q.b, a: q.age }; }); if (FEEL.extra) cells.push({ p: FEEL.end, a: FEEL.endAge });
+        var cw = 900 / cells.length, col = ['#b8892b', '#5f8a6e', '#6f7f8c', '#4f6273'], left = cells.length;
+        x.fillStyle = '#e9e3d2'; x.fillRect(90, top + 40, 900, 2);
+        var after = function () {
+          if (--left > 0) return;
+          var fy = top + 330; x.fillStyle = '#e9e3d2'; x.fillRect(90, fy, 900, 2);
+          x.fillStyle = '#22332b'; x.font = '400 38px ' + sans; var y2 = wrap('One life, six money choices, played on India\u2019s real market years. What would yours be?', 900, fy + 80, 52);
+          x.fillStyle = '#144c30'; x.font = '700 44px ' + sans; x.fillText('yearonyear.in/play', 90, y2 + 40);
+          x.fillStyle = '#6b7a72'; x.font = '400 26px ' + sans; x.fillText('A game for learning. Past years are not a forecast.', 90, H - 70);
+          try { cv.toBlob(function (b) { done(b || null); }, 'image/png'); } catch (e) { done(null); }
+        };
+        cells.forEach(function (c, k) {
+          var k0 = C.band(c.p), cx = 90 + cw * k + cw / 2, im = new Image();
+          var svg = C.sky(c.p).svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" ').replace('stroke="currentColor"', 'stroke="' + col[k0] + '"');
+          x.fillStyle = '#4a5852'; x.font = '600 30px ' + sans; x.textAlign = 'center'; x.fillText('Age ' + c.a, cx, top + 250); x.textAlign = 'left';
+          im.onload = function () { try { x.drawImage(im, cx - 55, top + 90, 110, 110); } catch (e) {} after(); };
+          im.onerror = after;
+          im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        });
+      } catch (e) { done(null); }
+    });
+  }
   function feelHtml() {
     if (!dec.length) return '';
     var pts = [], i, s0, s1;
@@ -812,6 +853,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     var K = function (id) { return C.name(id) || (G.CARDS[id] || {}).kick || ''; }, wx = function (v) { var k = C.sky(v); return '<span class="wx k' + k.b + '">' + k.svg + '</span>'; };
     var li = low ? '<li><span class="ev sm bad">' + C.icon(low.id) + '</span><span><b>Hardest moment:</b> ' + esc(K(low.id)) + ', age ' + low.age + '. Calm fell from ' + Math.round(low.a) + ' to ' + Math.round(low.b) + '.</span></li>' : '';
     if (lift) li += '<li><span class="ev sm good">' + C.icon(lift.id) + '</span><span><b>Biggest relief:</b> ' + esc(K(lift.id)) + ', age ' + lift.age + '. Calm rose from ' + Math.round(lift.a) + ' to ' + Math.round(lift.b) + '.</span></li>';
+    FEEL = { pts: pts, end: end, endAge: endAge, extra: extra };
     li += '<li><span class="ev sm good">' + C.icon('retire') + '</span><span><b>At ' + endAge + ':</b> ' + wx(end) + ' ' + C.sky(end).word.toLowerCase() + ', calm ' + Math.round(end) + ' out of 100.</span></li>';
     return '<div class="panel feel"><h3>How it felt</h3>' + g + '<ul>' + li + '</ul></div>';
   }
@@ -833,6 +875,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     });
     h += '<p class="lo" id="eLeft"></p><p class="lo">Same luck, same choices.</p></div>';
     h += '</div>';
+    h += '<div id="eShare" hidden></div>';
     h += '<p class="hope">This was one possible life, played on past years. Your real one is still being written, and it changes the same way: one small choice at a time.</p>';
     h += '<div class="btns"><button class="b1" type="button" id="eSame">Same luck, different choices</button><button class="b2" type="button" id="eNew">Play with new luck</button><button class="b3" type="button" id="eNums">Change my numbers</button></div>';
     h += '<p class="disc">The events are made up. Your markets followed India\'s real years from ' + G.marketYear(seed) + ' onward, wrapping back to 2000 after 2025: half bank deposits, half the Nifty 50 index, after rising prices. The crash card is made up, to show how a sudden fall feels. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="/">Back to Year on Year</a></p>';
@@ -847,6 +890,11 @@ button.opt:not(:disabled):active{transform:scale(.98)}
       setTimeout(function () { $('end').classList.remove('first'); }, 8000);
     }
     wireMarks();
+    if (window.yoyShare) yoyShare.mount($('eShare'), { from: 'play', path: '/play/', title: 'Enjoyed it? Pass it on',
+      why: 'Most people never see their whole money life in one go. Two minutes of this can start a good conversation with a friend or family.',
+      result: 'Include my result (no amounts)', cardAlt: arch[0],
+      text: function (r) { return r ? 'I played Life in Rupees: one life, six money choices, on India\u2019s real market years. Mine came out \u201c' + arch[0] + '\u201d. What would yours be?' : 'Life in Rupees: one life, six money choices, played on India\u2019s real market years. Takes two minutes, worth a try:'; },
+      card: function () { return shareCard(arch); } });
     if (window.yoyStep) yoyStep.mount($('eStep'), { from: 'play', kind: 'save', amt: sc ? sc.step : Math.max(500, Math.round(inp.pay * 0.03 / 500) * 500) });
     leftLine(END_IN);
     sliders(inp).forEach(function (z) {

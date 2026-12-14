@@ -68,7 +68,7 @@ a{color:var(--green2)}
 
 /* meters */
 .meters{position:sticky;top:51px;z-index:20;background:var(--cream);padding:8px 0 6px;border-bottom:1px solid var(--line)}
-.where{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.where{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);margin-bottom:6px}
 .where b{color:var(--green)}
 .dots{display:flex;gap:4px}.dots i{width:18px;height:5px;border-radius:3px;background:#e6dfca}.dots i.on{background:var(--gold)}.dots i.done{background:var(--green2)}
 .mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -242,11 +242,11 @@ a{color:var(--green2)}
       <div class="where"><span>Age <b id="age">27</b></span><span class="dots" id="dots" aria-hidden="true"></span><span id="step">Choice 1 of 6</span></div>
       <div class="mrow">
         <div class="m" id="mBank"><div class="l">Savings</div><div class="v">₹0</div><span class="d" aria-hidden="true"></span></div>
-        <div class="m" id="mPot"><div class="l">Investments</div><div class="v">₹0</div><span class="d" aria-hidden="true"></span></div>
+        <div class="m" id="mPot"><div class="l">Invested</div><div class="v">₹0</div><span class="d" aria-hidden="true"></span></div>
         <div class="m" id="mOwe"><div class="l">Owed</div><div class="v">₹0</div><span class="d" aria-hidden="true"></span></div>
         <div class="m" id="mPeace"><div class="l">Calm</div><div class="v">60</div><div class="bar"><i></i></div><span class="d" aria-hidden="true"></span></div>
       </div>
-      <p class="mhelp">Savings is cash you can use. Investments is money put to work. Owed is your loans. Calm is how settled life feels, out of 100.</p>
+      <p class="mhelp">Savings is cash you can use. Invested is money put to work. Owed is your loans. Calm is how settled life feels, out of 100.</p>
     </div>
   </div>
   <div class="stage" id="stage" aria-live="polite"></div>
@@ -417,7 +417,7 @@ a{color:var(--green2)}
     $('bAge').textContent = a + ' → ' + (final ? inp.stop : b);
     if (final) { var stopS = G.run(inp, seed, dec, inp.stop); $('bAge').textContent = a < inp.stop ? a + ' → ' + inp.stop : 'Age ' + a + ' on'; after = stopS.age > a ? stopS : after; }
     $('bList').innerHTML = lines.map(function (l) { return '<li>' + esc(l.text) + '</li>'; }).join('');
-    $('bInv').textContent = (before.pot > 0 || after.pot > 0) && !final ? 'Investments ' + S(before.pot) + ' → ' + S(after.pot) + ' (real past years)' : '';
+    $('bInv').textContent = (before.pot > 0 || after.pot > 0) && !final ? 'Invested ' + S(before.pot) + ' → ' + S(after.pot) + ' (real past years)' : '';
     var ms = reduce ? 2200 : (lines.length ? 2600 : 1500);
     var bar = $('bBar'); bar.style.transition = 'none'; bar.style.width = '0';
     $('beat').hidden = false; d.querySelector('#beat .skip').hidden = idx > 0;

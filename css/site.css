@@ -659,6 +659,6 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px}
 .two{grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
 .two>div{padding:12px 12px;border-radius:14px}
 .two span{font-size:.78rem;line-height:1.3}
-.two b{font-size:1.45rem}
+.two b{font-size:1.3rem;line-height:1.25;white-space:nowrap}
 .gcard{padding:18px 16px}
 }

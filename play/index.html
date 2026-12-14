@@ -84,7 +84,7 @@ a{color:var(--green2)}
 .stage{max-width:720px;margin:0 auto;padding:18px 16px 60px}
 
 /* card */
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 22px;box-shadow:0 18px 44px rgba(20,76,48,.08);animation:cin .5s var(--ease)}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 22px;box-shadow:0 18px 44px rgba(20,76,48,.08);animation:cin .9s var(--ease)}
 @keyframes cin{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
 .card .kick{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);font-weight:700}
 .card h2{font-size:1.6rem;margin:6px 0 10px}
@@ -107,7 +107,7 @@ a{color:var(--green2)}
 .opt .ch span.loan{border-color:#e7b6a9;color:var(--bad)}
 .opt:disabled{cursor:default;opacity:.45}
 .opt.pick{opacity:1;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(20,76,48,.1)}
-.result{margin-top:16px;animation:cin .45s var(--ease)}
+.result{margin-top:16px;animation:cin .8s var(--ease)}
 .result .res{font-size:1.05rem;margin:0 0 12px;padding-left:14px;border-left:3px solid var(--gold)}
 .why{background:#f3efe1;border-radius:12px;padding:12px 14px;font-size:.94rem;color:#3c4a43}
 .why b{display:block;color:var(--green);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
@@ -129,7 +129,7 @@ a{color:var(--green2)}
 .ch span.bad{border-color:#e7b6a9;color:var(--bad)}
 
 /* beat */
-.beat{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,var(--green),var(--green3));color:#dfeae3;display:flex;align-items:center;justify-content:center;padding:24px;animation:fade .3s;cursor:pointer}
+.beat{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,var(--green),var(--green3));color:#dfeae3;display:flex;align-items:center;justify-content:center;padding:24px;animation:fade .7s;cursor:pointer}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .beat .in{max-width:440px;width:100%;text-align:center}
 .beat .k{color:var(--gold-l);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
@@ -143,6 +143,8 @@ a{color:var(--green2)}
 
 /* end */
 .end{max-width:720px;padding:26px 16px 70px}
+.ecols{display:block}
+@media(min-width:980px){.end{max-width:1180px;padding:34px 28px 80px}.end .ehero,.end .tiles{max-width:760px;margin-left:auto;margin-right:auto}.ecols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 26px;align-items:start}.ecol>.panel:first-child,.ecol>*:first-child{margin-top:0}.end .hope,.end .btns,.end .disc{max-width:760px;margin-left:auto;margin-right:auto}}
 .end .k{color:var(--gold-d);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:center}
 #eT:focus{outline:none}
 .end h1{text-align:center;font-size:clamp(1.9rem,6.5vw,2.7rem);margin:8px 0 6px;font-variant-numeric:tabular-nums}
@@ -216,17 +218,17 @@ a{color:var(--green2)}
 @keyframes ePop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
 @keyframes eRing{from{stroke-dashoffset:var(--L)}}
 @keyframes eGrowX{from{width:0}}
-.end.first .ehero::before{animation:eGlow 2.4s cubic-bezier(.22,.61,.36,1) both}
-.end.first .ehero .k,.end.first .ehero h1,.end.first .ehero .line,.end.first .ehero .arch{animation:eUp .9s cubic-bezier(.22,.61,.36,1) both}
-.end.first .ehero h1{animation-delay:.12s}.end.first .ehero .line{animation-delay:.3s}.end.first .ehero .arch{animation-delay:.45s}
-.end.first .tile{animation:eUp .9s cubic-bezier(.22,.61,.36,1) both}
-.end.first .tile:nth-child(1){animation-delay:.5s}.end.first .tile:nth-child(2){animation-delay:.65s}.end.first .tile:nth-child(3){animation-delay:.8s}
-.end.first .tile .rf{animation:eRing 1.8s cubic-bezier(.22,.61,.36,1) .9s both}
-.end.first #eChart .ar{animation:eFade 1.6s ease 1s both}
-.end.first #eChart .mk,.end.first #eChart .pk,.end.first #eChart .sd{transform-box:fill-box;transform-origin:center;animation:ePop .6s cubic-bezier(.22,.61,.36,1) both}
-.end.first #eChart .pk{animation-delay:2.1s}.end.first #eChart .sd{animation-delay:1.9s}
-.end.first .scb i{animation:eGrowX 1.4s cubic-bezier(.22,.61,.36,1) .6s both}
-.end.first .mom .db i{animation:eGrowX 1.2s cubic-bezier(.22,.61,.36,1) .8s both}
+.end.first .ehero::before{animation:eGlow 3.4s cubic-bezier(.22,.61,.36,1) both}
+.end.first .ehero .k,.end.first .ehero h1,.end.first .ehero .line,.end.first .ehero .arch{animation:eUp 1.4s cubic-bezier(.22,.61,.36,1) both}
+.end.first .ehero h1{animation-delay:.3s}.end.first .ehero .line{animation-delay:.9s}.end.first .ehero .arch{animation-delay:1.4s}
+.end.first .tile{animation:eUp 1.3s cubic-bezier(.22,.61,.36,1) both}
+.end.first .tile:nth-child(1){animation-delay:1.9s}.end.first .tile:nth-child(2){animation-delay:2.3s}.end.first .tile:nth-child(3){animation-delay:2.7s}
+.end.first .tile .rf{animation:eRing 2.6s cubic-bezier(.22,.61,.36,1) 2.6s both}
+.end.first #eChart .ar{animation:eFade 2.4s ease 3s both}
+.end.first #eChart .mk,.end.first #eChart .pk,.end.first #eChart .sd{transform-box:fill-box;transform-origin:center;animation:ePop .9s cubic-bezier(.22,.61,.36,1) 3.4s both}
+.end.first #eChart .pk{animation-delay:5.6s}.end.first #eChart .sd{animation-delay:5.2s}
+.end.first .scb i{animation:eGrowX 2s cubic-bezier(.22,.61,.36,1) 1.2s both}
+.end.first .mom .db i{animation:eGrowX 1.8s cubic-bezier(.22,.61,.36,1) 1.2s both}
 @media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}.tiles .tile:first-child{grid-column:1/-1;min-height:0}.tile .tv{font-size:1.35rem}.scb .r{grid-template-columns:96px 1fr auto;font-size:.8rem}.mom .ag{width:34px;height:34px;font-size:.84rem}}
 @media(max-width:560px){
   .grid{grid-template-columns:1fr}
@@ -261,28 +263,28 @@ a{color:var(--green2)}
 .life i.done{width:22px;height:22px;margin:-11px 0 0 -11px;border:0;background:#e9f2ec;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .life i.done.bad{background:#fbece6;color:#b5543a}
 .life i svg{width:14px;height:14px}
-.life i.pop{animation:pop .5s var(--ease)}
+.life i.pop{animation:pop .9s var(--ease)}
 .scene .who{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .scene .wn{display:flex;flex-direction:column;min-width:0}
 .scene .wn b{font-family:Fraunces,Georgia,serif;color:var(--green);font-size:clamp(1.3rem,4.6vw,1.6rem);line-height:1.15;font-weight:650;letter-spacing:-.01em}
 .scene.crisis .wn b{color:#9b4630}
 .scene .kick{letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;color:var(--muted);font-weight:700;margin-bottom:2px}
 .scene .txt{font-size:1.04rem;color:#2f3d36;line-height:1.55}
-.scene.enter .ev{animation:pop .6s var(--ease) both}
-.scene.enter .wn{animation:sIn .45s var(--ease) .1s both}
-.scene.enter .txt{animation:sIn .45s var(--ease) .25s both}
-.scene.enter .opt{animation:sIn .4s var(--ease) both}
-.scene.enter .opt:nth-child(1){animation-delay:.4s}.scene.enter .opt:nth-child(2){animation-delay:.5s}.scene.enter .opt:nth-child(3){animation-delay:.6s}.scene.enter .opt:nth-child(4){animation-delay:.7s}
+.scene.enter .ev{animation:pop 1s var(--ease) .1s both}
+.scene.enter .wn{animation:sIn .8s var(--ease) .3s both}
+.scene.enter .txt{animation:sIn .9s var(--ease) .7s both}
+.scene.enter .opt{animation:sIn .8s var(--ease) both}
+.scene.enter .opt:nth-child(1){animation-delay:1.5s}.scene.enter .opt:nth-child(2){animation-delay:1.75s}.scene.enter .opt:nth-child(3){animation-delay:2s}.scene.enter .opt:nth-child(4){animation-delay:2.25s}
 .opt{transition:transform .2s var(--ease),box-shadow .2s,border-color .2s,opacity .3s}
 @media(hover:hover){button.opt:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,76,48,.1)}}
 button.opt:not(:disabled):active{transform:scale(.98)}
 @keyframes sIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{opacity:0;transform:scale(.4) rotate(-12deg)}60%{opacity:1;transform:scale(1.12) rotate(3deg)}100%{transform:none}}
-.result .res{animation:sIn .4s var(--ease) .35s both}
-.result .next{animation:sIn .4s var(--ease) .6s both}
+.result .res{animation:sIn .9s var(--ease) .5s both}
+.result .next{animation:sIn .8s var(--ease) 2.2s both}
 .coin{position:fixed;z-index:60;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6dd97,#c9982f 70%);color:#7a5a12;font:700 11px/18px Inter,system-ui,sans-serif;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,.18);pointer-events:none}
 .coin.out{background:radial-gradient(circle at 35% 30%,#f3b9a6,#c2593d 70%);color:#fff}
-.m.hit{animation:hit .45s var(--ease)}
+.m.hit{animation:hit .9s var(--ease)}
 @keyframes hit{40%{transform:scale(1.06)}100%{transform:none}}
 .m .v{transition:font-variation-settings .3s}
 .m.hit .v{font-weight:700}
@@ -290,13 +292,13 @@ button.opt:not(:disabled):active{transform:scale(.98)}
 .m .sky{position:absolute;bottom:11px;right:6px;width:17px;height:17px;color:#b8892c;transition:color .5s}
 .m .sky svg{width:100%;height:100%;display:block}
 .m .sky.k2{color:#8a8f98}.m .sky.k3{color:#9b4630}
-.m .sky.turn{animation:pop .5s var(--ease)}
+.m .sky.turn{animation:pop 1s var(--ease)}
 
-.scene.jolt .who{animation:jolt .5s var(--ease) .35s both}
-@keyframes jolt{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.scene.jolt .who{animation:jolt 1.2s ease-in-out .5s both}
+@keyframes jolt{0%,100%{transform:none}25%{transform:translateX(-3px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}
 .result.worse .res{border-left-color:#c27a63}
 .result.relief .res{border-left-color:var(--gold);background:linear-gradient(90deg,#fff4d6,rgba(255,244,214,0));border-radius:0 10px 10px 0;padding:8px 10px 8px 14px}
-.result.relief .res{animation:sIn .4s var(--ease) .35s both,warm 1.6s var(--ease) .5s both}
+.result.relief .res{animation:sIn .9s var(--ease) .5s both,warm 2.6s ease-in-out 1s both}
 @keyframes warm{0%{box-shadow:0 0 0 0 rgba(212,160,60,0)}40%{box-shadow:0 0 22px 2px rgba(212,160,60,.35)}100%{box-shadow:0 0 0 0 rgba(212,160,60,0)}}
 .feel{display:grid;gap:10px}
 .feel svg.fl{width:100%;height:auto;display:block}
@@ -318,7 +320,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
 .beat .age{margin:0}
 .ybars{display:flex;justify-content:center;gap:6px;margin:8px auto 4px}
 .yb{flex:1 1 0;max-width:32px;min-width:0;display:grid;grid-template-rows:16px 38px 16px 38px 16px}
-.yb i{grid-row:2;align-self:end;height:var(--h);min-height:2px;border-radius:3px 3px 1px 1px;background:#7fc79c;transform-origin:50% 100%;animation:yUp .55s var(--ease) calc(var(--i) * 90ms + .2s) both}
+.yb i{grid-row:2;align-self:end;height:var(--h);min-height:2px;border-radius:3px 3px 1px 1px;background:#7fc79c;transform-origin:50% 100%;animation:yUp 1s var(--ease) calc(var(--i) * 220ms + .5s) both}
 .yb.dn i{grid-row:4;align-self:start;border-radius:1px 1px 3px 3px;background:#e59a86;transform-origin:50% 0}
 .yb.fk i{background:#a9b5ad}
 .yb em{grid-row:3;align-self:center;font-style:normal;font-size:.62rem;color:#b9cdbf;text-align:center;line-height:1;white-space:nowrap}
@@ -326,7 +328,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
 .yb.dn b{grid-row:5;align-self:start}
 @keyframes yUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .ycap{font-size:.74rem;color:#b9cdbf;margin:0 0 12px;line-height:1.4}
-.beat li{display:flex;align-items:center;gap:10px;animation:sIn .45s var(--ease) calc(var(--i) * 160ms + .5s) both}
+.beat li{display:flex;align-items:center;gap:10px;animation:sIn .9s var(--ease) calc(var(--i) * 450ms + var(--l0, 1.2s)) both}
 .beat li .ev{background:rgba(255,255,255,.12);color:#cfe6d6}.beat li .ev.good{background:rgba(230,198,120,.2);color:var(--gold-l)}
 .beat li.big{background:rgba(230,198,120,.14)}
 .spark{position:fixed;z-index:61;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--gold-l);pointer-events:none}
@@ -340,7 +342,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
 <script src="../js/step.js" defer></script>
 </head>
 <body>
-<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: game and home page. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
+<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: calmer game, fuller end screen. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
 <header class="top">
 <a class="brand" href="../index.html"><img src="../assets/logo-mark.svg" alt="" width="30" height="30">Year on Year</a>
 <span class="gt">Life in Rupees</span>
@@ -484,14 +486,14 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     last[id] = v;
     if (el._tw) cancelAnimationFrame(el._tw);
     if (old == null || reduce || old === v || typeof requestAnimationFrame !== 'function') el.textContent = fmt(v);
-    else { var t1 = null; el._tw = requestAnimationFrame(function stepM(t) { if (!t1) t1 = t; var q = Math.min(1, (t - t1) / 700), e = 1 - Math.pow(1 - q, 3); el.textContent = fmt(q < 1 ? old + (v - old) * e : v); el._tw = q < 1 ? requestAnimationFrame(stepM) : 0; }); }
+    else { var t1 = null; el._tw = requestAnimationFrame(function stepM(t) { if (!t1) t1 = t; var q = Math.min(1, (t - t1) / 1300), e = 1 - Math.pow(1 - q, 3); el.textContent = fmt(q < 1 ? old + (v - old) * e : v); el._tw = q < 1 ? requestAnimationFrame(stepM) : 0; }); }
     if (old == null) return;
     var diff = v - old;
     if (Math.abs(diff) >= (id === 'mPeace' ? 2 : 1000)) {
       var up = diff > 0;
       pill.textContent = (up ? '+' : '−') + (id === 'mPeace' ? Math.round(Math.abs(diff)) : S(Math.abs(diff)));
       pill.className = 'd on ' + (up === goodUp ? 'up' : 'dn'); box.classList.add('flash');
-      setTimeout(function () { pill.className = 'd'; box.classList.remove('flash'); }, 1600);
+      setTimeout(function () { pill.className = 'd'; box.classList.remove('flash'); }, 2800);
     }
   }
   function meters(s) {
@@ -589,7 +591,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
           { transform: 'translate(' + (p.x + jx) + 'px,' + p.y + 'px) scale(.4)', opacity: 0 },
           { transform: 'translate(' + ((p.x + q.x) / 2 + jx) + 'px,' + (Math.min(p.y, q.y) + lift) + 'px) scale(1)', opacity: 1, offset: .5 },
           { transform: 'translate(' + q.x + 'px,' + q.y + 'px) scale(.6)', opacity: .2 }
-        ], { duration: 620, delay: k * 120 + j * 55, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'both' });
+        ], { duration: 1150, delay: 250 + k * 260 + j * 120, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'both' });
         an.onfinish = (function (el, box, last) { return function () { el.remove(); if (last && box) { box.classList.remove('hit'); void box.offsetWidth; box.classList.add('hit'); } if (--left === 0) done(); }; })(c, mv.inn ? m : null, j === n - 1);
       }
     });
@@ -609,11 +611,11 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     return k >= ys.length ? f(ys) : f(ys.slice(0, k)) + ', then ' + f(ys.slice(k));
   }
   function countAge(a, b, ys) {
-    var el = $('bAge'), yr = $('bYr'), n = Math.max(1, b - a), step = 90, t0 = null;
+    var el = $('bAge'), yr = $('bYr'), n = Math.max(1, b - a), step = Math.max(160, Math.min(320, 2400 / Math.max(1, b - a))), t0 = null;
     if (reduce || typeof requestAnimationFrame !== 'function') { el.textContent = a + ' → ' + b; yr.textContent = yrRange(ys); return; }
     el.textContent = a + ' → ' + a;
     requestAnimationFrame(function tick(t) {
-      if (!t0) t0 = t; var k = Math.min(n, Math.floor((t - t0 - 200) / step) + 1); if (k < 0) k = 0;
+      if (!t0) t0 = t; var k = Math.min(n, Math.floor((t - t0 - 600) / step) + 1); if (k < 0) k = 0;
       el.textContent = a + ' → ' + (a + k); if (ys.length) yr.textContent = String(ys[Math.min(ys.length - 1, Math.max(0, k - 1))]);
       if (k < n && !$('beat').hidden) requestAnimationFrame(tick); else if (ys.length) yr.textContent = yrRange(ys);
     });
@@ -666,8 +668,9 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     if (!$('bYrs').innerHTML) lastYs = [];
     var shownTo = final ? Math.max(a, inp.stop) : b;
     if (final && !(a < inp.stop)) { $('bYr').textContent = ''; } else countAge(a, shownTo, lastYs);
+    var l0 = Math.min(3.4, 1 + (lastYs.length || 0) * 0.24); $('bList').style.setProperty('--l0', l0 + 's');
     var bigs = $('bList').querySelectorAll('li.big .ev');
-    [].forEach.call(bigs, function (e, k) { setTimeout(function () { if (!$('beat').hidden) sparks(e); }, 700 + (+e.parentNode.style.getPropertyValue('--i') || 0) * 160 + k * 120); });
+    [].forEach.call(bigs, function (e, k) { setTimeout(function () { if (!$('beat').hidden) sparks(e); }, l0 * 1000 + 800 + (+e.parentNode.style.getPropertyValue('--i') || 0) * 450 + k * 150); });
     $('bInv').textContent = (before.pot > 0 || after.pot > 0) && !final ? 'Invested ' + S(before.pot) + ' → ' + S(after.pot) : '';
     $('beat').hidden = false; $('beat').classList.toggle('still', !!reduce);
     if (!final) meters(after);
@@ -765,10 +768,10 @@ button.opt:not(:disabled):active{transform:scale(.98)}
   }
   function countUp(root) {
     root.querySelectorAll('.cnt').forEach(function (el) {
-      var to = +el.dataset.v; if (reduce || to <= 0) return; var t1 = null, ms = 1500;
+      var to = +el.dataset.v; if (reduce || to <= 0) return; var t1 = null, ms = 2400;
       el.textContent = (el.dataset.p || '') + S(0);
       function step(t) { if (!t1) t1 = t; var p = Math.min(1, (t - t1) / ms), e = 1 - Math.pow(1 - p, 3); el.textContent = (el.dataset.p || '') + S(p < 1 ? Math.round(to * e / 1000) * 1000 : to); if (p < 1) requestAnimationFrame(step); }
-      setTimeout(function () { requestAnimationFrame(step); }, 350);
+      setTimeout(function () { requestAnimationFrame(step); }, 2300);
     });
   }
   function wireMarks() {
@@ -819,15 +822,18 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     var h = '<div class="ehero"><div class="k">Your life in rupees</div><h1 id="eT" tabindex="-1" class="' + (hd.neg ? 'neg' : '') + '">' + esc(hd.h) + '</h1><p class="line" id="eLine">' + esc(hd.l) + '</p>';
     h += '<p class="arch"><b>' + esc(arch[0]) + '.</b> ' + esc(arch[1]) + '</p></div>';
     h += '<div class="tiles" id="eTiles">' + tiles(o, inp, mm) + '</div>';
+    h += '<div class="ecols"><div class="ecol">';
     h += '<div class="panel"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop, dec) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div><p class="mkt" id="eMk">Tap a numbered dot to see the choice you made at that age.</p><p class="rd"><b>How to read it:</b> the green line is what you have at each age: savings plus investments, minus loans, not counting a home. The shaded part is your working years, and the gold dot is the age you stop. A gold ring, when there is one, marks your highest point. If the line drops below the red dashed line, you owe more than you have.</p></div>';
     h += feelHtml();
-    h += smallHtml(sc, inp) + '<div id="eStep"></div>';
     h += '<div class="panel"><h3>Choices that mattered</h3><ul class="mom" id="eMom">' + momHtml(mm, o.s) + '</ul></div>';
+    h += '</div><div class="ecol">';
+    h += smallHtml(sc, inp) + '<div id="eStep"></div>';
     h += '<div class="panel" id="eSl"><h3>Drag to try other numbers <span class="diff" id="eDiff" hidden></span></h3>';
     sliders(inp).forEach(function (z) {
       h += '<div class="sl"><div class="row"><label for="s_' + z.k + '">' + esc(z.lb) + '</label><output id="o_' + z.k + '" for="s_' + z.k + '">' + esc(z.f(inp[z.k])) + '</output></div><input type="range" id="s_' + z.k + '" min="' + z.min + '" max="' + Math.round(z.max) + '" step="' + z.step + '" value="' + inp[z.k] + '"></div>';
     });
     h += '<p class="lo" id="eLeft"></p><p class="lo">Same luck, same choices.</p></div>';
+    h += '</div></div>';
     h += '<p class="hope">This was one possible life, played on past years. Your real one is still being written, and it changes the same way: one small choice at a time.</p>';
     h += '<div class="btns"><button class="b1" type="button" id="eSame">Same luck, different choices</button><button class="b2" type="button" id="eNew">Play with new luck</button><button class="b3" type="button" id="eNums">Change my numbers</button></div>';
     h += '<p class="disc">The events are made up. Your markets followed India\'s real years from ' + G.marketYear(seed) + ' onward, wrapping back to 2000 after 2025: half bank deposits, half the Nifty 50 index, after rising prices. The crash card is made up, to show how a sudden fall feels. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="../index.html">Back to Year on Year</a></p>';
@@ -836,10 +842,10 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     if (!reduce) {
       $('end').classList.add('first');
       var ln = root.querySelector('#eChart .ln');
-      if (ln && ln.getTotalLength) { var len = ln.getTotalLength() || 900; ln.style.strokeDasharray = len; ln.style.strokeDashoffset = len; requestAnimationFrame(function () { requestAnimationFrame(function () { ln.style.transition = 'stroke-dashoffset 1.9s cubic-bezier(.22,.61,.36,1) .3s'; ln.style.strokeDashoffset = 0; }); });
-        setTimeout(function () { ln.style.transition = ''; ln.style.strokeDasharray = ''; ln.style.strokeDashoffset = ''; }, 2600); }
+      if (ln && ln.getTotalLength) { var len = ln.getTotalLength() || 900; ln.style.strokeDasharray = len; ln.style.strokeDashoffset = len; requestAnimationFrame(function () { requestAnimationFrame(function () { ln.style.transition = 'stroke-dashoffset 3s cubic-bezier(.22,.61,.36,1) 2.8s'; ln.style.strokeDashoffset = 0; }); });
+        setTimeout(function () { ln.style.transition = ''; ln.style.strokeDasharray = ''; ln.style.strokeDashoffset = ''; }, 6200); }
       countUp(root.querySelector('#eTiles'));
-      setTimeout(function () { $('end').classList.remove('first'); }, 4200);
+      setTimeout(function () { $('end').classList.remove('first'); }, 8000);
     }
     wireMarks();
     if (window.yoyStep) yoyStep.mount($('eStep'), { from: 'play', kind: 'save', amt: sc ? sc.step : Math.max(500, Math.round(inp.pay * 0.03 / 500) * 500) });

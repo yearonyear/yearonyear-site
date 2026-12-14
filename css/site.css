@@ -311,6 +311,7 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 .meter{height:14px;border-radius:7px;background:#f1ead6;overflow:hidden;margin:6px 0 4px}
 .meter i{display:block;height:100%;transition:width .8s var(--ease),background .3s}
 .status{font-weight:700}.status.good{color:var(--green2)}.status.mid{color:var(--gold-d)}.status.bad{color:#b4442f}
+.out3 b.status{font-size:1.08rem;line-height:1.3;padding-top:4px;text-wrap:balance}
 .deckbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:300px;border:2px dashed var(--gold-l);border-radius:20px;background:#fffdf6;text-align:center;padding:24px}
 .deckbtn .stack{position:relative;width:120px;height:150px}
 .deckbtn .stack i{position:absolute;inset:0;border-radius:14px;background:var(--green);border:2px solid var(--gold-l)}
@@ -722,7 +723,7 @@ html{scroll-behavior:smooth}
 .mpath{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#f3f9f4;border-left:3px solid #2e7d52;font-size:.9rem;line-height:1.45;animation:yoyIn .8s cubic-bezier(.22,.61,.36,1) both}
 .mpath b{color:#144c30}
 /* puzzles: the result as three marks that appear one by one */
-.pzmarks{display:flex;justify-content:center;gap:14px;margin:6px 0 10px}
+.pzmarks{display:flex;justify-content:flex-start;gap:14px;margin:6px 0 10px}
 .pzmarks i{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:1.5rem;font-weight:700;background:#f1ece0;color:#b0a78f;animation:yoyPop .6s cubic-bezier(.22,.61,.36,1) both}
 .pzmarks i.ok{background:#2e7d52;color:#fff;box-shadow:0 6px 18px rgba(46,125,82,.25)}
 .pzmarks i:nth-child(2){animation-delay:.18s}.pzmarks i:nth-child(3){animation-delay:.36s}

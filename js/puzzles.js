@@ -61,7 +61,7 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
   function done(){
     var c=res.filter(function(x){return x}).length;nEl.textContent='Your result';paintDots();T('puzzle_done',{score:c});try{document.dispatchEvent(new CustomEvent('yoy:pz',{detail:c}))}catch(e){}
     var line=c===3?'Three out of three. You already think the way money actually grows.':c===2?'Two of three close. The one most people miss is the credit card, or how much starting early matters.':'That\'s normal: these are exactly the ones most people get wrong, and now you know them.';
-    body.innerHTML='<div class="fade"><div class="pzmarks" aria-hidden="true">'+res.map(function(x){return '<i class="'+(x?'ok':'')+'">'+(x?'✓':'·')+'</i>'}).join('')+'</div><div class="guessv">'+c+' of 3</div><p class="why">'+esc(line)+'</p><div class="actions"><a class="btn sm" href="/grow/" data-track="pz_to_grow">Next: how money grows</a><button type="button" class="btn sm alt" id="again">Play again</button></div></div>';
+    body.innerHTML='<div class="fade"><div class="pzmarks" aria-hidden="true">'+res.map(function(x){return '<i class="'+(x?'ok':'')+'">'+(x?'✓':'·')+'</i>'}).join('')+'</div><div class="guessv">'+c+' of 3</div><p class="why">'+esc(line)+'</p><div class="actions"><a class="btn sm" href="../grow/index.html" data-track="pz_to_grow">Next: how money grows</a><button type="button" class="btn sm alt" id="again">Play again</button></div></div>';
     document.getElementById('again').addEventListener('click',function(){res=[];show(0);top()});
   }
   show(0);

@@ -673,3 +673,15 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px}
 .mind .mplay a:hover{transform:none!important}
 .hfig .y26{border-top:1px solid var(--line);padding-top:8px}
 @media (prefers-reduced-motion:reduce){.mind a{transition:none}}
+/* v10: worry line and Grow short version */
+.worry{max-width:660px;margin:0 0 18px;padding:14px 18px;border-left:3px solid var(--gold);background:#fbf6e9;border-radius:0 12px 12px 0;color:var(--ink);font-size:1rem;line-height:1.55}
+.short{max-width:660px;margin:6px 0 10px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:18px}
+.short .sh{font-family:Fraunces,Georgia,serif;color:var(--green);font-size:1.1rem;margin:0 0 10px}
+.short ol{margin:0;padding-left:20px}
+.short li{margin:0 0 8px;line-height:1.5}
+.short li a{color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--gold-l)}
+.short li a:hover{color:var(--green);border-bottom-color:var(--green)}
+.short .sm{margin:8px 0 0;color:var(--muted);font-size:.88rem}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.chap{scroll-margin-top:72px}

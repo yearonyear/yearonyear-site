@@ -108,6 +108,16 @@
     d.addEventListener('click', function (e) { if (!mm.contains(e.target)) shut(); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
   }
+  (function () {
+    var w = (location.search.match(/[?&]w=([a-z]+)/) || [])[1], ph = d.querySelector('.phead .wrap, .hero .wrap');
+    var M = { grow: 'You said your savings never seem to grow. You are not doing anything wrong: money grows slowly at first. The short version below shows why, in a minute.',
+      goal: 'You have something you want to afford. Pick it below and put in rough numbers. You will see what it takes, and a steady way to get there.',
+      debt: 'A heavy loan or card is one of the most common money worries. Put in what you owe and what you pay, and see how much sooner a little extra could clear it.',
+      ready: 'Worrying about a sudden big bill is normal. Here you can see, calmly, what one would do to your savings, and how big a cushion would cover it.' };
+    if (!w || !M[w] || !ph) return;
+    var p = d.createElement('p'); p.className = 'worry'; p.textContent = M[w];
+    var lead = ph.querySelector('.lead'); if (lead) lead.parentNode.insertBefore(p, lead.nextSibling); else ph.appendChild(p);
+  })();
   d.querySelectorAll('[data-count]').forEach(function (el) {
     var to = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length, suf = el.dataset.suffix || '';
     function paint(v) { el.innerHTML = (dec ? v.toFixed(dec) : fmt.format(Math.round(v))) + '<small>' + suf + '</small>'; }

@@ -165,13 +165,13 @@
   function show() {
     var s = S[i];
     box.innerHTML = marks() + '<p class="tn">Scene ' + (i + 1) + ' of ' + S.length + '</p>' + balHtml() +
-      '<div class="ph ph-' + s.app + '"><div class="ph-top"><span>10:41</span><span class="pr">PRACTICE · not real</span></div>' +
-      '<div class="ph-head"><b>' + esc(s.head) + '</b><small>' + esc(s.sub) + ' · ' + LABEL[s.app] + '</small></div>' +
-      '<div class="ph-body"></div></div><div class="tch" aria-live="polite"></div><div class="tout" aria-live="polite"></div>';
+      '<div class="sph sph-' + s.app + '"><div class="sph-top"><span>10:41</span><span class="pr">PRACTICE · not real</span></div>' +
+      '<div class="sph-head"><b>' + esc(s.head) + '</b><small>' + esc(s.sub) + ' · ' + LABEL[s.app] + '</small></div>' +
+      '<div class="sph-body"></div></div><div class="tch" aria-live="polite"></div><div class="tout" aria-live="polite"></div>';
     step('a');
   }
   function step(k) {
-    var st = S[i].steps[k], body = box.querySelector('.ph-body'), ch = box.querySelector('.tch'), n = 0;
+    var st = S[i].steps[k], body = box.querySelector('.sph-body'), ch = box.querySelector('.tch'), n = 0;
     ch.innerHTML = '';
     function next() {
       if (n >= st.msgs.length) return choices();

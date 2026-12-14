@@ -617,7 +617,8 @@ details.sources[open] summary{margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){.tdef{animation:none}}
 @media(max-width:640px){.howto ol{flex-direction:column;gap:7px}}
 /* v9: phone layout */
-.money .nb{padding-left:6px}
+.money .nb{padding-left:6px;font-weight:600;font-size:1.1rem}
+.nb{font-size:1.1rem}
 .menub{display:none}
 .mmenu{display:none}
 @media(max-width:640px){

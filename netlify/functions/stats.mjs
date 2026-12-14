@@ -12,22 +12,45 @@ function inc(m, k, by) { if (k === undefined || k === null || k === '') k = '(no
 function top(m, n) { return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n || 20); }
 function day(d) { return d.toISOString().slice(0, 10); }
 
+// What a visit shows about what someone wants from their money, read from what they chose to play with.
+// Nobody is asked anything; each visit counts once per interest.
+const GOAL_NAMES = { safety: 'A safety net', home: 'Buying a home', edu: "A child's education", debt: 'Getting out of debt', retire: 'Retirement', learn: 'Understanding money' };
+export function interestsOf(e) {
+  const p = e.p || {}, out = [];
+  if ((e.n === 'goal_pick' || e.n === 'plan_calc') && GOAL_NAMES[p.goal]) out.push(GOAL_NAMES[p.goal]);
+  if (e.n === 'debt_calc') out.push('Getting out of debt');
+  if (e.n === 'puzzle_answer' || e.n === 'puzzle_own') {
+    if (p.id === 'card') out.push('Getting out of debt');
+    if (p.id === 'tip') out.push('Avoiding scams');
+    if (p.id === 'early' || p.id === 'compound') out.push('Growing money');
+    if (p.id === 'prices') out.push('Rising prices');
+  }
+  if (e.n === 'sim_draw') out.push('A safety net');
+  if (e.n === 'sim_scam') out.push('Avoiding scams');
+  if (e.n === 'tm_guess' || e.n === 'plan_way') out.push('Growing money');
+  if (e.n === 'game_end') out.push('Planning a whole life');
+  if (e.n === 'hero_calc') out.push('Lifetime earnings');
+  return out;
+}
+
 export async function summarise(records, days) {
   const daily = {};
   for (const d of days) daily[d] = { day: d, visitors: new Set(), views: 0 };
   const pages = {}, refs = {}, countries = {}, devices = {}, utm = {}, langs = {};
   const sections = {}, depth = {}, stay = {}, evCount = {}, evProps = {};
   const sessions = {}, nums = {}, rows = [];
-  const INPUT_EVENTS = new Set(['hero_calc', 'puzzle_answer', 'puzzle_own', 'sim_draw', 'sim_scam', 'game_setup', 'game_end']);
+  const INPUT_EVENTS = new Set(['hero_calc', 'puzzle_answer', 'puzzle_own', 'sim_draw', 'sim_scam', 'game_setup', 'game_end', 'goal_pick', 'plan_calc', 'debt_calc', 'tm_guess']);
+  const interests = {};
   for (const r of records) {
     const d = (r.t || '').slice(0, 10);
     const dd = daily[d];
     if (!dd) continue;
     dd.visitors.add(r.vid);
     const sid = r.sid || r.t;
-    const s = sessions[sid] || (sessions[sid] = { path: r.path, sec: new Set() });
+    const s = sessions[sid] || (sessions[sid] = { path: r.path, sec: new Set(), int: new Set() });
     for (const e of r.events || []) {
       inc(evCount, e.n);
+      for (const k of interestsOf(e)) if (!s.int.has(k)) { s.int.add(k); inc(interests, k); }
       if (e.n === 'pageview') {
         dd.views++; inc(pages, r.path); inc(refs, r.ref || '(direct)'); inc(countries, r.country || '(unknown)');
         inc(devices, r.dev); inc(langs, (r.lang || '').slice(0, 2));
@@ -67,7 +90,7 @@ export async function summarise(records, days) {
   }
   rows.sort((a, b) => (a.t < b.t ? 1 : -1));
   return {
-    numbers, rows,
+    numbers, rows, interests: top(interests, 20),
     from: days[0], to: days[days.length - 1],
     totals: {
       visitorDays: dailyOut.reduce((a, b) => a + b.visitors, 0),

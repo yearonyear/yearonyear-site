@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Year on Year | Everyday money, explained in plain words</title>
-<meta name="description" content="Five money puzzles most people get wrong, a check of how one surprise bill would hit you, and a two-minute game with your own numbers. Free, plain words, no selling.">
+<meta name="description" content="Play a money goal forward with India's real numbers from 2000 to 2025, try puzzles most people get wrong, go back in a money time machine, and play your life forward. Free, plain words, no selling.">
 <meta name="theme-color" content="#144c30">
 <link rel="canonical" href="https://yearonyear.in/">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://yearonyear.in/assets/og-image-v2.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Year on Year LLP","url":"https://yearonyear.in/","logo":"https://yearonyear.in/assets/logo-512.png","email":"info@yearonyear.in","founder":[{"@type":"Person","name":"Abhishek Vishnoi","jobTitle":"Founder"},{"@type":"Person","name":"Divakar Dahiya","jobTitle":"Co-founder"}],"sameAs":["https://x.com/yearonyearllp","https://www.instagram.com/yearonyearllp/","https://www.youtube.com/@yearonyearllp"]}</script>
 <style>
-:root{--green:#144c30;--green2:#1f6b45;--green3:#0d3521;--gold:#b8892b;--gold-l:#e3c47e;--gold-d:#8f6f22;--cream:#faf7ee;--ink:#1d2a24;--muted:#56645d;--line:#e6dfca;--card:#fff;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--green:#144c30;--green2:#1f6b45;--green3:#0d3521;--gold:#b8892b;--gold-l:#e3c47e;--gold-d:#8f6f22;--cream:#faf7ee;--ink:#1d2a24;--muted:#56645d;--line:#e6dfca;--card:#fff;--ease:cubic-bezier(.2,.7,.2,1);--soft:cubic-bezier(.05,.7,.1,1);--calm:cubic-bezier(.22,.61,.36,1)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
@@ -45,8 +45,8 @@ nav a:hover::after{transform:scaleX(1)}
 .hero{position:relative;overflow:hidden;padding:72px 0 96px;text-align:center;background:radial-gradient(ellipse 80% 60% at 50% 0%,#fff 0%,var(--cream) 70%)}
 .hero .bg{position:absolute;inset:0;pointer-events:none;opacity:.55}
 .hero .bg svg{position:absolute;width:520px;height:520px}
-.hero .bg .b1{left:-160px;top:-120px;animation:drift 18s ease-in-out infinite alternate}
-.hero .bg .b2{right:-180px;bottom:-200px;animation:drift 22s ease-in-out infinite alternate-reverse}
+.hero .bg .b1{left:-160px;top:-120px}
+.hero .bg .b2{right:-180px;bottom:-200px}
 @keyframes drift{from{transform:translate(0,0) rotate(0)}to{transform:translate(40px,30px) rotate(8deg)}}
 .hero .inner{position:relative}
 .mark{width:150px;height:150px;display:block;margin:0 auto}
@@ -56,13 +56,13 @@ nav a:hover::after{transform:scaleX(1)}
 .mark .st{stroke:var(--green);animation-delay:.8s;stroke-dasharray:30;stroke-dashoffset:30}
 @keyframes draw{to{stroke-dashoffset:0}}
 .pill{display:inline-flex;align-items:center;gap:8px;margin:26px 0 16px;padding:6px 16px;border:1px solid var(--gold);color:var(--gold-d);border-radius:999px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;background:#fff}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(184,137,43,.55)}70%{box-shadow:0 0 0 10px rgba(184,137,43,0)}100%{box-shadow:0 0 0 0 rgba(184,137,43,0)}}
 .hero h1{font-size:clamp(2.2rem,5.6vw,3.6rem);max-width:800px;margin:0 auto 18px;letter-spacing:-.01em}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-d));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{max-width:640px;margin:0 auto 30px;color:var(--muted);font-size:1.12rem}
-.btn{display:inline-block;padding:13px 28px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border:2px solid var(--green);transition:transform .25s var(--ease),box-shadow .25s,background .25s}
-.btn:hover{background:var(--green2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,76,48,.2)}
+.btn{display:inline-block;padding:13px 28px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border:2px solid var(--green);transition:transform .45s var(--calm),box-shadow .45s,background .45s}
+.btn:hover{background:var(--green2);transform:translateY(-1px);box-shadow:0 10px 24px rgba(20,76,48,.16)}
 .btn.alt{background:transparent;color:var(--green);margin-left:10px}
 .btn.alt:hover{background:var(--green);color:#fff}
 .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:38px;color:var(--muted);font-size:.9rem}
@@ -132,7 +132,7 @@ footer a{color:var(--gold-l)}
 footer .links a{margin-right:18px}
 footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);color:#b8c9bd}
 /* reveal */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity 1s var(--calm),transform 1.1s var(--soft)}
 .reveal.in{opacity:1;transform:none}
 .grid .reveal:nth-child(2),.pillars .reveal:nth-child(2),.people .reveal:nth-child(2){transition-delay:.08s}
 .grid .reveal:nth-child(3),.pillars .reveal:nth-child(3){transition-delay:.16s}
@@ -187,7 +187,7 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 .deck .ev span{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);font-weight:700}
 .deck .e1{transform:translate(-50%,-50%) rotate(-9deg) translate(-40px,6px)}
 .deck .e2{transform:translate(-50%,-50%) rotate(7deg) translate(44px,-4px)}
-.deck .e3{transform:translate(-50%,-50%);animation:bob 5s ease-in-out infinite}
+.deck .e3{transform:translate(-50%,-50%)}
 @keyframes bob{50%{transform:translate(-50%,-56%)}}
 /* faq */
 .faq{max-width:760px}
@@ -253,7 +253,7 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 .check .res li.ok::before{background:var(--green2);border-radius:50%;transform:none}
 .check .res li b{display:block;color:var(--green)}
 .check .res li a{font-weight:600}
-.fade{animation:fin .45s var(--ease)}
+.fade{animation:fin .75s var(--soft)}
 @keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* stages */
 .stages .tabs{flex-wrap:wrap}
@@ -324,8 +324,8 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 .sim .you .row{margin-bottom:12px}
 .sim .you .tg{display:flex;gap:8px;align-items:center;font-size:.9rem;margin-top:6px}
 .sim .table{min-height:360px}
-.scard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 46px rgba(20,76,48,.1);animation:flip .55s var(--ease)}
-@keyframes flip{from{opacity:0;transform:perspective(800px) rotateY(-70deg)}to{opacity:1;transform:none}}
+.scard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 46px rgba(20,76,48,.1);animation:flip .8s var(--soft)}
+@keyframes flip{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .scard .tag{display:inline-block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-d);background:#f7efd9;border-radius:999px;padding:4px 10px}
 .scard h3{font-size:1.4rem;margin:10px 0 8px}
 .scard .cost{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
@@ -349,7 +349,7 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 .dots i.miss{background:#d9a091}
 .dots i.on{box-shadow:0 0 0 3px #f7efd9}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.fade{animation:fadeUp .45s var(--ease) both}
+.fade{animation:fadeUp .75s var(--soft) both}
 @media (prefers-reduced-motion: reduce){.fade{animation:none}}
 .hook .fields.f3{grid-template-columns:.8fr 1.4fr .8fr}
 .money.pct input{padding-left:14px}
@@ -366,13 +366,96 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 .flags{margin:8px 0 0;padding-left:18px;font-size:.92rem}
 .flags li{margin:3px 0}
 @media(max-width:520px){.hook .fields.f3{grid-template-columns:1fr 1fr}.hook .fields.f3>div:nth-child(2){grid-column:1/-1;order:-1}}
+
+/* v5: goals, planner, time machine, picture */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,.61,.36,1)}}
+.goals{margin:6px 0 0}
+.goals .gq{font-size:1rem;color:var(--ink);font-weight:600;margin:0 0 12px}
+.gtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:600px}
+.gtiles button,.gchips button{font:inherit;cursor:pointer;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;text-align:left;transition:border-color .5s var(--calm),background .5s var(--calm),box-shadow .5s var(--calm),transform .5s var(--calm)}
+.gtiles button{padding:14px 14px 13px;font-weight:600;font-size:.95rem;line-height:1.3;display:flex;flex-direction:column;gap:8px;min-height:92px}
+.gtiles button svg{width:26px;height:26px;stroke:var(--gold-d);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gtiles button:hover,.gchips button:hover{border-color:var(--gold-l);box-shadow:0 10px 24px rgba(20,76,48,.08);transform:translateY(-1px)}
+.gtiles button[aria-pressed=true],.gchips button[aria-pressed=true]{border-color:var(--green2);background:#f1f7f3;box-shadow:0 0 0 3px rgba(46,125,82,.12)}
+.greply{margin:16px 0 0;max-width:600px;opacity:0;transform:translateY(8px)}
+.greply.show{opacity:1;transform:none;transition:opacity .9s var(--calm),transform 1s var(--soft)}
+.greply p{margin:0 0 12px!important;color:var(--green)!important;font-family:Georgia,serif;font-size:1.15rem!important}
+.hero .more{font-size:.92rem;margin:18px 0 0;color:var(--muted)}
+.hero .more a{font-weight:600}
+.gchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.gchips button{padding:8px 14px;font-size:.88rem;font-weight:600;border-radius:999px}
+.planner{display:grid;grid-template-columns:.8fr 1.2fr;gap:26px;background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:26px}
+.pin .pf{margin:0 0 6px}
+.pin label{display:block;font-size:.82rem;color:var(--muted);font-weight:600;margin:12px 0 4px}
+.pin .hint{display:block;font-size:.78rem;color:var(--muted);margin-top:6px}
+.pin .pr{width:100%;margin:8px 0 2px;accent-color:var(--green2)}
+.pin .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pin .chips button{font:inherit;font-size:.8rem;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;cursor:pointer;color:var(--ink)}
+.pneed{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px;font-size:.98rem}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.way{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:3px;color:var(--ink);transition:border-color .5s var(--calm),box-shadow .5s var(--calm)}
+.way[aria-pressed=true]{border-color:var(--green2);box-shadow:0 0 0 3px rgba(46,125,82,.12)}
+.way .wt{font-weight:700;color:var(--green)}
+.way .ws{font-size:.75rem;color:var(--muted);min-height:2.4em;line-height:1.3}
+.way .wc{margin-top:6px;font-family:Georgia,serif;color:var(--green)}
+.way .wc b{font-size:2.2rem;font-weight:400}
+.way .wl{font-size:.75rem;color:var(--muted);margin-bottom:6px}
+.way .wm{font-size:.8rem;color:var(--muted)}
+.way .wm b{color:var(--ink)}
+.way .wneed{font-size:.78rem;color:var(--gold-d);font-weight:600;margin-top:6px}
+.pchart{position:relative;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 8px 4px;min-height:200px}
+.pchart svg{display:block;width:100%;height:auto}
+.pchart svg.gone{position:absolute;left:8px;right:8px;top:10px;width:calc(100% - 16px);opacity:0;transition:opacity .5s var(--calm)}
+.pchart svg.enter{opacity:0}
+.pchart svg.enter.on{opacity:1;transition:opacity .9s var(--calm)}
+.pchart svg.on .fanm{transition:stroke-dashoffset 1.8s var(--soft)}
+.pchart text{font-family:system-ui,sans-serif}
+.legend{font-size:.78rem;color:var(--muted);margin:8px 2px 0}
+.psay{margin:14px 0 0;font-size:1.02rem}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dgrid>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:2px}
+.dgrid>div.better{border-color:var(--green2)}
+.dgrid span{font-size:.82rem;color:var(--muted);font-weight:600}
+.dbig{font-family:Georgia,serif;font-size:1.9rem;color:var(--green);font-weight:400;line-height:1.2}
+.dbig.bad{color:#b4442f}
+.dgrid small{font-size:.82rem;color:var(--muted)}
+.dsave{margin:14px 0 0}
+.small{font-size:.8rem;color:var(--muted);margin:16px 0 0}
+.tmc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;max-width:760px}
+.tmy{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;margin-bottom:14px}
+.tmy label{font-size:.82rem;color:var(--muted);font-weight:600}
+.tmy output{font-family:Georgia,serif;font-size:1.8rem;color:var(--green);text-align:right}
+.tmy input{grid-column:1/-1;width:100%;accent-color:var(--green2)}
+.tmc h3{font-size:1.25rem;margin:4px 0 14px}
+.tmg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tmg button{font:inherit;font-weight:600;font-size:.92rem;padding:12px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--cream);cursor:pointer;color:var(--ink);transition:border-color .5s var(--calm),background .5s var(--calm)}
+.tmg button[aria-pressed=true]{border-color:var(--gold);background:#fbf4e2}
+.tmbars{margin-top:18px;display:grid;gap:10px}
+.tb{display:grid;grid-template-columns:170px 1fr 110px;gap:10px;align-items:center;font-size:.9rem}
+.tb .tl em{font-style:normal;font-size:.72rem;color:var(--gold-d);font-weight:700;display:block}
+.tb .tt{height:14px;background:#f3efe2;border-radius:7px;overflow:hidden}
+.tb .tt i{display:block;height:100%;width:0;background:#9db8a8;border-radius:7px;transition:width 1.4s var(--soft)}
+.tb.win .tt i{background:var(--green2)}
+.tb b{text-align:right;font-variant-numeric:tabular-nums}
+.tmsay{margin:16px 0 0}
+.pic{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:22px 24px;max-width:760px}
+.pic ul{list-style:none;margin:0;padding:0}
+.pic li{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);animation:fadeUp .8s var(--soft) both}
+.pic li:last-child{border-bottom:0}
+.pic li span{font-size:.82rem;color:var(--muted);font-weight:600}
+.pic p{margin:0;color:var(--muted)}
+@media(max-width:860px){.planner{grid-template-columns:1fr;padding:18px}.gtiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ways{grid-template-columns:1fr}.way .ws{min-height:0}.dgrid{grid-template-columns:1fr}.tmg{grid-template-columns:1fr 1fr}.tb{grid-template-columns:1fr 92px}.tb .tt{grid-column:1/-1;grid-row:2}.pic li{grid-template-columns:1fr;gap:2px}}
+@media(prefers-reduced-motion:reduce){.greply{opacity:1;transform:none}.pchart svg.enter{opacity:1}}
 </style>
 <script src="/js/track.js" defer></script>
+<script src="/js/data.js" defer></script>
+<script src="/js/plan.js" defer></script>
 </head>
 <body>
 <header id="hdr"><div class="wrap nav">
 <a class="brand" href="#top" aria-label="Year on Year home"><img src="/assets/logo-mark.svg" alt="" width="38" height="38"><span>Year on Year</span></a>
-<nav aria-label="Main"><a href="#guess">Puzzles</a><a href="#surprise">Surprises</a><a href="/play/">Game</a><a class="wide" href="#about">About us</a></nav>
+<nav aria-label="Main"><a href="#plan">Your goal</a><a href="#guess">Puzzles</a><a href="/play/">Game</a><a class="wide" href="#about">About us</a></nav>
 </div></header>
 <main id="top">
 <div class="hero">
@@ -384,8 +467,12 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 <div>
 <svg class="mark" viewBox="0 0 120 120" role="img" aria-label="Year on Year logo: a gold chevron above a green chevron, forming a Y"><polyline class="c1" points="28,26 60,54 92,26"/><polyline class="c2" points="28,50 60,78 92,50"/><line class="st" x1="60" y1="78" x2="60" y2="104"/></svg>
 <h1>School taught us algebra. <em>Nobody taught us money.</em></h1>
-<p>Year on Year explains everyday money in plain words: saving, loans, credit cards, insurance, investing and scams. Try a puzzle, see how a bad month would hit you, or play your life forward with your own numbers. It's free, and there's nothing to sign up for.</p>
-<a class="btn" href="#guess" data-track="hero_puzzles">Try the puzzle most people get wrong</a><a class="btn alt" href="/play/" data-track="hero_game">Play Life in Rupees</a>
+<p>Everyday money in plain words: saving, loans, insurance, investing and scams. Free, with nothing to sign up for.</p>
+<div class="goals"><p class="gq">Pick anything you'd like to play with</p>
+<div class="gtiles"><button type="button" data-goal="home" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>A home of my own</span></button><button type="button" data-goal="edu" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span>My child's education</span></button><button type="button" data-goal="debt" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 7a4 4 0 0 1 6 0"/><path d="M5 12h14"/><path d="M8 17l4-4 4 4"/></svg><span>Clear a loan</span></button><button type="button" data-goal="safety" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg><span>A cushion for bad months</span></button><button type="button" data-goal="retire" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><span>A calm retirement</span></button><button type="button" data-goal="learn" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Just curious</span></button></div>
+<div class="greply" id="goalReply" hidden><p id="goalReplyT"></p><a class="btn sm" href="#plan" data-track="goal_to_plan">See it played forward</a></div>
+</div>
+<p class="more">Or start with <a href="#guess" data-track="hero_puzzles">the puzzle most people get wrong</a>, or <a href="/play/" data-track="hero_game">play your life forward</a>.</p>
 <p class="wa"><a href="https://chat.whatsapp.com/E9TbHKom80sGqCtiqYQUb0" target="_blank" rel="noopener" data-track="wa_hero">Join our WhatsApp group</a> for a new money puzzle every week.</p>
 </div>
 <div class="hook" aria-live="polite">
@@ -398,9 +485,25 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 <div class="big" id="hOut">&#8377;0</div>
 <p id="hLine"></p>
 <ul class="hsay" id="hSay"></ul>
-<p class="sm">Take-home pay &times; 12, rising by your raise every year, until 60. Aon's salary survey puts the average raise at Indian companies at about 9% (8.9% in 2025, <a href="https://www.aon.com/apac/in-the-press/asia-newsroom/2026/aon-survey-projects-slight-uptick-in-salaries-in-india-2026" target="_blank" rel="noopener">source</a>), though many jobs give less. "Today's prices" assumes prices rise 5% a year.</p>
+<p class="sm">Take-home pay &times; 12, rising by your raise every year, until 60. Aon's salary survey puts the average raise at Indian companies at about 9% (8.9% in 2025, <a href="https://www.aon.com/apac/in-the-press/asia-newsroom/2026/aon-survey-projects-slight-uptick-in-salaries-in-india-2026" target="_blank" rel="noopener">source</a>), though many jobs give less. "Today's prices" assumes prices rise 6% a year, close to India's average from 2000 to 2025 (CPI-IW, RBI).</p>
 </div>
 </div></div>
+
+<section id="plan" class="alt-bg"><div class="wrap">
+<div class="eyebrow reveal">Your goal, played forward</div>
+<h2 class="reveal" id="planGoal">Pick a goal, or try this one</h2>
+<p class="lead reveal">We replay India's real money years, 2000 to 2025, a thousand times in different orders: the good years, the 2008 crash, the years prices rose fast. So you see the range of what could happen, not one hopeful number.</p>
+<div class="gchips reveal" role="group" aria-label="Goals"><button type="button" data-goal="home" aria-pressed="false">A home of my own</button><button type="button" data-goal="edu" aria-pressed="false">My child's education</button><button type="button" data-goal="debt" aria-pressed="false">Clear a loan</button><button type="button" data-goal="safety" aria-pressed="false">A cushion for bad months</button><button type="button" data-goal="retire" aria-pressed="false">A calm retirement</button><button type="button" data-goal="learn" aria-pressed="false">Just curious</button></div>
+<div class="planner reveal">
+<div class="pin" id="planForm"></div>
+<div class="pout">
+<p class="pneed" id="planNeed" hidden></p>
+<div id="planWaysWrap"><div class="ways" id="planWays"></div><div class="pchart" id="planChart"></div><p class="legend" id="planLegend"></p><p class="psay" id="planSay" aria-live="polite"></p></div>
+<div id="debtWrap" hidden><div id="debtOut" aria-live="polite"></div></div>
+</div>
+</div>
+<p class="small reveal">All amounts are in today's rupees and before tax. FD interest is taxed at your slab rate, so deposits keep less than shown. Shares: NSE Nifty 50 Total Return Index. Deposits and prices: RBI Handbook of Statistics (1 to 3 year deposit rates at major banks, CPI-IW). The past shows what happened, not what will happen.</p>
+</div></section>
 
 <section id="guess"><div class="wrap">
 <div class="eyebrow reveal">Guess first, then see</div>
@@ -430,12 +533,26 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 </div>
 </div></section>
 
+<section id="tm"><div class="wrap">
+<div class="eyebrow reveal">Money time machine</div>
+<h2 class="reveal">Go back to a year you remember</h2>
+<p class="lead reveal">Real numbers from India. Pick a year, make a guess, then see what actually happened.</p>
+<div class="tmc reveal" aria-live="polite">
+<div class="tmy"><label for="tmYear">Start of</label><output id="tmYearV" for="tmYear">2010</output><input type="range" id="tmYear" min="2000" max="2024" step="1" value="2010"></div>
+<h3 id="tmQ"></h3>
+<div class="tmg" id="tmGuess"><button type="button" data-k="fd" aria-pressed="false">Bank FD</button><button type="button" data-k="gold" aria-pressed="false">Gold</button><button type="button" data-k="eq" aria-pressed="false">Nifty 50 shares</button><button type="button" data-k="cash" aria-pressed="false">Cash in a locker</button></div>
+<div class="tmbars" id="tmBars" hidden></div>
+<p class="tmsay" id="tmSay"></p>
+<p class="small">Before tax, with interest and dividends left in. Shares: NSE Nifty 50 Total Return Index, calendar years. Deposits, gold and prices: RBI Handbook of Statistics, financial years, so the years line up to within about three months.</p>
+</div>
+</div></section>
+
 <section id="game"><div class="wrap">
 <div class="play reveal">
 <div>
 <div class="eyebrow" style="color:var(--gold-l)">A two-minute game</div>
 <h2>Life in Rupees: play your life forward</h2>
-<p>Start with your real age, pay and savings. Make six decisions that real people face: a friend who needs a loan, a "guaranteed" tip, a layoff, a market fall. Then drag the sliders and watch your whole life change.</p>
+<p>Start with your real age, pay and savings. Make six decisions that real people face: a friend who needs a loan, a "guaranteed" tip, a layoff, a market fall. Your markets replay India's real years. Then drag the sliders and watch your whole life change.</p>
 <ul>
 <li>Your own numbers, changeable at any time</li>
 <li>Six choices, about two minutes</li>
@@ -451,7 +568,14 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 </div>
 </div></section>
 
-<section id="why" class="alt-bg"><div class="wrap">
+<section id="picture" class="alt-bg"><div class="wrap">
+<div class="eyebrow reveal">Your money picture</div>
+<h2 class="reveal">What you've found so far</h2>
+<p class="lead reveal">A quiet summary of what you tried above.</p>
+<div class="pic reveal"><p id="picEmpty">Try anything above and your picture builds up here.</p><ul id="picList"></ul></div>
+</div></section>
+
+<section id="why"><div class="wrap">
 <div class="eyebrow reveal">If money feels confusing</div>
 <h2 class="reveal">You're in the majority, and it isn't your fault</h2>
 <p class="lead reveal">Nobody hands you a manual with your first salary. When India's National Centre for Financial Education tested about 75,000 adults, most got the simple questions right. Then they hit compound interest, the idea behind every loan and every investment.</p>
@@ -502,7 +626,7 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 <div class="row"><div class="fb"><img src="/assets/logo-mark-reverse.svg" alt="" width="30" height="30"><span>&copy; 2026 Year on Year LLP</span></div><div><a href="mailto:info@yearonyear.in">info@yearonyear.in</a></div></div>
 <p class="links"><a href="/disclaimer/">Disclaimer</a></p>
 <!-- ADD AFTER INCORPORATION (LLP Act 2008, s21): full registered LLP name, LLPIN, registered office address, and "registered with limited liability". ADD AFTER ARN IS ISSUED: AMFI-registered Mutual Fund Distributor, ARN and validity. -->
-<p class="disc">Year on Year LLP shares general financial education only. Nothing on this site is investment advice. Rates in the puzzles and game are for the arithmetic, not forecasts. <a href="/disclaimer/">Read the full disclaimer</a>.</p>
+<p class="disc">Year on Year LLP shares general financial education only. Nothing on this site is investment advice. The projections and the game replay India's past years: they show what happened, not what will happen. Rates in the puzzles are for the arithmetic. <a href="/disclaimer/">Read the full disclaimer</a>.</p>
 </div></footer>
 <script>
 (function(){
@@ -513,12 +637,12 @@ var fmt=new Intl.NumberFormat('en-IN');
 var R='₹';
 function T(n,p){try{if(window.yoyTrack)window.yoyTrack(n,p||{})}catch(e){}}
 function onView(el,fn){if(!('IntersectionObserver' in window)){fn();return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fn();io.disconnect()}})},{threshold:.25});io.observe(el)}
-document.querySelectorAll('.reveal').forEach(function(el){onView(el,function(){el.classList.add('in')})});
+document.querySelectorAll('.reveal').forEach(function(el){var sib=el.parentNode?[].filter.call(el.parentNode.children,function(c){return c.classList&&c.classList.contains('reveal')}):[],i=sib.indexOf(el);if(i>0&&!reduce)el.style.transitionDelay=Math.min(i*90,360)+'ms';onView(el,function(){el.classList.add('in')})});
 document.querySelectorAll('[data-count]').forEach(function(el){
   var to=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length,suf=el.dataset.suffix||'';
   function paint(v){el.innerHTML=(dec?v.toFixed(dec):fmt.format(Math.round(v)))+'<small>'+suf+'</small>'}
   if(reduce)return;paint(0);
-  onView(el,function(){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-p,3);paint(to*e);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})
+  onView(el,function(){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-p,3);paint(to*e);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})
 });
 function num(el){return parseInt((el.value||'').replace(/[^0-9]/g,''),10)||0}
 function money(el,cb){el.addEventListener('input',function(){var n=num(el);var p=el.value.length-(el.selectionStart||0);el.value=n?fmt.format(n):'';var c=Math.max(0,el.value.length-p);try{el.setSelectionRange(c,c)}catch(_){}cb()})}
@@ -530,11 +654,12 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 /* hero: lifetime earnings */
 (function(){
   var a=document.getElementById('hAge'),p=document.getElementById('hPay'),g=document.getElementById('hRaise'),o=document.getElementById('hOut'),l=document.getElementById('hLine'),say=document.getElementById('hSay'),tm=null,sends=0;
+  var cur=null,raf=0;function glideTo(v){if(reduce||cur===null){cur=v;o.textContent=rs(v);return}var f=cur,t0=null;cur=v;cancelAnimationFrame(raf);(function st(t){raf=requestAnimationFrame(function(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/650),e=1-Math.pow(1-p,3);o.textContent=rs(f+(v-f)*e);if(p<1)st()})})()}
   function calc(){var age=num(a),pay=num(p),r=Math.min(30,Math.max(0,parseFloat(g.value)||0))/100;
-    if(!age||!pay){o.textContent=R+'0';l.textContent='Type your age and pay.';say.innerHTML='';return}
-    if(age<15||age>=60){o.textContent=R+'0';l.textContent=age>=60?'This adds up the years left until 60, so it is for people under 60.':'Please type an age of 15 or more.';say.innerHTML='';return}
-    var yrs=60-age,tot=0,real=0;for(var t=0;t<yrs;t++){tot+=pay*12*Math.pow(1+r,t);real+=pay*12*Math.pow((1+r)/1.05,t)}
-    o.textContent=rs(tot);
+    if(!age||!pay){cur=null;o.textContent=R+'0';l.textContent='Type your age and pay.';say.innerHTML='';return}
+    if(age<15||age>=60){cur=null;o.textContent=R+'0';l.textContent=age>=60?'This adds up the years left until 60, so it is for people under 60.':'Please type an age of 15 or more.';say.innerHTML='';return}
+    var yrs=60-age,tot=0,real=0;for(var t=0;t<yrs;t++){tot+=pay*12*Math.pow(1+r,t);real+=pay*12*Math.pow((1+r)/1.06,t)}
+    glideTo(tot);
     l.textContent='That is every rupee your job will pay you in the next '+yrs+' years, until 60. It is the biggest sum of money you will ever handle, and almost nobody adds it up.';
     say.innerHTML='<li>In today\'s prices it is worth about <b>'+rs(real)+'</b>, because prices rise too.</li>'+
       '<li>Save just 10% of every pay and you put aside <b>'+rs(tot*.1)+'</b> over your working life.</li>'+
@@ -564,12 +689,12 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
    {id:'prices',q:'A family\'s monthly shopping costs '+R+'30,000 today. If prices rise 6% a year, what will the same shopping cost in 12 years?',
     min:35000,max:90000,step:1000,start:45000,ans:fv(30000,6,12),show:function(v){return R+fmt.format(Math.round(v))},
     answer:'About ₹60,000 a month',why:'At 6% a year, prices roughly double every 12 years. Money that sits idle for years quietly buys less.',
-    fact:'6% is a round number for the arithmetic. Inflation changes from year to year.',
+    fact:'6% is close to real life: prices in India rose about 6% a year on average from 2000 to 2025, though some years were 3% and some over 12% (CPI-IW, RBI).',
     own:[['Monthly spend today',30000,'m'],['Price rise a year (%)',6,'p'],['Years',12,'y']],ownCalc:function(v){return 'In '+v[2]+' years the same things cost about '+rs(fv(v[0],v[1],v[2]))+' a month.'}},
    {id:'early',q:'Asha invests '+R+'5,000 a month from 25 to 35, then stops. Ravi starts at 35 and invests '+R+'5,000 a month until 60. Both earn the same 10% a year. Who has more at 60?',
     opts:['Asha','Ravi','About the same'],right:0,
     answer:'Asha, with about ₹1.08 crore against Ravi\'s ₹62 lakh',why:'Asha put in ₹6 lakh. Ravi put in ₹15 lakh. Asha\'s money simply had ten more years to grow. Starting early beats putting in more.',
-    fact:'10% a year is a made-up figure for the arithmetic, not a forecast. Real returns go up and down, and some years are negative.',
+    fact:'10% keeps the arithmetic simple. From 2000 to 2025, the Nifty 50 with dividends grew about 13% a year and bank FDs about 7%, before tax. Shares fell in 5 of those 26 years, once by 51%.',
     own:[['Monthly amount',5000,'m'],['Return a year (%)',10,'p']],ownCalc:function(v){var a=sip(v[0],v[1],120)*Math.pow(1+v[1]/100,25),b=sip(v[0],v[1],300);return 'Asha: '+rs(a)+' from '+rs(v[0]*120)+' put in. Ravi: '+rs(b)+' from '+rs(v[0]*300)+' put in.'}},
    {id:'tip',q:'A WhatsApp group promises "3% a month, guaranteed". What does that come to in a year?',
     min:20,max:60,step:1,start:36,ans:(Math.pow(1.03,12)-1)*100,show:function(v){return Math.round(v)+'% a year'},
@@ -577,7 +702,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
     fact:'Indians filed 24,02,579 financial fraud complaints on the national cybercrime portal in 2025 (Ministry of Home Affairs). If you lose money, call 1930 quickly.',
     own:[['Promised a month (%)',3,'p']],ownCalc:function(v){return v[0]+'% a month is about '+((Math.pow(1+v[0]/100,12)-1)*100).toFixed(0)+'% a year.'}}
   ];
+  var BASEP=P.slice(),ORD={home:['early','compound','prices','card','tip'],edu:['prices','early','compound','card','tip'],debt:['card','compound','tip','prices','early'],safety:['prices','card','tip','compound','early'],retire:['early','prices','compound','tip','card']};
   var body=document.getElementById('pzBody'),nEl=document.getElementById('pzN'),dots=document.getElementById('pzDots'),k=0,res=[];
+  document.addEventListener('yoy:goal',function(e){var o=ORD[e.detail];if(!o||res.length||k>0)return;P=o.map(function(id){return BASEP.filter(function(p){return p.id===id})[0]});show(0)});
   dots.innerHTML=P.map(function(){return '<i></i>'}).join('');
   function paintDots(){[].forEach.call(dots.children,function(d,i){d.className=res[i]===true?'ok':res[i]===false?'miss':i===k?'on':''})}
   function ownHtml(p){return '<details class="own"><summary>Try your own numbers</summary><div class="fields">'+p.own.map(function(o,i){return '<div><label for="ow'+i+'">'+o[0]+'</label>'+(o[2]==='m'?'<div class="money"><span>₹</span><input class="nb" id="ow'+i+'" inputmode="numeric" value="'+fmt.format(o[1])+'"></div>':'<input class="nb" id="ow'+i+'" inputmode="decimal" value="'+o[1]+'">')+'</div>'}).join('')+'</div><div class="res" id="owRes"></div></details>'}
@@ -612,7 +739,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
     document.getElementById('nx').addEventListener('click',function(){if(k<P.length-1)show(k+1);else done();top()});
   }
   function done(){
-    var c=res.filter(function(x){return x}).length;nEl.textContent='Your result';paintDots();T('puzzle_done',{score:c});
+    var c=res.filter(function(x){return x}).length;nEl.textContent='Your result';paintDots();T('puzzle_done',{score:c});try{document.dispatchEvent(new CustomEvent('yoy:pz',{detail:c}))}catch(e){}
     var line=c===5?'Five out of five. You\'re ahead of almost everyone, so the game will be more interesting for you.':c>=3?'You got '+c+' of 5 close. Most people miss the credit card one, and the cost of starting late.':'You got '+c+' of 5 close. That\'s normal: these are exactly the ones most people get wrong, and now you know them.';
     body.innerHTML='<div class="fade"><div class="guessv">'+c+' of 5</div><p class="why">'+esc(line)+'</p><div class="actions"><a class="btn sm" href="#surprise" data-track="pz_to_sim">Next: test a surprise</a><button type="button" class="btn sm alt" id="again">Play the puzzles again</button></div></div>';
     document.getElementById('again').addEventListener('click',function(){res=[];show(0);top()});
@@ -707,7 +834,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
       var six=coveredCount(bb);
       document.getElementById('sOut').innerHTML='<div class="out3"><div><b>'+rs(share)+'</b><span>Your share of this</span></div><div><b>'+(after>=0?rs(after):R+'0')+'</b><span>Savings left</span></div><div><b class="status '+cls+'">'+st+'</b><span>'+(after>=0?(months>=10?Math.round(months):months.toFixed(1))+' months of essentials left':'Short by '+rs(short))+'</span></div></div>'+(noLesson?'':'<div class="lesson">'+esc(lesson)+' With six months of essentials saved ('+rs(bb.ess*6)+'), you\'d handle '+six+' of these 8 surprises without borrowing.</div>');
       return after}
-  [pay,ess,sav,cov].forEach(function(el){money(el,function(){cushion()})});
+  function told(){var b=base();if(b.ess)try{document.dispatchEvent(new CustomEvent('yoy:sim',{detail:{months:b.sav/b.ess}}))}catch(e){}}
+  [pay,ess,sav,cov].forEach(function(el){money(el,function(){cushion();told()})});
   par.addEventListener('change',function(){});
   start();
 })();

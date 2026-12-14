@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Life in Rupees: a money game with your own numbers | Year on Year LLP</title>
-<meta name="description" content="Six choices, one life, about two minutes. Put in your own pay and saving, make the calls, then drag the numbers and watch your future change. Free, made-up returns, nothing to sign up for.">
+<meta name="description" content="Six choices, one life, about two minutes. Put in your own pay and saving, make the calls, then drag the numbers and watch your future change. Markets replay India's real years. Free, nothing to sign up for.">
 <meta name="theme-color" content="#144c30">
 <link rel="canonical" href="https://yearonyear.in/play/">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -182,6 +182,7 @@ a{color:var(--green2)}
   .m .v{font-size:.84rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,.61,.36,1)}}
 </style>
 <script src="/js/track.js" defer></script>
 </head>
@@ -214,7 +215,7 @@ a{color:var(--green2)}
         <div class="f"><label for="fLife">Life cover</label><div class="money"><input id="fLife" inputmode="numeric" autocomplete="off"></div></div>
       </div>
     </details>
-    <p class="note">Today's rupees. The numbers you enter are recorded without your name, to help us improve the site.</p>
+    <p class="note">All amounts are in today's rupees.</p>
     <p class="err" id="setupErr" role="alert"></p>
     <div class="sbtns">
       <button class="go" id="start" type="submit">Start</button>
@@ -403,7 +404,7 @@ a{color:var(--green2)}
     $('bAge').textContent = a + ' → ' + (final ? inp.stop : b);
     if (final) { var stopS = G.run(inp, seed, dec, inp.stop); $('bAge').textContent = a < inp.stop ? a + ' → ' + inp.stop : 'Age ' + a + ' on'; after = stopS.age > a ? stopS : after; }
     $('bList').innerHTML = lines.map(function (l) { return '<li>' + esc(l.text) + '</li>'; }).join('');
-    $('bInv').textContent = (before.pot > 0 || after.pot > 0) && !final ? 'Investments ' + S(before.pot) + ' → ' + S(after.pot) + ' (made-up returns)' : '';
+    $('bInv').textContent = (before.pot > 0 || after.pot > 0) && !final ? 'Investments ' + S(before.pot) + ' → ' + S(after.pot) + ' (real past years)' : '';
     var ms = reduce ? 2200 : (lines.length ? 2600 : 1500);
     var bar = $('bBar'); bar.style.transition = 'none'; bar.style.width = '0';
     $('beat').hidden = false; d.querySelector('#beat .skip').hidden = idx > 0;
@@ -469,7 +470,7 @@ a{color:var(--green2)}
     h += '<p class="lo" id="eLeft"></p><p class="lo">Same luck, same choices.</p></div>';
     h += '<div class="panel"><h3>Choices that mattered</h3><ul class="mom" id="eMom">' + momHtml(G.matters(inp, seed, dec)) + '</ul></div>';
     h += '<div class="btns"><button class="b1" type="button" id="eSame">Same luck, different choices</button><button class="b2" type="button" id="eNew">Play with new luck</button><button class="b3" type="button" id="eNums">Change my numbers</button></div>';
-    h += '<p class="disc">A game, not advice. Returns are made up.</p><p class="disc"><a href="/">Back to Year on Year</a></p>';
+    h += '<p class="disc">Your markets followed India\'s real years from ' + G.marketYear(seed) + ' onward: half bank deposits, half the Nifty 50 index, after rising prices. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="/">Back to Year on Year</a></p>';
     $('endIn').innerHTML = h;
     $('game').hidden = true; $('end').hidden = false; window.scrollTo(0, 0);
     leftLine(END_IN);

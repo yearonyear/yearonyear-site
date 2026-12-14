@@ -25,6 +25,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}td{padding:6px 4px;bor
 .msg{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;margin:12px 0}
 .muted{color:var(--muted);font-size:.88rem}svg text{font-size:11px;fill:var(--muted)}
 details summary{cursor:pointer;font-weight:600;color:var(--green2);margin:6px 0}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,.61,.36,1)}}
 </style>
 </head>
 <body>
@@ -65,8 +66,9 @@ function render(){
    '<div class="kpi"><b>'+fmt(starts)+'</b><span>Games started</span></div>'+
    '<div class="kpi"><b>'+(starts?Math.round(ends/starts*100)+'%':'-')+'</b><span>Games finished</span></div></div>';
   h+=chart(data.daily);
+  h+='<div class="grid" style="margin-top:14px">'+table(data.interests,'What visitors care about','Read from what each visit chose to play with: the goal they tried, the puzzles they answered, the tools they used. Nobody is asked. Each visit counts once per interest.')+'</div>';
   h+='<div class="grid" style="margin-top:14px">'+table(data.pages,'Pages')+table(data.referrers,'Where visitors came from')+table(data.sections,'Sections people reached','Each visit counted once per section')+table(data.scroll,'How far people scrolled')+table(data.timeOnPage,'Time on a page')+table(data.devices,'Devices')+table(data.countries,'Countries')+table(data.campaigns,'Campaign links (utm)')+table(data.events,'Everything people did')+'</div>';
-  var NM={hero_calc:'Lifetime earnings box',puzzle_answer:'Puzzle guesses',puzzle_own:'Puzzles: own numbers',sim_draw:'Surprise check',sim_scam:'Scam card',game_setup:'Game: numbers entered',game_end:'Game: end'};
+  var NM={plan_calc:'Goal planner',debt_calc:'Debt planner',tm_guess:'Time machine',hero_calc:'Lifetime earnings box',puzzle_answer:'Puzzle guesses',puzzle_own:'Puzzles: own numbers',sim_draw:'Surprise check',sim_scam:'Scam card',game_setup:'Game: numbers entered',game_end:'Game: end'};
   var nu=data.numbers||{},nn=Object.keys(nu);
   function n0(x){return typeof x==='number'?x.toLocaleString('en-IN'):'-'}
   if(nn.length){h+='<h2 style="margin-top:24px">Numbers people typed</h2><p class="muted">Middle half means half of all entries fall between these two numbers.</p><div class="grid">';

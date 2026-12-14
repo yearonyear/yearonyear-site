@@ -437,7 +437,7 @@ a{color:var(--green2)}
     var ai = $('amt');
     if (ai) {
       var ti = +ai.closest('.typed').getAttribute('data-i');
-      var upd = function () { var v = typedVal(); $('stage').querySelector('[data-c="' + ti + '"]').innerHTML = chipsHtml(G.chips(c, ti, cur, v)); };
+      var upd = function () { var v = typedVal(), raw = parseR(ai.value), l = G.chips(c, ti, cur, v); if (raw != null && raw > v) l = ['Most you can put in: ' + G.short(v)].concat(l); $('stage').querySelector('[data-c="' + ti + '"]').innerHTML = chipsHtml(l); };
       ai.addEventListener('input', upd);
       ai.addEventListener('blur', function () { ai.value = G.commas(typedVal()); upd(); });
       ai.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); pick(ti); } });

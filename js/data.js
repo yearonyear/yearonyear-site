@@ -1,0 +1,7 @@
+/* Year on Year: India's real money years, 2000 to 2025, used by the projections and the time machine.
+   eq: Nifty 50 Total Return Index, calendar year return (NSE index dashboards and "25 Years Journey of Nifty50").
+   cpi: CPI-IW inflation, financial year starting April of that year (RBI Handbook of Statistics, Tables 34 and 163).
+   fd: 1-3 year term deposit rate at five major banks, as at the start of that financial year (RBI Handbook, Tables 74 and 59).
+   gold: change in the yearly average gold price in Mumbai, financial year (RBI Handbook, Table 35).
+   All before tax. Calendar and financial years are paired, about three months apart. */
+window.YOY_DATA={"y0":2000,"eq":[-0.134,-0.15,0.053,0.766,0.13,0.386,0.419,0.568,-0.513,0.776,0.192,-0.238,0.294,0.081,0.329,-0.03,0.044,0.303,0.0464,0.1348,0.1614,0.2559,0.0569,0.213,0.1009,0.1188],"cpi":[0.0374,0.0428,0.041,0.0373,0.04,0.0418,0.0684,0.064,0.0902,0.1241,0.1043,0.0833,0.1026,0.0977,0.0636,0.0558,0.0415,0.029,0.0563,0.0767,0.0521,0.0508,0.0565,0.0534,0.0332,0.0308],"fd":[0.09,0.09,0.08,0.05125,0.04625,0.05375,0.0625,0.0825,0.085,0.08375,0.065,0.08625,0.09125,0.08875,0.09,0.08625,0.07375,0.06875,0.06575,0.0675,0.056,0.051,0.051,0.0545,0.06875,0.06975],"gold":[0.0182,0.0236,0.1645,0.0725,0.0746,0.1229,0.3391,0.0817,0.2895,0.2224,0.2203,0.3378,0.1727,-0.0323,-0.0608,-0.0321,0.118,-0.0123,0.0646,0.1867,0.3162,-0.0149,0.0986,0.1497,0.251,0.5614]};

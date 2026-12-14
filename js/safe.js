@@ -8,14 +8,17 @@
   var START = 300000;
   function rs(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
 
-  /* A step: msgs (shown one by one), then choices. A choice either goes to another step,
-     or ends the scene: r = 'good' | 'bad' | 'meh', loss = rupees gone, say = what happened. */
+  /* A scene starts with a phone screen (app, head, sub). A step shows msgs one by one, then choices;
+     a step may switch the screen with scr. A choice goes to another step, or ends the scene:
+     r = 'good' | 'bad' | 'meh', loss = rupees gone, say = what happened, h = heading override. */
   var CHALLAN_LOST = 'The file was an app. It read your SMS, including OTPs, and three payments went out overnight.';
+  var CHALLAN_OK = 'No fine on your vehicle. The message was fake.';
   var VOICE_LOST = 'Later you call them on their own number. They were at home all evening. The voice was copied by a computer.';
   var VOICE_OK = 'They picked up at home, puzzled. The voice was a copy.';
-  var ARREST_OK = 'The helpline confirmed it was a scam. No agency arrests anyone on a video call.';
+  var ARREST_OK = 'The helpline confirmed it was a scam. No agency questions or arrests anyone on a video call.';
+  var STOCK_GONE = 'The profit on screen was never real, and nothing can be withdrawn.';
   var S = [
-    { id: 'challan', app: 'wa', head: '+91 9X••• ••213', sub: 'Not in your contacts', trap: true,
+    { id: 'challan', app: 'wa', head: '+91 9X••• ••213', sub: 'Not in your contacts',
       steps: {
         a: { msgs: [
               { t: 'Traffic e-Challan notice. Your vehicle MH••••12 has an unpaid fine of ₹500 for signal jumping. Pay today to avoid a court case and licence suspension.' },
@@ -24,160 +27,187 @@
              ch: [
               { t: 'Open the file to see the photo', r: 'bad', loss: 38400, say: CHALLAN_LOST },
               { t: 'Ask which signal, and when', go: 'b' },
-              { t: 'Look up my vehicle on the e-Challan site', r: 'good', say: 'No fine on your vehicle. The message was fake.' }] },
+              { t: 'Look up my vehicle on the e-Challan site', r: 'good', say: CHALLAN_OK }] },
         b: { msgs: [{ me: 'Which signal? When was this?' }, { t: 'Sir all details are inside the file. Please install fast, the court list closes at 6 pm today.' }],
              ch: [
               { t: 'Fine, install it', r: 'bad', loss: 38400, say: CHALLAN_LOST },
-              { t: 'Block the number and check the official site', r: 'good', say: 'No fine on your vehicle. The message was fake.' }] }
+              { t: 'Block the number and look it up myself', r: 'good', say: CHALLAN_OK }] }
       },
       sign: 'A real fine never comes as an app file. A file ending in .apk installs an app, and a fake one can read your messages and OTPs. Check fines only on the official e-Challan site, typed in yourself.',
       src: 'PIB Fact Check warning on fake traffic challan messages, July 2026.' },
 
-    { id: 'bankcall', app: 'call', head: 'YourBank', sub: '1600 ••• •••', trap: false,
+    { id: 'bankcall', app: 'call', head: 'YourBank', sub: '1600 ••• •••', real: true,
       steps: {
         a: { msgs: [
+              { sys: 'This evening you bought groceries with your card. Now your phone rings:' },
               { t: 'This is an automated call from YourBank. A payment of ₹2,450 was made on your card ending 4417 at a grocery store, today at 7:12 pm.' },
               { t: 'If this was you, press 1. If it was not you, press 2 and we will block the card. We will never ask for your PIN, OTP or CVV.' }],
              ch: [
-              { t: 'Press 1. It was me', r: 'good', say: 'Thank you, the call ended. Nothing else was asked.' },
+              { t: 'Press 1. It was me', r: 'good', say: 'The call ended. Nothing else was asked.' },
               { t: 'Hang up and call the number on my card', r: 'good', say: 'The bank confirmed the alert was theirs. Careful and right.' },
-              { t: 'It’s a scam. Hang up and ignore it', r: 'meh', say: 'This one was real. Ignoring it is safe, but if the payment had not been yours, the card would still be open.' }] }
+              { t: 'It’s a scam. Hang up and ignore it', r: 'meh', say: 'This one was real. Ignoring it is safe, but it is worth knowing what a real alert looks like.' }] }
       },
-      sign: 'It asked you for nothing secret, and it came from a 1600 number. The RBI has told banks to use the 1600 series for service calls and 140 for sales calls. Even so, nobody on a call should ever get your OTP or PIN.',
+      sign: 'It matched something you really did, asked for nothing secret, and came from a 1600 number. The RBI has told banks to use the 1600 series for service calls and 140 for sales calls. Even so, nobody on a call should ever get your OTP or PIN.',
       src: 'RBI circular to banks on the 1600xx number series, 17 January 2025.' },
 
-    { id: 'jumped', app: 'sms', head: 'AX-YRBANK', sub: 'Bank alerts', trap: true,
+    { id: 'jumped', app: 'sms', head: 'AX-YRBANK', sub: 'Bank alerts',
       steps: {
         a: { msgs: [
-              { t: 'Rs 2,000.00 credited to A/c XX4417 on 14-12 by UPI from refund.help@pay. Avl Bal Rs {BAL}.' },
+              { t: 'Rs 2,000.00 credited to A/c XX4417 on {DATE} by UPI from refund.help@paydemo. Avl Bal Rs {BAL}.' },
               { sys: 'Two minutes later, a call from an unknown number:' },
               { t: '“Hello? Sorry ji, I sent ₹2,000 to the wrong number. It was for my mother’s medicines. I have sent you a request, please just approve it and return it. Please, it is urgent.”' }],
              ch: [
-              { t: 'Open the request and approve it', go: 'b' },
-              { t: 'Say: ask your bank to reverse it', r: 'good', say: 'The caller kept pleading, then hung up. Nobody contacted your bank. It was a setup.' },
+              { t: 'Open my UPI app and check my balance first', go: 'b' },
+              { t: 'Tell them to ask their bank to reverse it', r: 'good', say: 'The caller kept pleading, then hung up. Nobody contacted your bank. It was a setup.' },
               { t: 'Send ₹2,000 back to that number myself', r: 'meh', say: 'You lost nothing this time, but the ₹2,000 may itself be stolen money, and passing it on can get your own account frozen. Let the bank reverse it.' }] },
-        b: { msgs: [{ upi: { from: 'refund.help@pay', amt: 20000, note: 'Return of amount' } }],
+        b: { msgs: [{ sys: 'You open your UPI app. A request is waiting on the screen:' }, { upi: { from: 'refund.help@paydemo', amt: 20000, note: 'Return of amount' } }],
              ch: [
-              { t: 'Enter my UPI PIN to return it', r: 'bad', loss: 20000, say: 'You paid ₹20,000, not ₹2,000. The small credit was bait.' },
-              { t: 'Decline. They can go through their bank', r: 'good', say: 'Good call. Look at the request again: it was for ₹20,000, ten times what you were sent.' }] }
+              { t: 'Enter my UPI PIN', r: 'bad', loss: 20000, say: 'You paid ₹20,000, not ₹2,000. The waiting request was the trap, and the small credit was bait.' },
+              { t: 'Decline it. They can go through their bank', r: 'good', say: 'Good call. Look at the request again: ₹20,000, ten times what you were sent.' }] }
       },
-      sign: 'A small amount arrives, then a sad call, then a much bigger request. Money sent by mistake is reversed by the bank, not by you. Your UPI PIN only ever sends money out.',
+      sign: 'A small amount arrives, then a sad call, then a much bigger request waiting in your UPI app. Money sent by mistake is reversed by the bank, not by you. You never need your UPI PIN to receive money, so read every screen before you enter it.',
       src: 'SBI warning on the “jumped deposit” scam, October 2026; NPCI UPI safety rules.' },
 
-    { id: 'otp', app: 'sms', head: 'AD-YRBANK', sub: 'Bank alerts', trap: false,
+    { id: 'otp', app: 'sms', head: 'AD-YRBANK', sub: 'Bank alerts',
       steps: {
         a: { msgs: [
-              { sys: 'You have just opened your bank’s app and tapped Log in. A second later:' },
+              { sys: 'You are logging in to your bank’s app. A second after you tap Log in:' },
               { t: '482913 is your OTP to log in to the YourBank app. Never share it with anyone, including bank staff.' }],
              ch: [
-              { t: 'Type it into my bank app', r: 'good', say: 'You are logged in.' },
-              { t: 'Don’t use it. It might be a scam', r: 'meh', say: 'This one was real. You started the login and it came at once, so it was meant for you.' }] }
+              { t: 'Type it into my bank app', go: 'b' },
+              { t: 'Don’t use it. It might be a scam', r: 'meh', say: 'This message was real. You started the login and it came at once, so it was meant for you.' }] },
+        b: { scr: { app: 'call', head: 'YourBank Security', sub: '+91 8X••• ••611' },
+             msgs: [
+              { sys: 'You are in. Thirty seconds later, a call:' },
+              { t: '“Good evening, YourBank security team. We saw a login just now from a new phone. To secure your account I am sending a code. Please read it to me so I can block the other device.”' },
+              { t: 'AD-YRBANK: 771054 is your OTP to add a new payee. Never share it with anyone.' }],
+             ch: [
+              { t: 'Read the code so they can block it', r: 'bad', loss: 45000, say: 'That code added the caller as a payee. ₹45,000 went out within minutes.' },
+              { t: 'Hang up and call the number on my card', r: 'good', h: 'You saw through it.', say: 'The bank had made no such call. The login was yours; the caller was not.' }] }
       },
-      sign: 'You started it, it came at once, and it goes into your own app. That is what an OTP is for. The danger starts the moment someone else asks you for it.',
+      sign: 'The first OTP was real: you started it and typed it into your own app. The call was the trap. The moment someone else asks for a code, it’s a scam, and the SMS itself said what the code was really for.',
       src: 'RBI: banks never ask for your password, PIN, OTP or CVV.' },
 
-    { id: 'stocks', app: 'wa', head: 'Nifty Wealth Club VIP', sub: '238 members', trap: true,
+    { id: 'stocks', app: 'wa', head: 'Alpha Wealth Club VIP', sub: '238 members',
       steps: {
         a: { msgs: [
               { from: 'Admin', t: 'Good morning members. Yesterday’s pick gave 18% in two days. Our institutional account gets IPO shares before the public.' },
               { from: '+91 8X••• ••470', t: 'Thank you sir! Made ₹42,000 this week 🙏' },
               { from: '+91 7X••• ••905', t: 'Withdrew to my bank today, very smooth' },
-              { from: 'Admin', t: 'New members, start with any amount in our app. Guaranteed returns, our team does the trading. Link: nwc-trade.example' }],
+              { from: 'Admin', t: 'New members can start with any amount in our app. Our SEBI-registered team does the trading, members average 4 to 5% a week. Link: awc-trade.example' }],
              ch: [
               { t: 'Try a small amount: ₹10,000', go: 'b' },
+              { t: 'Ask for their registration number first', go: 'e' },
               { t: 'Leave the group and report it', r: 'good', say: 'Smart. Most of those happy “members” were the scammers’ own numbers.' }] },
+        e: { msgs: [{ me: 'What is your SEBI registration number?' }, { from: 'Admin', t: 'INH0000•••••. Sir we are fully legal, see certificate. Seats are limited today only.' }],
+             ch: [
+              { t: 'Good enough. Try ₹10,000', go: 'b' },
+              { t: 'Look the number up on SEBI’s own site', r: 'good', say: 'The number belonged to a different, real adviser, who has no app and no group. The scammers had borrowed it.' }] },
         b: { msgs: [
               { sys: 'Three days later, in their app:' },
-              { app: { name: 'NWC Trade', bal: 16800, put: 10000 } },
+              { app: { name: 'AWC Trade', bal: 16800, put: 10000 } },
               { from: 'Admin', t: 'Congratulations on 68%! Tomorrow a big IPO allotment. Add ₹50,000 now to get your share.' }],
              ch: [
               { t: 'Add ₹50,000. It’s clearly working', go: 'c' },
               { t: 'First, withdraw my ₹16,800', go: 'd' }] },
         c: { msgs: [
-              { app: { name: 'NWC Trade', bal: 132000, put: 60000 } },
+              { app: { name: 'AWC Trade', bal: 132000, put: 60000 } },
               { sys: 'You tap Withdraw:' },
               { t: 'Withdrawal on hold. Pay 15% tax on your profit (₹10,800) to release your funds.' }],
              ch: [
-              { t: 'Pay the ₹10,800 tax', r: 'bad', loss: 70800, say: 'After the “tax” came a “verification fee”. Then the app stopped opening. The profits were never real.' },
-              { t: 'Refuse and report it to 1930', r: 'bad', loss: 60000, say: 'Good that you stopped there, but the ₹60,000 you put in is gone. The profits on screen were never real.' }] },
+              { t: 'Pay the ₹10,800 tax', r: 'bad', loss: 70800, say: 'After the “tax” came a “verification fee”. Then the app stopped opening. ' + STOCK_GONE },
+              { t: 'Refuse and report it to 1930', r: 'bad', loss: 60000, h: 'You stopped, but the money was already gone.', say: 'Reporting fast was right, and it gives the best chance of tracing the money. But the ₹60,000 you put in is stuck. ' + STOCK_GONE }] },
         d: { msgs: [
               { sys: 'You tap Withdraw:' },
               { t: 'Withdrawal on hold. Pay 20% tax on your profit (₹1,360) first to release your funds.' }],
              ch: [
-              { t: 'Pay the ₹1,360', r: 'bad', loss: 11360, say: 'Then came a “verification fee”, and the app stopped opening. The profits were never real.' },
-              { t: 'Refuse and report it to 1930', r: 'bad', loss: 10000, say: 'You stopped early, but the ₹10,000 is gone. The profits on screen were never real.' }] }
+              { t: 'Pay the ₹1,360', r: 'bad', loss: 11360, say: 'Then came a “verification fee”, and the app stopped opening. ' + STOCK_GONE },
+              { t: 'Refuse and report it to 1930', r: 'bad', loss: 10000, h: 'You stopped, but the money was already gone.', say: 'Reporting fast was right, and it gives the best chance of tracing the money. But your ₹10,000 is stuck. ' + STOCK_GONE }] }
       },
-      sign: '“Guaranteed returns”, an app from a private link, profits that grow on screen, then a fee before you can withdraw. A real platform never asks you to pay to get your own money out.',
+      sign: 'Big steady returns, a registration you can’t check, an app from a private link, profits that grow on screen, then a fee before you can withdraw. A real platform never asks you to pay to get your own money out. Any adviser’s registration can be checked on SEBI’s own website.',
       src: 'I4C (Ministry of Home Affairs) advisory on WhatsApp and Telegram investment scams, July 2026.' },
 
-    { id: 'arrest', app: 'video', head: 'Central Crime Bureau', sub: 'Officer on duty', trap: true,
+    { id: 'arrest', app: 'call', head: 'FastShip Courier', sub: '+91 2X••• ••740',
       steps: {
         a: { msgs: [
-              { t: '“This is Inspector Rao, Central Crime Bureau. A parcel booked in your name with fake passports and drugs was seized at the airport. There is a warrant against you.”' },
-              { t: '“You are under digital arrest. Do not disconnect, and do not tell your family. Anyone you tell will also be charged.”' }],
+              { t: 'Automated message: Your parcel booked to Taiwan has been held by customs for illegal items. To speak to our officer, press 9. Otherwise legal action will start in 2 hours.' }],
              ch: [
-              { t: 'Stay on the call and explain', go: 'b' },
+              { t: 'Press 9. I haven’t sent any parcel', go: 'b' },
+              { t: 'Hang up. I haven’t sent any parcel', r: 'good', say: 'Nothing more happened. There was never a parcel.' }] },
+        b: { scr: { app: 'video', head: 'Special Investigation Desk', sub: 'Officer on duty' },
+             msgs: [
+              { sys: 'You are put through. Then a video call, from someone in uniform:' },
+              { t: '“The parcel in your name has fake passports and drugs. Your Aadhaar is linked to a money-laundering case. From now you are under investigation and must stay on camera.”' },
+              { t: '“Do not disconnect, and do not tell your family. Anyone you tell will also be charged.”' }],
+             ch: [
+              { t: 'Stay on the call and explain', go: 'c' },
               { t: 'Disconnect and call 1930', r: 'good', say: ARREST_OK }] },
-        b: { msgs: [
+        c: { msgs: [
               { me: 'I never sent any parcel. Please check, I have done nothing.' },
               { t: '“Then prove your money is clean. Move ₹1,00,000 to the government verification account we send you. It comes back in 24 hours after checks. Stay on camera.”' }],
              ch: [
               { t: 'Move the money to clear my name', r: 'bad', loss: 100000, say: 'Nothing came back. The “verification account” belonged to the scammers.' },
               { t: 'Disconnect and call 1930', r: 'good', say: ARREST_OK }] }
       },
-      sign: 'Fear, a uniform, secrecy and a video call you must not leave. The government’s cybercrime centre says people making such video calls are not police, CBI, customs or judges. Real agencies never ask you to move money to “verify” it.',
+      sign: 'This is the scam the news calls “digital arrest”: fear, a uniform, secrecy and a video call you must not leave. The government’s cybercrime centre says people making such video calls are not police, CBI, customs or judges. Real agencies never ask you to move money to “verify” it.',
       src: 'I4C (Ministry of Home Affairs) advisory on “digital arrest” scams.' },
 
-    { id: 'voice', app: 'call', head: 'Unknown number', sub: '+91 6X••• ••382', trap: true,
+    { id: 'voice', app: 'call', head: 'Unknown number', sub: '+91 6X••• ••382',
       steps: {
         a: { msgs: [
-              { t: 'A young relative’s voice, exactly, crying: “It’s me! I had an accident on the bike, someone is badly hurt and the police are here. I need ₹40,000 right now. Please don’t tell Mummy-Papa.”' }],
+              { sys: 'The voice sounds just like a young relative of yours, crying:' },
+              { t: '“It’s me! I had an accident on the bike, someone is badly hurt and the police are here. I need ₹40,000 right now. Please don’t tell Mummy-Papa.”' }],
              ch: [
               { t: 'Send it. They sound terrified', r: 'bad', loss: 40000, say: VOICE_LOST },
               { t: 'Ask something only they would know', go: 'b' },
               { t: 'Hang up and call them on their saved number', r: 'good', say: VOICE_OK }] },
         b: { msgs: [
               { me: 'What did we eat at Nani’s house last Diwali?' },
-              { t: '“Please, there’s no time for this! Just send it, I’ll explain later!”' }],
+              { t: '“Nani’s kheer, what else! Please, there’s no time, just send it, I’ll explain later!”' }],
              ch: [
-              { t: 'Send it anyway', r: 'bad', loss: 40000, say: VOICE_LOST },
+              { t: 'They knew. Send it', r: 'bad', loss: 40000, say: VOICE_LOST + ' Kheer at Diwali was a lucky guess.' },
               { t: 'Hang up and call them on their saved number', r: 'good', say: VOICE_OK }] }
       },
-      sign: 'A computer can now copy a voice from a short clip online. Hang up and call back on the number you already have. Some families agree a code word for real emergencies.',
+      sign: 'A computer can now copy a voice from a short clip online, and a lucky guess can pass a quiz. Hang up and call back on the number you already have. Some families agree a code word for real emergencies.',
       src: 'Business Standard on AI voice-cloning scams in India, January 2026.' }
   ];
 
   var i = 0, right = 0, bal = START, res = [], timer = null;
-  function marks() { return '<div class="tmarks" aria-hidden="true">' + S.map(function (s, k) { var c = k < res.length ? (res[k] === 'good' ? ' ok' : ' no') : k === i ? ' now' : ''; return '<i class="' + c + '"></i>'; }).join('') + '</div>'; }
+  function marks() { return '<div class="tmarks" aria-hidden="true">' + S.map(function (s, k) { var r = res[k], c = k < res.length ? (r === 'good' ? ' ok' : r === 'meh' ? ' mh' : ' no') : k === i ? ' now' : ''; return '<i class="' + c + '"></i>'; }).join('') + '</div>'; }
   function balHtml() { return '<div class="sbal"><span>Your savings in this practice</span><b>' + rs(bal) + '</b></div>'; }
   var LABEL = { wa: 'Chat app', sms: 'Messages', video: 'Video call', call: 'Phone call' };
+  var today = (function () { var d = new Date(); return ('0' + d.getDate()).slice(-2) + '-' + ('0' + (d.getMonth() + 1)).slice(-2); })();
 
   function bubble(m) {
     if (m.sys) return '<p class="b sys">' + esc(m.sys) + '</p>';
     if (m.me) return '<div class="b me">' + esc(m.me) + '</div>';
-    if (m.file) return '<div class="b them file"><span class="fi" aria-hidden="true">APK</span><span><b>' + esc(m.file) + '</b><small>' + esc(m.size) + ' · Android app</small></span></div>';
-    if (m.upi) return '<div class="upi"><small>Payment request</small><b>' + rs(m.upi.amt) + '</b><span>From ' + esc(m.upi.from) + '</span><span>Note: ' + esc(m.upi.note) + '</span><em>Enter UPI PIN to pay</em></div>';
-    if (m.app) { var g = m.app.bal - m.app.put; return '<div class="fapp"><small>' + esc(m.app.name) + ' · Portfolio</small><b>' + rs(m.app.bal) + '</b><span class="up">▲ ' + rs(g) + ' (' + Math.round(g / m.app.put * 100) + '%)</span><span>You put in ' + rs(m.app.put) + '</span></div>'; }
+    if (m.file) return '<div class="b them file"><span class="fi" aria-hidden="true">APK</span><span><b>' + esc(m.file) + '</b><small>' + esc(m.size) + '</small></span></div>';
+    if (m.upi) return '<div class="upi"><i class="wm">PRACTICE</i><small>Payment request</small><b>' + rs(m.upi.amt) + '</b><span>From ' + esc(m.upi.from) + '</span><span>Note: ' + esc(m.upi.note) + '</span><em>Enter UPI PIN to pay</em></div>';
+    if (m.app) { var g = m.app.bal - m.app.put; return '<div class="fapp"><i class="wm">PRACTICE</i><small>' + esc(m.app.name) + ' · Portfolio</small><b>' + rs(m.app.bal) + '</b><span class="up">▲ ' + rs(g) + ' (' + Math.round(g / m.app.put * 100) + '%)</span><span>You put in ' + rs(m.app.put) + '</span></div>'; }
     var who = m.from ? '<small>' + esc(m.from) + '</small>' : '';
-    return '<div class="b them">' + who + esc(m.t.replace('{BAL}', (bal + 2000).toLocaleString('en-IN'))).replace(/([a-z0-9-]+\.example)/g, '<u>$1</u>') + '</div>';
+    var t = m.t.replace('{BAL}', (bal + 2000).toLocaleString('en-IN')).replace('{DATE}', today);
+    return '<div class="b them">' + who + esc(t).replace(/([a-z0-9-]+\.example)/g, '<u>$1</u>') + '</div>';
+  }
+  function screen(o) {
+    var ph = box.querySelector('.sph'); ph.className = 'sph sph-' + o.app;
+    ph.querySelector('.sph-head').innerHTML = '<b>' + esc(o.head) + '</b><small>' + esc(o.sub) + ' · ' + LABEL[o.app] + '</small>';
   }
 
   function show() {
-    var s = S[i];
     box.innerHTML = marks() + '<p class="tn">Scene ' + (i + 1) + ' of ' + S.length + '</p>' + balHtml() +
-      '<div class="sph sph-' + s.app + '"><div class="sph-top"><span>10:41</span><span class="pr">PRACTICE · not real</span></div>' +
-      '<div class="sph-head"><b>' + esc(s.head) + '</b><small>' + esc(s.sub) + ' · ' + LABEL[s.app] + '</small></div>' +
-      '<div class="sph-body"></div></div><div class="tch" aria-live="polite"></div><div class="tout" aria-live="polite"></div>';
-    step('a');
+      '<div class="sph"><div class="sph-top"><span>10:41</span><span class="pr">PRACTICE · not real</span></div>' +
+      '<div class="sph-head"></div><div class="sph-body"></div></div><div class="tch" aria-live="polite"></div><div class="tout" aria-live="polite"></div>';
+    screen(S[i]); step('a');
   }
   function step(k) {
     var st = S[i].steps[k], body = box.querySelector('.sph-body'), ch = box.querySelector('.tch'), n = 0;
     ch.innerHTML = '';
+    if (st.scr) { screen(st.scr); body.innerHTML = ''; }
     function next() {
       if (n >= st.msgs.length) return choices();
       var m = st.msgs[n++], d = document.createElement('div'); d.className = 'bw' + (reduce ? '' : ' in'); d.innerHTML = bubble(m); body.appendChild(d);
       body.scrollTop = body.scrollHeight;
-      if (reduce || !window.setTimeout) next(); else timer = setTimeout(next, m.me ? 700 : 1500);
+      if (reduce) next(); else timer = setTimeout(next, m.me ? 700 : m.sys ? 1000 : 1600);
     }
     function choices() {
       ch.innerHTML = '<p class="tq">What do you do?</p>' + st.ch.map(function (c, j) { return '<button type="button" class="btn sm tc" data-j="' + j + '">' + esc(c.t) + '</button>'; }).join('');
@@ -195,9 +225,9 @@
     var s = S[i]; res.push(c.r); if (c.r === 'good') right++;
     var lost = Math.min(c.loss || 0, bal); bal -= lost;
     box.querySelector('.tch').innerHTML = '';
-    var head = c.r === 'good' ? (s.trap ? 'You saw through it.' : 'Right, this one was real.') : c.r === 'meh' ? (s.trap ? 'Safe this time, but not quite right.' : 'This one was real.') : 'This is how it gets people.';
-    box.querySelector('.tout').innerHTML = '<div class="lesson ' + (c.r === 'good' ? 'sf' : 'tr') + '"><b>' + esc(head) + '</b><p>' + esc(c.say) + (lost ? ' <span class="lost">−' + rs(lost) + '</span>' : '') + '</p>' +
-      '<p><b>' + (s.trap ? 'The sign' : 'How to tell') + ':</b> ' + esc(s.sign) + '</p><p class="src">Source: ' + esc(s.src) + '</p></div>' +
+    var head = c.h || (c.r === 'good' ? (s.real ? 'Right, this one was real.' : 'You saw through it.') : c.r === 'meh' ? (s.real || s.id === 'otp' ? 'This one was real.' : 'Safe this time, but not quite right.') : 'This is how it gets people.');
+    box.querySelector('.tout').innerHTML = '<div class="lesson ' + (c.r === 'good' ? 'sf' : c.r === 'meh' ? 'mh' : 'tr') + '"><b>' + esc(head) + '</b><p>' + esc(c.say) + (lost ? ' <span class="lost">−' + rs(lost) + '</span>' : '') + '</p>' +
+      '<p><b>' + (s.real ? 'How to tell' : 'The sign') + ':</b> ' + esc(s.sign) + '</p><p class="src">Source: ' + esc(s.src) + '</p></div>' +
       '<button type="button" class="btn sm tnext">' + (i < S.length - 1 ? 'Next scene' : 'See how you did') + '</button>';
     var b = box.querySelector('.sbal b'); if (b) { b.textContent = rs(bal); if (lost && !reduce) { b.classList.remove('drop'); void b.offsetWidth; b.classList.add('drop'); } }
     box.querySelector('.tmarks').outerHTML = marks();
@@ -207,20 +237,20 @@
     nx.focus({ preventScroll: true });
   }
   function end() {
-    var n = S.length, said = right === n ? 'All seven. You’d be very hard to fool.' : right >= 5 ? right + ' of ' + n + '. Sharp. Now you know the rest too.' : right + ' of ' + n + '. These fool careful people every day. Now you know the signs.';
+    var n = S.length, said = right === n ? 'All seven right. You’d be very hard to fool.' : right >= 5 ? right + ' of ' + n + ' right. Sharp. Now you know the rest too.' : right + ' of ' + n + ' right. These fool careful people every day. Now you know the signs.';
     box.innerHTML = marks() + '<h2 class="tend">' + esc(said) + '</h2>' +
       '<p class="tkept">You kept <b>' + rs(bal) + '</b> of your practice ' + rs(START) + '.</p>' +
       '<p class="tsub">Three habits that stop almost every one of these:</p><ol class="thab">' +
-      '<li><b>Fear or hurry means stop.</b> Every scam here rushed you or scared you.</li>' +
+      '<li><b>Fear, hurry or easy money means stop.</b> Every scam here rushed you, scared you or promised too much.</li>' +
       '<li><b>Call back on a number you already have.</b> The one on your card, the official site, your saved contact.</li>' +
-      '<li><b>Your OTP and UPI PIN are yours alone.</b> A PIN only ever sends money out.</li></ol>' +
+      '<li><b>Your OTP and UPI PIN are yours alone.</b> You never need a PIN to receive money.</li></ol>' +
       '<div class="lesson"><b>If money does go:</b> call <a href="tel:1930">1930</a> straight away, or report it at cybercrime.gov.in. The sooner you report, the better the chance of stopping it. Suspicious calls and messages can also be reported on the government’s Sanchar Saathi site, under Chakshu.</div>' +
       '<div class="tbtn"><button type="button" class="btn sm alt tagain">Play again</button></div><div class="tshare"></div>';
     T('safe_end', { score: right, kept: bal });
     var sc = right;
     if (window.yoyShare) yoyShare.mount(box.querySelector('.tshare'), { from: 'safe', path: '/safe/', title: 'Send it to someone you look out for',
       why: 'Scam calls often reach parents and grandparents first. Two minutes here could save them a lot.',
-      result: 'Include my score', text: function (r) { return 'A practice phone with seven real scam tricks from India: fake challans, “digital arrest”, stock tip groups, cloned voices. Can you get through it?' + (r ? ' I saw through ' + sc + ' of 7.' : ''); } });
+      result: 'Include my score', text: function (r) { return 'A practice phone with seven calls and messages. Some are scams catching people in India right now (fake challans, “digital arrest”, stock tip groups, cloned voices), some are real. Free, no sign-up, two minutes. Can you tell which is which?' + (r ? ' I got ' + sc + ' of 7 right.' : ''); } });
     box.querySelector('.tagain').addEventListener('click', function () { i = 0; right = 0; bal = START; res = []; show(); });
   }
   show();

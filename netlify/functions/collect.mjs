@@ -1,7 +1,7 @@
 // Receives anonymous usage events from /js/track.js and stores each batch in Netlify Blobs.
 // No cookies. The visitor's IP address is never stored: it is mixed with a random salt that
 // changes every day and hashed, so the same visitor can be counted once per day and not tracked
-// across days. Typed money amounts never reach this function; the page sends ranges only.
+// across days. Numbers typed into the calculator, puzzles and game arrive as typed (see privacy page).
 import { getStore } from '@netlify/blobs';
 import { createHash, randomBytes } from 'node:crypto';
 

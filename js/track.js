@@ -1,6 +1,6 @@
 /* Year on Year: anonymous visitor counts. No cookies, nothing stored in your browser.
    Sends page views, which sections were seen, how far people scroll, and clicks on
-   puzzles, the simulator and the game. Money amounts are never sent, only rough ranges. */
+   puzzles, the simulator and the game, including the numbers people type there (no name or contact details). */
 (function () {
   var w = window, d = document, n = navigator;
   function noop() {}

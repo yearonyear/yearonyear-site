@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="School taught us algebra. Nobody taught us money.">
 <meta name="twitter:description" content="Five money puzzles most people get wrong, a surprise-bill check and a two-minute game with your own numbers. Free, in plain words.">
 <meta name="twitter:image" content="https://yearonyear.in/assets/og-image-v2.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Year on Year LLP","url":"https://yearonyear.in/","logo":"https://yearonyear.in/assets/logo-512.png","email":"info@yearonyear.in","sameAs":["https://x.com/yearonyearllp","https://www.instagram.com/yearonyearllp/","https://www.youtube.com/@yearonyearllp"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Year on Year LLP","url":"https://yearonyear.in/","logo":"https://yearonyear.in/assets/logo-512.png","email":"info@yearonyear.in","founder":[{"@type":"Person","name":"Abhishek Vishnoi","jobTitle":"Founder"},{"@type":"Person","name":"Divakar Dahiya","jobTitle":"Co-founder"}],"sameAs":["https://x.com/yearonyearllp","https://www.instagram.com/yearonyearllp/","https://www.youtube.com/@yearonyearllp"]}</script>
 <style>
 :root{--green:#144c30;--green2:#1f6b45;--green3:#0d3521;--gold:#b8892b;--gold-l:#e3c47e;--gold-d:#8f6f22;--cream:#faf7ee;--ink:#1d2a24;--muted:#56645d;--line:#e6dfca;--card:#fff;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}
@@ -106,11 +106,15 @@ input[type=range]{width:100%;accent-color:var(--green)}
 .calc .note{margin:14px 0 0;color:var(--muted);font-size:.86rem}
 /* people */
 .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;max-width:780px}
-.person{display:flex;gap:18px;align-items:center}
-.badge{flex:none;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--green2),var(--green3));display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px var(--gold)}
-.badge svg{width:34px;height:34px}
+.person{display:block;padding:26px}
+.ph{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.mono{flex:none;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--green2),var(--green3));color:var(--gold-l);font-family:Georgia,serif;font-weight:700;font-size:1.35rem;letter-spacing:.05em;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px var(--gold)}
 .person .rank{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);font-weight:700;margin-bottom:4px}
 .person h3{font-size:1.25rem;margin:0}
+.retd{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.8rem;font-weight:400;color:var(--muted);white-space:nowrap}
+.creds{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line)}
+.creds li{position:relative;padding-left:20px;margin:7px 0;color:var(--muted);font-size:.95rem}
+.creds li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
 .person p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
 /* contact */
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
@@ -471,12 +475,12 @@ footer .disc{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,
 </div></section>
 
 <section id="about"><div class="wrap">
-<div class="eyebrow reveal">Who we are</div>
-<h2 class="reveal">We flew helicopters. Now we work with numbers.</h2>
-<p class="lead reveal">We both flew helicopters in the Indian Air Force. Since retiring, we have been full-time traders, working with our own money in Indian markets across shares, futures and options, and commodities, using quantitative, data-led methods. We spend our days with numbers and risk, and we kept noticing how little of this anyone is taught. Year on Year is what we wish someone had shown us at 22.</p>
+<div class="eyebrow reveal">The founders</div>
+<h2 class="reveal">Founded by two former Indian Air Force officers</h2>
+<p class="lead reveal">Year on Year was founded by two former helicopter pilots of the Indian Air Force who now trade Indian financial markets full time, using quantitative, data-driven methods. Flying taught us to plan for what can go wrong, to work from checklists and to respect risk. We bring the same discipline to money, and to explaining it in plain words.</p>
 <div class="people">
-<div class="card person reveal"><div class="badge"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"><polyline points="28,30 60,58 92,30" stroke="#e3c47e"/><polyline points="28,54 60,82 92,54" stroke="#fff"/><line x1="60" y1="82" x2="60" y2="104" stroke="#fff"/></g></svg></div><div><span class="rank">Founder</span><h3>Wing Commander Abhishek Vishnoi (Retd)</h3><p>Helicopter pilot, Indian Air Force. Now a full-time trader.</p></div></div>
-<div class="card person reveal"><div class="badge"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"><polyline points="28,30 60,58 92,30" stroke="#e3c47e"/><polyline points="28,54 60,82 92,54" stroke="#fff"/><line x1="60" y1="82" x2="60" y2="104" stroke="#fff"/></g></svg></div><div><span class="rank">Co-founder</span><h3>Flight Lieutenant Divakar Dahiya (Retd)</h3><p>Helicopter pilot, Indian Air Force. Now a full-time trader.</p></div></div>
+<article class="card person reveal"><div class="ph"><div class="mono" aria-hidden="true">AV</div><div><span class="rank">Founder</span><h3>Wing Commander Abhishek Vishnoi <span class="retd">(Retd)</span></h3></div></div><ul class="creds"><li>Helicopter pilot, Indian Air Force</li><li>Full-time trader in Indian markets</li><li>Shares, futures and options, and commodities</li></ul></article>
+<article class="card person reveal"><div class="ph"><div class="mono" aria-hidden="true">DD</div><div><span class="rank">Co-founder</span><h3>Flight Lieutenant Divakar Dahiya <span class="retd">(Retd)</span></h3></div></div><ul class="creds"><li>Helicopter pilot, Indian Air Force</li><li>Full-time trader in Indian markets</li><li>Shares, futures and options, and commodities</li></ul></article>
 </div>
 </div></section>
 

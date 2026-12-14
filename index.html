@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Year on Year | Everyday money, explained in plain words</title>
+<link rel="preload" href="/assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
 <meta name="description" content="See what time does to money with India's real numbers from 2000 to 2025. Plan a goal, go back in a money time machine and play your life forward. Free, plain words, no selling.">
 <meta name="theme-color" content="#144c30">
 <link rel="canonical" href="https://yearonyear.in/">
@@ -28,6 +30,7 @@
 <script src="/js/site.js" defer></script>
 <script src="/js/data.js" defer></script>
 <script src="/js/home.js" defer></script>
+<script src="/js/about.js" defer></script>
 </head>
 <body>
 <header id="hdr"><div class="wrap nav">
@@ -35,34 +38,75 @@
 <nav aria-label="Main"><a href="/grow/">Grow</a><a href="/goals/">Goals</a><a href="/time-machine/" class="wide">Time machine</a><a href="/play/">Game</a><a href="/about/" class="wide">About</a></nav>
 </div></header>
 <main id="top">
-<div class="hero home">
+<div class="hero home dark">
 <div class="wrap inner">
-<div>
-<svg class="mark" viewBox="0 0 120 120" role="img" aria-label="Year on Year logo: a gold chevron above a green chevron, forming a Y"><polyline class="c1" points="28,26 60,54 92,26"/><polyline class="c2" points="28,50 60,78 92,50"/><line class="st" x1="60" y1="78" x2="60" y2="104"/></svg>
+<div class="hcopy">
 <h1>School taught us algebra. <em>Nobody taught us money.</em></h1>
 <p>Everyday money in plain words, with India's real numbers. Free, with nothing to sign up for.</p>
-<a class="btn" href="/grow/" data-track="hero_grow">See how money grows</a>
+<a class="btn gold" href="/grow/" data-track="hero_grow">See how money grows</a>
 </div>
-<figure class="hfig reveal"><figcaption>&#8377;1 lakh put away in 2000. What it buys today:</figcaption><div class="hchart" id="hChart"></div><p class="small">In today's rupees, before tax, with interest and dividends left in. Prices rose about 4.6 times over these years. Sources: NSE, RBI.</p></figure>
+<figure class="hfig reveal" id="hFig">
+<figcaption>&#8377;1 lakh put away in 2000. <span id="hCapT">What it shows in 2025:</span></figcaption>
+<div class="seg2" role="group" aria-label="Show amounts as"><button type="button" aria-pressed="true" data-m="0">On paper</button><button type="button" aria-pressed="false" data-m="1">What it buys</button></div>
+<div class="hchart" id="hChart"></div>
+<p class="hmsg" id="hSay" aria-live="polite"></p>
+<p class="small">Before tax, with interest and dividends left in. FD interest is taxed every year, so an FD keeps less than this. Sources: NSE Indices, RBI.</p>
+</figure>
 </div></div>
+
+<section class="note-s"><div class="wrap note-in">
+<div class="note-copy reveal">
+<div class="eyebrow">The quiet thief</div>
+<h2>&#8377;100 kept at home since 2000 now buys what <span class="hl" id="nBuys">&#8377;100</span> bought then</h2>
+<p class="lead">Prices in India rose about <span data-rate="cpiX"></span> times from 2000 to 2025. Money that sits still shrinks, even though the number on it never changes.</p>
+</div>
+<div class="note-vis reveal" id="noteVis" aria-hidden="true">
+<div class="nyear" id="nYear">2000</div>
+<div class="nstage"><div class="nghost"></div><div class="rnote" id="rNote"><span class="rs">&#8377;100</span></div></div>
+<p class="nbuy">Buys what &#8377;<b id="nVal">100</b> bought in 2000</p>
+</div>
+</div></section>
 
 <section class="doors-s"><div class="wrap">
 <h2 class="reveal">Where would you like to start?</h2>
 <p class="lead reveal">Each one takes a minute or two. Nothing to fill in unless you want to.</p>
 <div class="doors">
-<a class="door reveal" href="/grow/" data-track="door_grow"><span class="di"><svg viewBox="0 0 24 24"><path d="M4 19c4-1 6-4 7-8"/><path d="M11 11c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M11 11c-1-3-3-4-6-4 0 3 2 5 6 4"/></svg></span><b>Grow your money</b><span>Four short ideas that decide how much your money grows.</span><i aria-hidden="true">&rarr;</i></a>
-<a class="door reveal" href="/goals/" data-track="door_goals"><span class="di"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span><b>Plan something you want</b><span>A home, a child's education, retirement. See the range of what could happen.</span><i aria-hidden="true">&rarr;</i></a>
-<a class="door reveal" href="/goals/?g=debt" data-track="door_debt"><span class="di"><svg viewBox="0 0 24 24"><path d="M9 7a4 4 0 0 1 6 0"/><path d="M5 12h14"/><path d="M8 17l4-4 4 4"/></svg></span><b>Clear a loan</b><span>See how much sooner a little extra each month gets you free.</span><i aria-hidden="true">&rarr;</i></a>
-<a class="door reveal" href="/time-machine/" data-track="door_tm"><span class="di"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M4 4l3 2M20 4l-3 2"/></svg></span><b>Money time machine</b><span>Pick a year you remember. Guess what grew the most.</span><i aria-hidden="true">&rarr;</i></a>
-<a class="door reveal" href="/ready/" data-track="door_ready"><span class="di"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Ready for a surprise?</b><span>Draw a surprise bill and see if your savings hold.</span><i aria-hidden="true">&rarr;</i></a>
-<a class="door reveal" href="/play/" data-track="door_play"><span class="di"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="12" r=".9"/><circle cx="18" cy="14" r=".9"/></svg></span><b>Play your life forward</b><span>A two-minute game with your own numbers.</span><i aria-hidden="true">&rarr;</i></a>
+<a class="door t1 reveal" href="/grow/" data-track="door_grow"><span class="di"><svg viewBox="0 0 24 24"><path d="M4 19c4-1 6-4 7-8"/><path d="M11 11c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M11 11c-1-3-3-4-6-4 0 3 2 5 6 4"/></svg></span><b>Grow your money</b><span>Five short ideas that decide how much your money grows.</span><i aria-hidden="true">&rarr;</i></a>
+<a class="door t2 reveal" href="/goals/" data-track="door_goals"><span class="di"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span><b>Plan something you want</b><span>A home, a child's education, retirement. See the range of what could happen.</span><i aria-hidden="true">&rarr;</i></a>
+<a class="door t3 reveal" href="/goals/?g=debt" data-track="door_debt"><span class="di"><svg viewBox="0 0 24 24"><path d="M9 7a4 4 0 0 1 6 0"/><path d="M5 12h14"/><path d="M8 17l4-4 4 4"/></svg></span><b>Clear a loan</b><span>See how much sooner a little extra each month gets you free.</span><i aria-hidden="true">&rarr;</i></a>
+<a class="door t4 reveal" href="/time-machine/" data-track="door_tm"><span class="di"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M4 4l3 2M20 4l-3 2"/></svg></span><b>Money time machine</b><span>Pick a year you remember. Guess what grew the most.</span><i aria-hidden="true">&rarr;</i></a>
+<a class="door t5 reveal" href="/ready/" data-track="door_ready"><span class="di"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Ready for a surprise?</b><span>Draw a surprise bill and see if your savings hold.</span><i aria-hidden="true">&rarr;</i></a>
+<a class="door t6 reveal" href="/play/" data-track="door_play"><span class="di"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="12" r=".9"/><circle cx="18" cy="14" r=".9"/></svg></span><b>Play your life forward</b><span>A two-minute game with your own numbers.</span><i aria-hidden="true">&rarr;</i></a>
 </div>
 <p class="more reveal">Short on time? Try <a href="/puzzles/" data-track="home_puzzles">three quick money puzzles</a>.</p>
 </div></section>
 
+<section id="why" class="alt-bg"><div class="wrap">
+<div class="eyebrow reveal">If money feels confusing</div>
+<h2 class="reveal">You're in the majority, and it isn't your fault</h2>
+<p class="lead reveal">Nobody hands you a manual with your first salary. When India's National Centre for Financial Education tested about 75,000 adults, most got the simple questions right. Then they hit compound interest, the idea behind every loan and every investment.</p>
+<div class="chart reveal single" id="chartWhy"><h3>Share of Indian adults who answered correctly</h3><p class="sub">National survey of about 75,000 adults, 2018 to 2019.</p>
+<svg role="img" aria-label="Bar chart. Risk and return 84%, inflation 81%, diversification 61%, simple interest 58%, time value of money 46%, compound interest 6%."></svg><div class="tip"></div>
+<details><summary>See the numbers</summary><table><tr><th>Question about</th><th class="n">Correct</th></tr><tr><td>Risk and return</td><td class="n">84%</td></tr><tr><td>Inflation</td><td class="n">81%</td></tr><tr><td>Diversification</td><td class="n">61%</td></tr><tr><td>Simple interest</td><td class="n">58%</td></tr><tr><td>Time value of money</td><td class="n">46%</td></tr><tr><td>Compound interest</td><td class="n">6%</td></tr></table></details>
+</div>
+<div class="stats" style="margin-top:22px">
+<div class="stat reveal"><div class="num" data-count="27" data-suffix="%">27<small>%</small></div><div class="lbl">of adults met the minimum score for financial literacy</div><div class="src">NCFE, 2019</div></div>
+<div class="stat reveal"><div class="num" data-count="62" data-suffix="%">62<small>%</small></div><div class="lbl">of investors make some or most decisions based on finfluencers</div><div class="src">SEBI Investor Survey 2025</div></div>
+<div class="stat reveal"><div class="num" data-count="24" data-suffix=" lakh">24<small> lakh</small></div><div class="lbl">financial fraud complaints on the national cybercrime portal in 2025</div><div class="src">Ministry of Home Affairs</div></div>
+</div>
+<p class="cred reveal">That's why we start with your own numbers and real stories, not lectures. Learning sticks better when you guess first and then see the answer.</p>
+<details class="sources reveal"><summary>Sources</summary><ol>
+<li><a href="https://ncfe.org.in/wp-content/uploads/2023/12/NCFE-2019_Final_Report.pdf" target="_blank" rel="noopener">NCFE, Financial Literacy and Inclusion in India, final report</a>: share answering each question correctly (p. 57).</li>
+<li><a href="https://ncfe.org.in/wp-content/uploads/2023/12/NSFE_20-25_ENG.pdf" target="_blank" rel="noopener">National Strategy for Financial Education 2020-25</a>: 27.18% met the minimum target score (p. 11).</li>
+<li><a href="https://www.sebi.gov.in/sebi_data/commondocs/jan-2026/Investor%20Survey%202025%20Main%20Report.pdf" target="_blank" rel="noopener">SEBI Investor Survey 2025, main report</a>: finfluencers and investment decisions (p. 55).</li>
+<li><a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2226441&amp;reg=3&amp;lang=2" target="_blank" rel="noopener">Ministry of Home Affairs, PIB, 11 February 2026</a>: 24,02,579 financial fraud complaints in 2025.</li>
+<li>Guessing before learning: Richland, Kornell and Kao (2009), Journal of Experimental Psychology: Applied; St. Hilaire, Chan and Ahn (2023), Psychonomic Bulletin and Review.</li>
+</ol></details>
+</div></section>
+
 <section class="band"><div class="wrap">
-<div class="bandin reveal"><div><h2>Founded by two former Indian Air Force officers</h2><p>Two former helicopter pilots who now trade Indian markets full time. Flying taught us to plan for what can go wrong. We bring the same care to explaining money.</p></div><a class="btn alt" href="/about/" data-track="home_about">About us</a></div>
-<p class="wa reveal"><a href="https://chat.whatsapp.com/E9TbHKom80sGqCtiqYQUb0" target="_blank" rel="noopener" data-track="wa_home">Join our WhatsApp group</a> for a new money idea every week.</p>
+<div class="bandin reveal"><div><h2>Founded by two former Indian Air Force officers</h2><p>Two former helicopter pilots who now trade Indian markets full time.</p></div><a class="btn alt" href="/about/" data-track="home_about">Meet the founders</a></div>
+<p class="wa reveal"><a class="btn wa-btn" href="https://chat.whatsapp.com/E9TbHKom80sGqCtiqYQUb0" target="_blank" rel="noopener" data-track="wa_home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>Join our WhatsApp group</a></p>
 </div></section>
 
 </main>

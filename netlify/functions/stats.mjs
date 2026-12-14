@@ -32,6 +32,7 @@ export function interestsOf(e) {
   if (e.n === 'hero_calc') out.push('Lifetime earnings');
   if (e.n === 'grow_guess' || e.n === 'grow_years' || e.n === 'grow_step' || e.n === 'grow_stay' || e.n === 'grow_look') out.push('Growing money');
   if (e.n === 'grow_stay' || e.n === 'grow_look') out.push('Staying calm in a fall');
+  if (e.n === 'home_mode' && e.p && e.p.m === 'buys') out.push('Inflation and buying power');
   return out;
 }
 

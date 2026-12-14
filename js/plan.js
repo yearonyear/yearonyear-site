@@ -214,13 +214,14 @@
     if (!outW.children.length || first) {
       outW.innerHTML = WAYS.map(function (wy) {
         return '<button type="button" class="way" data-way="' + wy.k + '" aria-pressed="false"><span class="wt">' + esc(wy.t) + '</span><span class="ws">' + esc(wy.s) + '</span>' +
-          '<span class="wc"><b class="wn" id="wc_' + wy.k + '">0</b><small> in 100</small></span><span class="wl">past replays reach your goal</span>' +
+          '<span class="wc"><b class="wn" id="wc_' + wy.k + '">0</b><small> in 100</small></span><span class="wl">past replays reach your goal</span><span class="wbar" aria-hidden="true"><i id="wbar_' + wy.k + '"></i></span>' +
           '<span class="wm">Middle result <b id="wm_' + wy.k + '"></b></span><span class="wm">A bad stretch <b id="wb_' + wy.k + '"></b></span></button>';
       }).join('');
       outW.querySelectorAll('.way').forEach(function (b) { b.addEventListener('click', function () { way = b.dataset.way; markWay(); drawChart(); T('plan_way', { way: way, goal: state.goal || 'learn' }); }); });
     }
     res.forEach(function (r) {
       glide($('wc_' + r.k), r.chance, function (v) { return String(Math.round(v)); }, 900);
+      var bar = $('wbar_' + r.k); if (bar) bar.style.width = Math.max(0, Math.min(100, r.chance)) + '%';
       $('wm_' + r.k).textContent = rs(r.mid); $('wb_' + r.k).textContent = rs(r.bad);
     });
     markWay(); say.innerHTML = insight(cur.x, res);

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Life in Rupees: a money game with your own numbers | Year on Year LLP</title>
+<link rel="preload" href="/assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
 <meta name="description" content="Six choices, one life, about two minutes. Put in your own pay and saving, make the calls, then drag the numbers and watch your future change. Markets replay India's real years. Free, nothing to sign up for.">
 <meta name="theme-color" content="#144c30">
 <link rel="canonical" href="https://yearonyear.in/play/">
@@ -21,16 +23,16 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
-h1,h2,h3,.serif{font-family:Georgia,"Source Serif Pro","Times New Roman",serif;color:var(--green);line-height:1.2;margin:0}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;color:var(--green);line-height:1.2;margin:0}
 button,input{font:inherit}
 button{cursor:pointer}
 a{color:var(--green2)}
 :focus-visible{outline:3px solid var(--gold-l);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:rgba(250,247,238,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--green);font-family:Georgia,serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--green);font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem}
 .brand img{width:30px;height:30px}
-.gt{font-family:Georgia,serif;color:var(--gold-d);font-size:1rem}
+.gt{font-family:Fraunces,Georgia,serif;color:var(--gold-d);font-size:1rem}
 .pbtn{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.88rem;transition:background .2s,color .2s}
 .pbtn:hover{background:var(--green);color:#fff}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
@@ -72,7 +74,7 @@ a{color:var(--green2)}
 .mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .m{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 8px;min-width:0;transition:border-color .3s}
 .m .l{font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m .v{font-family:Georgia,serif;font-size:.92rem;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m .v{font-family:Fraunces,Georgia,serif;font-size:.92rem;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m.neg .v{color:var(--bad)}
 .m .bar{height:4px;border-radius:2px;background:#eee6d1;margin-top:3px;overflow:hidden}
 .m .bar i{display:block;height:100%;width:60%;background:linear-gradient(90deg,var(--gold),var(--good));transition:width .6s var(--ease)}
@@ -114,7 +116,7 @@ a{color:var(--green2)}
 .look{background:linear-gradient(160deg,var(--green),var(--green3));color:#dfeae3;border-radius:16px;padding:16px;margin:0 0 16px}
 .look h3{color:#fff;font-size:1.1rem;margin-bottom:8px}
 .look .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.look b{display:block;font-family:Georgia,serif;color:#fff;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.look b{display:block;font-family:Fraunces,Georgia,serif;color:#fff;font-size:1.15rem;font-variant-numeric:tabular-nums}
 .look span{font-size:.78rem;color:#b9cdbf}
 
 .opt.typed{cursor:default;display:block}
@@ -131,7 +133,7 @@ a{color:var(--green2)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .beat .in{max-width:440px;width:100%;text-align:center}
 .beat .k{color:var(--gold-l);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
-.beat .age{font-family:Georgia,serif;font-size:clamp(2.6rem,11vw,4rem);color:#fff;font-variant-numeric:tabular-nums;margin:4px 0 10px}
+.beat .age{font-family:Fraunces,Georgia,serif;font-size:clamp(2.6rem,11vw,4rem);color:#fff;font-variant-numeric:tabular-nums;margin:4px 0 10px}
 .beat ul{list-style:none;padding:0;margin:0 0 12px;text-align:left}
 .beat li{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;margin-bottom:6px;font-size:.95rem;color:#fff}
 .beat .inv{font-size:.88rem}

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grow your money: how money really grows | Year on Year</title>
+<link rel="preload" href="/assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
 <meta name="description" content="Why money grows slowly then fast, how to save more without feeling it, and why sitting still through a crash matters, with India's real numbers.">
 <meta name="theme-color" content="#144c30">
 <link rel="canonical" href="https://yearonyear.in/grow/">
@@ -38,7 +40,7 @@
 <section class="phead"><div class="wrap">
 <div class="eyebrow reveal">Grow your money</div>
 <h1 class="reveal">Money grows slowly, then fast</h1>
-<p class="lead reveal">What you earn, how long you leave it, and whether you can sit still when things look bad decide more than any tip. Four short ideas, each with India's real numbers.</p>
+<p class="lead reveal">What you earn, how long you leave it, and whether you can sit still when things look bad decide more than any tip. Five short ideas, each with India's real numbers.</p>
 </div></section>
 
 <section class="chap"><div class="wrap">
@@ -52,9 +54,11 @@
 <div><label for="hRaise">Yearly raise</label><div class="money pct"><input class="nb" id="hRaise" inputmode="decimal" value="8" autocomplete="off"><span>%</span></div></div>
 </div>
 <div class="big" id="hOut">&#8377;0</div>
+<div class="ebars" id="hBars" aria-hidden="true"></div>
+<p class="elegend" aria-hidden="true"><i class="k1"></i>Pay each year <i class="k2"></i>10% of it, if saved</p>
 <p id="hLine"></p>
 <ul class="hsay" id="hSay"></ul>
-<p class="sm"><p class="sm">Take-home pay &times; 12, rising by your raise every year, until 60. Aon's salary survey puts the average raise at Indian companies at about 9% (8.9% in 2025, <a href="https://www.aon.com/apac/in-the-press/asia-newsroom/2026/aon-survey-projects-slight-uptick-in-salaries-in-india-2026" target="_blank" rel="noopener">source</a>), though many jobs give less. "Today's prices" assumes prices rise 6% a year, close to India's average from 2000 to 2025 (CPI-IW, RBI).</p>
+<p class="sm">Take-home pay &times; 12, rising by your raise every year, until 60. Aon's salary survey puts the average raise at Indian companies at about 9% (8.9% in 2025, <a href="https://www.aon.com/apac/in-the-press/asia-newsroom/2026/aon-survey-projects-slight-uptick-in-salaries-in-india-2026" target="_blank" rel="noopener">source</a>), though many jobs give less. "Today's prices" assumes prices rise 6% a year, close to India's average from 2000 to 2025 (CPI-IW, RBI).</p>
 </div></div>
 </div></section>
 
@@ -84,6 +88,8 @@
 <p class="seg-l">Each year, raise it by</p>
 <div class="gchips seg" role="group" aria-label="Raise each year by"><button type="button" data-step="0" aria-pressed="false">0%</button><button type="button" data-step="5" aria-pressed="false">5%</button><button type="button" data-step="10" aria-pressed="true">10%</button><button type="button" data-step="15" aria-pressed="false">15%</button></div>
 <div class="two"><div><span>Same amount for 20 years</span><b id="gsFlat">&#8377;0</b></div><div class="up"><span id="gsUpL">Raised 10% every year</span><b id="gsUp">&#8377;0</b></div></div>
+<div class="pchart" id="gsChart"></div>
+<p class="legend"><i class="k3"></i>Same amount <i class="k1"></i>Raised every year</p>
 <p class="gsay" id="gsSay"></p>
 <p class="hint">After 20 years, in today's rupees, if it grew like Nifty 50 shares did on average from 2000 to 2025 (<span data-rate="eq"></span> a year before tax) while prices rose <span data-rate="cpi"></span> a year.</p>
 </div>

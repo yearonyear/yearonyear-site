@@ -61,10 +61,30 @@
       for (var y = 0; y < N; y++) { for (var k = 0; k < 12; k++) v = v * (1 + i) + amt; amt *= 1 + s; }
       return { today: v / Math.pow(1 + CPI, N), last: m0 * Math.pow(1 + s, N - 1), lastToday: m0 * Math.pow(1 + s, N - 1) / Math.pow(1 + CPI, N - 1) };
     }
+    function yearly(m0, s) {
+      var i = Math.pow(1 + EQ_NOM, 1 / 12) - 1, v = 0, amt = m0, out = [0];
+      for (var y = 0; y < N; y++) { for (var k = 0; k < 12; k++) v = v * (1 + i) + amt; amt *= 1 + s; out.push(v / Math.pow(1 + CPI, y + 1)); }
+      return out;
+    }
+    var ch = $('gsChart'), svg = null, pa, pb, la, lb, gy;
+    function chart(m0, s) {
+      if (!ch) return; var W = 460, H = 200, L = 6, Rm = 6, Tp = 14, Bm = 22, a = yearly(m0, 0), b = yearly(m0, s), mx = Math.max(b[N], a[N]) * 1.06;
+      var X = function (k) { return L + k / N * (W - L - Rm); }, Yy = function (v) { return Tp + (1 - v / mx) * (H - Tp - Bm); };
+      if (!svg) {
+        svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
+        gy = mk('g', {}, svg);
+        pb = mk('path', { fill: 'rgba(29,107,69,.16)', stroke: '#1d6b45', 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, svg);
+        pa = mk('path', { fill: 'rgba(200,150,46,.22)', stroke: '#c8962e', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, svg);
+        [0, 5, 10, 15, 20].forEach(function (k) { var t = mk('text', { x: X(k), y: H - 5, 'font-size': 11, fill: '#6b776f', 'text-anchor': k === 0 ? 'start' : k === 20 ? 'end' : 'middle' }, svg); t.textContent = k ? 'Year ' + k : 'Start'; });
+        ch.appendChild(svg);
+      }
+      function area(v) { return 'M' + X(0) + ',' + Yy(0) + v.map(function (x, k) { return 'L' + X(k).toFixed(1) + ',' + Yy(x).toFixed(1); }).join('') + 'L' + X(N) + ',' + Yy(0) + 'Z'; }
+      pb.setAttribute('d', area(b)); pa.setAttribute('d', area(a));
+    }
     function run(user) {
       var m0 = +m.value; mv.textContent = R + fmt.format(m0) + ' a month';
       var a = sim(m0, 0), b = sim(m0, step / 100);
-      tick($('gsFlat'), a.today); tick($('gsUp'), b.today);
+      tick($('gsFlat'), a.today); tick($('gsUp'), b.today); chart(m0, step / 100);
       $('gsUpL').textContent = step ? 'Raised ' + step + '% every year' : 'Raised 0% every year';
       $('gsSay').innerHTML = step ? 'By year 20 you\'d be putting aside <b>' + rs(b.last) + '</b> a month, about <b>' + rs(b.lastToday) + '</b> in today\'s money. A raise you never got used to spending doesn\'t feel like a sacrifice.' :
         'Keeping the same amount for 20 years means your saving quietly shrinks, because ' + R + fmt.format(m0) + ' buys less every year.';

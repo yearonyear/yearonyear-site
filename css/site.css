@@ -598,3 +598,4 @@ details.sources[open] summary{margin-bottom:6px}
 .way .wbar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--green2));transition:width 1.1s var(--calm)}
 @media(prefers-reduced-motion:reduce){.way .wbar i{transition:none}}
 @media(max-width:560px){.way{padding:14px 16px}.way .wc b{font-size:1.9rem}}
+@media(max-width:520px){.out3{grid-template-columns:1fr 1fr}.out3 div:nth-child(3){grid-column:1/-1}}

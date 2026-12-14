@@ -13,7 +13,7 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
    {id:'wedding',tag:'Family',t:'A wedding in the family, and you\'re expected to help',cost:150000,note:'Family costs rarely come with a warning, and saying no has a cost of its own.'},
    {id:'vehicle',tag:'Out of nowhere',t:'An accident. Your share of the repair bill, after insurance:',cost:60000,note:'Insurance rarely pays the whole bill.'},
    {id:'stolen',tag:'Out of nowhere',t:'Your phone and laptop are stolen on the same day',cost:90000,note:'You need both for work by Monday.'},
-   {id:'home',tag:'Home',t:'A major repair at home: wiring, plumbing and a leaking roof',cost:80000,note:'Landlords and old houses don\'t wait for payday.'}
+   {id:'home',tag:'Home',t:'A major repair at home: wiring, plumbing and a leaking roof',cost:80000,note:'Old wiring and leaking roofs don\'t wait for payday.'}
   ];
   var SC=[
    {id:'digital_arrest',t:'A video call from someone in police uniform',say:'"This is the Cyber Crime branch. A parcel in your name with drugs and fake passports has been seized. You are under digital arrest. Stay on this call, tell no one, and move your savings to a safe account for checking. You will get it back in 24 hours."',

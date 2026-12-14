@@ -24,7 +24,7 @@
              ch: [
               { t: 'Open the file to see the photo', r: 'bad', loss: 38400, say: CHALLAN_LOST },
               { t: 'Ask which signal, and when', go: 'b' },
-              { t: 'Check for fines on the official e-Challan site myself', r: 'good', say: 'No fine on your vehicle. The message was fake.' }] },
+              { t: 'Look up my vehicle on the e-Challan site', r: 'good', say: 'No fine on your vehicle. The message was fake.' }] },
         b: { msgs: [{ me: 'Which signal? When was this?' }, { t: 'Sir all details are inside the file. Please install fast, the court list closes at 6 pm today.' }],
              ch: [
               { t: 'Fine, install it', r: 'bad', loss: 38400, say: CHALLAN_LOST },
@@ -49,7 +49,7 @@
     { id: 'jumped', app: 'sms', head: 'AX-YRBANK', sub: 'Bank alerts', trap: true,
       steps: {
         a: { msgs: [
-              { t: 'Rs 2,000.00 credited to A/c XX4417 on 14-12 by UPI from refund.help@pay. Avl Bal Rs 3,02,000.' },
+              { t: 'Rs 2,000.00 credited to A/c XX4417 on 14-12 by UPI from refund.help@pay. Avl Bal Rs {BAL}.' },
               { sys: 'Two minutes later, a call from an unknown number:' },
               { t: '“Hello? Sorry ji, I sent ₹2,000 to the wrong number. It was for my mother’s medicines. I have sent you a request, please just approve it and return it. Please, it is urgent.”' }],
              ch: [
@@ -58,8 +58,8 @@
               { t: 'Send ₹2,000 back to that number myself', r: 'meh', say: 'You lost nothing this time, but the ₹2,000 may itself be stolen money, and passing it on can get your own account frozen. Let the bank reverse it.' }] },
         b: { msgs: [{ upi: { from: 'refund.help@pay', amt: 20000, note: 'Return of amount' } }],
              ch: [
-              { t: 'Enter my UPI PIN to approve', r: 'bad', loss: 20000, say: 'You paid ₹20,000, not ₹2,000. The small credit was bait.' },
-              { t: 'Wait. It says ₹20,000. Decline', r: 'good', say: 'Well caught. The request was ten times what you were sent.' }] }
+              { t: 'Enter my UPI PIN to return it', r: 'bad', loss: 20000, say: 'You paid ₹20,000, not ₹2,000. The small credit was bait.' },
+              { t: 'Decline. They can go through their bank', r: 'good', say: 'Good call. Look at the request again: it was for ₹20,000, ten times what you were sent.' }] }
       },
       sign: 'A small amount arrives, then a sad call, then a much bigger request. Money sent by mistake is reversed by the bank, not by you. Your UPI PIN only ever sends money out.',
       src: 'SBI warning on the “jumped deposit” scam, October 2026; NPCI UPI safety rules.' },
@@ -159,7 +159,7 @@
     if (m.upi) return '<div class="upi"><small>Payment request</small><b>' + rs(m.upi.amt) + '</b><span>From ' + esc(m.upi.from) + '</span><span>Note: ' + esc(m.upi.note) + '</span><em>Enter UPI PIN to pay</em></div>';
     if (m.app) { var g = m.app.bal - m.app.put; return '<div class="fapp"><small>' + esc(m.app.name) + ' · Portfolio</small><b>' + rs(m.app.bal) + '</b><span class="up">▲ ' + rs(g) + ' (' + Math.round(g / m.app.put * 100) + '%)</span><span>You put in ' + rs(m.app.put) + '</span></div>'; }
     var who = m.from ? '<small>' + esc(m.from) + '</small>' : '';
-    return '<div class="b them">' + who + esc(m.t).replace(/([a-z0-9-]+\.example)/g, '<u>$1</u>') + '</div>';
+    return '<div class="b them">' + who + esc(m.t.replace('{BAL}', (bal + 2000).toLocaleString('en-IN'))).replace(/([a-z0-9-]+\.example)/g, '<u>$1</u>') + '</div>';
   }
 
   function show() {

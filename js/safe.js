@@ -45,7 +45,7 @@
              ch: [
               { t: 'Press 1. It was me', r: 'good', say: 'The call ended. Nothing else was asked.' },
               { t: 'Hang up and call the number on my card', r: 'good', say: 'The bank confirmed the alert was theirs. Careful and right.' },
-              { t: 'It’s a scam. Hang up and ignore it', r: 'meh', say: 'This one was real. Ignoring it is safe, but it is worth knowing what a real alert looks like.' }] }
+              { t: 'It’s a scam. Hang up and ignore it', r: 'meh', say: 'Ignoring it is safe, but it’s worth knowing what a real alert looks like, so you can trust the next one.' }] }
       },
       sign: 'It matched something you really did, asked for nothing secret, and came from a 1600 number. The RBI has told banks to use the 1600 series for service calls and 140 for sales calls. Even so, nobody on a call should ever get your OTP or PIN.',
       src: 'RBI circular to banks on the 1600xx number series, 17 January 2025.' },
@@ -75,7 +75,7 @@
               { t: '482913 is your OTP to log in to the YourBank app. Never share it with anyone, including bank staff.' }],
              ch: [
               { t: 'Type it into my bank app', go: 'b' },
-              { t: 'Don’t use it. It might be a scam', r: 'meh', say: 'This message was real. You started the login and it came at once, so it was meant for you.' }] },
+              { t: 'Don’t use it. It might be a scam', r: 'meh', say: 'You started the login and it came at once, so it was meant for you.' }] },
         b: { scr: { app: 'call', head: 'YourBank Security', sub: '+91 8X••• ••611' },
              msgs: [
               { sys: 'You are in. Thirty seconds later, a call:' },

@@ -75,7 +75,7 @@
         gy = mk('g', {}, svg);
         pb = mk('path', { fill: 'rgba(29,107,69,.16)', stroke: '#1d6b45', 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, svg);
         pa = mk('path', { fill: 'rgba(200,150,46,.22)', stroke: '#c8962e', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, svg);
-        [0, 5, 10, 15, 20].forEach(function (k) { var t = mk('text', { x: X(k), y: H - 5, 'font-size': 11, fill: '#6b776f', 'text-anchor': k === 0 ? 'start' : k === 20 ? 'end' : 'middle' }, svg); t.textContent = k ? 'Year ' + k : 'Start'; });
+        (W < 400 ? [0, 10, 20] : [0, 5, 10, 15, 20]).forEach(function (k) { var t = mk('text', { x: X(k), y: H - 5, 'font-size': 11, fill: '#6b776f', 'text-anchor': k === 0 ? 'start' : k === 20 ? 'end' : 'middle' }, svg); t.textContent = k ? 'Year ' + k : 'Start'; });
         ch.appendChild(svg);
       }
       function area(v) { return 'M' + X(0) + ',' + Yy(0) + v.map(function (x, k) { return 'L' + X(k).toFixed(1) + ',' + Yy(x).toFixed(1); }).join('') + 'L' + X(N) + ',' + Yy(0) + 'Z'; }
@@ -125,11 +125,11 @@
       if (user) { clearTimeout(tm); tm = setTimeout(function () { if (sends < 3) { sends++; T('grow_stay', { start: S, away: away }); } }, 2000); }
     }
     function drawChart(S, a, b) {
-      var F = window.yoyFit ? yoyFit($('gyChart'), 560, 220) : [560, 220], W = F[0], H = F[1], L = 58, Rm = 12, Tp = 14, Bm = 28, n = a.length, top = Math.max.apply(null, a.concat(b)) * 1.08;
+      var F = window.yoyFit ? yoyFit($('gyChart'), 560, 220) : [560, 220], W = F[0], H = F[1], L = W < 400 ? 46 : 58, Rm = 12, Tp = 14, Bm = 28, n = a.length, top = Math.max.apply(null, a.concat(b)) * 1.08;
       var X = function (k) { return L + k / (n - 1) * (W - L - Rm); }, Yy = function (v) { return Tp + (1 - v / top) * (H - Tp - Bm); };
       var svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Meena and Ravi\'s savings from ' + S + ' to ' + END + '. Meena ends with ' + rs(a[n - 1]) + ', Ravi with ' + rs(b[n - 1]) + '.' });
-      [0, .5, 1].forEach(function (f) { mk('line', { x1: L, x2: W - Rm, y1: Yy(top * f), y2: Yy(top * f), stroke: '#ece6d4' }, svg); var t = mk('text', { x: L - 8, y: Yy(top * f) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#56645d' }, svg); t.textContent = rs(top * f); });
-      var k08 = 2008 - S; if (k08 >= 0) { mk('rect', { x: X(k08) - 6, y: Tp, width: 12, height: H - Tp - Bm, fill: '#b4442f', 'fill-opacity': .08 }, svg); var c = mk('text', { x: X(k08), y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: '#b4442f' }, svg); c.textContent = '2008'; }
+      [0, .5, 1].forEach(function (f) { mk('line', { x1: L, x2: W - Rm, y1: Yy(top * f), y2: Yy(top * f), stroke: '#ece6d4' }, svg); var t = mk('text', { x: L - 8, y: Yy(top * f) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#56645d' }, svg); t.textContent = W < 400 ? rs(top * f).replace(' lakh', 'L').replace(' crore', 'Cr') : rs(top * f); });
+      var k08 = 2008 - S; if (k08 >= 0) { mk('rect', { x: X(k08) - 6, y: Tp, width: 12, height: H - Tp - Bm, fill: '#b4442f', 'fill-opacity': .08 }, svg); var c = mk('text', { x: X(k08) + 9, y: Tp + 10, 'font-size': 11, fill: '#b4442f' }, svg); c.textContent = '2008 crash'; }
       var t0 = mk('text', { x: L, y: H - 8, 'font-size': 11, fill: '#56645d' }, svg); t0.textContent = S;
       var t1 = mk('text', { x: W - Rm, y: H - 8, 'text-anchor': 'end', 'font-size': 11, fill: '#56645d' }, svg); t1.textContent = END;
       var pb = mk('path', { d: 'M' + b.map(function (v, k) { return X(k) + ',' + Yy(v); }).join('L'), fill: 'none', stroke: '#c08a24', 'stroke-width': 2.5, 'stroke-dasharray': '7 5' }, svg);

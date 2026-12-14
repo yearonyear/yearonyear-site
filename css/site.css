@@ -655,3 +655,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px}
 .way .wc{grid-column:2;grid-row:1/3;margin:0;text-align:right;white-space:nowrap}
 .way .wc b{font-size:1.7rem}
 }
+@media(max-width:640px){
+.two{grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+.two>div{padding:12px 12px;border-radius:14px}
+.two span{font-size:.78rem;line-height:1.3}
+.two b{font-size:1.45rem}
+.gcard{padding:18px 16px}
+}

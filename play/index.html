@@ -143,9 +143,9 @@ a{color:var(--green2)}
 .beat .bar i{display:block;height:100%;width:0;background:var(--gold-l)}
 
 /* end */
-.end{max-width:720px;padding:26px 16px 70px}
-.ecols{display:block}
-@media(min-width:980px){.end{max-width:1180px;padding:34px 28px 80px}.end .ehero,.end .tiles{max-width:760px;margin-left:auto;margin-right:auto}.ecols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 26px;align-items:start}.ecol>.panel:first-child,.ecol>*:first-child{margin-top:0}.end .hope,.end .btns,.end .disc{max-width:760px;margin-left:auto;margin-right:auto}}
+.end{max-width:720px;margin:0 auto;padding:26px 16px 70px}
+.eg{display:block}
+@media(min-width:980px){.end{max-width:1180px;padding:34px 28px 80px}.end .ehero,.end .tiles{max-width:760px;margin-left:auto;margin-right:auto}.eg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:'ch sl' 'fe sc' 'mo st';gap:18px 24px;align-items:stretch;margin-top:8px}.eg>.panel,.eg>#eStep{margin:0}.g-ch{grid-area:ch}.feel{grid-area:fe}.g-mo{grid-area:mo}#eSc{grid-area:sc}#eStep{grid-area:st}#eSl{grid-area:sl}.eg>.panel+.panel{margin-top:0}.end .hope,.end .btns,.end .disc{max-width:760px;margin-left:auto;margin-right:auto}}
 .end .k{color:var(--gold-d);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:center}
 #eT:focus{outline:none}
 .end h1{text-align:center;font-size:clamp(1.9rem,6.5vw,2.7rem);margin:8px 0 6px;font-variant-numeric:tabular-nums}
@@ -325,8 +325,8 @@ button.opt:not(:disabled):active{transform:scale(.98)}
 .yb.dn i{grid-row:4;align-self:start;border-radius:1px 1px 3px 3px;background:#e59a86;transform-origin:50% 0}
 .yb.fk i{background:#a9b5ad}
 .yb em{grid-row:3;align-self:center;font-style:normal;font-size:.62rem;color:#b9cdbf;text-align:center;line-height:1;white-space:nowrap}
-.yb b{grid-row:2;align-self:end;margin:0 -14px calc(var(--h) + 3px);animation:sIn .8s var(--ease) calc(var(--i) * 220ms + 1.2s) both;font-size:.68rem;color:#fff;text-align:center;white-space:nowrap;line-height:1.2}
-.yb.dn b{grid-row:4;align-self:start;margin:calc(var(--h) + 3px) -14px 0}
+.yb b{grid-row:1;align-self:end;margin:0 -14px 2px;translate:0 calc(38px - var(--h));animation:sIn .8s var(--ease) calc(var(--i) * 220ms + 1.2s) both;font-size:.68rem;color:#fff;text-align:center;white-space:nowrap;line-height:1.2}
+.yb.dn b{grid-row:5;align-self:start;margin:2px -14px 0;translate:0 calc(var(--h) - 38px)}
 @keyframes yUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .ycap{font-size:.74rem;color:#b9cdbf;margin:0 0 12px;line-height:1.4}
 .beat li{display:flex;align-items:center;gap:10px;animation:sIn .9s var(--ease) calc(var(--i) * 450ms + var(--l0, 1.2s)) both}
@@ -823,18 +823,17 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     var h = '<div class="ehero"><div class="k">Your life in rupees</div><h1 id="eT" tabindex="-1" class="' + (hd.neg ? 'neg' : '') + '">' + esc(hd.h) + '</h1><p class="line" id="eLine">' + esc(hd.l) + '</p>';
     h += '<p class="arch"><b>' + esc(arch[0]) + '.</b> ' + esc(arch[1]) + '</p></div>';
     h += '<div class="tiles" id="eTiles">' + tiles(o, inp, mm) + '</div>';
-    h += '<div class="ecols"><div class="ecol">';
-    h += '<div class="panel"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop, dec) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div><p class="mkt" id="eMk">Tap a numbered dot to see the choice you made at that age.</p><p class="rd"><b>How to read it:</b> the green line is what you have at each age: savings plus investments, minus loans, not counting a home. The shaded part is your working years, and the gold dot is the age you stop. A gold ring, when there is one, marks your highest point. If the line drops below the red dashed line, you owe more than you have.</p></div>';
+    h += '<div class="eg">';
+    h += '<div class="panel g-ch"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop, dec) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div><p class="mkt" id="eMk">Tap a numbered dot to see the choice you made at that age.</p><p class="rd"><b>How to read it:</b> the green line is what you have at each age: savings plus investments, minus loans, not counting a home. The shaded part is your working years, and the gold dot is the age you stop. A gold ring, when there is one, marks your highest point. If the line drops below the red dashed line, you owe more than you have.</p></div>';
     h += feelHtml();
-    h += '<div class="panel"><h3>Choices that mattered</h3><ul class="mom" id="eMom">' + momHtml(mm, o.s) + '</ul></div>';
-    h += '</div><div class="ecol">';
+    h += '<div class="panel g-mo"><h3>Choices that mattered</h3><ul class="mom" id="eMom">' + momHtml(mm, o.s) + '</ul></div>';
     h += smallHtml(sc, inp) + '<div id="eStep"></div>';
     h += '<div class="panel" id="eSl"><h3>Drag to try other numbers <span class="diff" id="eDiff" hidden></span></h3>';
     sliders(inp).forEach(function (z) {
       h += '<div class="sl"><div class="row"><label for="s_' + z.k + '">' + esc(z.lb) + '</label><output id="o_' + z.k + '" for="s_' + z.k + '">' + esc(z.f(inp[z.k])) + '</output></div><input type="range" id="s_' + z.k + '" min="' + z.min + '" max="' + Math.round(z.max) + '" step="' + z.step + '" value="' + inp[z.k] + '"></div>';
     });
     h += '<p class="lo" id="eLeft"></p><p class="lo">Same luck, same choices.</p></div>';
-    h += '</div></div>';
+    h += '</div>';
     h += '<p class="hope">This was one possible life, played on past years. Your real one is still being written, and it changes the same way: one small choice at a time.</p>';
     h += '<div class="btns"><button class="b1" type="button" id="eSame">Same luck, different choices</button><button class="b2" type="button" id="eNew">Play with new luck</button><button class="b3" type="button" id="eNums">Change my numbers</button></div>';
     h += '<p class="disc">The events are made up. Your markets followed India\'s real years from ' + G.marketYear(seed) + ' onward, wrapping back to 2000 after 2025: half bank deposits, half the Nifty 50 index, after rising prices. The crash card is made up, to show how a sudden fall feels. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="../index.html">Back to Year on Year</a></p>';

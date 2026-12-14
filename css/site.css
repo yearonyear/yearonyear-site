@@ -761,3 +761,9 @@ html{scroll-behavior:smooth}
 .thab{margin:0 0 14px;padding-left:20px}.thab li{margin:6px 0}
 .trap .tbtn{margin-top:16px}
 @media(prefers-reduced-motion:reduce){.tmsg.in{animation:none}.tmarks i{transition:none}}
+
+/* founder bios */
+#about .people{grid-template-columns:1fr;max-width:760px}
+.person .bio{margin-top:16px}
+.person .bio p{margin:0 0 14px;color:var(--ink,#1d2a22);font-size:1rem;line-height:1.7}
+.person .bio p:last-child{margin-bottom:0}

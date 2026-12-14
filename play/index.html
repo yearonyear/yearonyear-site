@@ -84,7 +84,7 @@ a{color:var(--green2)}
 .stage{max-width:720px;margin:0 auto;padding:18px 16px 60px}
 
 /* card */
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 22px;box-shadow:0 18px 44px rgba(20,76,48,.08);animation:cin .5s var(--ease)}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 22px;box-shadow:0 18px 44px rgba(20,76,48,.08);animation:cin .9s var(--ease)}
 @keyframes cin{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
 .card .kick{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);font-weight:700}
 .card h2{font-size:1.6rem;margin:6px 0 10px}
@@ -107,7 +107,7 @@ a{color:var(--green2)}
 .opt .ch span.loan{border-color:#e7b6a9;color:var(--bad)}
 .opt:disabled{cursor:default;opacity:.45}
 .opt.pick{opacity:1;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(20,76,48,.1)}
-.result{margin-top:16px;animation:cin .45s var(--ease)}
+.result{margin-top:16px;animation:cin .8s var(--ease)}
 .result .res{font-size:1.05rem;margin:0 0 12px;padding-left:14px;border-left:3px solid var(--gold)}
 .why{background:#f3efe1;border-radius:12px;padding:12px 14px;font-size:.94rem;color:#3c4a43}
 .why b{display:block;color:var(--green);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
@@ -129,7 +129,7 @@ a{color:var(--green2)}
 .ch span.bad{border-color:#e7b6a9;color:var(--bad)}
 
 /* beat */
-.beat{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,var(--green),var(--green3));color:#dfeae3;display:flex;align-items:center;justify-content:center;padding:24px;animation:fade .3s;cursor:pointer}
+.beat{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,var(--green),var(--green3));color:#dfeae3;display:flex;align-items:center;justify-content:center;padding:24px;animation:fade .7s;cursor:pointer}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .beat .in{max-width:440px;width:100%;text-align:center}
 .beat .k{color:var(--gold-l);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
@@ -137,12 +137,15 @@ a{color:var(--green2)}
 .beat ul{list-style:none;padding:0;margin:0 0 12px;text-align:left}
 .beat li{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;margin-bottom:6px;font-size:.95rem;color:#fff}
 .beat .inv{font-size:.88rem}
+.beat .inv,.beat .bgo{animation:sIn .9s var(--ease) var(--l1,2.4s) both}
 .beat .skip{display:block;margin-top:14px;font-size:.76rem;color:#b9cdbf}
 .beat .bar{height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin-top:14px;overflow:hidden}
 .beat .bar i{display:block;height:100%;width:0;background:var(--gold-l)}
 
 /* end */
-.end{max-width:720px;padding:26px 16px 70px}
+.end{max-width:720px;margin:0 auto;padding:26px 16px 70px}
+.eg{display:block}
+@media(min-width:980px){.end{max-width:1180px;padding:34px 28px 80px}.end .ehero,.end .tiles{max-width:760px;margin-left:auto;margin-right:auto}.eg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:'ch sl' 'fe sc' 'mo st';gap:18px 24px;align-items:stretch;margin-top:8px}.eg>.panel,.eg>#eStep{margin:0}.g-ch{grid-area:ch}.feel{grid-area:fe}.g-mo{grid-area:mo}#eSc{grid-area:sc}#eStep{grid-area:st}#eSl{grid-area:sl}.eg>.panel+.panel{margin-top:0}.end .hope,.end .btns,.end .disc{max-width:760px;margin-left:auto;margin-right:auto}}
 .end .k{color:var(--gold-d);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:center}
 #eT:focus{outline:none}
 .end h1{text-align:center;font-size:clamp(1.9rem,6.5vw,2.7rem);margin:8px 0 6px;font-variant-numeric:tabular-nums}
@@ -216,17 +219,17 @@ a{color:var(--green2)}
 @keyframes ePop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
 @keyframes eRing{from{stroke-dashoffset:var(--L)}}
 @keyframes eGrowX{from{width:0}}
-.end.first .ehero::before{animation:eGlow 2.4s cubic-bezier(.22,.61,.36,1) both}
-.end.first .ehero .k,.end.first .ehero h1,.end.first .ehero .line,.end.first .ehero .arch{animation:eUp .9s cubic-bezier(.22,.61,.36,1) both}
-.end.first .ehero h1{animation-delay:.12s}.end.first .ehero .line{animation-delay:.3s}.end.first .ehero .arch{animation-delay:.45s}
-.end.first .tile{animation:eUp .9s cubic-bezier(.22,.61,.36,1) both}
-.end.first .tile:nth-child(1){animation-delay:.5s}.end.first .tile:nth-child(2){animation-delay:.65s}.end.first .tile:nth-child(3){animation-delay:.8s}
-.end.first .tile .rf{animation:eRing 1.8s cubic-bezier(.22,.61,.36,1) .9s both}
-.end.first #eChart .ar{animation:eFade 1.6s ease 1s both}
-.end.first #eChart .mk,.end.first #eChart .pk,.end.first #eChart .sd{transform-box:fill-box;transform-origin:center;animation:ePop .6s cubic-bezier(.22,.61,.36,1) both}
-.end.first #eChart .pk{animation-delay:2.1s}.end.first #eChart .sd{animation-delay:1.9s}
-.end.first .scb i{animation:eGrowX 1.4s cubic-bezier(.22,.61,.36,1) .6s both}
-.end.first .mom .db i{animation:eGrowX 1.2s cubic-bezier(.22,.61,.36,1) .8s both}
+.end.first .ehero::before{animation:eGlow 3.4s cubic-bezier(.22,.61,.36,1) both}
+.end.first .ehero .k,.end.first .ehero h1,.end.first .ehero .line,.end.first .ehero .arch{animation:eUp 1.4s cubic-bezier(.22,.61,.36,1) both}
+.end.first .ehero h1{animation-delay:.3s}.end.first .ehero .line{animation-delay:.9s}.end.first .ehero .arch{animation-delay:1.4s}
+.end.first .tile{animation:eUp 1.3s cubic-bezier(.22,.61,.36,1) both}
+.end.first .tile:nth-child(1){animation-delay:1.9s}.end.first .tile:nth-child(2){animation-delay:2.3s}.end.first .tile:nth-child(3){animation-delay:2.7s}
+.end.first .tile .rf{animation:eRing 2.6s cubic-bezier(.22,.61,.36,1) 2.6s both}
+.end.first #eChart .ar{animation:eFade 2.4s ease 3s both}
+.end.first #eChart .mk,.end.first #eChart .pk,.end.first #eChart .sd{transform-box:fill-box;transform-origin:center;animation:ePop .9s cubic-bezier(.22,.61,.36,1) 3.4s both}
+.end.first #eChart .pk{animation-delay:5.6s}.end.first #eChart .sd{animation-delay:5.2s}
+.end.first .scb i{animation:eGrowX 2s cubic-bezier(.22,.61,.36,1) 1.2s both}
+.end.first .mom .db i{animation:eGrowX 1.8s cubic-bezier(.22,.61,.36,1) 1.2s both}
 @media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}.tiles .tile:first-child{grid-column:1/-1;min-height:0}.tile .tv{font-size:1.35rem}.scb .r{grid-template-columns:96px 1fr auto;font-size:.8rem}.mom .ag{width:34px;height:34px;font-size:.84rem}}
 @media(max-width:560px){
   .grid{grid-template-columns:1fr}
@@ -247,6 +250,94 @@ a{color:var(--green2)}
 .mhelp{font-size:.76rem;color:var(--muted);margin:6px 0 0;line-height:1.45}
 .rd{margin:10px 0 0;padding:9px 12px;background:#edf4ef;border-left:3px solid #1f6b45;border-radius:8px;font-size:.86rem;line-height:1.5}
 .rd b{color:#144c30}
+
+/* v14: events, money in motion */
+.ev{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:#e9f2ec;color:#1f6b45}
+.ev svg{width:58%;height:58%}
+.ev.bad{background:#fbece6;color:#b5543a}.ev.good{background:#fbf3dc;color:#9a7420}
+.ev.sm{width:30px;height:30px;border-radius:10px}
+.life{position:relative;flex:1;max-width:260px;height:26px;margin:0 10px}
+.life::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#e6dfca;border-radius:1px}
+.life .lt{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;background:var(--green2);border-radius:1px;transition:width .8s var(--ease)}
+.life i{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;border:2px solid #d8cfb5;transition:all .4s var(--ease);color:#1f6b45;display:flex;align-items:center;justify-content:center}
+.life i.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,137,43,.2)}
+.life i.done{width:22px;height:22px;margin:-11px 0 0 -11px;border:0;background:#e9f2ec;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.life i.done.bad{background:#fbece6;color:#b5543a}
+.life i svg{width:14px;height:14px}
+.life i.pop{animation:pop .9s var(--ease)}
+.scene .who{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.scene .wn{display:flex;flex-direction:column;min-width:0}
+.scene .wn b{font-family:Fraunces,Georgia,serif;color:var(--green);font-size:clamp(1.3rem,4.6vw,1.6rem);line-height:1.15;font-weight:650;letter-spacing:-.01em}
+.scene.crisis .wn b{color:#9b4630}
+.scene .kick{letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;color:var(--muted);font-weight:700;margin-bottom:2px}
+.scene .txt{font-size:1.04rem;color:#2f3d36;line-height:1.55}
+.scene.enter .ev{animation:pop 1s var(--ease) .1s both}
+.scene.enter .wn{animation:sIn .8s var(--ease) .3s both}
+.scene.enter .txt{animation:sIn .9s var(--ease) .7s both}
+.scene.enter .opt{animation:sIn .8s var(--ease) both}
+.scene.enter .opt:nth-child(1){animation-delay:1.5s}.scene.enter .opt:nth-child(2){animation-delay:1.75s}.scene.enter .opt:nth-child(3){animation-delay:2s}.scene.enter .opt:nth-child(4){animation-delay:2.25s}
+.opt{transition:transform .2s var(--ease),box-shadow .2s,border-color .2s,opacity .3s}
+@media(hover:hover){button.opt:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,76,48,.1)}}
+button.opt:not(:disabled):active{transform:scale(.98)}
+@keyframes sIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.4) rotate(-12deg)}60%{opacity:1;transform:scale(1.12) rotate(3deg)}100%{transform:none}}
+.result .res{animation:sIn .9s var(--ease) .5s both}
+.result .next{animation:sIn .8s var(--ease) 2.2s both}
+.coin{position:fixed;z-index:60;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6dd97,#c9982f 70%);color:#7a5a12;font:700 11px/18px Inter,system-ui,sans-serif;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,.18);pointer-events:none}
+.coin.out{background:radial-gradient(circle at 35% 30%,#f3b9a6,#c2593d 70%);color:#fff}
+.m.hit{animation:hit .9s var(--ease)}
+@keyframes hit{40%{transform:scale(1.06)}100%{transform:none}}
+.m .v{transition:font-variation-settings .3s}
+.m.hit .v{font-weight:700}
+/* v15: how it feels */
+.m .sky{position:absolute;bottom:11px;right:6px;width:17px;height:17px;color:#b8892c;transition:color .5s}
+.m .sky svg{width:100%;height:100%;display:block}
+.m .sky.k2{color:#8a8f98}.m .sky.k3{color:#9b4630}
+.m .sky.turn{animation:pop 1s var(--ease)}
+
+.scene.jolt .who{animation:jolt 1.2s ease-in-out .5s both}
+@keyframes jolt{0%,100%{transform:none}25%{transform:translateX(-3px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}
+.result.worse .res{border-left-color:#c27a63}
+.result.relief .res{border-left-color:var(--gold);background:linear-gradient(90deg,#fff4d6,rgba(255,244,214,0));border-radius:0 10px 10px 0;padding:8px 10px 8px 14px}
+.result.relief .res{animation:sIn .9s var(--ease) .5s both,warm 2.6s ease-in-out 1s both}
+@keyframes warm{0%{box-shadow:0 0 0 0 rgba(212,160,60,0)}40%{box-shadow:0 0 22px 2px rgba(212,160,60,.35)}100%{box-shadow:0 0 0 0 rgba(212,160,60,0)}}
+.feel{display:grid;gap:10px}
+.feel svg.fl{width:100%;height:auto;display:block}
+.feel .fl .ln2{fill:none;stroke:#b8892c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.feel .fl .ar{fill:rgba(212,160,60,.12)}
+.feel .fl .g{stroke:#e9e0c8;stroke-width:1}
+.feel .fl text{font-size:10px;fill:#7a7466}
+.feel ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.feel li{display:flex;gap:10px;align-items:center;font-size:.95rem}
+.feel li .ev{flex:0 0 auto}
+.feel li b{font-weight:600}
+.feel .wx{display:inline-flex;width:18px;height:18px;vertical-align:-3px;color:#b8892c}.feel .wx svg{width:100%;height:100%}
+.feel .wx.k2{color:#8a8f98}.feel .wx.k3{color:#9b4630}
+.beat{cursor:default}
+.beat .in{max-width:460px}
+.beat .bh{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 8px}
+.beat .yr{font-family:Fraunces,Georgia,serif;font-size:1.05rem;color:var(--gold-l);font-variant-numeric:tabular-nums;letter-spacing:.04em;min-height:1.4em}
+.beat .age{font-weight:600}
+.beat .age{margin:0}
+.ybars{display:flex;justify-content:center;gap:6px;margin:8px auto 4px}
+.yb{flex:1 1 0;max-width:32px;min-width:0;display:grid;grid-template-rows:16px 38px 16px 38px 16px}
+.yb i{grid-row:2;align-self:end;height:var(--h);min-height:2px;border-radius:3px 3px 1px 1px;background:#7fc79c;transform-origin:50% 100%;animation:yUp 1s var(--ease) calc(var(--i) * 220ms + .5s) both}
+.yb.dn i{grid-row:4;align-self:start;border-radius:1px 1px 3px 3px;background:#e59a86;transform-origin:50% 0}
+.yb.fk i{background:#a9b5ad}
+.yb em{grid-row:3;align-self:center;font-style:normal;font-size:.62rem;color:#b9cdbf;text-align:center;line-height:1;white-space:nowrap}
+.yb b{grid-row:1;align-self:end;margin:0 -14px 2px;translate:0 calc(38px - var(--h));animation:sIn .8s var(--ease) calc(var(--i) * 220ms + 1.2s) both;font-size:.68rem;color:#fff;text-align:center;white-space:nowrap;line-height:1.2}
+.yb.dn b{grid-row:5;align-self:start;margin:2px -14px 0;translate:0 calc(var(--h) - 38px)}
+@keyframes yUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ycap{font-size:.74rem;color:#b9cdbf;margin:0 0 12px;line-height:1.4}
+.beat li{display:flex;align-items:center;gap:10px;animation:sIn .9s var(--ease) calc(var(--i) * 450ms + var(--l0, 1.2s)) both}
+.beat li .ev{background:rgba(255,255,255,.12);color:#cfe6d6}.beat li .ev.good{background:rgba(230,198,120,.2);color:var(--gold-l)}
+.beat li.big{background:rgba(230,198,120,.14)}
+.spark{position:fixed;z-index:61;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--gold-l);pointer-events:none}
+.bgo{margin-top:16px;border:0;background:var(--gold-l);color:var(--green3);font-weight:700;padding:12px 30px;border-radius:12px;font-size:1rem}
+.bgo:hover{background:#ecd39a}
+.mom .ag.ev{width:40px;height:40px;border-radius:13px}
+.mom .lat{font-size:.9rem;color:var(--green2);font-style:italic}
+@media(max-width:560px){.ev{width:46px;height:46px;border-radius:14px}.life{max-width:none;margin:0 8px}.ybars{gap:4px}.mom .ag.ev{width:34px;height:34px}}
 </style>
 <script src="/js/track.js" defer></script>
 <script src="/js/step.js" defer></script>
@@ -293,12 +384,12 @@ a{color:var(--green2)}
 <section id="game" hidden aria-label="The game">
   <div class="meters" aria-label="Your money">
     <div class="wrap">
-      <div class="where"><span>Age <b id="age">27</b></span><span class="dots" id="dots" aria-hidden="true"></span><span id="step">Choice 1 of 6</span></div>
+      <div class="where"><span>Age <b id="age">27</b></span><span class="life" id="dots" aria-hidden="true"></span><span id="step">Choice 1 of 6</span></div>
       <div class="mrow">
         <div class="m" id="mBank"><div class="l">Savings</div><div class="v">₹0</div><span class="d" aria-hidden="true"></span></div>
         <div class="m" id="mPot"><div class="l">Invested</div><div class="v">₹0</div><span class="d" aria-hidden="true"></span></div>
         <div class="m" id="mOwe"><div class="l">Owed</div><div class="v">₹0</div><span class="d" aria-hidden="true"></span></div>
-        <div class="m" id="mPeace"><div class="l">Calm</div><div class="v">60</div><div class="bar"><i></i></div><span class="d" aria-hidden="true"></span></div>
+        <div class="m" id="mPeace"><span class="sky" aria-hidden="true"></span><div class="l">Calm</div><div class="v">60</div><div class="bar"><i></i></div><span class="d" aria-hidden="true"></span></div>
       </div>
       <p class="mhelp">Savings is cash you can use. Invested is money put to work. Owed is your loans. Calm is how settled life feels, out of 100.</p>
     </div>
@@ -309,17 +400,18 @@ a{color:var(--green2)}
 <div class="beat" id="beat" hidden role="status" aria-live="polite">
   <div class="in">
     <div class="k" id="bK">Time passes</div>
-    <div class="age" id="bAge"></div>
+    <div class="bh"><div class="age" id="bAge"></div></div><div class="yr" id="bYr" aria-hidden="true"></div>
+    <div class="yrs" id="bYrs"></div>
     <ul id="bList"></ul>
     <div class="inv" id="bInv"></div>
-    <div class="bar" aria-hidden="true"><i id="bBar"></i></div>
-    <span class="skip">Tap to skip</span>
+    <button class="bgo" id="bGo" type="button">Continue</button>
   </div>
 </div>
 
 <section class="end" id="end" hidden aria-labelledby="eT"><div id="endIn"></div></section>
 </main>
 
+<script src="cast.js"></script>
 <script src="engine.js"></script>
 <script>
 (function () {
@@ -357,6 +449,7 @@ a{color:var(--green2)}
   ['fAge', 'fPay', 'fSave', 'fEmi', 'fLoan'].forEach(function (id) { $(id).addEventListener('input', hints); });
   $('more').addEventListener('toggle', hints);
   hints();
+  var C = window.YoyCast;
   function fill(o) {
     $('fAge').value = o.age; $('fPay').value = G.commas(o.pay); $('fSave').value = G.commas(o.save);
     $('fSav').value = G.commas(o.savings); $('fStop').value = o.stop; $('fLoan').value = G.commas(o.loan || 0);
@@ -377,10 +470,12 @@ a{color:var(--green2)}
   }
 
   function begin(o, sd) {
+    capShown = false;
     inp = o; seed = sd; sched = G.schedule(inp, seed); dec = []; idx = 0; t0 = Date.now(); last = {};
     T('game_start', { seed: seed });
     $('setup').hidden = true; $('end').hidden = true; $('game').hidden = false;
-    $('dots').innerHTML = sched.map(function () { return '<i></i>'; }).join('');
+    var a0 = sched[0].age, a1 = sched[sched.length - 1].age;
+    $('dots').innerHTML = '<b class="lt"></b>' + sched.map(function (sl) { var x = a1 > a0 ? (sl.age - a0) / (a1 - a0) * 100 : 0; return '<i style="left:' + x.toFixed(1) + '%"></i>'; }).join('');
     window.scrollTo(0, 0);
     showCard();
   }
@@ -388,14 +483,17 @@ a{color:var(--green2)}
   /* ---------- meters ---------- */
   function meter(id, v, fmt, goodUp) {
     var box = $(id), el = box.querySelector('.v'), pill = box.querySelector('.d'), old = last[id];
-    el.textContent = fmt(v); last[id] = v;
+    last[id] = v;
+    if (el._tw) cancelAnimationFrame(el._tw);
+    if (old == null || reduce || old === v || typeof requestAnimationFrame !== 'function') el.textContent = fmt(v);
+    else { var t1 = null; el._tw = requestAnimationFrame(function stepM(t) { if (!t1) t1 = t; var q = Math.min(1, (t - t1) / 1300), e = 1 - Math.pow(1 - q, 3); el.textContent = fmt(q < 1 ? old + (v - old) * e : v); el._tw = q < 1 ? requestAnimationFrame(stepM) : 0; }); }
     if (old == null) return;
     var diff = v - old;
     if (Math.abs(diff) >= (id === 'mPeace' ? 2 : 1000)) {
       var up = diff > 0;
       pill.textContent = (up ? '+' : '−') + (id === 'mPeace' ? Math.round(Math.abs(diff)) : S(Math.abs(diff)));
       pill.className = 'd on ' + (up === goodUp ? 'up' : 'dn'); box.classList.add('flash');
-      setTimeout(function () { pill.className = 'd'; box.classList.remove('flash'); }, 1600);
+      setTimeout(function () { pill.className = 'd'; box.classList.remove('flash'); }, 2800);
     }
   }
   function meters(s) {
@@ -404,21 +502,29 @@ a{color:var(--green2)}
     var ow = G.owed(s) + s.short; meter('mOwe', ow, S, false); $('mOwe').classList.toggle('neg', ow > 0);
     meter('mPeace', s.peace, function (x) { return String(Math.round(x)); }, true);
     $('mPeace').querySelector('.bar i').style.width = Math.round(s.peace) + '%';
+    var sk = C.sky(s.peace), se = $('mPeace').querySelector('.sky');
+    if (se && se._b !== sk.b) { var was = se._b; se._b = sk.b; se.innerHTML = sk.svg; se.className = 'sky k' + sk.b + (was != null && !reduce ? ' turn' : ''); $('mPeace').title = sk.word; }
     $('age').textContent = s.age;
   }
   function dots() {
-    [].forEach.call($('dots').children, function (el, i) { el.className = i < idx ? 'done' : i === idx ? 'on' : ''; });
+    var lt = $('dots').querySelector('.lt'), pins = $('dots').querySelectorAll('i');
+    [].forEach.call(pins, function (el, i) {
+      el.className = i < idx ? 'done' + (el.firstChild && C.tone(sched[i].id) === 'bad' ? ' bad' : '') : i === idx ? 'on' : '';
+      if (i < idx && dec[i] && !el.firstChild) { el.innerHTML = C.icon(sched[i].id); if (C.tone(sched[i].id) === 'bad') el.classList.add('bad'); if (!reduce && i === idx - 1) el.classList.add('pop'); }
+      if (i >= idx) el.innerHTML = '';
+    });
+    if (lt && pins[idx]) lt.style.width = pins[idx].style.left;
     $('step').textContent = 'Choice ' + (idx + 1) + ' of ' + sched.length; var mh = d.querySelector('.mhelp'); if (mh) mh.hidden = idx > 0;
   }
 
   /* ---------- a decision ---------- */
   function chipsHtml(list) { return list.map(function (c) { var t = typeof c === 'string' ? c : c.t, b = typeof c !== 'string' && c.bad; return '<span' + (b ? ' class="bad"' : '') + '>' + esc(t) + '</span>'; }).join(''); }
   function showCard() {
-    var sl = sched[idx], c = G.CARDS[sl.id];
+    var sl = sched[idx], c = G.CARDS[sl.id], tn = C.tone(sl.id);
     cur = G.run(inp, seed, dec, sl.age);
     meters(cur); dots();
-    var h = '<article class="card' + (sl.cat === 'crisis' ? ' crisis' : '') + '">';
-    h += '<div class="kick">' + esc(c.kick) + ' · age ' + sl.age + '</div>';
+    var h = '<article class="card scene' + (sl.cat === 'crisis' ? ' crisis' : '') + (reduce ? '' : ' enter' + (tn === 'bad' ? ' jolt' : '')) + '">';
+    h += '<div class="who"><span class="ev' + (tn === 'ok' ? '' : ' ' + tn) + '">' + C.icon(sl.id) + '</span><div class="wn"><span class="kick">Age ' + sl.age + '</span><b>' + esc(C.name(sl.id) || c.kick) + '</b></div></div>';
     h += '<p class="txt" id="cardTxt" tabindex="-1">' + esc(c.text(cur)) + '</p><div class="opts" role="group" aria-label="Your choices">';
     c.opts.forEach(function (o, i) {
       var nn = o.input && o.input.none && G.inputMax(c, i, cur) < 1000;
@@ -454,10 +560,11 @@ a{color:var(--green2)}
     T('game_card', { card_id: sl.id, choice_index: i, age: sl.age });
     [].forEach.call($('stage').querySelectorAll('.opt'), function (b) { var j = +b.getAttribute('data-i'); if (b.tagName === 'BUTTON') b.disabled = true; else b.style.opacity = j === i ? '1' : '.45'; if (j === i) b.classList.add('pick'); });
     var ai = $('amt'); if (ai) { ai.disabled = true; $('stage').querySelector('.pk').disabled = true; }
-    var after = G.run(inp, seed, dec, sl.age);
-    meters(after);
-    var box = d.createElement('div'); box.className = 'result';
-    box.innerHTML = '<p class="res">' + esc(after.outcomes[sl.age] || '') + '</p><button class="next" type="button">' + (idx < sched.length - 1 ? 'Continue' : 'See my life') + '</button>';
+    var after = G.run(inp, seed, dec, sl.age), pk = $('stage').querySelector('.opt.pick');
+    flow(pk, cur, after, function () { meters(after); });
+    var dp = after.peace - cur.peace, box = d.createElement('div'); box.className = 'result' + (dp >= 4 ? ' relief' : dp <= -4 ? ' worse' : '');
+    box.innerHTML = '<p class="res">' + esc(after.outcomes[sl.age] || '') + '</p>' +
+      '<button class="next" type="button">' + (idx < sched.length - 1 ? 'Continue' : 'See my life') + '</button>';
     $('stage').querySelector('.card').appendChild(box);
     var nx = box.querySelector('.next');
     nx.addEventListener('click', function () { beat(sl.age); });
@@ -465,27 +572,114 @@ a{color:var(--green2)}
     if (box.scrollIntoView && !reduce) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
+  /* money moving: coins fly between the card and the meters */
+  function centre(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+  function flow(from, a, b, done) {
+    var moves = [], ow = function (q) { return G.owed(q) + q.short; };
+    if (Math.abs(b.bank - a.bank) >= 1000) moves.push({ id: 'mBank', inn: b.bank > a.bank });
+    if (Math.abs(b.pot - a.pot) >= 1000) moves.push({ id: 'mPot', inn: b.pot > a.pot });
+    if (Math.abs(ow(b) - ow(a)) >= 1000) moves.push({ id: 'mOwe', inn: true, bad: ow(b) > ow(a) });
+    if (reduce || !from || !moves.length || !from.animate) { done(); return; }
+    var src = centre(from), left = 0, any = false;
+    moves.forEach(function (mv, k) {
+      var m = $(mv.id), t = centre(m), p = mv.inn ? src : t, q = mv.inn ? t : src, n = 5;
+      if (t.y < -40 || t.y > innerHeight + 40) return; any = true;
+      for (var j = 0; j < n; j++) {
+        var c = d.createElement('span'); c.className = 'coin' + (mv.bad || !mv.inn ? ' out' : ''); c.textContent = '₹'; d.body.appendChild(c); left++;
+        var lift = -60 - Math.random() * 50, jx = (Math.random() - .5) * 40;
+        var an = c.animate([
+          { transform: 'translate(' + (p.x + jx) + 'px,' + p.y + 'px) scale(.4)', opacity: 0 },
+          { transform: 'translate(' + ((p.x + q.x) / 2 + jx) + 'px,' + (Math.min(p.y, q.y) + lift) + 'px) scale(1)', opacity: 1, offset: .5 },
+          { transform: 'translate(' + q.x + 'px,' + q.y + 'px) scale(.6)', opacity: .2 }
+        ], { duration: 1150, delay: 250 + k * 260 + j * 120, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'both' });
+        an.onfinish = (function (el, box, last) { return function () { el.remove(); if (last && box) { box.classList.remove('hit'); void box.offsetWidth; box.classList.add('hit'); } if (--left === 0) done(); }; })(c, mv.inn ? m : null, j === n - 1);
+      }
+    });
+    if (!any) done();
+  }
+  function sparks(el) {
+    if (reduce || !el || !el.animate) return;
+    var o = centre(el);
+    for (var k = 0; k < 10; k++) {
+      var s1 = d.createElement('span'), ang = k / 10 * Math.PI * 2, r = 34 + Math.random() * 18; s1.className = 'spark'; d.body.appendChild(s1);
+      s1.animate([{ transform: 'translate(' + o.x + 'px,' + o.y + 'px) scale(1)', opacity: 1 }, { transform: 'translate(' + (o.x + Math.cos(ang) * r) + 'px,' + (o.y + Math.sin(ang) * r) + 'px) scale(.2)', opacity: 0 }], { duration: 700, delay: 150, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' }).onfinish = (function (e) { return function () { e.remove(); }; })(s1);
+    }
+  }
+  function yrRange(ys) {
+    if (!ys.length) return ''; var k = 1; while (k < ys.length && ys[k] > ys[k - 1]) k++;
+    var f = function (l) { return l.length > 1 ? l[0] + '–' + l[l.length - 1] : String(l[0]); };
+    return k >= ys.length ? f(ys) : f(ys.slice(0, k)) + ', then ' + f(ys.slice(k));
+  }
+  function countAge(a, b, ys) {
+    var el = $('bAge'), yr = $('bYr'), n = Math.max(1, b - a), step = Math.max(160, Math.min(320, 2400 / Math.max(1, b - a))), t0 = null;
+    if (reduce || typeof requestAnimationFrame !== 'function') { el.textContent = a + ' → ' + b; yr.textContent = yrRange(ys); return; }
+    el.textContent = a + ' → ' + a;
+    requestAnimationFrame(function tick(t) {
+      if (!t0) t0 = t; var k = Math.min(n, Math.floor((t - t0 - 600) / step) + 1); if (k < 0) k = 0;
+      el.textContent = a + ' → ' + (a + k); if (ys.length) yr.textContent = String(ys[Math.min(ys.length - 1, Math.max(0, k - 1))]);
+      if (k < n && !$('beat').hidden) requestAnimationFrame(tick); else if (ys.length) yr.textContent = yrRange(ys);
+    });
+  }
+
   /* ---------- years pass ---------- */
+  function paidOff(n) { return n === 'Your loans today' ? 'The loans you started with are paid off.' : n === 'Holiday EMIs' ? 'The holiday EMIs are done.' : n === 'Settled debts' ? 'The settled debts are cleared.' : n + ' paid off.'; }
+  function lifeLines(a, b, before, after, final) {
+    var out = [], seen = {};
+    after.log.forEach(function (l) {
+      if (l.age < a || l.age >= b || seen[l.text]) return; seen[l.text] = 1;
+      out.push({ k: l.c || 'dot', text: l.text });
+    });
+    if (!final) {
+      var has = {}; after.loans.forEach(function (l) { has[l.name] = 1; });
+      before.loans.forEach(function (l) { if (!has[l.name] && !seen[l.name]) { seen[l.name] = 1; out.push({ k: 'paid', big: true, text: paidOff(l.name) }); } });
+      var hit = 0; [1e5, 5e5, 1e6, 2.5e6, 5e6, 1e7, 2.5e7, 5e7, 1e8].forEach(function (m) { if (before.pot < m && after.pot >= m) hit = m; });
+      if (hit) out.push({ k: 'up', big: true, text: 'Your investments passed ' + S(hit) + '.' });
+      if (after.age < inp.stop && after.pay >= before.pay * 1.1) out.push({ k: 'pay', text: 'Your pay is now ' + G.inr(Math.round(after.pay / 500) * 500) + ' a month, in today\'s rupees.' });
+    }
+    return out.slice(0, 4);
+  }
+  var capShown = false, lastYs = [];
+  function yearsHtml(a, b, before, after) {
+    if (before.safe || b <= a) return '';
+    var n = Math.min(b - a, 14), st = G.marketStart(seed), ys = [], mx = 0.1, fake = false;
+    for (var k = 0; k < n; k++) {
+      var t = a - inp.age + k, ri = (st + t) % G.RETS.length, r = after.mkt[t] || 0, real = Math.abs(r - G.RETS[ri]) < 1e-9;
+      ys.push({ y: G.RET_YEAR0 + ri, r: r, real: real }); mx = Math.max(mx, Math.abs(r)); if (!real) fake = true;
+    }
+    lastYs = ys.filter(function (q) { return q.real; }).map(function (q) { return q.y; });
+    var hi = ys.reduce(function (m, q) { return q.r > m.r ? q : m; }, ys[0]), lo = ys.reduce(function (m, q) { return q.r < m.r ? q : m; }, ys[0]);
+    var h = '<div class="ybars">' + ys.map(function (q, k) {
+      var tag = (q === hi && q.r > 0.08) || (q === lo && q.r < -0.05) ? '<b>' + (q.r > 0 ? '+' : '−') + Math.round(Math.abs(q.r) * 100) + '%</b>' : '';
+      return '<span class="yb ' + (q.r >= 0 ? 'up' : 'dn') + (q.real ? '' : ' fk') + '" style="--h:' + Math.max(2, Math.abs(q.r) / mx * 38).toFixed(1) + 'px;--i:' + k + '" title="' + (q.real ? q.y : 'After the crash') + ': ' + (Math.abs(q.r) < 0.0005 ? '' : q.r >= 0 ? '+' : '−') + (Math.abs(q.r) * 100).toFixed(1) + '%">' + tag + '<i></i><em>' + (q.real ? '’' + String(q.y).slice(2) : '·') + '</em></span>';
+    }).join('') + '</div>';
+    if (capShown) return h + (fake ? '<p class="ycap">Grey bars follow the made-up crash.</p>' : '');
+    capShown = true;
+    return h + '<p class="ycap">Each bar is a real year from India\'s past: half in bank deposits, half in the Nifty 50, after rising prices.' + (fake ? ' Grey bars follow the made-up crash.' : '') + '</p>';
+  }
   function beat(a) {
     var final = idx >= sched.length - 1, b = final ? G.END : sched[idx + 1].age;
-    var before = G.run(inp, seed, dec, a), after = G.run(inp, seed, dec, b), seen = {};
-    var lines = after.log.filter(function (l) { if (l.age < a || l.age >= b || seen[l.text]) return false; seen[l.text] = 1; return true; }).slice(0, 3);
+    var before = G.run(inp, seed, dec, a), after = G.run(inp, seed, dec, b);
+    var lines = lifeLines(a, b, before, after, final), to = b;
     $('bK').textContent = final ? 'The rest of your life' : (b - a) + ' years pass';
     $('bAge').textContent = a + ' → ' + (final ? inp.stop : b);
-    if (final) { var stopS = G.run(inp, seed, dec, inp.stop); $('bAge').textContent = a < inp.stop ? a + ' → ' + inp.stop : 'Age ' + a + ' on'; after = stopS.age > a ? stopS : after; }
-    $('bList').innerHTML = lines.map(function (l) { return '<li>' + esc(l.text) + '</li>'; }).join('');
-    $('bInv').textContent = (before.pot > 0 || after.pot > 0) && !final ? 'Invested ' + S(before.pot) + ' → ' + S(after.pot) + ' (past years)' : '';
-    var ms = reduce ? 2200 : (lines.length ? 2600 : 1500);
-    var bar = $('bBar'); bar.style.transition = 'none'; bar.style.width = '0';
-    $('beat').hidden = false; d.querySelector('#beat .skip').hidden = idx > 0;
+    if (final) { var stopS = G.run(inp, seed, dec, inp.stop); to = Math.max(a, inp.stop); $('bAge').textContent = a < inp.stop ? a + ' → ' + inp.stop : 'Age ' + a + ' on'; $('bYrs').innerHTML = a < inp.stop ? yearsHtml(a, inp.stop, before, stopS) : ''; after = stopS.age > a ? stopS : after; }
+    else $('bYrs').innerHTML = yearsHtml(a, b, before, after);
+    $('bList').innerHTML = lines.map(function (l, k) { return '<li style="--i:' + k + '"' + (l.big ? ' class="big"' : '') + '><span class="ev sm' + (l.big || l.k === 'pay' ? ' good' : '') + '">' + C.icon(l.k) + '</span><span>' + esc(l.text) + '</span></li>'; }).join('');
+    if (!$('bYrs').innerHTML) lastYs = [];
+    var shownTo = final ? Math.max(a, inp.stop) : b;
+    if (final && !(a < inp.stop)) { $('bYr').textContent = ''; } else countAge(a, shownTo, lastYs);
+    var l0 = Math.min(3.4, 1 + (lastYs.length || 0) * 0.24); $('bList').style.setProperty('--l0', l0 + 's'); $('beat').style.setProperty('--l1', (l0 + $('bList').children.length * 0.45 + 0.5).toFixed(2) + 's');
+    var bigs = $('bList').querySelectorAll('li.big .ev');
+    [].forEach.call(bigs, function (e, k) { setTimeout(function () { if (!$('beat').hidden) sparks(e); }, l0 * 1000 + 800 + (+e.parentNode.style.getPropertyValue('--i') || 0) * 450 + k * 150); });
+    $('bInv').textContent = (before.pot > 0 || after.pot > 0) && !final ? 'Invested ' + S(before.pot) + ' → ' + S(after.pot) : '';
+    $('beat').hidden = false; $('beat').classList.toggle('still', !!reduce);
     if (!final) meters(after);
-    setTimeout(function () { bar.style.transition = 'width ' + ms + 'ms linear'; bar.style.width = '100%'; }, 20);
     var gone = false;
     beatDone = function () {
-      if (gone) return; gone = true; clearTimeout(beatTimer); beatDone = null; $('beat').hidden = true;
+      if (gone) return; gone = true; beatDone = null; $('beat').hidden = true;
       if (final) finish(); else { idx++; showCard(); }
     };
-    beatTimer = setTimeout(beatDone, ms);
+    focusEl($('bGo'));
   }
   $('beat').addEventListener('click', function () { if (beatDone) beatDone(); });
   d.addEventListener('keydown', function (e) { if (beatDone && !$('beat').hidden && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) { e.preventDefault(); beatDone(); } });
@@ -574,10 +768,10 @@ a{color:var(--green2)}
   }
   function countUp(root) {
     root.querySelectorAll('.cnt').forEach(function (el) {
-      var to = +el.dataset.v; if (reduce || to <= 0) return; var t1 = null, ms = 1500;
+      var to = +el.dataset.v; if (reduce || to <= 0) return; var t1 = null, ms = 2400;
       el.textContent = (el.dataset.p || '') + S(0);
       function step(t) { if (!t1) t1 = t; var p = Math.min(1, (t - t1) / ms), e = 1 - Math.pow(1 - p, 3); el.textContent = (el.dataset.p || '') + S(p < 1 ? Math.round(to * e / 1000) * 1000 : to); if (p < 1) requestAnimationFrame(step); }
-      setTimeout(function () { requestAnimationFrame(step); }, 350);
+      setTimeout(function () { requestAnimationFrame(step); }, 2300);
     });
   }
   function wireMarks() {
@@ -593,6 +787,34 @@ a{color:var(--green2)}
       m.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); say(); } });
     });
   }
+  /* how it felt: calm after each choice, the hardest moment, the best lift, and the end */
+  function feelHtml() {
+    if (!dec.length) return '';
+    var pts = [], i, s0, s1;
+    for (i = 0; i < dec.length; i++) {
+      s0 = G.run(inp, seed, dec.slice(0, i), dec[i].age); s1 = G.run(inp, seed, dec.slice(0, i + 1), dec[i].age);
+      pts.push({ id: dec[i].id, age: dec[i].age, a: s0.peace, b: s1.peace });
+    }
+    var lastP = pts[pts.length - 1], endAge = Math.max(inp.stop, lastP.age), extra = endAge > lastP.age,
+      end = extra ? G.run(inp, seed, dec, endAge).peace : lastP.b, low = null, lift = null;
+    pts.forEach(function (q) { var dd = q.b - q.a; if (dd <= -4 && (!low || dd < low.b - low.a)) low = q; if (dd >= 4 && (!lift || dd > lift.b - lift.a)) lift = q; });
+    var W = 320, H = 92, x0 = 14, x1 = W - 14, ages = pts.map(function (q) { return q.age; }).concat(extra ? [endAge] : []),
+      aMin = ages[0], aMax = Math.max(ages[ages.length - 1], aMin + 1),
+      X = function (a) { return x0 + (a - aMin) / (aMax - aMin) * (x1 - x0); }, Y = function (v) { return 10 + (100 - v) / 100 * (H - 26); },
+      ser = pts.map(function (q) { return [X(q.age), Y(q.b)]; }).concat(extra ? [[X(endAge), Y(end)]] : []);
+    var dPath = ser.map(function (p, k) { return (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+    var g = '<svg class="fl" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="How settled life felt after each choice, out of 100">';
+    [70, 30].forEach(function (v) { g += '<line class="g" x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/>'; });
+    g += '<path class="ar" d="' + dPath + ' L' + ser[ser.length - 1][0].toFixed(1) + ' ' + (H - 16) + ' L' + ser[0][0].toFixed(1) + ' ' + (H - 16) + 'Z"/><path class="ln2" d="' + dPath + '"/>';
+    if (low) g += '<circle cx="' + X(low.age).toFixed(1) + '" cy="' + Y(low.b).toFixed(1) + '" r="4.5" fill="#9b4630"/>';
+    g += '<circle cx="' + ser[ser.length - 1][0].toFixed(1) + '" cy="' + ser[ser.length - 1][1].toFixed(1) + '" r="5" fill="#b8892c"/>';
+    g += '<text x="' + x0 + '" y="' + (H - 3) + '">Age ' + aMin + '</text><text x="' + x1 + '" y="' + (H - 3) + '" text-anchor="end">Age ' + endAge + '</text></svg>';
+    var K = function (id) { return C.name(id) || (G.CARDS[id] || {}).kick || ''; }, wx = function (v) { var k = C.sky(v); return '<span class="wx k' + k.b + '">' + k.svg + '</span>'; };
+    var li = low ? '<li><span class="ev sm bad">' + C.icon(low.id) + '</span><span><b>Hardest moment:</b> ' + esc(K(low.id)) + ', age ' + low.age + '. Calm fell from ' + Math.round(low.a) + ' to ' + Math.round(low.b) + '.</span></li>' : '';
+    if (lift) li += '<li><span class="ev sm good">' + C.icon(lift.id) + '</span><span><b>Biggest relief:</b> ' + esc(K(lift.id)) + ', age ' + lift.age + '. Calm rose from ' + Math.round(lift.a) + ' to ' + Math.round(lift.b) + '.</span></li>';
+    li += '<li><span class="ev sm good">' + C.icon('retire') + '</span><span><b>At ' + endAge + ':</b> ' + wx(end) + ' ' + C.sky(end).word.toLowerCase() + ', calm ' + Math.round(end) + ' out of 100.</span></li>';
+    return '<div class="panel feel"><h3>How it felt</h3>' + g + '<ul>' + li + '</ul></div>';
+  }
   function finish() {
     var o = G.outcome(inp, seed, dec), arch = G.archetype(inp, o), hd = headline(o, inp);
     BASE = o; END_IN = Object.assign({}, inp); slid = {};
@@ -600,26 +822,29 @@ a{color:var(--green2)}
     var h = '<div class="ehero"><div class="k">Your life in rupees</div><h1 id="eT" tabindex="-1" class="' + (hd.neg ? 'neg' : '') + '">' + esc(hd.h) + '</h1><p class="line" id="eLine">' + esc(hd.l) + '</p>';
     h += '<p class="arch"><b>' + esc(arch[0]) + '.</b> ' + esc(arch[1]) + '</p></div>';
     h += '<div class="tiles" id="eTiles">' + tiles(o, inp, mm) + '</div>';
-    h += '<div class="panel"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop, dec) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div><p class="mkt" id="eMk">Tap a numbered dot to see the choice you made at that age.</p><p class="rd"><b>How to read it:</b> the green line is what you have at each age: savings plus investments, minus loans, not counting a home. The shaded part is your working years, and the gold dot is the age you stop. A gold ring, when there is one, marks your highest point. If the line drops below the red dashed line, you owe more than you have.</p></div>';
+    h += '<div class="eg">';
+    h += '<div class="panel g-ch"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop, dec) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div><p class="mkt" id="eMk">Tap a numbered dot to see the choice you made at that age.</p><p class="rd"><b>How to read it:</b> the green line is what you have at each age: savings plus investments, minus loans, not counting a home. The shaded part is your working years, and the gold dot is the age you stop. A gold ring, when there is one, marks your highest point. If the line drops below the red dashed line, you owe more than you have.</p></div>';
+    h += feelHtml();
+    h += '<div class="panel g-mo"><h3>Choices that mattered</h3><ul class="mom" id="eMom">' + momHtml(mm, o.s) + '</ul></div>';
     h += smallHtml(sc, inp) + '<div id="eStep"></div>';
-    h += '<div class="panel"><h3>Choices that mattered</h3><ul class="mom" id="eMom">' + momHtml(mm) + '</ul></div>';
     h += '<div class="panel" id="eSl"><h3>Drag to try other numbers <span class="diff" id="eDiff" hidden></span></h3>';
     sliders(inp).forEach(function (z) {
       h += '<div class="sl"><div class="row"><label for="s_' + z.k + '">' + esc(z.lb) + '</label><output id="o_' + z.k + '" for="s_' + z.k + '">' + esc(z.f(inp[z.k])) + '</output></div><input type="range" id="s_' + z.k + '" min="' + z.min + '" max="' + Math.round(z.max) + '" step="' + z.step + '" value="' + inp[z.k] + '"></div>';
     });
     h += '<p class="lo" id="eLeft"></p><p class="lo">Same luck, same choices.</p></div>';
+    h += '</div>';
     h += '<p class="hope">This was one possible life, played on past years. Your real one is still being written, and it changes the same way: one small choice at a time.</p>';
     h += '<div class="btns"><button class="b1" type="button" id="eSame">Same luck, different choices</button><button class="b2" type="button" id="eNew">Play with new luck</button><button class="b3" type="button" id="eNums">Change my numbers</button></div>';
-    h += '<p class="disc">Your markets followed India\'s real years from ' + G.marketYear(seed) + ' onward, wrapping back to 2000 after 2025: half bank deposits, half the Nifty 50 index, after rising prices. The crash card is made up, to show how a sudden fall feels. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="/">Back to Year on Year</a></p>';
+    h += '<p class="disc">The events are made up. Your markets followed India\'s real years from ' + G.marketYear(seed) + ' onward, wrapping back to 2000 after 2025: half bank deposits, half the Nifty 50 index, after rising prices. The crash card is made up, to show how a sudden fall feels. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="/">Back to Year on Year</a></p>';
     var root = $('endIn'); root.innerHTML = h;
     $('game').hidden = true; $('end').hidden = false; window.scrollTo(0, 0);
     if (!reduce) {
       $('end').classList.add('first');
       var ln = root.querySelector('#eChart .ln');
-      if (ln && ln.getTotalLength) { var len = ln.getTotalLength() || 900; ln.style.strokeDasharray = len; ln.style.strokeDashoffset = len; requestAnimationFrame(function () { requestAnimationFrame(function () { ln.style.transition = 'stroke-dashoffset 1.9s cubic-bezier(.22,.61,.36,1) .3s'; ln.style.strokeDashoffset = 0; }); });
-        setTimeout(function () { ln.style.transition = ''; ln.style.strokeDasharray = ''; ln.style.strokeDashoffset = ''; }, 2600); }
+      if (ln && ln.getTotalLength) { var len = ln.getTotalLength() || 900; ln.style.strokeDasharray = len; ln.style.strokeDashoffset = len; requestAnimationFrame(function () { requestAnimationFrame(function () { ln.style.transition = 'stroke-dashoffset 3s cubic-bezier(.22,.61,.36,1) 2.8s'; ln.style.strokeDashoffset = 0; }); });
+        setTimeout(function () { ln.style.transition = ''; ln.style.strokeDasharray = ''; ln.style.strokeDashoffset = ''; }, 6200); }
       countUp(root.querySelector('#eTiles'));
-      setTimeout(function () { $('end').classList.remove('first'); }, 4200);
+      setTimeout(function () { $('end').classList.remove('first'); }, 8000);
     }
     wireMarks();
     if (window.yoyStep) yoyStep.mount($('eStep'), { from: 'play', kind: 'save', amt: sc ? sc.step : Math.max(500, Math.round(inp.pay * 0.03 / 500) * 500) });
@@ -645,12 +870,21 @@ a{color:var(--green2)}
     el.className = 'lo' + (left < 0 ? ' neg' : '');
     el.textContent = left >= 0 ? G.inr(left) + ' spare a month, kept in the bank.' : 'That is ' + G.inr(-left) + ' more than your pay leaves, so only what is left gets saved.';
   }
-  function momHtml(m) {
+  function laterOf(s, x) {
+    var l = (s && s.log || []).filter(function (q) { return q.c === x.id && q.age > x.age; }).pop();
+    if (l) return { text: l.text };
+    return { text: s && s.outcomes ? s.outcomes[x.age] || '' : '' };
+  }
+  function momHtml(m, s) {
     var top = Math.max(1, Math.max.apply(null, m.map(function (x) { return Math.abs(x.diff); })));
     return m.map(function (x) {
-      var amt = S(Math.abs(x.diff)), sm = Math.abs(x.diff) < 10000, c = G.CARDS[x.id];
+      var amt = S(Math.abs(x.diff)), sm = Math.abs(x.diff) < 10000, lt = laterOf(s, x), tn = C.tone(x.id), kick = (G.CARDS[x.id] || {}).kick || '';
       var t = sm ? 'Little difference either way.' : x.diff > 0 ? amt + ' better at 80 than “' + x.alt + '”.' : '“' + x.alt + '” would leave ' + amt + ' more at 80.';
-      return '<li class="' + (sm ? 'eq' : x.diff > 0 ? 'up' : 'dn') + '"><span class="ag">' + x.age + '</span><div class="mt"><span class="kk">' + esc(c ? c.kick : '') + '</span><b>' + esc(x.picked) + '</b><span class="tt">' + esc(t) + '</span><span class="db"><i style="--w:' + Math.max(3, Math.abs(x.diff) / top * 100).toFixed(1) + '%"></i></span></div></li>';
+      if (x.id === 'cover' && x.diff < 0 && !sm) {
+        var ci = -1, hi = -1; dec.forEach(function (d, k) { if (d && d.id === 'cover') ci = k; if (d && d.id === 'hospital') hi = k; });
+        if (!(hi > ci && ci >= 0)) t += ' Only because no hospital bill came in this life.';
+      }
+      return '<li class="' + (sm ? 'eq' : x.diff > 0 ? 'up' : 'dn') + '"><span class="ag ev' + (tn === 'ok' ? '' : ' ' + tn) + '">' + C.icon(x.id) + '</span><div class="mt"><span class="kk">' + esc(kick) + ' · age ' + x.age + '</span><b>You chose “' + esc(x.picked) + '”</b>' + (lt.text ? '<span class="lat">' + esc(lt.text) + '</span>' : '') + '<span class="tt">' + esc(t) + '</span><span class="db"><i style="--w:' + Math.max(3, Math.abs(x.diff) / top * 100).toFixed(1) + '%"></i></span></div></li>';
     }).join('');
   }
   function relive(full) {
@@ -667,7 +901,7 @@ a{color:var(--green2)}
     el.className = 'diff ' + (dif >= 0 ? 'up' : 'dn');
     el.textContent = (dif >= 0 ? '+' : '−') + S(Math.abs(dif)) + ' vs your game';
     leftLine(END_IN);
-    if (full) $('eMom').innerHTML = momHtml(LASTM);
+    if (full) $('eMom').innerHTML = momHtml(LASTM, o.s);
   }
 })();
 </script>

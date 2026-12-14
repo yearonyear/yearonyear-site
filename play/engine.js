@@ -93,7 +93,7 @@
   function emiNow(s) { var t = 0; s.loans.forEach(function (l) { t += l.emi / Math.pow(1 + INFL, l.k); }); return t; }
   function net(s) { return s.bank + s.pot + s.house - owed(s) - s.short; }
   function calm(s, d) { s.peace = clamp(s.peace + d, 0, 100); }
-  function note(s, age, text) { s.log.push({ age: age, text: text }); }
+  function note(s, age, text, c) { s.log.push({ age: age, text: text, c: c }); }
   function emiFor(p, rate, yrs) { var r = rate / 12, n = yrs * 12; return r < 1e-6 ? p / n : p * r / (1 - Math.pow(1 + r, -n)); }
   function addLoan(s, name, amt, rate, yrs) { if (amt <= 0) return 0; var e = emiFor(amt, rate, yrs); s.loans.push({ name: name, bal: amt, rate: rate, emi: e, k: 0 }); return e; }
 
@@ -409,7 +409,7 @@
       else if (L.fn === 'up18') { if (w) s.pay *= 1.18; }
       else if (L.fn === 'up4') { if (w) s.pay *= 1.04; }
       if (L.amt > 0) payCash(s, L.amt); else if (L.amt < 0) s.bank -= L.amt;
-      if (L.text) note(s, age, L.text);
+      if (L.text) note(s, age, L.text, L.c);
     });
     if (age === s.inp.stop) note(s, age, 'You stopped working at ' + age + '. From here, savings pay the bills first.');
     if (s.officeOnly && !w) { s.health = 0; s.officeOnly = false; }
@@ -470,7 +470,11 @@
         var d = decisions[i]; if (d.age !== s.age) continue;
         var c = CARDS[d.id], o = c && c.opts[d.opt]; if (!o) continue;
         var v = o.input ? clamp(+d.amt || 0, 0, Math.max(0, o.input.max(s))) : undefined;
+        var nl = s.log.length, nm = s.lumps.length, k;
         s.outcomes[d.age] = o.apply(s, v);
+        /* remember which card each later event came from, so the right person can bring the news */
+        for (k = nl; k < s.log.length; k++) s.log[k].c = d.id;
+        for (k = nm; k < s.lumps.length; k++) s.lumps[k].c = d.id;
       }
       if ((until != null && s.age >= until) || s.age >= END) return s;
       year(s);
@@ -525,7 +529,7 @@
   }
   function netBand(x) { return band(x, [0, 1e6, 5e6, 1e7, 5e7], ['negative', '<10L', '10-50L', '50L-1Cr', '1-5Cr', '5Cr+']); }
 
-  return { marketYear: marketYear, CARDS: CARDS, ORDER: ORDER, DECISIONS: DECISIONS, END: END, EXAMPLE: EXAMPLE,
+  return { RETS: RETS, RET_YEAR0: RET_YEAR0, marketStart: marketStart, marketYear: marketYear, CARDS: CARDS, ORDER: ORDER, DECISIONS: DECISIONS, END: END, EXAMPLE: EXAMPLE,
     defaults: defaults, validate: validate, schedule: schedule, lastAge: lastAge, run: run, at: at, lastsTo: lastsTo,
     liquid: liquid, owed: owed, net: net, emiNow: emiNow, chips: chips, inputMax: inputMax, inputDef: inputDef,
     outcome: outcome, matters: matters, optLb: optLb, archetype: archetype, bands: bands, netBand: netBand,

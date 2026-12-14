@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>phone</title>
+<style>body{margin:0;background:#333;font:12px system-ui;color:#fff}iframe{display:block;border:0;background:#fff;margin:0 auto}#lab{padding:4px 8px}</style></head><body>
+<div id="lab"></div><iframe id="f" width="375" height="812"></iframe>
+<script>
+var q=new URLSearchParams(location.search),p=q.get('p')||'index.html',w=+(q.get('w')||375),fix=q.get('fix');
+var f=document.getElementById('f');f.width=w;document.getElementById('lab').textContent=p+' @'+w;
+f.src=p;
+function fit(){try{var h=f.contentDocument.documentElement.scrollHeight;if(!fix&&h>200)f.height=h;}catch(e){}}
+f.onload=function(){fit();setTimeout(fit,800);setTimeout(fit,2000);setTimeout(fit,4000)};
+</script></body></html>

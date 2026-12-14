@@ -762,8 +762,11 @@ html{scroll-behavior:smooth}
 .trap .tbtn{margin-top:16px}
 @media(prefers-reduced-motion:reduce){.tmsg.in{animation:none}.tmarks i{transition:none}}
 
-/* founder bios */
-#about .people{grid-template-columns:1fr;max-width:760px}
-.person .bio{margin-top:16px}
-.person .bio p{margin:0 0 14px;color:var(--ink,#1d2a22);font-size:1rem;line-height:1.7}
-.person .bio p:last-child{margin-bottom:0}
+/* founder cards with photos */
+#about .people{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));max-width:880px}
+.person{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.person .face{display:block;aspect-ratio:5/4;overflow:hidden;background:#33483f}
+.person .face img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.person .pin{padding:24px 26px 26px}
+.person .story{margin:12px 0 16px;color:var(--ink);font-size:1rem;line-height:1.7}
+.person .creds{padding-top:12px}

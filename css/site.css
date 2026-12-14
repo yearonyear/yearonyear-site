@@ -710,3 +710,6 @@ html{scroll-behavior:smooth}
 @keyframes yoyDawn{from{opacity:0;transform:translateY(12%)}to{opacity:1;transform:none}}
 .hero.home.dark h1 em{display:inline-block;animation:yoyIn 1.4s ease .9s both}
 @media(prefers-reduced-motion:reduce){.hero.home.dark::before,.hero.home.dark h1 em{animation:none}}
+.out3 span{display:block;line-height:1.35;margin-top:2px}
+.hguess .gq{font-family:Fraunces,Georgia,serif;font-size:1.08rem;color:var(--green)}
+.hfig.guessing .readit{display:none}

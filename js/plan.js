@@ -270,7 +270,7 @@
       var len = mp.getTotalLength ? mp.getTotalLength() : 600; mp.style.strokeDasharray = len; mp.style.strokeDashoffset = len;
       svg.classList.add('enter'); requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.add('on'); mp.style.strokeDashoffset = 0; }); });
     }
-    $('planLegend').textContent = wy.t + ': the shaded band holds 8 in 10 replays of India\'s past. Thin lines are single replays; the dark line is the middle one.';
+    $('planLegend').textContent = 'The chart shows ' + wy.t.toLowerCase() + '. Tap another card to change it.';
   }
 
   /* ---------- debt planner ---------- */

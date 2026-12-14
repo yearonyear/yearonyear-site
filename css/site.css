@@ -774,4 +774,4 @@ html{scroll-behavior:smooth}
 
 footer .social{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:14px 0 0;font-size:.9rem;color:#c9d8ce}
 footer .social a{margin:0}
-.follow{text-align:center;font-size:.92rem;color:var(--muted,#5b6b63);margin:12px 0 0}
+.follow{text-align:left;font-size:.92rem;color:var(--muted,#5b6b63);margin:12px 0 0}

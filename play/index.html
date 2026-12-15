@@ -359,10 +359,10 @@ button.opt:not(:disabled):active{transform:scale(.98)}
 .quick button:hover{border-color:var(--green2)}
 .quick button.on{border-color:var(--green2);background:var(--green2);color:#fff}
 .srows{display:grid;gap:8px}
-.sr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px 9px 12px;background:var(--cream);transition:border-color .3s,background .3s}
-.sr.on{background:#fff;border-color:var(--green2)}
-.sr .sn{display:flex;align-items:center;gap:8px;color:var(--green);font-size:.95rem;line-height:1.3}
-.sr small{grid-column:1/-1;color:var(--muted);font-size:.8rem;line-height:1.4}
+.srow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px 9px 12px;background:var(--cream);transition:border-color .3s,background .3s}
+.srow.on{background:#fff;border-color:var(--green2)}
+.srow .sn{display:flex;align-items:center;gap:8px;color:var(--green);font-size:.95rem;line-height:1.3}
+.srow small{grid-column:1/-1;color:var(--muted);font-size:.8rem;line-height:1.4}
 .sw{width:11px;height:11px;border-radius:3px;flex:none}
 .st{display:flex;align-items:center;gap:2px}
 .st button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--green2);background:#fff;color:var(--green2);font-size:1.3rem;font-weight:700;line-height:1;padding:0}
@@ -542,7 +542,7 @@ main{padding-bottom:64px}
     var h = '<p class="qh">Ready-made splits</p><div class="quick">' + QUICK.map(function (q) { return '<button type="button" data-split="' + q[0] + '">' + esc(q[1]) + '</button>'; }).join('') + '</div>';
     h += '<p class="qh">Or set your own</p><div class="srows">' + G.ASSETS.map(function (k) {
       var nm = G.ASSET_NAME[k].charAt(0).toUpperCase() + G.ASSET_NAME[k].slice(1);
-      return '<div class="sr" data-k="' + k + '"><b class="sn"><i class="sw k-' + k + '"></i>' + esc(nm) + '</b><div class="st"><button type="button" class="mn" aria-label="Less in ' + esc(G.ASSET_NAME[k]) + '">−</button><output aria-live="off">0%</output><button type="button" class="ad" aria-label="More in ' + esc(G.ASSET_NAME[k]) + '">+</button></div><small>' + esc(PLAN_LINE[k]) + '</small></div>';
+      return '<div class="srow" data-k="' + k + '"><b class="sn"><i class="sw k-' + k + '"></i>' + esc(nm) + '</b><div class="st"><button type="button" class="mn" aria-label="Less in ' + esc(G.ASSET_NAME[k]) + '">−</button><output aria-live="off">0%</output><button type="button" class="ad" aria-label="More in ' + esc(G.ASSET_NAME[k]) + '">+</button></div><small>' + esc(PLAN_LINE[k]) + '</small></div>';
     }).join('') + '</div><div class="sbar" aria-hidden="true">' + G.ASSETS.map(function (k) { return '<i class="k-' + k + '"></i>'; }).join('') + '</div><p class="sum" aria-live="polite"></p>';
     box.innerHTML = h;
     var left = function () { return 10 - G.ASSETS.reduce(function (a, k) { return a + w[k]; }, 0); };
@@ -550,7 +550,7 @@ main{padding-bottom:64px}
     box.left = function () { return left() * 10; };
     function draw() {
       var lf = left(), code = lf === 0 ? G.codeOf(w) : '';
-      G.ASSETS.forEach(function (k) { var r = box.querySelector('.sr[data-k="' + k + '"]'); r.querySelector('output').textContent = w[k] * 10 + '%'; r.classList.toggle('on', w[k] > 0); r.querySelector('.mn').disabled = w[k] === 0; r.querySelector('.ad').disabled = w[k] === 10;
+      G.ASSETS.forEach(function (k) { var r = box.querySelector('.srow[data-k="' + k + '"]'); r.querySelector('output').textContent = w[k] * 10 + '%'; r.classList.toggle('on', w[k] > 0); r.querySelector('.mn').disabled = w[k] === 0; r.querySelector('.ad').disabled = w[k] === 10;
         box.querySelector('.sbar .k-' + k).style.width = w[k] * 10 + '%'; });
       [].forEach.call(box.querySelectorAll('.quick button'), function (b) { var on = b.getAttribute('data-split') === code; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       var sm = box.querySelector('.sum'), t;
@@ -561,7 +561,7 @@ main{padding-bottom:64px}
       if (fn) fn(code);
     }
     [].forEach.call(box.querySelectorAll('.quick button'), function (b) { b.addEventListener('click', function () { w = G.split(b.getAttribute('data-split')); draw(); }); });
-    [].forEach.call(box.querySelectorAll('.sr'), function (r) {
+    [].forEach.call(box.querySelectorAll('.srow'), function (r) {
       var k = r.getAttribute('data-k');
       r.querySelector('.mn').addEventListener('click', function () { if (w[k] > 0) { w[k]--; draw(); } });
       r.querySelector('.ad').addEventListener('click', function () {

@@ -185,13 +185,13 @@
       var lim = +b.dataset.cut, out = $('spHurtOut'), first = out.hidden; out.hidden = false;
       $('spMixes').innerHTML = stats.map(function (s) {
         return '<div class="sp-mx"><p class="sp-mn"><b>' + esc(s.m.name) + '</b><span>' + esc(s.m.sub) + '</span></p>' +
-          '<div class="sp-mr"><span>Biggest drop in monthly spending, one year to the next</span><div class="sp-mt"><i class="c" style="width:' + (s.cut / maxCut * 100).toFixed(1) + '%"></i><em style="left:' + Math.min(100, lim / maxCut * 100).toFixed(1) + '%"></em></div><b>' + s.cut + '%</b></div>' +
+          '<div class="sp-mr"><span>Biggest yearly drop in spending</span><div class="sp-mt"><i class="c" style="width:' + (s.cut / maxCut * 100).toFixed(1) + '%"></i><em style="left:' + Math.min(100, lim / maxCut * 100).toFixed(1) + '%"></em></div><b>' + s.cut + '%</b></div>' +
           '<div class="sp-mr"><span>Typical money left after 15 years</span><div class="sp-mt"><i class="l" style="width:' + (s.mid / maxMid * 100).toFixed(1) + '%"></i></div><b>' + rs(s.mid) + '</b></div>' +
           '</div>';
       }).join('');
       if (first && !reduce) out.classList.add('sp-in');
       var within = stats.filter(function (s) { return s.cut <= lim; }).length;
-      $('spHurtSay').innerHTML = esc('In these past years, ' + (within === stats.length ? 'every mix' : within === 0 ? 'none of the mixes' : within + ' of the 4 mixes') + ' had a biggest drop smaller than the ' + lim + '% you picked. The mixes with smaller drops mostly had less money left.') +
+      $('spHurtSay').innerHTML = esc('In these past years, ' + (within === stats.length ? 'every mix' : within === 0 ? 'none of the mixes' : within + ' of the 4 mixes') + ' had a biggest yearly drop smaller than the ' + lim + '% you picked. The mixes with smaller drops mostly had less money left.') +
         '<span class="sp-note">Spread out had a smaller drop and more left than half and half here, partly because gold rose in 2008 and 2011, when shares fell hardest. That may not happen again. The small line on each bar marks the cut you picked.</span>';
       T('spend_hurt', { cut: lim });
     });

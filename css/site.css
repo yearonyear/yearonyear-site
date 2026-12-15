@@ -910,3 +910,4 @@ footer .social a{margin:0}
 .sp-how li{margin:0 0 6px}
 @media(prefers-reduced-motion:reduce){.sp-bar i{transition:none}}
 .sp-panel .chips{display:flex;flex-wrap:wrap;gap:6px}
+.sp-mnote{font-size:.85rem;color:#8a5a12;margin:4px 0 0}.sp-mnote:empty{display:none}

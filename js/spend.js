@@ -81,7 +81,7 @@
       setTimeout(function () { spinning = false; $('spSpin').disabled = false; $('spSpin').textContent = 'Spin again'; show(y); }, reduce ? 0 : spin ? 3250 : 950);
       T(spin ? 'spend_spin' : 'spend_year', { year: y });
     }
-    var svg = null, W, H, L = 8, Rm = 8, Tp = 12, Bm = 22, gl, lines = {}, base;
+    var svg = null, W, H, L = 8, Rm = 8, Tp = 12, Bm = 22, gl, lines = {}, base, endT;
     function X(k) { return L + k / SPAN * (W - L - Rm); }
     function Yv(v) { return Tp + (1 - v / top) * (H - Tp - Bm); }
     function pathOf(p) { return p.map(function (v, k) { return (k ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Yv(v).toFixed(1); }).join(' '); }
@@ -100,11 +100,14 @@
         base = mk('line', { x1: X(0), x2: X(SPAN), y1: Yv(POT), y2: Yv(POT), 'class': 'sp-base' }, svg);
         mk('line', { x1: X(0), x2: X(SPAN), y1: Yv(0), y2: Yv(0), 'class': 'sp-axis' }, svg);
         [0, 5, 10, 15].forEach(function (k) { var t = mk('text', { x: X(k), y: H - 5, 'class': 'sp-tick', 'text-anchor': k === 0 ? 'start' : k === SPAN ? 'end' : 'middle' }, svg); t.textContent = k ? 'Year ' + k : 'Start'; });
+        var bl = mk('text', { x: X(SPAN), y: Yv(POT) - 6, 'class': 'sp-tick', 'text-anchor': 'end' }, svg); bl.textContent = '\u20b91 crore at the start';
         gl = mk('g', {}, svg);
+        endT = mk('text', { 'class': 'sp-endt', 'text-anchor': 'end' }, svg);
       }
       Object.keys(lines).forEach(function (k) { lines[k].setAttribute('class', 'sp-ghost'); });
       if (!lines[y]) lines[y] = mk('path', { d: pathOf(r.pot) }, gl);
       var p = lines[y]; gl.appendChild(p); p.setAttribute('class', 'sp-now');
+      var ev = r.pot[r.pot.length - 1], ek = r.pot.length - 1; endT.setAttribute('x', X(ek) - 2); endT.setAttribute('y', Math.min(Yv(ev) - 8, H - Bm - 6)); endT.textContent = r.out ? 'Nothing left' : rs(ev); svg.appendChild(endT);
       if (!reduce && p.getTotalLength) {
         var len = p.getTotalLength(); p.style.transition = 'none'; p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
         p.getBoundingClientRect(); p.style.transition = 'stroke-dashoffset 2.2s cubic-bezier(.22,.61,.36,1)'; p.style.strokeDashoffset = 0;
@@ -138,6 +141,8 @@
       box.innerHTML = '';
       svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' }); box.appendChild(svg);
       mk('line', { x1: L, x2: W - Rm, y1: H - Bm, y2: H - Bm, 'class': 'sp-axis' }, svg);
+      var gy = H - Bm - (FIX / top) * (H - Tp - Bm); mk('line', { x1: L, x2: W - Rm, y1: gy, y2: gy, 'class': 'sp-guide' }, svg);
+      var gt = mk('text', { x: W - Rm, y: gy - 4, 'class': 'sp-tick', 'text-anchor': 'end' }, svg); gt.textContent = '\u20b950,000 a month';
       for (var k = 0; k < yrs; k++) {
         var x = L + k * slot + slot / 2, hf = (f.take[k] / top) * (H - Tp - Bm), hs = (s.take[k] / top) * (H - Tp - Bm);
         var a = mk('rect', { x: (x - bw - 1).toFixed(1), y: (H - Bm - hf).toFixed(1), width: bw.toFixed(1), height: Math.max(0, hf).toFixed(1), rx: 1.5, 'class': 'sp-bf' }, svg);
@@ -186,11 +191,10 @@
       }).join('');
       if (first && !reduce) out.classList.add('sp-in');
       var within = stats.filter(function (s) { return s.cut <= lim; }).length;
-      $('spHurtSay').textContent = (within === stats.length
-        ? 'Every mix here stayed within that cut in these years.'
-        : within === 0 ? 'None of these mixes stayed within that cut in these years, so a fixed part of your spending may need another source, like a pension.'
-        : within + ' of the 4 mixes stayed within that cut in these years.') +
-        ' Smaller cuts mostly came with less money left. Spread out did better than half and half on both here, partly because gold rose in 2008 and 2011, the years shares fell hardest. There is no right mix, only the one whose bad years you can live with. The gold line marks the cut you chose.';
+      $('spHurtSay').innerHTML = esc(within === stats.length ? 'Every mix here stayed within that cut in these years.'
+        : within === 0 ? 'None of these mixes stayed within that cut in these years.'
+        : within + ' of the 4 mixes stayed within that cut in these years.') + ' Smaller cuts mostly came with less money left. There is no right mix, only one whose bad years you can live with.' +
+        '<span class="sp-note">Spread out beat half and half on both counts here, partly because gold rose in 2008 and 2011, the years shares fell hardest. The gold mark on each bar is the cut you chose.</span>';
       T('spend_hurt', { cut: lim });
     });
   })();

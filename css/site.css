@@ -879,3 +879,10 @@ footer .social a{margin:0}
 .sp-end .lead{max-width:640px}
 @media(max-width:640px){.sp-wheelrow{grid-template-columns:1fr}.sp-wheel{max-width:210px;margin:0 auto}.sp-mixes{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.sp-bf.grow,.sp-bs.grow,#spHurtOut.sp-in{animation:none}.sp-dots i,.sp-mt i,.sp-ghost{transition:none}}
+.sp-hurt h2{font-size:1.2rem!important;line-height:1.35}
+.sp-note{display:block;margin-top:8px;font-size:.85rem;color:var(--muted)}
+.sp-endt{font:700 12px system-ui,sans-serif;fill:var(--green)}
+.sp-guide{stroke:#d9d2bd;stroke-width:1;stroke-dasharray:3 4}
+.sp-luck .chips button,.sp-two .chips button{font:inherit;font-size:.82rem;font-weight:600;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;cursor:pointer;color:var(--ink);transition:background .5s var(--calm),border-color .5s var(--calm)}
+.sp-luck .chips button:hover,.sp-two .chips button:hover{border-color:var(--gold-l)}
+.sp-luck .chips button[aria-pressed=true],.sp-two .chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}

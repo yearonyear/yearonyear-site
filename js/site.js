@@ -90,16 +90,22 @@
     if (i > 0 && !reduce) el.style.transitionDelay = Math.min(i * 60, 180) + 'ms';
     early.observe(el);
   });
-  /* Phone menu: every page in one tap, built from the footer links so paths stay right. */
+  /* Menu on every width: every page in one tap, with a line on what each is for.
+     Built from the footer links so paths stay right. */
   var nav = d.querySelector('header nav'), fl = d.querySelector('footer .links');
   if (nav && fl && h) {
     var mb = d.createElement('button'), mm = d.createElement('div'), here = location.pathname.replace(/index\.html$/, '');
     mb.type = 'button'; mb.className = 'menub'; mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-controls', 'mmenu');
     mb.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Menu';
     mm.className = 'mmenu'; mm.id = 'mmenu';
+    var SAYS = { grow: 'Why saving feels slow at first, and what helps', goals: 'A home, education, retirement or a loan', spend: 'Spending from savings after you stop working',
+      'time-machine': 'What \u20b91 lakh became since a year you pick', ready: 'Could your savings take a sudden big bill?', safe: 'Practise spotting scam calls and messages',
+      puzzles: 'Three quick money puzzles', play: 'Play a whole money life in two minutes', about: 'The two founders', disclaimer: 'What this site is and isn\u2019t' };
     [].forEach.call(fl.querySelectorAll('a'), function (a) {
-      var c = a.cloneNode(true), p = c.pathname.replace(/index\.html$/, '');
+      var c = a.cloneNode(true), p = c.pathname.replace(/index\.html$/, ''), k = (p.match(/([a-z-]+)\/?$/) || [])[1];
       if (p === here) c.setAttribute('aria-current', 'page');
+      c.innerHTML = '<b>' + c.innerHTML + '</b>' + (SAYS[k] ? '<span>' + SAYS[k] + '</span>' : '');
+      c.setAttribute('data-track', 'menu_' + (k || 'home').replace(/-/g, '_'));
       mm.appendChild(c);
     });
     nav.appendChild(mb); h.appendChild(mm);
@@ -113,7 +119,8 @@
     var M = { grow: 'You said your savings never seem to grow. Nothing is wrong with you: money grows slowly at first, then faster. The short version below shows why, in a minute, and what helps.',
       goal: 'You have something you want to afford. Pick it below and put in rough numbers. You will see what it takes, and a steady way to get there.',
       debt: 'A heavy loan or card is one of the most common money worries. Put in what you owe and what you pay, and see how much sooner a little extra could clear it.',
-      ready: 'Worrying about a sudden big bill is normal. Here you can see, calmly, what one would do to your savings, and how big a cushion would cover it.' };
+      ready: 'Worrying about a sudden big bill is normal. Here you can see, calmly, what one would do to your savings, and how big a cushion would cover it.',
+      spend: 'Wondering whether your savings will last once the salary stops is a very common worry. Put in what you have and what you spend each month, and see how plans like yours went through India\u2019s past years.' };
     if (!w || !M[w] || !ph) return;
     var p = d.createElement('p'); p.className = 'worry'; p.textContent = M[w];
     /* the worry line takes the place of the general lead, so the page opens on what they came for */

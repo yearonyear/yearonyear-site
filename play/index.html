@@ -35,6 +35,38 @@ a{color:var(--green2)}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--green);font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem}
 .brand img{width:30px;height:30px}
 .gt{font-family:Fraunces,Georgia,serif;color:var(--gold-d);font-size:1rem}
+.top{position:sticky}
+.gtop{margin-left:auto;display:flex;gap:18px}
+.gtop a{text-decoration:none;color:var(--ink);font-size:.92rem}
+.gmenu{margin-left:14px}
+.gmlist a[aria-current=page]{background:#f3ecd8}
+.gmlist a[aria-current=page] b::after{content:" \00b7  you are here";font-weight:400;font-size:.8rem;color:var(--muted)}
+@media(min-width:1080px){.top{padding-left:calc((100% - 1036px)/2);padding-right:calc((100% - 1036px)/2)}}
+.gmenu summary{list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--green);background:#f3ecd8;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.gmenu summary::-webkit-details-marker{display:none}
+.gmenu summary svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.gmlist{position:absolute;left:0;right:0;top:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:2px 18px;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 14px 30px rgba(20,76,48,.12);padding:14px max(18px,calc((100% - 1036px)/2)) 18px}
+.gmlist a{display:block;padding:11px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.gmlist a:hover{background:#f3ecd8}
+.gmlist b{display:block;font-weight:600;color:var(--green)}
+.gmlist span{display:block;font-size:.84rem;color:var(--muted);line-height:1.35;margin-top:2px}
+@media(max-width:640px){.gmlist{grid-template-columns:1fr;gap:0;padding:4px 0 10px;max-height:calc(100vh - 56px);overflow:auto}.gmlist a{border-radius:0;padding:11px 20px;border-top:1px solid #efe8d6}.gmlist a:first-child{border-top:0}}
+.plans{scroll-margin-top:76px}
+.plans.need{border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,196,126,.45);transition:box-shadow .8s ease,border-color .8s ease}
+.pask{margin:6px 0 10px;padding:9px 12px;border-left:3px solid var(--gold);background:#fff;border-radius:0 10px 10px 0;color:var(--ink);font-size:.92rem}
+.gnext{max-width:760px;margin:22px auto 4px}
+.gline{max-width:760px;margin:4px auto 2px;text-align:center;font-size:.95rem;color:var(--muted)}
+.gline a{font-weight:600;white-space:nowrap}
+.gmore{max-width:760px;margin:2px auto 18px;text-align:center;font-size:.85rem;color:var(--muted)}
+.gnext h2{font-size:1.15rem;margin:0 0 4px}
+.gnext p{margin:0 0 12px;color:var(--muted);font-size:.92rem}
+.gnl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gnl a{display:block;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}
+.gnl a:hover{border-color:var(--gold-l)}
+.gnl b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;color:var(--green);font-size:1.05rem}
+.gnl span{font-size:.86rem;color:var(--muted)}
+@media(max-width:560px){.gnl{grid-template-columns:1fr}}
+@media(max-width:420px){.gtop{display:none}.gmenu{margin-left:auto}}
 .pbtn{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.88rem;transition:background .2s,color .2s}
 .pbtn:hover{background:var(--green);color:#fff}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
@@ -413,6 +445,10 @@ main{padding-bottom:64px}
 <header class="top">
 <a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="30" height="30">Year on Year</a>
 <span class="gt">Life in Rupees</span>
+<nav class="gtop" aria-label="Main"><a href="/grow/">Grow</a><a href="/goals/">Goals</a></nav>
+<details class="gmenu"><summary><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Menu</summary>
+<nav class="gmlist" aria-label="All pages"><a href="/"><b>Home</b><span>Start here</span></a><a href="/grow/"><b>Grow your money</b><span>Why saving feels slow at first, and what helps</span></a><a href="/goals/"><b>Plan a goal</b><span>A home, education, retirement or a loan</span></a><a href="/spend/"><b>Make savings last</b><span>Spending from savings after you stop working</span></a><a href="/time-machine/"><b>Time machine</b><span>What &#8377;1 lakh became since a year you pick</span></a><a href="/ready/"><b>Surprise check</b><span>Could your savings take a sudden big bill?</span></a><a href="/safe/"><b>Spot a scam</b><span>Practise spotting scam calls and messages</span></a><a href="/puzzles/"><b>Puzzles</b><span>Three quick money puzzles</span></a><a href="/play/" aria-current="page"><b>Game</b><span>Play a whole money life in two minutes</span></a><a href="/about/"><b>About us</b><span>The two founders</span></a><a href="/disclaimer/"><b>Disclaimer</b><span>What this site is and isn&#8217;t</span></a></nav>
+</details>
 </header>
 
 <main id="main">
@@ -431,8 +467,9 @@ main{padding-bottom:64px}
     <fieldset class="plans" id="plans">
       <legend>Where does your monthly saving go?</legend>
       <p class="ph">Split it any way you like, in steps of 10%. You can change it later in the game.</p>
+      <p class="pask" id="planAsk" role="alert" hidden></p>
       <div id="planList"></div>
-      <p class="pnote">What each did from 2000 to 2025, after rising prices, before tax and fees. The past does not promise the future.</p>
+      <p class="pnote">What each did in the full years 2000 to 2025, after rising prices, before tax and fees. The past does not promise the future.</p>
     </fieldset>
     <details class="details" id="more">
       <summary>Add more detail (optional)</summary>
@@ -556,7 +593,7 @@ main{padding-bottom:64px}
       var sm = box.querySelector('.sum'), t;
       if (lf === 10) t = 'Pick a ready-made split, or press + to place your saving.';
       else if (lf > 0) t = (said ? said + ' ' : '') + 'Still to place: ' + lf * 10 + '%.';
-      else { var q = G.pastOf(code); t = (said ? said + ' ' : '') + 'This split from 2000 to 2025: ' + (q.avg >= 0 ? 'about ' + pctS(q.avg) + ' a year ahead of rising prices' : 'about ' + pctS(-q.avg) + ' a year behind rising prices') + '. Its worst year was ' + q.loY + ' (' + pctS(q.lo) + '), and it fell behind prices in ' + q.neg + ' of the ' + q.n + ' years.'; }
+      else { var q = G.pastOf(code); t = (said ? said + ' ' : '') + 'This split over the full years 2000 to 2025: ' + (q.avg >= 0 ? 'about ' + pctS(q.avg) + ' a year ahead of rising prices' : 'about ' + pctS(-q.avg) + ' a year behind rising prices') + '. Its worst year was ' + q.loY + ' (' + pctS(q.lo) + '), and it fell behind prices in ' + q.neg + ' of the ' + q.n + ' years.'; }
       sm.textContent = t; sm.classList.toggle('done', lf === 0); said = '';
       if (fn) fn(code);
     }
@@ -573,8 +610,8 @@ main{padding-bottom:64px}
     return box;
   }
   function chosenPlan() { return $('planList').code ? $('planList').code() : ''; }
-  function planErr() { var l = $('planList').left ? $('planList').left() : 100; return l === 100 ? 'Pick where your monthly saving goes, just above.' : 'Place the last ' + l + '% of your saving, just above.'; }
-  splitUI($('planList'), '', function () { if (/saving goes|of your saving/.test($('setupErr').textContent)) $('setupErr').textContent = ''; });
+  function planErr() { var l = $('planList').left ? $('planList').left() : 100; return l === 100 ? 'Pick where your monthly saving goes, here.' : 'Place the last ' + l + '% of your saving, here.'; }
+  splitUI($('planList'), '', function () { if (/saving goes|of your saving/.test($('setupErr').textContent)) $('setupErr').textContent = ''; clearAsk(); });
   var exampleFilled = false;
   ['fAge', 'fPay', 'fSave'].forEach(function (id) { $(id).addEventListener('input', function () { exampleFilled = false; }); });
   function fill(o) {
@@ -582,20 +619,22 @@ main{padding-bottom:64px}
     $('fSav').value = G.commas(o.savings); $('fStop').value = o.stop; $('fLoan').value = G.commas(o.loan || 0);
     $('fEmi').value = G.commas(o.emi || 0); $('fHealth').value = G.commas(o.health || 0); $('fLife').value = G.commas(o.life || 0);
     $('more').open = true; hints();
-    if (o.plan) splitUI($('planList'), o.plan, function () { if (/saving goes|of your saving/.test($('setupErr').textContent)) $('setupErr').textContent = ''; });
+    if (o.plan) splitUI($('planList'), o.plan, function () { if (/saving goes|of your saving/.test($('setupErr').textContent)) $('setupErr').textContent = ''; clearAsk(); });
   }
+  function askPlan(t) { var a = $('planAsk'); a.textContent = t; a.hidden = false; $('plans').classList.add('need'); if ($('plans').scrollIntoView) $('plans').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); focusEl($('planList').querySelector('.quick button')); }
+  function clearAsk() { var a = $('planAsk'); if (a) { a.hidden = true; a.textContent = ''; } $('plans').classList.remove('need'); }
   $('setupForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var o = raw(), err = G.validate(o) || (o.plan ? '' : planErr());
     $('setupErr').textContent = err;
-    if (err) { if (!o.plan && !G.validate(o)) { var fp = $('planList').querySelector('.quick button'); if ($('plans').scrollIntoView) $('plans').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); focusEl(fp); } return; }
+    if (err) { if (!o.plan && !G.validate(o)) { $('setupErr').textContent = ''; askPlan(err); } return; }
     usedExample = exampleFilled; setup(G.defaults(o), $('more').open);
   });
   $('example').addEventListener('click', function () {
     fill(Object.assign({}, G.EXAMPLE, { plan: chosenPlan() })); exampleFilled = true;
     if (chosenPlan()) { $('setupErr').textContent = ''; usedExample = true; setup(G.defaults(raw()), true); return; }
-    $('setupErr').textContent = 'The example numbers are in. Pick where the saving goes, just above, then press Start.';
-    if ($('plans').scrollIntoView) $('plans').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); focusEl($('planList').querySelector('.quick button'));
+    $('setupErr').textContent = '';
+    askPlan('The example numbers are in. Now pick where the saving goes, here, then press Start.');
   });
   function setup(o, detail) {
     var b = G.bands(o); b.used_example = usedExample; b.added_detail = !!detail;
@@ -1057,6 +1096,20 @@ main{padding-bottom:64px}
     h += '<p class="cap">Money when you stop work at ' + inp.stop + '. Same luck and same choices; only where the monthly saving went is different. ' + esc(moved) + esc(rows.filter(function (r) { return r.me; })[0] ? 'Yours ' + last(rows.filter(function (r) { return r.me; })[0].o) + '. ' : '') + 'These replay India\'s past years, before tax and fees. With a different start year the order can change. The past does not promise the future.</p></div>';
     return h;
   }
+  /* where to go after the game, picked from how this life went, right under the replay buttons */
+  function nextCards() {
+    return [['/goals/', 'Plan a real goal', 'A home, education or retirement, with your own numbers', 'goals'],
+      ['/spend/', 'Make your savings last', 'After you stop working: how much can come out each year?', 'spend'],
+      ['/ready/', 'Ready for a surprise?', 'Could your savings take a sudden big bill?', 'ready']];
+  }
+  /* one quiet line right under the result, so the way on is seen without scrolling */
+  function nextLine() {
+    return '<p class="gline">Or take it into your own life: ' + nextCards().map(function (x) { return '<a href="' + x[0] + '" data-track="game_top_' + x[3] + '">' + x[1] + '</a>'; }).join(' <span aria-hidden="true">&middot;</span> ') + '</p><p class="gmore">Below: your money by age, the choices that mattered, and other numbers to try.</p>';
+  }
+  function nextHtml() {
+    var c = nextCards();
+    return '<nav class="gnext" aria-label="Where to next"><h2>Where to next</h2><p>Take what you saw into your own life.</p><div class="gnl">' + c.map(function (x) { return '<a href="' + x[0] + '" data-track="game_next_' + x[3] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></a>'; }).join('') + '</div></nav>';
+  }
   function finish() {
     var o = G.outcome(inp, seed, dec), arch = G.archetype(inp, o), hd = headline(o, inp);
     BASE = o; END_IN = Object.assign({}, inp); slid = {};
@@ -1064,6 +1117,8 @@ main{padding-bottom:64px}
     var h = '<div class="ehero"><div class="k">Your life in rupees</div><h1 id="eT" tabindex="-1" class="' + (hd.neg ? 'neg' : '') + '">' + esc(hd.h) + '</h1><p class="line" id="eLine">' + esc(hd.l) + '</p>';
     h += '<p class="arch"><b>' + esc(arch[0]) + '.</b> ' + esc(arch[1]) + '</p></div>';
     h += '<div class="tiles" id="eTiles">' + tiles(o, inp, mm) + '</div>';
+    h += '<div class="btns"><button class="b1" type="button" id="eSame">Same luck, different choices</button><button class="b2" type="button" id="eNew">Play with new luck</button><button class="b3" type="button" id="eNums">Change my numbers</button></div>';
+    h += nextLine();
     h += '<div class="eg">';
     h += '<div class="panel g-ch"><h3>Your money by age</h3><p class="yrs">' + esc(yrsLine()) + '</p><div id="eChart">' + chart(o, null, inp.stop, dec) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div><p class="mkt" id="eMk">Tap a numbered dot to see the choice you made at that age.</p><details class="rdx"><summary>How to read this chart</summary><p class="rd">The green line is what you have at each age: savings plus investments, minus loans, not counting a home. The shaded part is your working years, and the gold dot is the age you stop. A gold ring, when there is one, marks your highest point. If the line drops below the red dashed line, you owe more than you have.</p></details></div>';
     h += altHtml(o);
@@ -1078,8 +1133,8 @@ main{padding-bottom:64px}
     h += '</div>';
     h += '<div id="eShare" hidden></div>';
     h += '<p class="hope">This was one possible life, played on past years. Your real one is still being written, and it changes the same way: one small choice at a time.</p>';
-    h += '<div class="btns"><button class="b1" type="button" id="eSame">Same luck, different choices</button><button class="b2" type="button" id="eNew">Play with new luck</button><button class="b3" type="button" id="eNums">Change my numbers</button></div>';
-    h += '<p class="disc">The events are made up. Your investments followed India\'s real years from ' + G.marketYear(seed) + ' onward, wrapping back to 2000 after 2025, for where you put your saving, after rising prices and before tax. The crash card is made up, to show how a sudden fall feels. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="/">Back to Year on Year</a></p>';
+    h += '<p class="disc">The events are made up. Your investments followed India\'s real years from ' + G.marketYear(seed) + ' onward, wrapping back to 2000 after 2025, for where you put your saving, after rising prices and before tax. Only full years are replayed, so 2026, which is not over yet, is left out. The crash card is made up, to show how a sudden fall feels. Past years are not a forecast. A game, not advice.</p>';
+    h += nextHtml();
     var root = $('endIn'); root.innerHTML = h;
     $('game').hidden = true; $('end').hidden = false; window.scrollTo(0, 0);
     if (!reduce) {
@@ -1156,6 +1211,13 @@ main{padding-bottom:64px}
     leftLine(END_IN);
     if (full) $('eMom').innerHTML = momHtml(LASTM, o.s);
   }
+})();
+</script>
+<script>
+/* the menu closes on Escape or a tap outside it, like the menu on the other pages */
+(function () { var m = document.querySelector('.gmenu'); if (!m) return;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  document.addEventListener('click', function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
 })();
 </script>
 </body>

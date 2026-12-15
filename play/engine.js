@@ -1,6 +1,7 @@
 /* Life in Rupees: a quick money game played with your own numbers. Year on Year LLP.
    Pure and deterministic: run(input, seed, decisions) always gives the same life.
-   Every amount is in today's rupees. Investment returns replay India's real years, 2000 to 2025, for learning only. */
+   Every amount is in today's rupees. Investment returns replay India's full real years, 2000 to 2025, for learning only.
+   2026 is not over, so it is not replayed: each step of the game is one whole year. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.LifeGame = factory();

@@ -49,10 +49,27 @@
 </ol><p class="sm">Tap any line to try it.</p></div>
 </div></section>
 
+<section class="chap sp-you" id="you"><div class="wrap">
+<h2 class="reveal">Start with your numbers</h2>
+<p class="lead reveal">Keep ours, or put in your own. Every scene below uses them and updates as you change them.</p>
+<div class="reveal"><div class="hook sp-panel">
+<div class="sp-f"><label for="spPot">Savings when you stop working</label><div class="money"><span>&#8377;</span><input class="nb" id="spPot" inputmode="numeric" value="1,00,00,000" autocomplete="off"></div><div class="chips sp-q" id="spPotQ" role="group" aria-label="Quick savings amounts"></div></div>
+<div class="sp-f"><label for="spMon">What you spend each month</label><div class="money"><span>&#8377;</span><input class="nb" id="spMon" inputmode="numeric" value="50,000" autocomplete="off"></div><div class="chips sp-q" id="spMonQ" role="group" aria-label="Quick monthly amounts"></div><p class="sm" id="spRate"></p></div>
+<p class="sp-err" id="spErr" role="alert"></p>
+<div class="sp-f"><p class="sp-lab">Where the savings sit</p><div class="chips sp-q" id="spMixQ" role="group" aria-label="Ready-made mixes"></div>
+<div class="sp-bar" aria-hidden="true"><i class="f" id="spBarF"></i><i class="g" id="spBarG"></i><i class="n" id="spBarN"></i></div>
+<p class="sp-keys"><span><i class="f"></i>FD <b id="spFdV">50%</b></span><span><i class="g"></i>Gold <b id="spGoldV">0%</b></span><span><i class="n"></i>Nifty 50 <b id="spNiftyV">50%</b></span></p>
+<label for="spNifty" class="sp-sl">Nifty 50 index fund</label><input type="range" id="spNifty" min="0" max="100" step="10" value="50">
+<label for="spGold" class="sp-sl">Gold</label><input type="range" id="spGold" min="0" max="100" step="10" value="0">
+<p class="sm">The rest stays in bank FDs.</p></div>
+</div></div>
+</div></section>
+
 <section class="chap" id="c1"><div class="wrap">
 <div class="cnum reveal">1</div><h2 class="reveal">Same plan, different luck</h2>
-<p class="lead reveal">Two people retire with &#8377;1 crore each, keep half in FDs and half in the Nifty 50, and take &#8377;50,000 a month. One stopped working in 2003 and had &#8377;1.35 crore left fifteen years later. The other stopped in 2008 and had &#8377;8.81 lakh left. Spin to see other start years.</p>
+<p class="lead reveal">Picture two people with the same savings, the same mix and the same monthly spending. The only difference is the year they stopped working. Spin to see what fifteen years did to each start year.</p>
 <div class="reveal"><div class="hook sp-luck">
+<p class="sp-using">Using: <span></span> <a href="#you">Change</a></p>
 <div class="howto"><span class="hlab">How to use it</span><ol><li>Spin the wheel, or tap a year</li><li>Try a few years and compare</li></ol></div>
 <div class="sp-wheelrow">
 <div class="sp-wheel" aria-hidden="true"><svg viewBox="-110 -118 220 228" id="spWheel"></svg></div>
@@ -66,20 +83,20 @@
 <p class="elegend" aria-hidden="true"><i class="k1"></i>This start year <i class="k3"></i>Start years you tried <i class="k2"></i>&#8377;1 crore</p>
 <p class="psay" id="spLuckSay"></p>
 </div>
-<p class="sm">Half in a bank FD and half in a Nifty 50 index fund, put back to half and half once a year. The &#8377;50,000 is raised each year with prices, so it always buys what &#8377;50,000 buys today. All amounts are in today's money. Fifteen years from each start year, 2000 to 2011.</p>
+<p class="sm">Your monthly amount is raised each year with prices, so it always buys what it buys today. All amounts are in today's money. Fifteen years from each start year, 2000 to 2011.</p>
 </div></div>
 </div></section>
 
 <section class="chap" id="c2"><div class="wrap">
 <div class="cnum reveal">2</div><h2 class="reveal">Two ways to take money out</h2>
-<p class="lead reveal">You can take the same amount every month. Or you can take a share of what's left, say 6% a year. Both start at &#8377;50,000 a month from &#8377;1 crore, and run from the year you stop working to 2025. Watch what bad years do to each.</p>
+<p class="lead reveal">You can take the same amount every month. Or you can take the same share of what's left each year, here <b data-sp="share">6%</b>, so both start at <b data-sp="mon">&#8377;50,000</b> a month. Both run from the year you stop working to 2025. Watch what bad years do to each.</p>
 <div class="reveal"><div class="hook sp-two">
-<div class="howto"><span class="hlab">How to use it</span><ol><li>Pick a start year and a mix</li><li>Each pair of bars is one year: what you could spend each month</li></ol></div>
+<p class="sp-using">Using: <span></span> <a href="#you">Change</a></p>
+<div class="howto"><span class="hlab">How to use it</span><ol><li>Pick a start year</li><li>Each pair of bars is one year: what you could spend each month</li></ol></div>
 <label>Year you stop working</label><div class="chips" id="spTwoYear" role="group" aria-label="Year you stop working"></div>
-<label class="sp-l2">Where the savings sit</label><div class="chips" id="spTwoMix" role="group" aria-label="Where the savings sit"></div>
 <p class="sm sp-split" id="spTwoSplit"></p>
 <div class="pchart sp-chart" id="spTwoChart"></div>
-<p class="elegend" aria-hidden="true"><i class="k2"></i>Same amount every month <i class="k1"></i>6% of what's left</p>
+<p class="elegend" aria-hidden="true"><i class="k2"></i>Same amount every month <i class="k1"></i><span data-sp="share">6%</span> of what's left</p>
 <div class="sp-rules" id="spTwoOut" aria-live="polite"></div>
 <p class="psay">One way can run out. The other never hits zero, but you spend less after bad years and more after good ones.</p>
 </div></div>
@@ -89,14 +106,15 @@
 <div class="cnum reveal">3</div><h2 class="reveal">How much would a bad year hurt you?</h2>
 <p class="lead reveal">Taking a share of what's left means your spending moves with your savings. How much it moves depends on the mix. Start with how you feel, not with the numbers.</p>
 <div class="reveal"><div class="hook sp-hurt">
+<p class="sp-using">Using: <span></span> <a href="#you">Change</a></p>
 <h2>For one year, how big a cut in your monthly spending could you live with?</h2>
 <div class="gchips" id="spHurt" role="group" aria-label="Cut you could live with"><button type="button" data-cut="10" aria-pressed="false">About 10%, I'd notice it</button><button type="button" data-cut="25" aria-pressed="false">About 25%, hard but okay</button><button type="button" data-cut="40" aria-pressed="false">About 40%, only if I really had to</button></div>
-<p class="sm">On &#8377;50,000 a month, a 10% cut is &#8377;5,000 less, 25% is &#8377;12,500 less and 40% is &#8377;20,000 less.</p>
+<p class="sm" id="spCutRs"></p>
 <div id="spHurtOut" hidden>
 <div class="sp-mixes" id="spMixes"></div>
 <p class="psay" id="spHurtSay" aria-live="polite"></p>
 </div>
-<p class="sm">Taking 6% of what's left each year, for fifteen years, from each start year 2000 to 2011. Typical money left is the middle of those twelve results: half did better, half did worse.</p>
+<p class="sm">Taking <span data-sp="share">6%</span> of what's left each year, for fifteen years, from each start year 2000 to 2011. Typical money left is the middle of those twelve results: half did better, half did worse.</p>
 </div></div>
 </div></section>
 
@@ -104,6 +122,7 @@
 <div class="cnum reveal">4</div><h2 class="reveal">The share can grow with age</h2>
 <p class="lead reveal">At 60, your savings may need to last thirty years or more. At 85, far fewer. So the share you take each year can rise as you get older.</p>
 <div class="reveal"><div class="hook sp-age">
+<p class="sp-using">Using: <span></span> <a href="#you">Change</a></p>
 <div class="howto"><span class="hlab">How to use it</span><ol><li>Slide to an age</li><li>See the share of your savings you could spend that year</li></ol></div>
 <label for="spAge">Age: <b id="spAgeV">60</b></label>
 <input type="range" id="spAge" min="50" max="90" step="1" value="60">
@@ -119,6 +138,13 @@
 <section class="chap sp-end"><div class="wrap">
 <h2 class="reveal">What the past years show</h2>
 <p class="lead reveal">In India's past years, taking a share of what was left never reached zero, the share could rise with age, and the mix decided how deep the bad-year cuts went.</p>
+<div class="sp-how reveal"><h3>How we worked this out</h3><ol>
+<li>Each year starts with that year's spending (your monthly amount &times; 12) coming out. What is left earns that year's return, and the mix is put back to the same split.</li>
+<li>Every return is after rising prices: (1 + the year's return) &divide; (1 + that year's inflation) &minus; 1, using CPI for Industrial Workers. That is why all amounts are in today's money.</li>
+<li>Shares: the NSE Nifty 50 Total Return Index for each calendar year, with dividends put back in. FDs: the 1 to 3 year deposit rate at major banks at the start of each financial year. Gold: the change in the yearly average gold price in Mumbai. Deposits, gold and inflation come from the RBI Handbook of Statistics.</li>
+<li>No tax, no fund fees and no broker costs are taken off, so real results would be a little lower. Calendar years and financial years are paired, about three months apart.</li>
+<li>The share of what's left is your first year's spending divided by your savings, kept the same every year.</li>
+</ol></div>
 <p class="small reveal">Where these ideas come from: <a href="https://elmwealth.com/lifetime-investing-and-spending/" target="_blank" rel="noopener">Riding the Wheel of Fortune</a> by James White and Victor Haghani of Elm Wealth (2025), building on the economist Robert C. Merton's work on lifetime saving and spending. We rebuilt the ideas in our own words with India's numbers.</p>
 <p class="small reveal" id="spSrc">All amounts are in today's money, before tax and before fund costs. FD interest is taxed at your slab rate, so deposits keep less than shown. Shares: NSE Nifty 50 Total Return Index. The index itself can't be bought, only funds that track it, and they charge a small yearly fee. Deposits, gold and prices: RBI Handbook of Statistics (1 to 3 year deposit rates at major banks, Mumbai gold price, CPI-IW). These are past years: they show what happened, not what will happen. Investments in the securities market are subject to market risks.</p>
 </div></section>

@@ -815,7 +815,9 @@ main{padding-bottom:64px}
       p = 'For ' + (PLAN_FOR[before.plan] || 'your split') + ', ' + hi.y + ' was the best of these years (' + pct(hi.r) + ') and ' + lo.y + (lo.r < 0 ? ' the worst (' : ' the weakest (') + pct(lo.r) + '), after rising prices.';
     }
     var bk = after.bank - before.bank;
-    if (cash >= 50000 && bk >= 50000) p += (p ? ' ' : '') + 'Your savings account also grew by ' + S(bk) + '. Money left there earns less than prices rise.';
+    if (cash >= 50000 && bk >= 50000) p += (p ? ' ' : '') + 'Your spare cash also grew by ' + S(bk) + '. Your split covers only the monthly saving, and spare cash earns less than prices rise.';
+    var wy = Math.max(0, Math.min(after.age, inp.stop) - a);
+    if (wy >= 2 && !(before.pause > 0) && pin < inp.save * 12 * wy * 0.5) p += (p ? ' ' : '') + 'In some of these years nothing was left to invest after bills and EMIs, so the monthly saving stopped.';
     return h + (p ? '<p>' + esc(p) + '</p>' : '');
   }
   function yearsHtml(a, b, before, after) {
@@ -1042,14 +1044,17 @@ main{padding-bottom:64px}
   /* the same life, same luck and same choices, with the saving in each place from the start */
   function altHtml(o) {
     var mine = !(inp.plans && inp.plans.length), ps = G.PLANS.slice(); if (ps.indexOf(inp.plan) < 0) ps.unshift(inp.plan);
+    var exp = mine ? inp.plan : inp.plans[inp.plans.length - 1].plan, fin = o.s, moved = '';
+    if (!fin.safe && fin.plan !== G.planOf(exp)) moved = 'A card choice moved your money to ' + G.nameOf(fin.plan) + ', and every row makes the same move. ';
+    else if (fin.safe) moved = 'Every row also makes your move to safe deposits. ';
     var rows = ps.map(function (p) {
-      var oo = G.outcome(Object.assign({}, inp, { plan: p, plans: [] }), seed, dec); return { p: p, lb: p === inp.plan && G.PLANS.indexOf(p) < 0 ? 'Your split: ' + G.shortOf(p) : G.PLAN_SHORT[p], o: oo, me: mine && p === inp.plan }; });
+      var oo = G.outcome(Object.assign({}, inp, { plan: p, plans: [] }), seed, dec); return { p: p, lb: p === inp.plan && G.PLANS.indexOf(p) < 0 ? (mine ? 'Your split: ' : 'Your first split: ') + G.shortOf(p) : G.PLAN_SHORT[p], o: oo, me: mine && p === inp.plan }; });
     if (!mine) rows.push({ p: 'you', lb: 'What you did', o: o, me: true });
     var top = Math.max(1, Math.max.apply(null, rows.map(function (r) { return r.o.money; })));
     var last = function (q) { return q.money < 0 || q.lastsTo <= inp.stop + 1 ? 'runs out at once' : q.lastsTo >= G.END ? 'lasts past 100' : 'lasts to ' + q.lastsTo; };
     var h = '<div class="panel alt"><h3>Same life, other places for your saving</h3>';
     rows.forEach(function (r) { h += '<div class="ar2' + (r.me ? ' me' : '') + '"><span>' + esc(r.lb) + (r.me ? ' (you)' : '') + '</span><div class="tk"><i style="--w:' + Math.max(2, r.o.money / top * 100).toFixed(1) + '%"></i></div><b>' + esc(S(r.o.money)) + '</b></div>'; });
-    h += '<p class="cap">Money when you stop work at ' + inp.stop + '. Same luck and same choices; only where the monthly saving went is different. ' + esc(rows.filter(function (r) { return r.me; })[0] ? 'Yours ' + last(rows.filter(function (r) { return r.me; })[0].o) + '. ' : '') + 'These replay India\'s past years, before tax and fees. With a different start year the order can change. The past does not promise the future.</p></div>';
+    h += '<p class="cap">Money when you stop work at ' + inp.stop + '. Same luck and same choices; only where the monthly saving went is different. ' + esc(moved) + esc(rows.filter(function (r) { return r.me; })[0] ? 'Yours ' + last(rows.filter(function (r) { return r.me; })[0].o) + '. ' : '') + 'These replay India\'s past years, before tax and fees. With a different start year the order can change. The past does not promise the future.</p></div>';
     return h;
   }
   function finish() {

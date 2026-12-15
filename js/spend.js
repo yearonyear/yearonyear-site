@@ -91,8 +91,8 @@
       var r = runs[y];
       $('spLuckBig').textContent = r.out ? 'Money ran out in ' + r.out : rs(r.end) + ' left';
       $('spLuckSub').textContent = r.out
-        ? 'Stopped working in ' + y + '. After ' + (r.out - y) + ' years of ₹50,000 a month, nothing was left.'
-        : 'Stopped working in ' + y + '. After fifteen years of ₹50,000 a month, this much was left, in today’s rupees.';
+        ? 'Stopped working in ' + y + ', with half in FDs and half in the Nifty 50. After ' + (r.out - y) + ' years of ₹50,000 a month, nothing was left.'
+        : 'Stopped working in ' + y + ', with half in FDs and half in the Nifty 50. After fifteen years of ₹50,000 a month, this much was left, in today’s money.';
       var ch = $('spLuckChart');
       if (!svg) {
         var F = fit(ch, 560, 220); W = F[0]; H = F[1];
@@ -118,7 +118,7 @@
         var best = seen[0], worst = seen[0];
         seen.forEach(function (s) { if (score(s) > score(best)) best = s; if (score(s) < score(worst)) worst = s; });
         say = 'You have tried ' + seen.length + ' of 12 start years. Best so far: <b>' + best + '</b> (' + esc(endText(best)) + '). Hardest: <b>' + worst + '</b> (' + esc(endText(worst)) + ').';
-        if (seen.length >= 3) say += ' Nothing about the person changed, only the years they happened to meet. Nobody gets to pick those.';
+        if (seen.length >= 3) say += ' The plan was the same each time. Only the market years after the start changed.';
       }
       $('spLuckSay').innerHTML = say;
     }
@@ -134,6 +134,7 @@
     chips($('spTwoMix'), MIXES.map(function (m) { return { v: m.k, t: m.name }; }), mk2, function (v) { mk2 = v; draw(); T('spend_two', { year: year, mix: mk2 }); });
     function draw() {
       var m = mixOf(mk2), yrs = LAST - year + 1, f = run(m.w, year, yrs, 'fix'), s = run(m.w, year, yrs, 'share');
+      $('spTwoSplit').textContent = m.name + ': ' + m.sub + '. ' + year + ' to ' + LAST + '.';
       var F = fit(box, 560, 220); W = F[0]; H = F[1];
       var L = 8, Rm = 8, Tp = 12, Bm = 22, top = 0;
       f.take.concat(s.take).forEach(function (v) { if (v > top) top = v; }); top *= 1.08;
@@ -159,7 +160,7 @@
       var fx = f.out
         ? '<b>₹50,000 every month until ' + full + '.</b> ' + (part ? 'In ' + (full + 1) + ' only ' + month(part) + ' a month was left, then nothing.' : 'Then the money ran out.')
         : '<b>₹50,000 every month to ' + LAST + '.</b> ' + rs(f.end) + ' was left at the end.';
-      var sh = '<b>Never ran out.</b> The leanest year was ' + lowY + ', at ' + month(low) + ' a month. The best was ' + hiY + ', at ' + month(hi) + '. ' + rs(s.end) + ' was left at the end.';
+      var sh = '<b>Never hit zero.</b> The leanest year was ' + lowY + ', at ' + month(low) + ' a month. The best was ' + hiY + ', at ' + month(hi) + '. ' + rs(s.end) + ' was left at the end.';
       $('spTwoOut').innerHTML = '<p class="sp-rf"><i></i><span><span class="sp-rn">Same amount every month</span>' + fx + '</span></p><p class="sp-rs"><i></i><span><span class="sp-rn">6% of what’s left</span>' + sh + '</span></p>';
     }
     onView(box, draw, .15);
@@ -183,18 +184,15 @@
       q.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
       var lim = +b.dataset.cut, out = $('spHurtOut'), first = out.hidden; out.hidden = false;
       $('spMixes').innerHTML = stats.map(function (s) {
-        var ok = s.cut <= lim;
-        return '<div class="sp-mx' + (ok ? ' ok' : '') + '"><p class="sp-mn"><b>' + esc(s.m.name) + '</b><span>' + esc(s.m.sub) + '</span></p>' +
-          '<div class="sp-mr"><span>Worst one-year cut</span><div class="sp-mt"><i class="c" style="width:' + (s.cut / maxCut * 100).toFixed(1) + '%"></i><em style="left:' + Math.min(100, lim / maxCut * 100).toFixed(1) + '%"></em></div><b>' + s.cut + '%</b></div>' +
-          '<div class="sp-mr"><span>Money left after 15 years</span><div class="sp-mt"><i class="l" style="width:' + (s.mid / maxMid * 100).toFixed(1) + '%"></i></div><b>' + rs(s.mid) + '</b></div>' +
-          '<p class="sp-mk">' + (ok ? 'Its worst cut stayed within the ' + lim + '% you said.' : 'Its worst cut went past the ' + lim + '% you said.') + '</p></div>';
+        return '<div class="sp-mx"><p class="sp-mn"><b>' + esc(s.m.name) + '</b><span>' + esc(s.m.sub) + '</span></p>' +
+          '<div class="sp-mr"><span>Biggest drop in monthly spending, one year to the next</span><div class="sp-mt"><i class="c" style="width:' + (s.cut / maxCut * 100).toFixed(1) + '%"></i><em style="left:' + Math.min(100, lim / maxCut * 100).toFixed(1) + '%"></em></div><b>' + s.cut + '%</b></div>' +
+          '<div class="sp-mr"><span>Typical money left after 15 years</span><div class="sp-mt"><i class="l" style="width:' + (s.mid / maxMid * 100).toFixed(1) + '%"></i></div><b>' + rs(s.mid) + '</b></div>' +
+          '</div>';
       }).join('');
       if (first && !reduce) out.classList.add('sp-in');
       var within = stats.filter(function (s) { return s.cut <= lim; }).length;
-      $('spHurtSay').innerHTML = esc(within === stats.length ? 'Every mix here stayed within that cut in these years.'
-        : within === 0 ? 'None of these mixes stayed within that cut in these years.'
-        : within + ' of the 4 mixes stayed within that cut in these years.') + ' Smaller cuts mostly came with less money left. There is no right mix, only one whose bad years you can live with.' +
-        '<span class="sp-note">Spread out beat half and half on both counts here, partly because gold rose in 2008 and 2011, the years shares fell hardest. The gold mark on each bar is the cut you chose.</span>';
+      $('spHurtSay').innerHTML = esc('In these past years, ' + (within === stats.length ? 'every mix' : within === 0 ? 'none of the mixes' : within + ' of the 4 mixes') + ' had a biggest drop smaller than the ' + lim + '% you picked. The mixes with smaller drops mostly had less money left.') +
+        '<span class="sp-note">Spread out had a smaller drop and more left than half and half here, partly because gold rose in 2008 and 2011, when shares fell hardest. That may not happen again. The small line on each bar marks the cut you picked.</span>';
       T('spend_hurt', { cut: lim });
     });
   })();
@@ -208,11 +206,11 @@
       var age = +a.value, left = Math.max(1, END - age), share = 1 / left;
       $('spAgeV').textContent = age;
       Y.glide($('spAgeBig'), share * 100, function (v) { return v.toFixed(1) + '% of your savings this year'; }, 600);
-      $('spAgeSub').textContent = 'From ₹1 crore, that is about ' + month(POT * share) + ' a month, with ' + left + ' years still to plan for.';
+      $('spAgeSub').textContent = 'If you had ₹1 crore at this age, that is about ' + month(POT * share) + ' a month, with ' + left + ' years still to plan for.' + (age < 78 ? ' The scenes above took 6% a year, which is the even share at about age 78.' : '');
       dots.querySelectorAll('i').forEach(function (el) { el.className = +el.dataset.a < age ? 'gone' : ''; });
       var e = null; for (var j = 0; j < LIFE.length; j++) if (age >= LIFE[j][0]) { e = LIFE[j]; break; }
       $('spAgeSay').textContent = e
-        ? 'In India, people ' + (e[0] === 85 ? 'aged 85 and over' : 'who reach ' + e[0]) + ' live about ' + String(e[1]).replace('.0', '') + ' more years on average. Many live well past that, so planning to ' + END + ' keeps you from running short.'
+        ? 'In India, people ' + (e[0] === 85 ? 'aged 85 and over' : 'who reach ' + e[0]) + ' live about ' + String(e[1]).replace('.0', '') + ' more years on average. Many live well past that, so planning to ' + END + ' makes running short less likely.'
         : 'People in India who reach 60 live about 18 more years on average, and many live well past that. So plan for longer than feels likely.';
     }
     a.addEventListener('input', function () {

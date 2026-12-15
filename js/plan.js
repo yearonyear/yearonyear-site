@@ -61,7 +61,7 @@
   window.YOY = window.YOY || {}; window.YOY.state = state;
 
   function pickGoal(g, from) {
-    if (!GOALS[g]) return; state.goal = g; window.YOY.goal = g;
+    if (!GOALS[g]) return; state.goal = g; window.YOY.goal = g; d.documentElement.setAttribute('data-goal', GOALS[g].kind || g);
     d.querySelectorAll('[data-goal]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.goal === g ? 'true' : 'false'); });
     var rep = $('goalReply');
     if (rep) { rep.hidden = false; rep.classList.remove('show'); void rep.offsetWidth; $('goalReplyT').textContent = GOALS[g].reply; rep.classList.add('show'); }

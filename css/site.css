@@ -620,19 +620,29 @@ details.sources[open] summary{margin-bottom:6px}
 /* v9: phone layout */
 .money .nb{padding-left:6px;font-weight:600;font-size:1.1rem}
 .nb{font-size:1.1rem}
-.menub{display:none}
+/* v17: one menu on every width, with a line on what each page is for */
+.menub{display:inline-flex;align-items:center;gap:6px;margin-left:22px;font:inherit;font-size:.9rem;color:var(--green);background:#f3ecd8;border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer}
+.menub:hover{background:#efe5c9}
+.menub svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 .mmenu{display:none}
+.mmenu.open{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 18px;position:absolute;left:0;right:0;top:100%;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 14px 30px rgba(20,76,48,.12);padding:14px max(22px,calc((100% - 1036px)/2)) 18px;animation:mmin .45s var(--calm)}
+@keyframes mmin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.mmenu a{display:block;padding:11px 12px;color:var(--ink);text-decoration:none;border-radius:12px}
+.mmenu a:hover{background:#f3ecd8}
+.mmenu a b{display:block;font-weight:600;font-size:.98rem;color:var(--green)}
+.mmenu a span{display:block;font-size:.84rem;color:var(--muted);line-height:1.35;margin-top:2px}
+.mmenu a[aria-current=page]{background:#f3ecd8}
+.mmenu a[aria-current=page] b::after{content:" \00b7  you are here";font-weight:400;font-size:.8rem;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.mmenu.open{animation:none}}
 @media(max-width:640px){
+.mmenu.open{grid-template-columns:1fr;gap:0;padding:4px 0 10px;max-height:calc(100vh - 66px);overflow:auto}
+.mmenu a{padding:11px 22px;border-radius:0;border-top:1px solid #efe8d6}
+.mmenu a:first-child{border-top:0}
 .reveal{transition:opacity .6s var(--calm),transform .6s var(--soft);transform:translateY(8px)}
 .reveal.in{transform:none}
 nav{display:flex;align-items:center}
 nav a{margin-left:12px}
-.menub{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font:inherit;font-size:.88rem;color:var(--green);background:#f3ecd8;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
-.menub svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
-.mmenu.open{display:block;position:absolute;left:0;right:0;top:100%;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 14px 30px rgba(20,76,48,.12);padding:6px 0 10px}
-.mmenu a{display:block;padding:13px 22px;color:var(--ink);text-decoration:none;font-size:1rem;border-top:1px solid #efe8d6}
-.mmenu a:first-child{border-top:0}
-.mmenu a[aria-current=page]{color:var(--green);font-weight:700}
+.menub{margin-left:12px;font-size:.88rem;padding:6px 12px}
 header{position:sticky}
 .doors{grid-template-columns:1fr;gap:10px}
 .door{display:grid;grid-template-columns:44px 1fr 16px;grid-template-rows:auto auto;column-gap:14px;row-gap:2px;align-items:center;padding:14px 16px;border-radius:16px}
@@ -913,3 +923,12 @@ footer .social a{margin:0}
 @media(prefers-reduced-motion:reduce){.sp-bar i{transition:none}}
 .sp-panel .chips{display:flex;flex-wrap:wrap;gap:6px}
 .sp-panel .sp-mnote{font-size:.85rem;color:#8a5a12;margin:4px 0 0}.sp-panel .sp-mnote:empty{display:none}
+/* v17: the next step sits right after the result; sources and method notes come after it */
+.nextup{padding:40px 0 52px}
+.srcs{padding:0 0 44px}
+.srcs .small{margin:0;max-width:820px}
+.sp-meth{padding-top:8px}
+.nlinks a[data-for]{display:none}
+html[data-goal=retire] .nlinks a[data-for~=retire]{display:block;order:-1}
+html[data-goal=retire] .nlinks a[data-not~=retire]{display:none}
+.nlinks .nfirst{border-color:var(--gold)}

@@ -245,7 +245,7 @@
       '<li><b>Call back on a number you already have.</b> The one on your card, the official site, your saved contact.</li>' +
       '<li><b>Your OTP and UPI PIN are yours alone.</b> You never need a PIN to receive money.</li></ol>' +
       '<div class="lesson"><b>If money does go:</b> call <a href="tel:1930">1930</a> straight away, or report it at cybercrime.gov.in. The sooner you report, the better the chance of stopping it. Suspicious calls and messages can also be reported on the government’s Sanchar Saathi site, under Chakshu.</div>' +
-      '<div class="tbtn"><button type="button" class="btn sm alt tagain">Play again</button></div><div class="tshare"></div>';
+      '<div class="tbtn"><a class="btn sm" href="../ready/index.html" data-track="safe_to_ready">Next: could your savings take a sudden bill?</a> <button type="button" class="btn sm alt tagain">Play again</button></div><div class="tshare"></div>';
     T('safe_end', { score: right, kept: bal });
     var sc = right;
     if (window.yoyShare) yoyShare.mount(box.querySelector('.tshare'), { from: 'safe', path: '/safe/', title: 'Send it to someone you look out for',

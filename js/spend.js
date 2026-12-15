@@ -1,5 +1,6 @@
 /* Year on Year: making your savings last. A fixed amount versus a share of what's left,
-   replayed on India's real years 2000 to 2025 from js/data.js, after prices (CPI-IW).
+   replayed on India's real years 2000 to 2025 from js/data.js, after prices (CPI-IW), plus 2026 so far (D.part)
+   in the year-by-year replay only. The part year takes its share of a year's spending (f) and its own returns.
    Ideas from Elm Wealth's "Riding the Wheel of Fortune" (White and Haghani, 2025), rebuilt with Indian data.
    Method: yearly steps. A year's spending (12 x monthly) comes out at the start of the year, the rest
    earns that year's return after prices, and the mix is put back to the same split each year. */
@@ -7,9 +8,11 @@
   var Y = window.Y, D = window.YOY_DATA; if (!Y || !D) return;
   var d = document, rs = Y.rs, T = Y.T, esc = Y.esc, mk = Y.mk, reduce = Y.reduce, onView = Y.onView, fmt = Y.fmt;
   function $(id) { return d.getElementById(id); }
-  var NY = D.eq.length, Y0 = D.y0, LAST = Y0 + NY - 1;
-  function real(k) { return D[k].map(function (x, i) { return (1 + x) / (1 + D.cpi[i]) - 1; }); }
+  var P = D.part, NY = D.eq.length + (P ? 1 : 0), Y0 = D.y0, LAST = Y0 + NY - 1;
+  function real(k) { var r = D[k].map(function (x, i) { return (1 + x) / (1 + D.cpi[i]) - 1; }); if (P) r.push((1 + P[k]) / (1 + P.cpi) - 1); return r; }
   var S = { fd: real('fd'), gold: real('gold'), nifty: real('eq') };
+  function frac(i) { return P && i === NY - 1 ? P.f : 1; }  /* 2026 so far covers only part of a year */
+  function endLbl() { return P ? P.to : String(LAST); }
   var MIXES = [
     { k: 'fd', name: 'All in FDs', w: [1, 0, 0] },
     { k: 'mix', name: 'Half and half', w: [.5, 0, .5] },
@@ -29,18 +32,19 @@
   function share() { return U.mon * 12 / U.pot; }
   function pctS(x) { var v = x * 100; return (v < 10 ? v.toFixed(1).replace(/\.0$/, '') : String(Math.round(v))) + '%'; }
   function ret(w, i) { return w[0] * S.fd[i] + w[1] * S.gold[i] + w[2] * S.nifty[i]; }
-  /* money taken out at the start of each year, the rest grows for the year, mix reset yearly */
+  /* money taken out at the start of each year, the rest grows for the year, mix reset yearly.
+     take[] is the yearly rate of spending; in the part year only f of it comes out. */
   function run(w, start, years, rule) {
     var W = U.pot, pot = [W], take = [], out = null, i0 = start - Y0, fix = U.mon * 12, sh = share();
     for (var i = i0; i < i0 + years && i < NY; i++) {
-      var t = rule === 'fix' ? fix : W * sh;
-      if (t > W) t = W;
+      var f = frac(i), t = rule === 'fix' ? fix : W * sh;
+      if (t * f > W) t = W / f;
       if (rule === 'fix' && t < fix - 1 && out === null) out = Y0 + i;  /* first year it could not pay in full */
-      take.push(t); W = (W - t) * (1 + ret(w, i)); if (W < 1) W = 0; pot.push(W);
+      take.push(t); W = (W - t * f) * (1 + ret(w, i)); if (W < 1) W = 0; pot.push(W);
     }
     return { pot: pot, take: take, out: out, end: W };
   }
-  window.yoySpend = { run: run, U: U, S: S };
+  window.yoySpend = { run: run, U: U, S: S, NY: NY, P: P };
   function fit(el, W, H) { return window.yoyFit ? yoyFit(el, W, H) : [W, H]; }
   function month(x) { var m = x / 12; return rs(m >= 1e5 ? m : Math.round(m / 100) * 100); }
   function chips(box, list, on, fn) {
@@ -209,7 +213,7 @@
     chips($('spTwoYear'), STARTS.map(function (y) { return { v: String(y), t: String(y) }; }), String(year), function (v) { year = +v; press($('spTwoYear'), v); draw(); T('spend_two', { year: year }); });
     function draw() {
       var yrs = LAST - year + 1, f = run(U.w, year, yrs, 'fix'), s = run(U.w, year, yrs, 'share'), FIX = U.mon * 12;
-      $('spTwoSplit').textContent = 'Your mix: ' + subOf(U.w) + '. From ' + year + ' to ' + LAST + '.';
+      $('spTwoSplit').textContent = 'Your mix: ' + subOf(U.w) + '. From ' + year + ' to ' + endLbl() + '.';
       var F = fit(box, 560, 220); W = F[0]; H = F[1];
       var L = 8, Rm = 8, Tp = 12, Bm = 22, top = 0;
       f.take.concat(s.take).forEach(function (v) { if (v > top) top = v; }); top *= 1.08;
@@ -224,10 +228,11 @@
         var a = mk('rect', { x: (x - bw - 1).toFixed(1), y: (H - Bm - hf).toFixed(1), width: bw.toFixed(1), height: Math.max(0, hf).toFixed(1), rx: 1.5, 'class': 'sp-bf' }, svg);
         var b = mk('rect', { x: (x + 1).toFixed(1), y: (H - Bm - hs).toFixed(1), width: bw.toFixed(1), height: Math.max(0, hs).toFixed(1), rx: 1.5, 'class': 'sp-bs' }, svg);
         if (!reduce && !drawn) { a.style.animationDelay = b.style.animationDelay = (k * 70) + 'ms'; a.classList.add('grow'); b.classList.add('grow'); }
+        if (P && year + k === LAST) { a.classList.add('sp-part'); b.classList.add('sp-part'); }
         if (f.take[k] < 1) mk('circle', { cx: (x - bw / 2 - 1).toFixed(1), cy: H - Bm - 4, r: 2.2, 'class': 'sp-zero' }, svg);
       }
       drawn = true;
-      [0, Math.floor((yrs - 1) / 2), yrs - 1].forEach(function (k, j) { var t = mk('text', { x: (L + k * slot + slot / 2).toFixed(1), y: H - 5, 'class': 'sp-tick', 'text-anchor': j === 0 ? 'start' : j === 2 ? 'end' : 'middle' }, svg); t.textContent = year + k; });
+      [0, Math.floor((yrs - 1) / 2), yrs - 1].forEach(function (k, j) { var t = mk('text', { x: (L + k * slot + slot / 2).toFixed(1), y: H - 5, 'class': 'sp-tick', 'text-anchor': j === 0 ? 'start' : j === 2 ? 'end' : 'middle' }, svg); t.textContent = (year + k) + (P && year + k === LAST ? ' so far' : ''); });
       var low = Infinity, lowY = year; s.take.forEach(function (v, k) { if (v < low) { low = v; lowY = year + k; } });
       var hi = 0, hiY = year; s.take.forEach(function (v, k) { if (v > hi) { hi = v; hiY = year + k; } });
       var full = year - 1; f.take.every(function (v, k) { if (v >= FIX - 1) { full = year + k; return true; } return false; });
@@ -235,7 +240,7 @@
       var M = esc(rs(U.mon));
       var fx = f.out
         ? '<b>' + M + ' every month until ' + full + '.</b> ' + (part ? 'In ' + (full + 1) + ' only ' + month(part) + ' a month was left, then nothing.' : 'Then the money ran out.')
-        : '<b>' + M + ' every month to ' + LAST + '.</b> ' + rs(f.end) + ' was left at the end.';
+        : '<b>' + M + ' every month to ' + endLbl() + '.</b> ' + rs(f.end) + ' was left at the end.';
       var sh = (low < s.take[0] * .75 ? '<b>Never hit zero, but fell to ' + month(low) + ' a month by ' + lowY + '.</b>' : '<b>Never hit zero.</b> The leanest year was ' + lowY + ', at ' + month(low) + ' a month.') +
         (hiY === year ? ' It never rose above the starting ' + month(hi) + ' a month. ' : ' The best was ' + hiY + ', at ' + month(hi) + ' a month. ') + rs(s.end) + ' was left at the end.';
       $('spTwoOut').innerHTML = '<p class="sp-rf"><i></i><span><span class="sp-rn">Same amount every month</span>' + fx + '</span></p><p class="sp-rs"><i></i><span><span class="sp-rn">' + pctS(share()) + ' of what’s left</span>' + sh + '</span></p>';

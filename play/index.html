@@ -432,7 +432,7 @@ main{padding-bottom:64px}
       <legend>Where does your monthly saving go?</legend>
       <p class="ph">Split it any way you like, in steps of 10%. You can change it later in the game.</p>
       <div id="planList"></div>
-      <p class="pnote">What each did from 2000 to 2025, after rising prices, before tax and fees. The past does not promise the future.</p>
+      <p class="pnote">What each did in the full years 2000 to 2025, after rising prices, before tax and fees. The past does not promise the future.</p>
     </fieldset>
     <details class="details" id="more">
       <summary>Add more detail (optional)</summary>
@@ -556,7 +556,7 @@ main{padding-bottom:64px}
       var sm = box.querySelector('.sum'), t;
       if (lf === 10) t = 'Pick a ready-made split, or press + to place your saving.';
       else if (lf > 0) t = (said ? said + ' ' : '') + 'Still to place: ' + lf * 10 + '%.';
-      else { var q = G.pastOf(code); t = (said ? said + ' ' : '') + 'This split from 2000 to 2025: ' + (q.avg >= 0 ? 'about ' + pctS(q.avg) + ' a year ahead of rising prices' : 'about ' + pctS(-q.avg) + ' a year behind rising prices') + '. Its worst year was ' + q.loY + ' (' + pctS(q.lo) + '), and it fell behind prices in ' + q.neg + ' of the ' + q.n + ' years.'; }
+      else { var q = G.pastOf(code); t = (said ? said + ' ' : '') + 'This split over the full years 2000 to 2025: ' + (q.avg >= 0 ? 'about ' + pctS(q.avg) + ' a year ahead of rising prices' : 'about ' + pctS(-q.avg) + ' a year behind rising prices') + '. Its worst year was ' + q.loY + ' (' + pctS(q.lo) + '), and it fell behind prices in ' + q.neg + ' of the ' + q.n + ' years.'; }
       sm.textContent = t; sm.classList.toggle('done', lf === 0); said = '';
       if (fn) fn(code);
     }
@@ -1079,7 +1079,7 @@ main{padding-bottom:64px}
     h += '<div id="eShare" hidden></div>';
     h += '<p class="hope">This was one possible life, played on past years. Your real one is still being written, and it changes the same way: one small choice at a time.</p>';
     h += '<div class="btns"><button class="b1" type="button" id="eSame">Same luck, different choices</button><button class="b2" type="button" id="eNew">Play with new luck</button><button class="b3" type="button" id="eNums">Change my numbers</button></div>';
-    h += '<p class="disc">The events are made up. Your investments followed India\'s real years from ' + G.marketYear(seed) + ' onward, wrapping back to 2000 after 2025, for where you put your saving, after rising prices and before tax. The crash card is made up, to show how a sudden fall feels. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="/">Back to Year on Year</a></p>';
+    h += '<p class="disc">The events are made up. Your investments followed India\'s real years from ' + G.marketYear(seed) + ' onward, wrapping back to 2000 after 2025, for where you put your saving, after rising prices and before tax. Only full years are replayed, so 2026, which isn't over yet, is left out. The crash card is made up, to show how a sudden fall feels. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="/">Back to Year on Year</a></p>';
     var root = $('endIn'); root.innerHTML = h;
     $('game').hidden = true; $('end').hidden = false; window.scrollTo(0, 0);
     if (!reduce) {

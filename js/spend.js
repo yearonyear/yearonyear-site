@@ -57,6 +57,8 @@
     d.querySelectorAll('.sp-using span').forEach(function (el) { el.textContent = using(); });
     d.querySelectorAll('[data-sp="share"]').forEach(function (el) { el.textContent = pctS(share()); });
     d.querySelectorAll('[data-sp="mon"]').forEach(function (el) { el.textContent = rs(U.mon); });
+    d.querySelectorAll('[data-sp="calc"]').forEach(function (el) { el.textContent = '(' + rs(U.mon) + ' × 12 ÷ ' + rs(U.pot) + ')'; });
+    d.querySelectorAll('[data-sp="pot"]').forEach(function (el) { el.textContent = rs(U.pot); });
     hooks.forEach(function (f) { f(); });
   }
 
@@ -71,9 +73,9 @@
       else if (p > 1e9) err = 'Savings up to ₹100 crore work here.';
       else if (m < 1000) err = 'Monthly spending needs to be at least ₹1,000.';
       else if (m * 12 > p * .3) err = 'That is more than 30% of your savings in one year. Try ' + rs(Math.max(1000, Math.floor(p * .3 / 12 / 1000) * 1000)) + ' a month or less.';
-      $('spErr').textContent = err;
       if (!err) { U.pot = p; U.mon = m; }
-      $('spRate').textContent = err ? '' : 'That is ' + pctS(m * 12 / p) + ' of your savings in the first year.';
+      $('spErr').textContent = err ? err + ' The scenes below still use ' + rs(U.pot) + ' and ' + rs(U.mon) + ' a month until this is fixed.' : '';
+      $('spRate').innerHTML = err ? '' : 'That is ' + pctS(m * 12 / p) + ' of your savings in the first year. <a href="#c4">Scene 4</a> shows the share that would last to 95 at each age.';
       return !err;
     }
     function mix(src) {
@@ -83,10 +85,15 @@
       $('spNiftyV').textContent = n + '%'; $('spGoldV').textContent = g + '%'; $('spFdV').textContent = f + '%';
       $('spBarF').style.width = f + '%'; $('spBarG').style.width = g + '%'; $('spBarN').style.width = n + '%';
       press($('spMixQ'), MIXES.filter(function (q) { return same(q.w, U.w); }).map(function (q) { return q.k; })[0] || '');
+      $('spMixNote').textContent = g >= 50 ? 'Gold rose unusually fast in many of these years, and that may not happen again.'
+        : n >= 80 ? 'Shares had some very good years in this stretch, and some very bad ones. The next years may look different.' : '';
     }
     function later() { clearTimeout(tm); tm = setTimeout(refresh, 250); }
-    Y.money(pIn, function () { said('savings'); press($('spPotQ'), Y.num(pIn)); if (check()) later(); });
-    Y.money(mIn, function () { said('monthly'); press($('spMonQ'), Y.num(mIn)); if (check()) later(); });
+    var ct = null;
+    function typed() { clearTimeout(ct); ct = setTimeout(function () { if (check()) refresh(); }, 800); }
+    Y.money(pIn, function () { said('savings'); press($('spPotQ'), Y.num(pIn)); typed(); });
+    Y.money(mIn, function () { said('monthly'); press($('spMonQ'), Y.num(mIn)); typed(); });
+    [pIn, mIn].forEach(function (el) { el.addEventListener('blur', function () { clearTimeout(ct); if (check()) refresh(); }); });
     [nIn, gIn].forEach(function (el) { el.addEventListener('input', function () { said('mix'); mix(el); later(); }); });
     chips($('spPotQ'), [[25e5, '₹25 lakh'], [5e6, '₹50 lakh'], [1e7, '₹1 crore'], [2e7, '₹2 crore'], [5e7, '₹5 crore']].map(function (q) { return { v: String(q[0]), t: q[1] }; }), String(U.pot), function (v) {
       pIn.value = fmt.format(+v); press($('spPotQ'), v); said('savings'); if (check()) refresh();
@@ -154,7 +161,7 @@
       var r = runs[y];
       $('spLuckBig').textContent = r.out ? 'Money ran out in ' + r.out : rs(r.end) + ' left';
       $('spLuckSub').textContent = 'Stopped working in ' + y + ' with ' + rs(U.pot) + ', taking ' + rs(U.mon) + ' a month. ' +
-        (r.out ? 'The full amount lasted ' + (r.out - y) + (r.out - y === 1 ? ' year.' : ' years.') : 'This much was left after fifteen years, in today’s money.');
+        (r.out ? 'The full amount lasted ' + (r.out - y) + (r.out - y === 1 ? ' year.' : ' years.') : 'This much was left after fifteen years, around age 75 if you stopped at 60, in today’s money.');
       var ch = $('spLuckChart');
       if (!svg) {
         var F = fit(ch, 560, 220); W = F[0]; H = F[1];
@@ -229,7 +236,8 @@
       var fx = f.out
         ? '<b>' + M + ' every month until ' + full + '.</b> ' + (part ? 'In ' + (full + 1) + ' only ' + month(part) + ' a month was left, then nothing.' : 'Then the money ran out.')
         : '<b>' + M + ' every month to ' + LAST + '.</b> ' + rs(f.end) + ' was left at the end.';
-      var sh = '<b>Never hit zero.</b> The leanest year was ' + lowY + ', at ' + month(low) + ' a month. The best was ' + hiY + ', at ' + month(hi) + '. ' + rs(s.end) + ' was left at the end.';
+      var sh = (low < s.take[0] * .75 ? '<b>Never hit zero, but fell to ' + month(low) + ' a month by ' + lowY + '.</b>' : '<b>Never hit zero.</b> The leanest year was ' + lowY + ', at ' + month(low) + ' a month.') +
+        (hiY === year ? ' It never rose above the starting ' + month(hi) + ' a month. ' : ' The best was ' + hiY + ', at ' + month(hi) + ' a month. ') + rs(s.end) + ' was left at the end.';
       $('spTwoOut').innerHTML = '<p class="sp-rf"><i></i><span><span class="sp-rn">Same amount every month</span>' + fx + '</span></p><p class="sp-rs"><i></i><span><span class="sp-rn">' + pctS(share()) + ' of what’s left</span>' + sh + '</span></p>';
     }
     onView(box, function () { draw(); hooks.push(draw); }, .15);
@@ -264,8 +272,8 @@
       }).join('');
       var within = stats.filter(function (s) { return s.cut <= lim; }).length, n = stats.length;
       var sp = stats[2], hh = stats[1];
-      $('spHurtSay').innerHTML = esc('In these past years, ' + (within === n ? 'every mix' : within === 0 ? 'none of the mixes' : within + ' of the ' + n + ' mixes') + ' had a biggest yearly drop smaller than the ' + lim + '% you picked. The mixes with smaller drops mostly had less money left.') +
-        '<span class="sp-note">' + (sp.cut < hh.cut && sp.mid > hh.mid ? 'Spread out had a smaller drop and more left than half and half here, partly because gold rose in 2008 and 2011, when shares fell hardest. That may not happen again. ' : '') + 'The small line on each bar marks the cut you picked.</span>';
+      $('spHurtSay').innerHTML = esc('In these past years, ' + (within === n ? 'every mix' : within === 0 ? 'none of the mixes' : within + ' of the ' + n + ' mixes') + ' had a biggest yearly drop no bigger than the ' + lim + '% you picked. The mixes with smaller drops mostly had less money left.') +
+        '<span class="sp-note">' + (sp.cut < hh.cut && sp.mid > hh.mid ? 'Spread out had a smaller drop and more left than half and half here, partly because gold rose in 2008 and 2011, when shares fell hardest. That may not happen again. ' : '') + (stats[0].cut > 0 ? 'Even all in FDs, spending fell in some years, because FD interest was below rising prices while the same share still came out. ' : '') + 'The small line on each bar marks the cut you picked.</span>';
     }
     q.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
@@ -287,9 +295,9 @@
       var age = +a.value, left = Math.max(1, END - age), sh = 1 / left, mine = share(), at = END - 1 / mine;
       $('spAgeV').textContent = age;
       Y.glide($('spAgeBig'), sh * 100, function (v) { return v.toFixed(1) + '% of your savings this year'; }, 600);
-      var tie = at >= 50 && at <= 94 ? ' The ' + pctS(mine) + ' a year in the scenes above is the even share at about age ' + Math.round(at) + '.'
-        : at < 50 ? ' The ' + pctS(mine) + ' a year in the scenes above is smaller than the even share even at 50.' : '';
-      $('spAgeSub').textContent = 'With ' + rs(U.pot) + ' at this age, that is about ' + month(U.pot * sh) + ' a month, with ' + left + ' years still to plan for.' + tie;
+      var tie = at >= 50 && at <= 94 ? ' Your ' + pctS(mine) + ' a year matches an even split only from about age ' + Math.round(at) + '.'
+        : at < 50 ? ' Your ' + pctS(mine) + ' a year is below the even split at every age here.' : '';
+      $('spAgeSub').textContent = 'If you had ' + rs(U.pot) + ' at age ' + age + ', an even split is about ' + month(U.pot * sh) + ' a month, with ' + left + ' years still to plan for.' + tie;
       dots.querySelectorAll('i').forEach(function (el) { el.className = +el.dataset.a < age ? 'gone' : ''; });
       var e = null; for (var j = 0; j < LIFE.length; j++) if (age >= LIFE[j][0]) { e = LIFE[j]; break; }
       $('spAgeSay').textContent = e

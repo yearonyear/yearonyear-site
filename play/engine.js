@@ -30,11 +30,40 @@
     nifty: [-0.1652, -0.1849, 0.0115, 0.7025, 0.0865, 0.3304, 0.3282, 0.4737, -0.5533, 0.5799, 0.0794, -0.2966, 0.1736, -0.0152, 0.2495, -0.0813, 0.0024, 0.2663, -0.0094, 0.0540, 0.1039, 0.1952, 0.0004, 0.1515, 0.0624, 0.0883],
     mix: RETS };
   /* the share of each place that is in shares, for the crash card */
-  var IN_SHARES = { sav: 0, fd: 0, gold: 0, nifty: 1, mix: 0.5 };
+  var ASSETS = ['sav', 'fd', 'gold', 'nifty'];
+  var ASSET_NAME = { sav: 'savings account', fd: 'fixed deposits', gold: 'gold', nifty: 'Nifty 50 index fund' };
+  var ASSET_SHORT = { sav: 'Savings', fd: 'FD', gold: 'Gold', nifty: 'Nifty 50' };
   var PLANS = ['sav', 'fd', 'gold', 'nifty', 'mix'];
   var PLAN_NAME = { sav: 'a savings account', fd: 'fixed deposits', gold: 'gold', nifty: 'a Nifty 50 index fund', mix: 'half fixed deposits, half a Nifty 50 index fund' };
   var PLAN_SHORT = { sav: 'Savings account', fd: 'Fixed deposits', gold: 'Gold', nifty: 'Nifty 50 index fund', mix: 'Half FD, half Nifty 50' };
-  function planOf(p) { return SERIES[p] ? p : 'mix'; }
+  /* a plan is where the monthly saving goes: one place, or a split in tenths.
+     A split is written s2f3g1n4 (savings 20%, FD 30%, gold 10%, Nifty 50 40%).
+     Each year the split is set back to these shares (yearly rebalancing). */
+  function split(p) {
+    var w = { sav: 0, fd: 0, gold: 0, nifty: 0 };
+    if (ASSETS.indexOf(p) >= 0) { w[p] = 10; return w; }
+    if (p === 'mix') { w.fd = 5; w.nifty = 5; return w; }
+    var m = /^s(\d+)f(\d+)g(\d+)n(\d+)$/.exec(p || ''); if (!m) return null;
+    w.sav = +m[1]; w.fd = +m[2]; w.gold = +m[3]; w.nifty = +m[4];
+    return w.sav + w.fd + w.gold + w.nifty === 10 ? w : null;
+  }
+  function codeOf(w) {
+    for (var i = 0; i < ASSETS.length; i++) if (w[ASSETS[i]] === 10) return ASSETS[i];
+    if (w.fd === 5 && w.nifty === 5) return 'mix';
+    return 's' + w.sav + 'f' + w.fd + 'g' + w.gold + 'n' + w.nifty;
+  }
+  function planOf(p) { var w = split(p); return w ? codeOf(w) : 'mix'; }
+  var SER = {};
+  function seriesOf(p) { p = planOf(p); if (SERIES[p]) return SERIES[p]; if (SER[p]) return SER[p];
+    var w = split(p); SER[p] = RETS.map(function (_, j) { var r = 0; ASSETS.forEach(function (k) { r += w[k] / 10 * SERIES[k][j]; }); return r; }); return SER[p]; }
+  function sharesOf(p) { return split(planOf(p)).nifty / 10; }
+  function partsOf(p) { var w = split(planOf(p)); return ASSETS.filter(function (k) { return w[k] > 0; }).map(function (k) { return { k: k, pct: w[k] * 10 }; }); }
+  function andList(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  function nameOf(p) { p = planOf(p); return PLAN_NAME[p] || 'a mix of ' + andList(partsOf(p).map(function (q) { return q.pct + '% ' + ASSET_NAME[q.k]; })); }
+  function shortOf(p) { p = planOf(p); return PLAN_SHORT[p] || partsOf(p).map(function (q) { return ASSET_SHORT[q.k] + ' ' + q.pct + '%'; }).join(', '); }
+  /* what a plan did over 2000 to 2025, after rising prices: yearly average, worst and best year */
+  function pastOf(p) { var sr = seriesOf(p), g = 1, lo = 0, hi = 0; sr.forEach(function (r, j) { g *= 1 + r; if (r < sr[lo]) lo = j; if (r > sr[hi]) hi = j; });
+    return { avg: Math.pow(g, 1 / sr.length) - 1, lo: sr[lo], loY: RET_YEAR0 + lo, hi: sr[hi], hiY: RET_YEAR0 + hi, neg: sr.filter(function (r) { return r < 0; }).length, n: sr.length }; }
   var END = 100, DECISIONS = 6;
 
   function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -72,7 +101,7 @@
     o.spend = num(inp.spend) == null ? Math.max(0, p - sv - emi) : Math.max(0, num(inp.spend));
     o.stop = clamp(num(inp.stop) == null ? 60 : Math.round(num(inp.stop)), o.age + 3, 75);
     o.plan = planOf(inp.plan);
-    o.plans = (inp.plans || []).filter(function (x) { return x && SERIES[x.plan] && x.age > o.age; }).map(function (x) { return { age: Math.round(x.age), plan: x.plan }; });
+    o.plans = (inp.plans || []).filter(function (x) { return x && split(x.plan) && x.age > o.age; }).map(function (x) { return { age: Math.round(x.age), plan: planOf(x.plan) }; });
     return o;
   }
   function validate(inp) {
@@ -91,14 +120,15 @@
   /* ---------- state ---------- */
   function marketStart(seed) { return Math.floor(mulberry(hash('mkt' + seed))() * RETS.length); }
   // replays real years in order from a lucky or unlucky starting year, wrapping round after 2025
-  function market(seed, plan) { var st = marketStart(seed), sr = SERIES[planOf(plan)], out = []; for (var i = 0; i <= END; i++) out.push(sr[(st + i) % sr.length]); return out; }
+  function market(seed, plan) { var st = marketStart(seed), sr = seriesOf(plan), out = []; for (var i = 0; i <= END; i++) out.push(sr[(st + i) % sr.length]); return out; }
   /* the real year behind each game year, and what it gave in each place */
   function yearAt(seed, t) { return RET_YEAR0 + (marketStart(seed) + t) % RETS.length; }
-  function retOf(plan, yr) { return SERIES[planOf(plan)][yr - RET_YEAR0]; }
+  function retOf(plan, yr) { return seriesOf(plan)[yr - RET_YEAR0]; }
   /* one year's return for a place; in a crash year, the share part follows the crash instead of the real year */
-  function retAt(plan, seed, i, ov) { var j = (marketStart(seed) + i) % RETS.length, base = SERIES[plan][j];
-    if (ov == null) return base; return plan === 'nifty' ? ov : plan === 'mix' ? 0.5 * ov + 0.5 * SERIES.fd[j] : base; }
-  function setPlan(s, plan) { var t = s.age - s.inp.age; s.plan = plan; for (var i = t; i <= END; i++) s.mkt[i] = retAt(plan, s.seed, i, s.shareOv[i]); }
+  function retAt(plan, seed, i, ov) { var j = (marketStart(seed) + i) % RETS.length, w = split(plan);
+    if (ov == null || !w.nifty) return seriesOf(plan)[j];
+    var r = 0; ASSETS.forEach(function (k) { r += w[k] / 10 * (k === 'nifty' ? ov : SERIES[k][j]); }); return r; }
+  function setPlan(s, plan) { var t = s.age - s.inp.age; plan = planOf(plan); s.plan = plan; for (var i = t; i <= END; i++) s.mkt[i] = retAt(plan, s.seed, i, s.shareOv[i]); }
   function marketYear(seed) { return RET_YEAR0 + marketStart(seed); }
   function init(inp, seed) {
     var s = { inp: inp, seed: seed, age: inp.age, pay: inp.pay, lastPay: inp.pay, spend: inp.spend, save: inp.save,
@@ -133,6 +163,7 @@
 
   function bad(t) { return { t: t, bad: true }; }
   function chipCash(s, amt) { var p = planCash(s, amt);
+    if (p.loan > 0 && p.card > 0) return [bad('Savings fall short: ' + short(p.card) + ' on the card at 45% plus tax'), bad(short(p.loan) + ' more on a personal loan at 14%')];
     if (p.loan > 0) return [bad('Savings fall short: ' + short(p.loan) + ' on a personal loan at 14%')];
     if (p.card > 0) return [bad('Savings fall short: ' + short(p.card) + ' on the card at 45% plus tax')];
     if (p.pot > 0) return [short(amt) + (p.bank > 0 ? ', partly from investments' : ' from investments')];
@@ -308,15 +339,16 @@
 
   /* how shares came back after the made-up crash: fast, slowly, or weak for years */
   function crashRec(s) { var r = roll(s.seed, 'recover'); return r < 0.45 ? [0.50, 0.20] : r < 0.8 ? [0.30, 0.15] : [0.08, 0.06]; }
-  function exposed(s) { return !s.safe && IN_SHARES[s.plan] > 0; }
-  function dropPct(s) { return Math.round(35 * IN_SHARES[s.plan]); }
-  function crashHit(s) { var t = s.age - s.inp.age, rec = crashRec(s), k = s.safe ? 0 : IN_SHARES[s.plan], loss = s.pot * 0.35 * k;
+  function risky(p) { var w = split(planOf(p)); return w.nifty + w.gold > 0; }
+  function exposed(s) { return !s.safe && sharesOf(s.plan) > 0; }
+  function dropPct(s) { return Math.round(35 * sharesOf(s.plan)); }
+  function crashHit(s) { var t = s.age - s.inp.age, rec = crashRec(s), k = s.safe ? 0 : sharesOf(s.plan), loss = s.pot * 0.35 * k;
     s.pot -= loss; s.tot.mkt -= loss; s.shareOv[t] = rec[0]; s.shareOv[t + 1] = rec[1];
     for (var i = t; i <= t + 1 && i <= END; i++) s.mkt[i] = retAt(s.plan, s.seed, i, s.shareOv[i]);
     note(s, s.age + 2, rec[0] > 0.4 ? 'Shares bounced back fast after the crash.' : rec[0] > 0.2 ? 'Shares recovered slowly after the crash.' : 'Shares stayed weak for years after the crash.'); }
   card({ id: 'crash', cat: 'market', kick: 'Markets', win: [18, 90],
     text: function (s) { var p = dropPct(s);
-      if (!exposed(s)) return 'The stock market crashes 35%. Your money is in ' + (s.safe ? 'safe deposits' : PLAN_NAME[s.plan]) + ', so it does not fall. A friend says shares are cheap now.';
+      if (!exposed(s)) return 'The stock market crashes 35%. Your money is in ' + (s.safe ? 'safe deposits' : nameOf(s.plan)) + ', so it does not fall. A friend says shares are cheap now.';
       return s.pot >= 20000 ? 'The stock market crashes 35%. Your investments drop ' + (p < 35 ? 'about ' : '') + p + '%, from ' + short(s.pot) + ' to ' + short(s.pot * (1 - p / 100)) + '. Friends are selling.' : 'The stock market crashes 35%. You have little invested yet, but friends are selling.'; },
     opts: [
       { lb: function (s) { return exposed(s) ? 'Sell everything' : 'Stay as you are'; },
@@ -401,7 +433,7 @@
   card({ id: 'retire', cat: 'other', kick: 'Life after work', win: [40, 80], need: function (inp, a) { return a >= inp.stop; },
     text: function (s) { return 'No more salary. ' + short(pot(s)) + ' now pays for every month ahead. How do you hold it?'; },
     opts: [
-      { lb: function (s) { return IN_SHARES[s.plan] > 0 || s.plan === 'gold' ? 'Keep it invested' : 'Keep it as it is'; }, chip: function (s) { return IN_SHARES[s.plan] > 0 || s.plan === 'gold' ? ['Grows more, falls sometimes'] : ['Stays in ' + PLAN_NAME[s.plan]]; }, apply: function () { return 'You keep it where it was.'; } },
+      { lb: function (s) { return risky(s.plan) ? 'Keep it invested' : 'Keep it as it is'; }, chip: function (s) { return risky(s.plan) ? ['Grows more, falls sometimes'] : ['Stays in ' + nameOf(s.plan)]; }, apply: function () { return 'You keep it where it was.'; } },
       { lb: 'All in safe deposits', chip: function () { return ['Steady, grows little']; }, apply: function (s) { s.safe = true; calm(s, 6); return 'Calm, steady, slow.'; } },
       { lb: 'A quarter to our child', chip: function (s) { return [short(pot(s) * 0.25) + ' towards their flat']; }, apply: function (s) { payCash(s, pot(s) * 0.25); calm(s, 9); return 'Your child gets their own front door.'; } }
     ] });
@@ -505,7 +537,7 @@
     var s = init(inp, seed); decisions = decisions || [];
     s.hist.push({ age: s.age, money: liquid(s), net: net(s) });
     while (true) {
-      (inp.plans || []).forEach(function (x) { if (x.age === s.age && x.plan !== s.plan && !s.safe) setPlan(s, x.plan); });
+      (inp.plans || []).forEach(function (x) { if (x.age === s.age && planOf(x.plan) !== s.plan && !s.safe) setPlan(s, x.plan); });
       for (var i = 0; i < decisions.length; i++) {
         var d = decisions[i]; if (d.age !== s.age) continue;
         var c = CARDS[d.id], o = c && c.opts[d.opt]; if (!o) continue;
@@ -571,7 +603,7 @@
   }
   function netBand(x) { return band(x, [0, 1e6, 5e6, 1e7, 5e7], ['negative', '<10L', '10-50L', '50L-1Cr', '1-5Cr', '5Cr+']); }
 
-  return { RETS: RETS, SERIES: SERIES, PLANS: PLANS, PLAN_NAME: PLAN_NAME, PLAN_SHORT: PLAN_SHORT, IN_SHARES: IN_SHARES, yearAt: yearAt, retOf: retOf, lbOf: lbOf, RET_YEAR0: RET_YEAR0, marketStart: marketStart, marketYear: marketYear, CARDS: CARDS, ORDER: ORDER, DECISIONS: DECISIONS, END: END, EXAMPLE: EXAMPLE,
+  return { RETS: RETS, SERIES: SERIES, PLANS: PLANS, PLAN_NAME: PLAN_NAME, PLAN_SHORT: PLAN_SHORT, ASSETS: ASSETS, ASSET_NAME: ASSET_NAME, ASSET_SHORT: ASSET_SHORT, split: split, codeOf: codeOf, planOf: planOf, seriesOf: seriesOf, sharesOf: sharesOf, nameOf: nameOf, shortOf: shortOf, pastOf: pastOf, yearAt: yearAt, retOf: retOf, lbOf: lbOf, RET_YEAR0: RET_YEAR0, marketStart: marketStart, marketYear: marketYear, CARDS: CARDS, ORDER: ORDER, DECISIONS: DECISIONS, END: END, EXAMPLE: EXAMPLE,
     defaults: defaults, validate: validate, schedule: schedule, lastAge: lastAge, run: run, at: at, lastsTo: lastsTo,
     liquid: liquid, owed: owed, net: net, emiNow: emiNow, chips: chips, inputMax: inputMax, inputDef: inputDef,
     outcome: outcome, matters: matters, optLb: optLb, archetype: archetype, bands: bands, netBand: netBand,

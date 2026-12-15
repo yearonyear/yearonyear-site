@@ -147,7 +147,7 @@ a{color:var(--green2)}
 /* end */
 .end{max-width:720px;margin:0 auto;padding:26px 16px 70px}
 .eg{display:block}
-@media(min-width:980px){.end{max-width:1180px;padding:34px 28px 80px}.end .ehero,.end .tiles{max-width:760px;margin-left:auto;margin-right:auto}.eg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:'ch sl' 'fe sc' 'mo st';gap:18px 24px;align-items:stretch;margin-top:8px}.eg>.panel,.eg>#eStep{margin:0}.g-ch{grid-area:ch}.feel{grid-area:fe}.g-mo{grid-area:mo}#eSc{grid-area:sc}#eStep{grid-area:st}#eSl{grid-area:sl}.eg>.panel+.panel{margin-top:0}.end .hope,.end .btns,.end .disc{max-width:760px;margin-left:auto;margin-right:auto}}
+@media(min-width:980px){.end{max-width:1180px;padding:34px 28px 80px}.end .ehero,.end .tiles{max-width:760px;margin-left:auto;margin-right:auto}.eg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:'ch al' 'fe sc' 'mo st' 'sl sl';gap:18px 24px;align-items:stretch;margin-top:8px}.eg>.panel,.eg>#eStep{margin:0}.g-ch{grid-area:ch}.feel{grid-area:fe}.g-mo{grid-area:mo}#eSc{grid-area:sc}#eStep{grid-area:st}#eSl{grid-area:sl;align-self:start}.eg>.alt{grid-area:al}.eg>.panel+.panel{margin-top:0}.end .hope,.end .btns,.end .disc{max-width:760px;margin-left:auto;margin-right:auto}}
 .end .k{color:var(--gold-d);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:center}
 #eT:focus{outline:none}
 .end h1{text-align:center;font-size:clamp(1.9rem,6.5vw,2.7rem);margin:8px 0 6px;font-variant-numeric:tabular-nums}
@@ -353,6 +353,30 @@ button.opt:not(:disabled):active{transform:scale(.98)}
 .pl b{color:var(--green);font-size:.96rem}
 .pl small{grid-column:2;color:var(--muted);font-size:.84rem;line-height:1.45}
 .pl label.on{border-color:var(--green2);background:#fff;box-shadow:0 0 0 3px rgba(31,107,69,.10)}
+.qh{font-size:.8rem;font-weight:700;color:var(--muted);margin:12px 0 6px}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{border:1.5px solid var(--line);background:var(--cream);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:600;min-height:38px;transition:background .3s,border-color .3s,color .3s}
+.quick button:hover{border-color:var(--green2)}
+.quick button.on{border-color:var(--green2);background:var(--green2);color:#fff}
+.srows{display:grid;gap:8px}
+.sr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px 9px 12px;background:var(--cream);transition:border-color .3s,background .3s}
+.sr.on{background:#fff;border-color:var(--green2)}
+.sr .sn{display:flex;align-items:center;gap:8px;color:var(--green);font-size:.95rem;line-height:1.3}
+.sr small{grid-column:1/-1;color:var(--muted);font-size:.8rem;line-height:1.4}
+.sw{width:11px;height:11px;border-radius:3px;flex:none}
+.st{display:flex;align-items:center;gap:2px}
+.st button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--green2);background:#fff;color:var(--green2);font-size:1.3rem;font-weight:700;line-height:1;padding:0}
+.st button:disabled{opacity:.35;border-color:var(--line);color:var(--muted)}
+.st output{min-width:48px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--line);margin:12px 0 6px}
+.sbar i{display:block;height:100%;width:0;transition:width .6s var(--ease)}
+.k-sav{background:#9aa59f}.k-fd{background:var(--green2)}.k-gold{background:var(--gold)}.k-nifty{background:#2d6a86}
+.sum{font-size:.86rem;color:var(--muted);margin:4px 0 0;min-height:2.8em;line-height:1.45}
+.sum.done{color:var(--ink)}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pbtns .pkeep{margin:0}
+.puse{border:1.5px solid var(--green2);background:var(--green2);color:#fff;border-radius:999px;padding:7px 18px;font-weight:700;font-size:.88rem}
+.puse:disabled{opacity:.4}
 .pnote{font-size:.78rem;color:var(--muted);margin:8px 0 0}
 .pbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:720px;margin:0 auto 12px;padding:9px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:.9rem}
 .pbar b{color:var(--green)}
@@ -385,7 +409,7 @@ main{padding-bottom:64px}
 <script src="../js/share.js" defer></script>
 </head>
 <body>
-<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: game with investing choice. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
+<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: split your saving. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
 <header class="top">
 <a class="brand" href="../index.html"><img src="../assets/logo-mark.svg" alt="" width="30" height="30">Year on Year</a>
 <span class="gt">Life in Rupees</span>
@@ -406,8 +430,8 @@ main{padding-bottom:64px}
     <p class="left" id="left" aria-live="polite"></p>
     <fieldset class="plans" id="plans">
       <legend>Where does your monthly saving go?</legend>
-      <p class="ph">Pick one. You can change it later in the game.</p>
-      <div class="pl" id="planList"></div>
+      <p class="ph">Split it any way you like, in steps of 10%. You can change it later in the game.</p>
+      <div id="planList"></div>
       <p class="pnote">What each did from 2000 to 2025, after rising prices, before tax and fees. The past does not promise the future.</p>
     </fieldset>
     <details class="details" id="more">
@@ -494,7 +518,7 @@ main{padding-bottom:64px}
     var raw0 = raw(), asm = [];
     if (raw0.stop == null) asm.push('you stop work at ' + df.stop);
     if (raw0.savings == null) asm.push('you have ' + G.inr(df.savings) + ' saved');
-    if (raw0.health == null) asm.push(df.health ? 'work gives you ' + G.short(df.health) + ' health cover' : 'you have no health cover');
+    if (raw0.health == null) asm.push(df.health ? 'you have ' + G.short(df.health) + ' health cover' : 'you have no health cover');
     asm.push('your pay rises ' + df.raise + '% a year');
     $('left').innerHTML = (left > 0 ? 'Leaves <b>' + esc(G.inr(left)) + '</b> a month to live on.' : '') + '<span class="asm">The game also assumes ' + esc(asm.length > 1 ? asm.slice(0, -1).join(', ') + ' and ' + asm[asm.length - 1] : asm[0]) + '. You can change these under Add more detail.</span>';
     $('fSav').placeholder = G.commas(df.savings); $('fStop').placeholder = String(df.stop);
@@ -506,20 +530,51 @@ main{padding-bottom:64px}
   hints();
   var C = window.YoyCast;
   var PLAN_LINE = {
-    sav: 'Safe and easy to reach. At about 3.5% interest it stayed below rising prices, about 2.4% a year behind.',
-    fd: 'Safe. Just ahead of rising prices, about 1% a year. It fell behind prices in 8 of the 26 years.',
+    sav: 'Safe and easy to reach. It stayed about 2.4% a year behind rising prices.',
+    fd: 'Safe. About 1% a year ahead of prices, but behind them in 8 of the 26 years.',
     gold: 'About 7% a year ahead of prices, but uneven: down 12% in 2013 and again in 2014.',
-    nifty: 'About 7% a year ahead of prices, with deep falls: down 55% in 2008, up 58% in 2009.',
-    mix: 'About 5% a year ahead of prices. In 2008 it fell 28%, about half as much as shares.' };
-  function planList(name, sel) {
-    return G.PLANS.map(function (p) { return '<label' + (p === sel ? ' class="on"' : '') + '><input type="radio" name="' + name + '" value="' + p + '"' + (p === sel ? ' checked' : '') + '><b>' + esc(G.PLAN_SHORT[p]) + '</b><small>' + esc(PLAN_LINE[p]) + '</small></label>'; }).join('');
+    nifty: 'About 7% a year ahead of prices, with deep falls: down 55% in 2008, up 58% in 2009.' };
+  var QUICK = [['fd', 'All in FDs'], ['s0f7g1n2', 'Mostly safe'], ['mix', 'Half FD, half Nifty 50'], ['s0f4g2n4', 'Spread out'], ['s0f2g1n7', 'Mostly shares'], ['nifty', 'All in Nifty 50']];
+  function pctS(r) { var n = Math.round(Math.abs(r) * 1000) / 10; n = n >= 10 ? Math.round(n) : n; return (r < 0 ? '−' : '') + n + '%'; }
+  /* the split picker: ready-made splits, then a − / + stepper for each place, in steps of 10% */
+  function splitUI(box, start, fn) {
+    var w = start ? G.split(start) : { sav: 0, fd: 0, gold: 0, nifty: 0 }, said = '';
+    var h = '<p class="qh">Ready-made splits</p><div class="quick">' + QUICK.map(function (q) { return '<button type="button" data-split="' + q[0] + '">' + esc(q[1]) + '</button>'; }).join('') + '</div>';
+    h += '<p class="qh">Or set your own</p><div class="srows">' + G.ASSETS.map(function (k) {
+      var nm = G.ASSET_NAME[k].charAt(0).toUpperCase() + G.ASSET_NAME[k].slice(1);
+      return '<div class="sr" data-k="' + k + '"><b class="sn"><i class="sw k-' + k + '"></i>' + esc(nm) + '</b><div class="st"><button type="button" class="mn" aria-label="Less in ' + esc(G.ASSET_NAME[k]) + '">−</button><output aria-live="off">0%</output><button type="button" class="ad" aria-label="More in ' + esc(G.ASSET_NAME[k]) + '">+</button></div><small>' + esc(PLAN_LINE[k]) + '</small></div>';
+    }).join('') + '</div><div class="sbar" aria-hidden="true">' + G.ASSETS.map(function (k) { return '<i class="k-' + k + '"></i>'; }).join('') + '</div><p class="sum" aria-live="polite"></p>';
+    box.innerHTML = h;
+    var left = function () { return 10 - G.ASSETS.reduce(function (a, k) { return a + w[k]; }, 0); };
+    box.code = function () { return left() === 0 ? G.codeOf(w) : ''; };
+    box.left = function () { return left() * 10; };
+    function draw() {
+      var lf = left(), code = lf === 0 ? G.codeOf(w) : '';
+      G.ASSETS.forEach(function (k) { var r = box.querySelector('.sr[data-k="' + k + '"]'); r.querySelector('output').textContent = w[k] * 10 + '%'; r.classList.toggle('on', w[k] > 0); r.querySelector('.mn').disabled = w[k] === 0; r.querySelector('.ad').disabled = w[k] === 10;
+        box.querySelector('.sbar .k-' + k).style.width = w[k] * 10 + '%'; });
+      [].forEach.call(box.querySelectorAll('.quick button'), function (b) { var on = b.getAttribute('data-split') === code; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      var sm = box.querySelector('.sum'), t;
+      if (lf === 10) t = 'Pick a ready-made split, or press + to place your saving.';
+      else if (lf > 0) t = (said ? said + ' ' : '') + 'Still to place: ' + lf * 10 + '%.';
+      else { var q = G.pastOf(code); t = (said ? said + ' ' : '') + 'This split from 2000 to 2025: ' + (q.avg >= 0 ? 'about ' + pctS(q.avg) + ' a year ahead of rising prices' : 'about ' + pctS(-q.avg) + ' a year behind rising prices') + '. Its worst year was ' + q.loY + ' (' + pctS(q.lo) + '), and it fell behind prices in ' + q.neg + ' of the ' + q.n + ' years.'; }
+      sm.textContent = t; sm.classList.toggle('done', lf === 0); said = '';
+      if (fn) fn(code);
+    }
+    [].forEach.call(box.querySelectorAll('.quick button'), function (b) { b.addEventListener('click', function () { w = G.split(b.getAttribute('data-split')); draw(); }); });
+    [].forEach.call(box.querySelectorAll('.sr'), function (r) {
+      var k = r.getAttribute('data-k');
+      r.querySelector('.mn').addEventListener('click', function () { if (w[k] > 0) { w[k]--; draw(); } });
+      r.querySelector('.ad').addEventListener('click', function () {
+        if (w[k] >= 10) return;
+        if (left() === 0) { var from = G.ASSETS.filter(function (x) { return x !== k && w[x] > 0; }).sort(function (a, b) { return w[b] - w[a]; })[0]; if (!from) return; w[from]--; said = 'Moved 10% from ' + G.ASSET_NAME[from] + '.'; }
+        w[k]++; draw(); });
+    });
+    draw();
+    return box;
   }
-  function wirePlans(box, fn) {
-    [].forEach.call(box.querySelectorAll('input[type=radio]'), function (r) { r.addEventListener('change', function () {
-      [].forEach.call(box.querySelectorAll('label'), function (l) { l.classList.toggle('on', l.contains(r) && r.checked); }); if (fn) fn(r.value); }); });
-  }
-  function chosenPlan() { var r = d.querySelector('#planList input:checked'); return r ? r.value : ''; }
-  $('planList').innerHTML = planList('plan', ''); wirePlans($('planList'), function () { if (/saving goes/.test($('setupErr').textContent)) $('setupErr').textContent = ''; });
+  function chosenPlan() { return $('planList').code ? $('planList').code() : ''; }
+  function planErr() { var l = $('planList').left ? $('planList').left() : 100; return l === 100 ? 'Pick where your monthly saving goes, just above.' : 'Place the last ' + l + '% of your saving, just above.'; }
+  splitUI($('planList'), '', function () { if (/saving goes|of your saving/.test($('setupErr').textContent)) $('setupErr').textContent = ''; });
   var exampleFilled = false;
   ['fAge', 'fPay', 'fSave'].forEach(function (id) { $(id).addEventListener('input', function () { exampleFilled = false; }); });
   function fill(o) {
@@ -527,20 +582,20 @@ main{padding-bottom:64px}
     $('fSav').value = G.commas(o.savings); $('fStop').value = o.stop; $('fLoan').value = G.commas(o.loan || 0);
     $('fEmi').value = G.commas(o.emi || 0); $('fHealth').value = G.commas(o.health || 0); $('fLife').value = G.commas(o.life || 0);
     $('more').open = true; hints();
-    if (o.plan) { $('planList').innerHTML = planList('plan', o.plan); wirePlans($('planList')); }
+    if (o.plan) splitUI($('planList'), o.plan, function () { if (/saving goes|of your saving/.test($('setupErr').textContent)) $('setupErr').textContent = ''; });
   }
   $('setupForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var o = raw(), err = G.validate(o) || (o.plan ? '' : 'Pick where your monthly saving goes, just above.');
+    var o = raw(), err = G.validate(o) || (o.plan ? '' : planErr());
     $('setupErr').textContent = err;
-    if (err) { if (!o.plan && !G.validate(o)) { var fp = $('planList').querySelector('input'); if ($('plans').scrollIntoView) $('plans').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); focusEl(fp); } return; }
+    if (err) { if (!o.plan && !G.validate(o)) { var fp = $('planList').querySelector('.quick button'); if ($('plans').scrollIntoView) $('plans').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); focusEl(fp); } return; }
     usedExample = exampleFilled; setup(G.defaults(o), $('more').open);
   });
   $('example').addEventListener('click', function () {
     fill(Object.assign({}, G.EXAMPLE, { plan: chosenPlan() })); exampleFilled = true;
     if (chosenPlan()) { $('setupErr').textContent = ''; usedExample = true; setup(G.defaults(raw()), true); return; }
     $('setupErr').textContent = 'The example numbers are in. Pick where the saving goes, just above, then press Start.';
-    if ($('plans').scrollIntoView) $('plans').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); focusEl($('planList').querySelector('input'));
+    if ($('plans').scrollIntoView) $('plans').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); focusEl($('planList').querySelector('.quick button'));
   });
   function setup(o, detail) {
     var b = G.bands(o); b.used_example = usedExample; b.added_detail = !!detail;
@@ -634,18 +689,21 @@ main{padding-bottom:64px}
   function planBar() {
     var pb = $('pbar'), work = cur.age < inp.stop; $('pchg').hidden = true;
     if (cur.safe) { pb.innerHTML = '<span>Your investments are in <b>safe deposits</b>.</span>'; pb.hidden = false; return; }
-    pb.innerHTML = '<span>' + (work ? 'Your ' + esc(G.inr(inp.save)) + ' a month goes into' : 'Your investments are in') + ' <b>' + esc(G.PLAN_NAME[cur.plan]) + '</b>.</span><button type="button" id="pChange">Change</button>';
+    pb.innerHTML = '<span>' + (work ? 'Your ' + esc(G.inr(inp.save)) + ' a month goes into' : 'Your investments are in') + ' <b>' + esc(G.nameOf(cur.plan)) + '</b>.</span><button type="button" id="pChange">Change</button>';
     pb.hidden = false;
     $('pChange').addEventListener('click', function () {
-      var bx = $('pchg'); bx.innerHTML = '<h3>Where should it go from now?</h3><p class="ph">The money already invested moves with it.</p><div class="pl">' + planList('plan2', cur.plan) + '</div><p class="pnote">What each did from 2000 to 2025, after rising prices, before tax and fees. The past does not promise the future.</p><button type="button" class="pkeep" id="pKeep">Keep it as it is</button>';
+      var bx = $('pchg'); bx.innerHTML = '<h3 tabindex="-1">Where should it go from now?</h3><p class="ph">The money already invested moves to the new split too.</p><div id="pSplit"></div><p class="pnote">Past years, after rising prices, before tax and fees. The past does not promise the future.</p><div class="pbtns"><button type="button" class="puse" id="pUse">Use this split</button><button type="button" class="pkeep" id="pKeep">Keep it as it is</button></div>';
       bx.hidden = false; pb.hidden = true;
+      var sp = splitUI($('pSplit'), cur.plan, function (c) { if ($('pUse')) $('pUse').disabled = !c; });
+      $('pUse').disabled = !sp.code();
       $('pKeep').addEventListener('click', function () { bx.hidden = true; pb.hidden = false; focusEl($('pChange')); });
-      wirePlans(bx, function (v) {
+      $('pUse').addEventListener('click', function () {
+        var v = sp.code(); if (!v) return;
         var age = sched[idx].age; inp.plans = (inp.plans || []).filter(function (x) { return x.age !== age; });
         var was = G.run(Object.assign({}, inp), seed, dec, age).plan; if (v !== was) inp.plans.push({ age: age, plan: v });
         T('game_plan_change', { plan: v, age: age }); showCard();
       });
-      focusEl(bx.querySelector('input:checked'));
+      focusEl(bx.querySelector('h3'));
     });
   }
   function typedVal() { var ai = $('amt'), v = parseR(ai.value); return Math.max(0, Math.min(+ai.getAttribute('data-max'), v == null ? 0 : v)); }
@@ -753,7 +811,7 @@ main{padding-bottom:64px}
     var real = lastBars.filter(function (q) { return q.real; }), p = '';
     if (real.length >= 2 && !before.safe) {
       var hi = real.reduce(function (m, q) { return q.r > m.r ? q : m; }), lo = real.reduce(function (m, q) { return q.r < m.r ? q : m; });
-      p = 'For ' + PLAN_FOR[before.plan] + ', ' + hi.y + ' was the best of these years (' + pct(hi.r) + ') and ' + lo.y + (lo.r < 0 ? ' the worst (' : ' the weakest (') + pct(lo.r) + '), after rising prices.';
+      p = 'For ' + (PLAN_FOR[before.plan] || 'your split') + ', ' + hi.y + ' was the best of these years (' + pct(hi.r) + ') and ' + lo.y + (lo.r < 0 ? ' the worst (' : ' the weakest (') + pct(lo.r) + '), after rising prices.';
     }
     var bk = after.bank - before.bank;
     if (cash >= 50000 && bk >= 50000) p += (p ? ' ' : '') + 'Your savings account also grew by ' + S(bk) + '. Money left there earns less than prices rise.';
@@ -763,7 +821,7 @@ main{padding-bottom:64px}
     if (before.safe || b <= a) return '';
     var n = Math.min(b - a, 14), st = G.marketStart(seed), ys = [], mx = 0.1, fake = false, pl = before.plan;
     for (var k = 0; k < n; k++) {
-      var t = a - inp.age + k, ri = (st + t) % G.RETS.length, r = after.mkt[t] || 0, real = Math.abs(r - G.SERIES[pl][ri]) < 1e-9;
+      var t = a - inp.age + k, ri = (st + t) % G.RETS.length, r = after.mkt[t] || 0, real = Math.abs(r - G.seriesOf(pl)[ri]) < 1e-9;
       ys.push({ y: G.RET_YEAR0 + ri, r: r, real: real }); mx = Math.max(mx, Math.abs(r)); if (!real) fake = true;
     }
     lastYs = ys.filter(function (q) { return q.real; }).map(function (q) { return q.y; });
@@ -775,12 +833,13 @@ main{padding-bottom:64px}
     lastBars = ys;
     if (capShown === pl) return h + (fake ? '<p class="ycap">Grey bars follow the made-up crash.</p>' : '');
     capShown = pl;
-    return h + '<p class="ycap">Each bar is a real year from India\'s past for ' + esc(G.PLAN_NAME[pl]) + ', after rising prices.' + (fake ? ' Grey bars follow the made-up crash.' : '') + '</p>';
+    return h + '<p class="ycap">Each bar is a real year from India\'s past for ' + esc(G.nameOf(pl)) + ', after rising prices.' + (fake ? ' Grey bars follow the made-up crash.' : '') + '</p>';
   }
   function beat(a) {
     var final = idx >= sched.length - 1, b = final ? G.END : sched[idx + 1].age;
     var before = G.run(inp, seed, dec, a), after = G.run(inp, seed, dec, b);
     var lines = lifeLines(a, b, before, after, final), to = b;
+    if (final && a >= inp.stop && !lines.length) { finish(); return; }
     $('bK').textContent = final ? 'The rest of your life' : (b - a) + ' years pass';
     $('bAge').textContent = a + ' → ' + (final ? inp.stop : b);
     if (final) { var stopS = G.run(inp, seed, dec, inp.stop); to = Math.max(a, inp.stop); $('bAge').textContent = a < inp.stop ? a + ' → ' + inp.stop : 'Age ' + a + ' on'; $('bYrs').innerHTML = a < inp.stop ? yearsHtml(a, inp.stop, before, stopS) : ''; after = stopS.age > a ? stopS : after; }
@@ -981,8 +1040,9 @@ main{padding-bottom:64px}
   }
   /* the same life, same luck and same choices, with the saving in each place from the start */
   function altHtml(o) {
-    var mine = !(inp.plans && inp.plans.length), rows = G.PLANS.map(function (p) {
-      var oo = G.outcome(Object.assign({}, inp, { plan: p, plans: [] }), seed, dec); return { p: p, lb: G.PLAN_SHORT[p], o: oo, me: mine && p === inp.plan }; });
+    var mine = !(inp.plans && inp.plans.length), ps = G.PLANS.slice(); if (ps.indexOf(inp.plan) < 0) ps.unshift(inp.plan);
+    var rows = ps.map(function (p) {
+      var oo = G.outcome(Object.assign({}, inp, { plan: p, plans: [] }), seed, dec); return { p: p, lb: p === inp.plan && G.PLANS.indexOf(p) < 0 ? 'Your split: ' + G.shortOf(p) : G.PLAN_SHORT[p], o: oo, me: mine && p === inp.plan }; });
     if (!mine) rows.push({ p: 'you', lb: 'What you did', o: o, me: true });
     var top = Math.max(1, Math.max.apply(null, rows.map(function (r) { return r.o.money; })));
     var last = function (q) { return q.money < 0 || q.lastsTo <= inp.stop + 1 ? 'runs out at once' : q.lastsTo >= G.END ? 'lasts past 100' : 'lasts to ' + q.lastsTo; };

@@ -888,7 +888,7 @@ footer .social a{margin:0}
 .sp-panel label,.sp-panel .sp-lab{display:block;font-size:.85rem;color:var(--muted);font-weight:600;margin:0 0 6px}
 .sp-panel .money{max-width:320px}
 .sp-q{margin-top:8px}
-.sp-err{color:#a4432a;font-weight:600;font-size:.9rem;margin:0 0 10px}
+.sp-panel .sp-err{color:#a4432a;font-weight:600;font-size:.9rem;margin:0 0 10px}
 .sp-err:empty{display:none}
 .sp-bar{display:flex;height:16px;border-radius:9px;overflow:hidden;background:#ece6d3;margin:12px 0 8px}
 .sp-bar i{display:block;height:100%;transition:width .9s var(--calm)}
@@ -910,4 +910,4 @@ footer .social a{margin:0}
 .sp-how li{margin:0 0 6px}
 @media(prefers-reduced-motion:reduce){.sp-bar i{transition:none}}
 .sp-panel .chips{display:flex;flex-wrap:wrap;gap:6px}
-.sp-mnote{font-size:.85rem;color:#8a5a12;margin:4px 0 0}.sp-mnote:empty{display:none}
+.sp-panel .sp-mnote{font-size:.85rem;color:#8a5a12;margin:4px 0 0}.sp-panel .sp-mnote:empty{display:none}

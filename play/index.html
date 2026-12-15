@@ -1099,7 +1099,7 @@ main{padding-bottom:64px}
   }
   /* where to go after the game, picked from how this life went, right under the replay buttons */
   function nextCards() {
-    return [inp.loan > 0 ? ['/goals/?g=debt', 'Clear a loan', 'How much sooner could a little extra free you?', 'debt'] : ['/goals/', 'Plan a real goal', 'A home, education or retirement, with your own numbers', 'goals'],
+    return [['/goals/', 'Plan a real goal', 'A home, education or retirement, with your own numbers', 'goals'],
       ['/spend/', 'Make your savings last', 'After you stop working: how much can come out each year?', 'spend'],
       ['/ready/', 'Ready for a surprise?', 'Could your savings take a sudden big bill?', 'ready']];
   }

@@ -1045,10 +1045,11 @@ main{padding-bottom:64px}
   function altHtml(o) {
     var mine = !(inp.plans && inp.plans.length), ps = G.PLANS.slice(); if (ps.indexOf(inp.plan) < 0) ps.unshift(inp.plan);
     var exp = mine ? inp.plan : inp.plans[inp.plans.length - 1].plan, fin = o.s, moved = '';
-    if (!fin.safe && fin.plan !== G.planOf(exp)) moved = 'A card choice moved your money to ' + G.nameOf(fin.plan) + ', and every row makes the same move. ';
-    else if (fin.safe) moved = 'Every row also makes your move to safe deposits. ';
+    if (G.PLANS.indexOf(inp.plan) < 0) moved = (mine ? 'Your split was ' : 'Your first split was ') + G.shortOf(inp.plan) + '. ';
+    if (!fin.safe && fin.plan !== G.planOf(exp)) moved += 'A card choice moved your money to ' + G.nameOf(fin.plan) + ', and every row makes the same move. ';
+    else if (fin.safe) moved += 'Every row also makes your move to safe deposits. ';
     var rows = ps.map(function (p) {
-      var oo = G.outcome(Object.assign({}, inp, { plan: p, plans: [] }), seed, dec); return { p: p, lb: p === inp.plan && G.PLANS.indexOf(p) < 0 ? (mine ? 'Your split: ' : 'Your first split: ') + G.shortOf(p) : G.PLAN_SHORT[p], o: oo, me: mine && p === inp.plan }; });
+      var oo = G.outcome(Object.assign({}, inp, { plan: p, plans: [] }), seed, dec); return { p: p, lb: p === inp.plan && G.PLANS.indexOf(p) < 0 ? (mine ? 'Your split' : 'Your first split') : G.PLAN_SHORT[p], o: oo, me: mine && p === inp.plan }; });
     if (!mine) rows.push({ p: 'you', lb: 'What you did', o: o, me: true });
     var top = Math.max(1, Math.max.apply(null, rows.map(function (r) { return r.o.money; })));
     var last = function (q) { return q.money < 0 || q.lastsTo <= inp.stop + 1 ? 'runs out at once' : q.lastsTo >= G.END ? 'lasts past 100' : 'lasts to ' + q.lastsTo; };
@@ -1079,7 +1080,7 @@ main{padding-bottom:64px}
     h += '<div id="eShare" hidden></div>';
     h += '<p class="hope">This was one possible life, played on past years. Your real one is still being written, and it changes the same way: one small choice at a time.</p>';
     h += '<div class="btns"><button class="b1" type="button" id="eSame">Same luck, different choices</button><button class="b2" type="button" id="eNew">Play with new luck</button><button class="b3" type="button" id="eNums">Change my numbers</button></div>';
-    h += '<p class="disc">The events are made up. Your investments followed India\'s real years from ' + G.marketYear(seed) + ' onward, wrapping back to 2000 after 2025, for the place you picked, after rising prices and before tax. The crash card is made up, to show how a sudden fall feels. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="../index.html">Back to Year on Year</a></p>';
+    h += '<p class="disc">The events are made up. Your investments followed India\'s real years from ' + G.marketYear(seed) + ' onward, wrapping back to 2000 after 2025, for where you put your saving, after rising prices and before tax. The crash card is made up, to show how a sudden fall feels. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="../index.html">Back to Year on Year</a></p>';
     var root = $('endIn'); root.innerHTML = h;
     $('game').hidden = true; $('end').hidden = false; window.scrollTo(0, 0);
     if (!reduce) {

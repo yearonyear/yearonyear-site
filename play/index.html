@@ -147,7 +147,7 @@ a{color:var(--green2)}
 /* end */
 .end{max-width:720px;margin:0 auto;padding:26px 16px 70px}
 .eg{display:block}
-@media(min-width:980px){.end{max-width:1180px;padding:34px 28px 80px}.end .ehero,.end .tiles{max-width:760px;margin-left:auto;margin-right:auto}.eg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:'ch sl' 'fe sc' 'mo st';gap:18px 24px;align-items:stretch;margin-top:8px}.eg>.panel,.eg>#eStep{margin:0}.g-ch{grid-area:ch}.feel{grid-area:fe}.g-mo{grid-area:mo}#eSc{grid-area:sc}#eStep{grid-area:st}#eSl{grid-area:sl}.eg>.panel+.panel{margin-top:0}.end .hope,.end .btns,.end .disc{max-width:760px;margin-left:auto;margin-right:auto}}
+@media(min-width:980px){.end{max-width:1180px;padding:34px 28px 80px}.end .ehero,.end .tiles{max-width:760px;margin-left:auto;margin-right:auto}.eg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:'ch al' 'fe sc' 'mo st' 'sl sl';gap:18px 24px;align-items:stretch;margin-top:8px}.eg>.panel,.eg>#eStep{margin:0}.g-ch{grid-area:ch}.feel{grid-area:fe}.g-mo{grid-area:mo}#eSc{grid-area:sc}#eStep{grid-area:st}#eSl{grid-area:sl;align-self:start}.eg>.alt{grid-area:al}.eg>.panel+.panel{margin-top:0}.end .hope,.end .btns,.end .disc{max-width:760px;margin-left:auto;margin-right:auto}}
 .end .k{color:var(--gold-d);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:center}
 #eT:focus{outline:none}
 .end h1{text-align:center;font-size:clamp(1.9rem,6.5vw,2.7rem);margin:8px 0 6px;font-variant-numeric:tabular-nums}
@@ -193,6 +193,8 @@ a{color:var(--green2)}
 .tile .ts{font-size:.78rem;color:var(--muted);line-height:1.35}
 .tile .ring{width:84px;height:84px}
 .mkt{font-size:.88rem;margin:8px 0 0;min-height:1.4em;color:var(--ink)}
+.yrs{font-size:.86rem;color:var(--muted);margin:0 0 8px}
+.left .asm{display:block;font-size:.82rem;color:var(--muted);margin-top:4px}
 .mkt b{color:var(--green)}
 #eChart .mk{cursor:pointer}
 #eChart .mk circle{transition:fill .25s,stroke-width .25s}
@@ -275,9 +277,9 @@ a{color:var(--green2)}
 .scene .txt{font-size:1.04rem;color:#2f3d36;line-height:1.55}
 .scene.enter .ev{animation:pop 1s var(--ease) .1s both}
 .scene.enter .wn{animation:sIn .8s var(--ease) .3s both}
-.scene.enter .txt{animation:sIn .9s var(--ease) .7s both}
+.scene.enter .txt{animation:sIn .8s var(--ease) .4s both}
 .scene.enter .opt{animation:sIn .8s var(--ease) both}
-.scene.enter .opt:nth-child(1){animation-delay:1.5s}.scene.enter .opt:nth-child(2){animation-delay:1.75s}.scene.enter .opt:nth-child(3){animation-delay:2s}.scene.enter .opt:nth-child(4){animation-delay:2.25s}
+.scene.enter .opt:nth-child(1){animation-delay:.9s}.scene.enter .opt:nth-child(2){animation-delay:1.1s}.scene.enter .opt:nth-child(3){animation-delay:1.3s}.scene.enter .opt:nth-child(4){animation-delay:1.5s}
 .opt{transition:transform .2s var(--ease),box-shadow .2s,border-color .2s,opacity .3s}
 @media(hover:hover){button.opt:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,76,48,.1)}}
 button.opt:not(:disabled):active{transform:scale(.98)}
@@ -323,15 +325,15 @@ button.opt:not(:disabled):active{transform:scale(.98)}
 .beat .age{margin:0}
 .ybars{display:flex;justify-content:center;gap:6px;margin:8px auto 4px}
 .yb{flex:1 1 0;max-width:32px;min-width:0;display:grid;grid-template-rows:16px 38px 16px 38px 16px}
-.yb i{grid-row:2;align-self:end;height:var(--h);min-height:2px;border-radius:3px 3px 1px 1px;background:#7fc79c;transform-origin:50% 100%;animation:yUp 1s var(--ease) calc(var(--i) * 220ms + .5s) both}
+.yb i{grid-row:2;align-self:end;height:var(--h);min-height:2px;border-radius:3px 3px 1px 1px;background:#7fc79c;transform-origin:50% 100%;animation:yUp 1s var(--ease) calc(var(--i) * 160ms + .4s) both}
 .yb.dn i{grid-row:4;align-self:start;border-radius:1px 1px 3px 3px;background:#e59a86;transform-origin:50% 0}
 .yb.fk i{background:#a9b5ad}
 .yb em{grid-row:3;align-self:center;font-style:normal;font-size:.62rem;color:#b9cdbf;text-align:center;line-height:1;white-space:nowrap}
-.yb b{grid-row:1;align-self:end;margin:0 -14px 2px;translate:0 calc(38px - var(--h));animation:sIn .8s var(--ease) calc(var(--i) * 220ms + 1.2s) both;font-size:.68rem;color:#fff;text-align:center;white-space:nowrap;line-height:1.2}
+.yb b{grid-row:1;align-self:end;margin:0 -14px 2px;translate:0 calc(38px - var(--h));animation:sIn .8s var(--ease) calc(var(--i) * 160ms + 1s) both;font-size:.68rem;color:#fff;text-align:center;white-space:nowrap;line-height:1.2}
 .yb.dn b{grid-row:5;align-self:start;margin:2px -14px 0;translate:0 calc(var(--h) - 38px)}
 @keyframes yUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .ycap{font-size:.74rem;color:#b9cdbf;margin:0 0 12px;line-height:1.4}
-.beat li{display:flex;align-items:center;gap:10px;animation:sIn .9s var(--ease) calc(var(--i) * 450ms + var(--l0, 1.2s)) both}
+.beat li{display:flex;align-items:center;gap:10px;animation:sIn .9s var(--ease) calc(var(--i) * 350ms + var(--l0, 1.2s)) both}
 .beat li .ev{background:rgba(255,255,255,.12);color:#cfe6d6}.beat li .ev.good{background:rgba(230,198,120,.2);color:var(--gold-l)}
 .beat li.big{background:rgba(230,198,120,.14)}
 .spark{position:fixed;z-index:61;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--gold-l);pointer-events:none}
@@ -340,6 +342,68 @@ button.opt:not(:disabled):active{transform:scale(.98)}
 .mom .ag.ev{width:40px;height:40px;border-radius:13px}
 .mom .lat{font-size:.9rem;color:var(--green2);font-style:italic}
 @media(max-width:560px){.ev{width:46px;height:46px;border-radius:14px}.life{max-width:none;margin:0 8px}.ybars{gap:4px}.mom .ag.ev{width:34px;height:34px}}
+/* where the monthly saving goes */
+.plans{border:0;margin:18px 0 0;padding:0}
+.plans legend{font-weight:700;color:var(--green);font-size:.98rem;padding:0;margin-bottom:2px}
+.plans .ph{font-size:.82rem;color:var(--muted);margin:0 0 10px}
+.pl{display:grid;gap:8px}
+.pl label{display:grid;grid-template-columns:22px 1fr;gap:2px 10px;align-items:start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--cream);cursor:pointer;transition:border-color .3s,background .3s}
+.pl label:hover{border-color:var(--gold-l)}
+.pl input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--green)}
+.pl b{color:var(--green);font-size:.96rem}
+.pl small{grid-column:2;color:var(--muted);font-size:.84rem;line-height:1.45}
+.pl label.on{border-color:var(--green2);background:#fff;box-shadow:0 0 0 3px rgba(31,107,69,.10)}
+.qh{font-size:.8rem;font-weight:700;color:var(--muted);margin:12px 0 6px}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{border:1.5px solid var(--line);background:var(--cream);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:600;min-height:38px;transition:background .3s,border-color .3s,color .3s}
+.quick button:hover{border-color:var(--green2)}
+.quick button.on{border-color:var(--green2);background:var(--green2);color:#fff}
+.srows{display:grid;gap:8px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px 9px 12px;background:var(--cream);transition:border-color .3s,background .3s}
+.srow.on{background:#fff;border-color:var(--green2)}
+.srow .sn{display:flex;align-items:center;gap:8px;color:var(--green);font-size:.95rem;line-height:1.3}
+.srow small{grid-column:1/-1;color:var(--muted);font-size:.8rem;line-height:1.4}
+.sw{width:11px;height:11px;border-radius:3px;flex:none}
+.st{display:flex;align-items:center;gap:2px}
+.st button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--green2);background:#fff;color:var(--green2);font-size:1.3rem;font-weight:700;line-height:1;padding:0}
+.st button:disabled{opacity:.35;border-color:var(--line);color:var(--muted)}
+.st output{min-width:48px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--line);margin:12px 0 6px}
+.sbar i{display:block;height:100%;width:0;transition:width .6s var(--ease)}
+.k-sav{background:#9aa59f}.k-fd{background:var(--green2)}.k-gold{background:var(--gold)}.k-nifty{background:#2d6a86}
+.sum{font-size:.86rem;color:var(--muted);margin:4px 0 0;min-height:2.8em;line-height:1.45}
+.sum.done{color:var(--ink)}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pbtns .pkeep{margin:0}
+.puse{border:1.5px solid var(--green2);background:var(--green2);color:#fff;border-radius:999px;padding:7px 18px;font-weight:700;font-size:.88rem}
+.puse:disabled{opacity:.4}
+.pnote{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:720px;margin:0 auto 12px;padding:9px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:.9rem}
+.pbar b{color:var(--green)}
+.pbar button{border:1.5px solid var(--green2);background:#fff;color:var(--green2);border-radius:999px;padding:5px 14px;font-weight:600;font-size:.84rem}
+.pbar button:hover{background:var(--green2);color:#fff}
+.pchg{max-width:720px;margin:0 auto 14px;background:#fff;border:1px solid var(--gold-l);border-radius:14px;padding:14px}
+.pchg h3{font-size:1.05rem;margin:0 0 4px}
+.pchg .ph{font-size:.86rem;color:var(--muted);margin:0}
+.pkeep{margin-top:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 16px;font-weight:600;font-size:.88rem}
+.pkeep:hover{border-color:var(--green2)}
+.went{margin:12px auto 0;max-width:380px;text-align:left;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 14px;font-size:.88rem;animation:sIn .9s var(--ease) var(--l1,2.4s) both}
+.went h4{margin:0 0 6px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-l);font-weight:700}
+.went dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:0}
+.went dt{color:#cfe0d5}.went dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:#fff}
+.went dd.dn{color:#f0b9a8}.went dd.tot{border-top:1px solid rgba(255,255,255,.2);padding-top:3px}
+.went p{margin:8px 0 0;font-size:.8rem;color:#b9cdbf;line-height:1.45}
+.alt .ar2{display:grid;grid-template-columns:minmax(0,9.5em) 1fr auto;gap:8px;align-items:center;font-size:.86rem;margin:7px 0}
+.alt .ar2 span{color:var(--ink)}.alt .ar2.me span{font-weight:700;color:var(--green)}
+.alt .tk{height:10px;background:#f1ecdc;border-radius:6px;overflow:hidden}
+.alt .tk i{display:block;height:100%;width:var(--w);background:#9fbfab;border-radius:6px}
+.alt .ar2.me .tk i{background:var(--green2)}
+.alt .ar2 b{font-variant-numeric:tabular-nums;font-size:.84rem;color:var(--green)}
+.alt .cap{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+.end.first .alt .tk i{animation:eGrowX 2s cubic-bezier(.22,.61,.36,1) 1.2s both}
+.slx summary{cursor:pointer;font-weight:700;color:var(--green);font-family:Fraunces,Georgia,serif;font-size:1.1rem}
+.rdx summary{cursor:pointer;font-size:.84rem;color:var(--green2);margin-top:8px}
+main{padding-bottom:64px}
 </style>
 <script src="/js/track.js" defer></script>
 <script src="/js/step.js" defer></script>
@@ -364,6 +428,12 @@ button.opt:not(:disabled):active{transform:scale(.98)}
       <div class="f"><label for="fSave">Saved or invested a month</label><div class="money"><input id="fSave" inputmode="numeric" autocomplete="off" value="5,000"></div></div>
     </div>
     <p class="left" id="left" aria-live="polite"></p>
+    <fieldset class="plans" id="plans">
+      <legend>Where does your monthly saving go?</legend>
+      <p class="ph">Split it any way you like, in steps of 10%. You can change it later in the game.</p>
+      <div id="planList"></div>
+      <p class="pnote">What each did from 2000 to 2025, after rising prices, before tax and fees. The past does not promise the future.</p>
+    </fieldset>
     <details class="details" id="more">
       <summary>Add more detail (optional)</summary>
       <div class="grid">
@@ -397,6 +467,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
       <p class="mhelp">Savings is cash you can use. Invested is money put to work. Owed is your loans. Calm is how settled life feels, out of 100.</p>
     </div>
   </div>
+  <div class="wrap"><div class="pbar" id="pbar" hidden></div><div class="pchg" id="pchg" hidden></div></div>
   <div class="stage" id="stage" aria-live="polite"></div>
 </section>
 
@@ -406,7 +477,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     <div class="bh"><div class="age" id="bAge"></div></div><div class="yr" id="bYr" aria-hidden="true"></div>
     <div class="yrs" id="bYrs"></div>
     <ul id="bList"></ul>
-    <div class="inv" id="bInv"></div>
+    <div class="went" id="bWent" hidden></div>
     <button class="bgo" id="bGo" type="button">Continue</button>
   </div>
 </div>
@@ -434,7 +505,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
   var MONEY = ['fPay', 'fSave', 'fSav', 'fLoan', 'fEmi', 'fHealth', 'fLife'];
   MONEY.forEach(function (id) { var el = $(id); el.addEventListener('blur', function () { var v = parseR(el.value); el.value = v == null ? '' : G.commas(v); }); });
   function raw() {
-    var o = { age: parseR($('fAge').value), pay: parseR($('fPay').value), save: parseR($('fSave').value) };
+    var o = { age: parseR($('fAge').value), pay: parseR($('fPay').value), save: parseR($('fSave').value), plan: chosenPlan() };
     if ($('more').open) {
       o.savings = parseR($('fSav').value); o.stop = parseR($('fStop').value); o.loan = parseR($('fLoan').value);
       o.emi = parseR($('fEmi').value); o.health = parseR($('fHealth').value); o.life = parseR($('fLife').value);
@@ -444,7 +515,12 @@ button.opt:not(:disabled):active{transform:scale(.98)}
   function hints() {
     var o = raw(); if (!(o.pay >= 5000)) { $('left').textContent = ''; return; }
     var df = G.defaults(o), left = df.pay - df.save - df.emi;
-    $('left').innerHTML = left > 0 ? 'Leaves <b>' + esc(G.inr(left)) + '</b> a month to live on.' : '';
+    var raw0 = raw(), asm = [];
+    if (raw0.stop == null) asm.push('you stop work at ' + df.stop);
+    if (raw0.savings == null) asm.push('you have ' + G.inr(df.savings) + ' saved');
+    if (raw0.health == null) asm.push(df.health ? 'you have ' + G.short(df.health) + ' health cover' : 'you have no health cover');
+    asm.push('your pay rises ' + df.raise + '% a year');
+    $('left').innerHTML = (left > 0 ? 'Leaves <b>' + esc(G.inr(left)) + '</b> a month to live on.' : '') + '<span class="asm">The game also assumes ' + esc(asm.length > 1 ? asm.slice(0, -1).join(', ') + ' and ' + asm[asm.length - 1] : asm[0]) + '. You can change these under Add more detail.</span>';
     $('fSav').placeholder = G.commas(df.savings); $('fStop').placeholder = String(df.stop);
     $('fLoan').placeholder = '0'; $('fEmi').placeholder = '0'; $('fLife').placeholder = '0';
     $('fHealth').placeholder = G.commas(df.health);
@@ -453,28 +529,83 @@ button.opt:not(:disabled):active{transform:scale(.98)}
   $('more').addEventListener('toggle', hints);
   hints();
   var C = window.YoyCast;
+  var PLAN_LINE = {
+    sav: 'Safe and easy to reach. It stayed about 2.4% a year behind rising prices.',
+    fd: 'Safe. About 1% a year ahead of prices, but behind them in 8 of the 26 years.',
+    gold: 'About 7% a year ahead of prices, but uneven: down 12% in 2013 and again in 2014.',
+    nifty: 'About 7% a year ahead of prices, with deep falls: down 55% in 2008, up 58% in 2009.' };
+  var QUICK = [['fd', 'All in FDs'], ['s0f7g1n2', 'Mostly safe'], ['mix', 'Half FD, half Nifty 50'], ['s0f4g2n4', 'Spread out'], ['s0f2g1n7', 'Mostly shares'], ['nifty', 'All in Nifty 50']];
+  function pctS(r) { var n = Math.round(Math.abs(r) * 1000) / 10; n = n >= 10 ? Math.round(n) : n; return (r < 0 ? '−' : '') + n + '%'; }
+  /* the split picker: ready-made splits, then a − / + stepper for each place, in steps of 10% */
+  function splitUI(box, start, fn) {
+    var w = start ? G.split(start) : { sav: 0, fd: 0, gold: 0, nifty: 0 }, said = '';
+    var h = '<p class="qh">Ready-made splits</p><div class="quick">' + QUICK.map(function (q) { return '<button type="button" data-split="' + q[0] + '">' + esc(q[1]) + '</button>'; }).join('') + '</div>';
+    h += '<p class="qh">Or set your own</p><div class="srows">' + G.ASSETS.map(function (k) {
+      var nm = G.ASSET_NAME[k].charAt(0).toUpperCase() + G.ASSET_NAME[k].slice(1);
+      return '<div class="srow" data-k="' + k + '"><b class="sn"><i class="sw k-' + k + '"></i>' + esc(nm) + '</b><div class="st"><button type="button" class="mn" aria-label="Less in ' + esc(G.ASSET_NAME[k]) + '">−</button><output aria-live="off">0%</output><button type="button" class="ad" aria-label="More in ' + esc(G.ASSET_NAME[k]) + '">+</button></div><small>' + esc(PLAN_LINE[k]) + '</small></div>';
+    }).join('') + '</div><div class="sbar" aria-hidden="true">' + G.ASSETS.map(function (k) { return '<i class="k-' + k + '"></i>'; }).join('') + '</div><p class="sum" aria-live="polite"></p>';
+    box.innerHTML = h;
+    var left = function () { return 10 - G.ASSETS.reduce(function (a, k) { return a + w[k]; }, 0); };
+    box.code = function () { return left() === 0 ? G.codeOf(w) : ''; };
+    box.left = function () { return left() * 10; };
+    function draw() {
+      var lf = left(), code = lf === 0 ? G.codeOf(w) : '';
+      G.ASSETS.forEach(function (k) { var r = box.querySelector('.srow[data-k="' + k + '"]'); r.querySelector('output').textContent = w[k] * 10 + '%'; r.classList.toggle('on', w[k] > 0); r.querySelector('.mn').disabled = w[k] === 0; r.querySelector('.ad').disabled = w[k] === 10;
+        box.querySelector('.sbar .k-' + k).style.width = w[k] * 10 + '%'; });
+      [].forEach.call(box.querySelectorAll('.quick button'), function (b) { var on = b.getAttribute('data-split') === code; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      var sm = box.querySelector('.sum'), t;
+      if (lf === 10) t = 'Pick a ready-made split, or press + to place your saving.';
+      else if (lf > 0) t = (said ? said + ' ' : '') + 'Still to place: ' + lf * 10 + '%.';
+      else { var q = G.pastOf(code); t = (said ? said + ' ' : '') + 'This split from 2000 to 2025: ' + (q.avg >= 0 ? 'about ' + pctS(q.avg) + ' a year ahead of rising prices' : 'about ' + pctS(-q.avg) + ' a year behind rising prices') + '. Its worst year was ' + q.loY + ' (' + pctS(q.lo) + '), and it fell behind prices in ' + q.neg + ' of the ' + q.n + ' years.'; }
+      sm.textContent = t; sm.classList.toggle('done', lf === 0); said = '';
+      if (fn) fn(code);
+    }
+    [].forEach.call(box.querySelectorAll('.quick button'), function (b) { b.addEventListener('click', function () { w = G.split(b.getAttribute('data-split')); draw(); }); });
+    [].forEach.call(box.querySelectorAll('.srow'), function (r) {
+      var k = r.getAttribute('data-k');
+      r.querySelector('.mn').addEventListener('click', function () { if (w[k] > 0) { w[k]--; draw(); } });
+      r.querySelector('.ad').addEventListener('click', function () {
+        if (w[k] >= 10) return;
+        if (left() === 0) { var from = G.ASSETS.filter(function (x) { return x !== k && w[x] > 0; }).sort(function (a, b) { return w[b] - w[a]; })[0]; if (!from) return; w[from]--; said = 'Moved 10% from ' + G.ASSET_NAME[from] + '.'; }
+        w[k]++; draw(); });
+    });
+    draw();
+    return box;
+  }
+  function chosenPlan() { return $('planList').code ? $('planList').code() : ''; }
+  function planErr() { var l = $('planList').left ? $('planList').left() : 100; return l === 100 ? 'Pick where your monthly saving goes, just above.' : 'Place the last ' + l + '% of your saving, just above.'; }
+  splitUI($('planList'), '', function () { if (/saving goes|of your saving/.test($('setupErr').textContent)) $('setupErr').textContent = ''; });
+  var exampleFilled = false;
+  ['fAge', 'fPay', 'fSave'].forEach(function (id) { $(id).addEventListener('input', function () { exampleFilled = false; }); });
   function fill(o) {
     $('fAge').value = o.age; $('fPay').value = G.commas(o.pay); $('fSave').value = G.commas(o.save);
     $('fSav').value = G.commas(o.savings); $('fStop').value = o.stop; $('fLoan').value = G.commas(o.loan || 0);
     $('fEmi').value = G.commas(o.emi || 0); $('fHealth').value = G.commas(o.health || 0); $('fLife').value = G.commas(o.life || 0);
     $('more').open = true; hints();
+    if (o.plan) splitUI($('planList'), o.plan, function () { if (/saving goes|of your saving/.test($('setupErr').textContent)) $('setupErr').textContent = ''; });
   }
   $('setupForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var o = raw(), err = G.validate(o);
-    $('setupErr').textContent = err; if (err) return;
-    usedExample = false; setup(G.defaults(o), $('more').open);
+    var o = raw(), err = G.validate(o) || (o.plan ? '' : planErr());
+    $('setupErr').textContent = err;
+    if (err) { if (!o.plan && !G.validate(o)) { var fp = $('planList').querySelector('.quick button'); if ($('plans').scrollIntoView) $('plans').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); focusEl(fp); } return; }
+    usedExample = exampleFilled; setup(G.defaults(o), $('more').open);
   });
-  $('example').addEventListener('click', function () { usedExample = true; $('setupErr').textContent = ''; setup(G.defaults(G.EXAMPLE), false); });
+  $('example').addEventListener('click', function () {
+    fill(Object.assign({}, G.EXAMPLE, { plan: chosenPlan() })); exampleFilled = true;
+    if (chosenPlan()) { $('setupErr').textContent = ''; usedExample = true; setup(G.defaults(raw()), true); return; }
+    $('setupErr').textContent = 'The example numbers are in. Pick where the saving goes, just above, then press Start.';
+    if ($('plans').scrollIntoView) $('plans').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); focusEl($('planList').querySelector('.quick button'));
+  });
   function setup(o, detail) {
     var b = G.bands(o); b.used_example = usedExample; b.added_detail = !!detail;
-    ['age', 'pay', 'save', 'savings', 'loan', 'emi', 'health', 'life', 'stop'].forEach(function (k) { if (typeof o[k] === 'number') b[k] = o[k]; });
+    ['age', 'pay', 'save', 'savings', 'loan', 'emi', 'health', 'life', 'stop'].forEach(function (k) { if (typeof o[k] === 'number') b[k] = o[k]; }); b.plan = o.plan;
     T('game_setup', b); begin(o, newSeed());
   }
 
   function begin(o, sd) {
     capShown = false;
-    inp = o; seed = sd; sched = G.schedule(inp, seed); dec = []; idx = 0; t0 = Date.now(); last = {};
+    o.plans = []; inp = o; seed = sd; sched = G.schedule(inp, seed); dec = []; idx = 0; t0 = Date.now(); last = {};
     T('game_start', { seed: seed });
     $('setup').hidden = true; $('end').hidden = true; $('game').hidden = false;
     var a0 = sched[0].age, a1 = sched[sched.length - 1].age;
@@ -535,14 +666,14 @@ button.opt:not(:disabled):active{transform:scale(.98)}
         h += '<button class="opt" type="button" data-i="' + i + '"><span class="lb">' + esc(o.input.none.lb) + '</span><span class="ch">' + chipsHtml([o.input.none.chip]) + '</span></button>';
       } else if (o.input) {
         var v = G.inputDef(c, i, cur), mx = G.inputMax(c, i, cur);
-        h += '<div class="opt typed" data-i="' + i + '"><label class="lb" for="amt">' + esc(o.lb) + '</label><div class="row"><div class="money"><input id="amt" inputmode="numeric" autocomplete="off" value="' + G.commas(v) + '" data-max="' + Math.round(mx) + '"></div><button class="pk" type="button">Choose</button></div>';
+        h += '<div class="opt typed" data-i="' + i + '"><label class="lb" for="amt">' + esc(G.lbOf(c, i, cur)) + '</label><div class="row"><div class="money"><input id="amt" inputmode="numeric" autocomplete="off" value="' + G.commas(v) + '" data-max="' + Math.round(mx) + '"></div><button class="pk" type="button">Choose</button></div>';
         h += '<span class="ch" data-c="' + i + '">' + chipsHtml(G.chips(c, i, cur, v)) + '</span></div>';
       } else {
-        h += '<button class="opt" type="button" data-i="' + i + '"><span class="lb">' + esc(o.lb) + '</span><span class="ch">' + chipsHtml(G.chips(c, i, cur)) + '</span></button>';
+        h += '<button class="opt" type="button" data-i="' + i + '"><span class="lb">' + esc(G.lbOf(c, i, cur)) + '</span><span class="ch">' + chipsHtml(G.chips(c, i, cur)) + '</span></button>';
       }
     });
     h += '</div></article>';
-    $('stage').innerHTML = h;
+    $('stage').innerHTML = h; planBar();
     focusEl($('cardTxt'));
     var ai = $('amt');
     if (ai) {
@@ -555,10 +686,31 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     }
     [].forEach.call($('stage').querySelectorAll('button.opt'), function (b) { b.addEventListener('click', function () { pick(+b.getAttribute('data-i')); }); });
   }
+  function planBar() {
+    var pb = $('pbar'), work = cur.age < inp.stop; $('pchg').hidden = true;
+    if (cur.safe) { pb.innerHTML = '<span>Your investments are in <b>safe deposits</b>.</span>'; pb.hidden = false; return; }
+    pb.innerHTML = '<span>' + (work ? 'Your ' + esc(G.inr(inp.save)) + ' a month goes into' : 'Your investments are in') + ' <b>' + esc(G.nameOf(cur.plan)) + '</b>.</span><button type="button" id="pChange">Change</button>';
+    pb.hidden = false;
+    $('pChange').addEventListener('click', function () {
+      var bx = $('pchg'); bx.innerHTML = '<h3 tabindex="-1">Where should it go from now?</h3><p class="ph">The money already invested moves to the new split too.</p><div id="pSplit"></div><p class="pnote">Past years, after rising prices, before tax and fees. The past does not promise the future.</p><div class="pbtns"><button type="button" class="puse" id="pUse">Use this split</button><button type="button" class="pkeep" id="pKeep">Keep it as it is</button></div>';
+      bx.hidden = false; pb.hidden = true;
+      var sp = splitUI($('pSplit'), cur.plan, function (c) { if ($('pUse')) $('pUse').disabled = !c; });
+      $('pUse').disabled = !sp.code();
+      $('pKeep').addEventListener('click', function () { bx.hidden = true; pb.hidden = false; focusEl($('pChange')); });
+      $('pUse').addEventListener('click', function () {
+        var v = sp.code(); if (!v) return;
+        var age = sched[idx].age; inp.plans = (inp.plans || []).filter(function (x) { return x.age !== age; });
+        var was = G.run(Object.assign({}, inp), seed, dec, age).plan; if (v !== was) inp.plans.push({ age: age, plan: v });
+        T('game_plan_change', { plan: v, age: age }); showCard();
+      });
+      focusEl(bx.querySelector('h3'));
+    });
+  }
   function typedVal() { var ai = $('amt'), v = parseR(ai.value); return Math.max(0, Math.min(+ai.getAttribute('data-max'), v == null ? 0 : v)); }
   function pick(i) {
     var sl = sched[idx], c = G.CARDS[sl.id], o = c.opts[i], v = o.input ? ($('amt') ? typedVal() : 0) : undefined;
     if ($('stage').querySelector('.result')) return;
+    $('pbar').hidden = true; $('pchg').hidden = true;
     dec.push({ age: sl.age, id: sl.id, opt: i, amt: v });
     T('game_card', { card_id: sl.id, choice_index: i, age: sl.age });
     [].forEach.call($('stage').querySelectorAll('.opt'), function (b) { var j = +b.getAttribute('data-i'); if (b.tagName === 'BUTTON') b.disabled = true; else b.style.opacity = j === i ? '1' : '.45'; if (j === i) b.classList.add('pick'); });
@@ -634,19 +786,44 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     });
     if (!final) {
       var has = {}; after.loans.forEach(function (l) { has[l.name] = 1; });
-      before.loans.forEach(function (l) { if (!has[l.name] && !seen[l.name]) { seen[l.name] = 1; out.push({ k: 'paid', big: true, text: paidOff(l.name) }); } });
+      var still = G.owed(after) + after.short, told = false;
+      before.loans.forEach(function (l) { if (!has[l.name] && !seen[l.name]) { seen[l.name] = 1; out.push({ k: 'paid', big: true, text: paidOff(l.name) + (!told && still >= 1000 ? ' You still owe ' + S(still) + ' on other loans.' : '') }); told = true; } });
       var hit = 0; [1e5, 5e5, 1e6, 2.5e6, 5e6, 1e7, 2.5e7, 5e7, 1e8].forEach(function (m) { if (before.pot < m && after.pot >= m) hit = m; });
       if (hit) out.push({ k: 'up', big: true, text: 'Your investments passed ' + S(hit) + '.' });
       if (after.age < inp.stop && after.pay >= before.pay * 1.1) out.push({ k: 'pay', text: 'Your pay is now ' + G.inr(Math.round(after.pay / 500) * 500) + ' a month, in today\'s rupees.' });
     }
     return out.slice(0, 4);
   }
-  var capShown = false, lastYs = [];
+  var capShown = false, lastYs = [], lastBars = [];
+  var PLAN_FOR = { sav: 'a savings account', fd: 'fixed deposits', gold: 'gold', nifty: 'the Nifty 50', mix: 'half FD, half Nifty 50' };
+  function pct(r) { var n = Math.round(Math.abs(r) * 100); return n === 0 ? 'about 0%' : (r >= 0 ? '+' : '−') + n + '%'; }
+  /* where the invested money went over the years that just passed */
+  function wentHtml(a, b, before, after) {
+    if (after.age <= a) return '';
+    var t0 = before.tot, t1 = after.tot, pin = t1.pin - t0.pin, pout = t1.pout - t0.pout, mk = t1.mkt - t0.mkt, cash = t1.bankAdd - t0.bankAdd;
+    if (before.pot < 1000 && after.pot < 1000 && pin < 1000) return '';
+    var row = function (l, v, c) { return '<dt>' + esc(l) + '</dt><dd' + (c ? ' class="' + c + '"' : '') + '>' + esc(v) + '</dd>'; };
+    var h = '<h4>Where your investments went</h4><dl>' + row('At ' + a, S(before.pot));
+    if (pin >= 1000) h += row('You put in', '+' + S(pin));
+    if (pout >= 1000) h += row('Taken out to pay for things', '−' + S(pout), 'dn');
+    if (Math.abs(mk) >= 1000) h += row(mk >= 0 ? 'What it earned' : 'What it lost', (mk >= 0 ? '+' : '−') + S(Math.abs(mk)), mk >= 0 ? '' : 'dn');
+    h += row('At ' + after.age, S(after.pot), 'tot') + '</dl>';
+    var real = lastBars.filter(function (q) { return q.real; }), p = '';
+    if (real.length >= 2 && !before.safe) {
+      var hi = real.reduce(function (m, q) { return q.r > m.r ? q : m; }), lo = real.reduce(function (m, q) { return q.r < m.r ? q : m; });
+      p = 'For ' + (PLAN_FOR[before.plan] || 'your split') + ', ' + hi.y + ' was the best of these years (' + pct(hi.r) + ') and ' + lo.y + (lo.r < 0 ? ' the worst (' : ' the weakest (') + pct(lo.r) + '), after rising prices.';
+    }
+    var bk = after.bank - before.bank;
+    if (cash >= 50000 && bk >= 50000) p += (p ? ' ' : '') + 'Your spare cash also grew by ' + S(bk) + '. Your split covers only the monthly saving, and spare cash earns less than prices rise.';
+    var wy = Math.max(0, Math.min(after.age, inp.stop) - a);
+    if (wy >= 2 && !(before.pause > 0) && pin < inp.save * 12 * wy * 0.5) p += (p ? ' ' : '') + 'In some of these years nothing was left to invest after bills and EMIs, so the monthly saving stopped.';
+    return h + (p ? '<p>' + esc(p) + '</p>' : '');
+  }
   function yearsHtml(a, b, before, after) {
     if (before.safe || b <= a) return '';
-    var n = Math.min(b - a, 14), st = G.marketStart(seed), ys = [], mx = 0.1, fake = false;
+    var n = Math.min(b - a, 14), st = G.marketStart(seed), ys = [], mx = 0.1, fake = false, pl = before.plan;
     for (var k = 0; k < n; k++) {
-      var t = a - inp.age + k, ri = (st + t) % G.RETS.length, r = after.mkt[t] || 0, real = Math.abs(r - G.RETS[ri]) < 1e-9;
+      var t = a - inp.age + k, ri = (st + t) % G.RETS.length, r = after.mkt[t] || 0, real = Math.abs(r - G.seriesOf(pl)[ri]) < 1e-9;
       ys.push({ y: G.RET_YEAR0 + ri, r: r, real: real }); mx = Math.max(mx, Math.abs(r)); if (!real) fake = true;
     }
     lastYs = ys.filter(function (q) { return q.real; }).map(function (q) { return q.y; });
@@ -655,26 +832,28 @@ button.opt:not(:disabled):active{transform:scale(.98)}
       var tag = (q === hi && q.r > 0.08) || (q === lo && q.r < -0.05) ? '<b>' + (q.r > 0 ? '+' : '−') + Math.round(Math.abs(q.r) * 100) + '%</b>' : '';
       return '<span class="yb ' + (q.r >= 0 ? 'up' : 'dn') + (q.real ? '' : ' fk') + '" style="--h:' + Math.max(2, Math.abs(q.r) / mx * 38).toFixed(1) + 'px;--i:' + k + '" title="' + (q.real ? q.y : 'After the crash') + ': ' + (Math.abs(q.r) < 0.0005 ? '' : q.r >= 0 ? '+' : '−') + (Math.abs(q.r) * 100).toFixed(1) + '%">' + tag + '<i></i><em>' + (q.real ? '’' + String(q.y).slice(2) : '·') + '</em></span>';
     }).join('') + '</div>';
-    if (capShown) return h + (fake ? '<p class="ycap">Grey bars follow the made-up crash.</p>' : '');
-    capShown = true;
-    return h + '<p class="ycap">Each bar is a real year from India\'s past: half in bank deposits, half in the Nifty 50, after rising prices.' + (fake ? ' Grey bars follow the made-up crash.' : '') + '</p>';
+    lastBars = ys;
+    if (capShown === pl) return h + (fake ? '<p class="ycap">Grey bars follow the made-up crash.</p>' : '');
+    capShown = pl;
+    return h + '<p class="ycap">Each bar is a real year from India\'s past for ' + esc(G.nameOf(pl)) + ', after rising prices.' + (fake ? ' Grey bars follow the made-up crash.' : '') + '</p>';
   }
   function beat(a) {
     var final = idx >= sched.length - 1, b = final ? G.END : sched[idx + 1].age;
     var before = G.run(inp, seed, dec, a), after = G.run(inp, seed, dec, b);
     var lines = lifeLines(a, b, before, after, final), to = b;
+    if (final && a >= inp.stop && !lines.length) { finish(); return; }
     $('bK').textContent = final ? 'The rest of your life' : (b - a) + ' years pass';
     $('bAge').textContent = a + ' → ' + (final ? inp.stop : b);
     if (final) { var stopS = G.run(inp, seed, dec, inp.stop); to = Math.max(a, inp.stop); $('bAge').textContent = a < inp.stop ? a + ' → ' + inp.stop : 'Age ' + a + ' on'; $('bYrs').innerHTML = a < inp.stop ? yearsHtml(a, inp.stop, before, stopS) : ''; after = stopS.age > a ? stopS : after; }
     else $('bYrs').innerHTML = yearsHtml(a, b, before, after);
     $('bList').innerHTML = lines.map(function (l, k) { return '<li style="--i:' + k + '"' + (l.big ? ' class="big"' : '') + '><span class="ev sm' + (l.big || l.k === 'pay' ? ' good' : '') + '">' + C.icon(l.k) + '</span><span>' + esc(l.text) + '</span></li>'; }).join('');
-    if (!$('bYrs').innerHTML) lastYs = [];
+    if (!$('bYrs').innerHTML) { lastYs = []; lastBars = []; }
     var shownTo = final ? Math.max(a, inp.stop) : b;
     if (final && !(a < inp.stop)) { $('bYr').textContent = ''; } else countAge(a, shownTo, lastYs);
-    var l0 = Math.min(3.4, 1 + (lastYs.length || 0) * 0.24); $('bList').style.setProperty('--l0', l0 + 's'); $('beat').style.setProperty('--l1', (l0 + $('bList').children.length * 0.45 + 0.5).toFixed(2) + 's');
+    var l0 = Math.min(2.6, 0.8 + (lastYs.length || 0) * 0.16); $('bList').style.setProperty('--l0', l0 + 's'); $('beat').style.setProperty('--l1', (l0 + $('bList').children.length * 0.45 + 0.5).toFixed(2) + 's');
     var bigs = $('bList').querySelectorAll('li.big .ev');
     [].forEach.call(bigs, function (e, k) { setTimeout(function () { if (!$('beat').hidden) sparks(e); }, l0 * 1000 + 800 + (+e.parentNode.style.getPropertyValue('--i') || 0) * 450 + k * 150); });
-    $('bInv').textContent = (before.pot > 0 || after.pot > 0) && !final ? 'Invested ' + S(before.pot) + ' → ' + S(after.pot) : '';
+    var wb = $('bWent'), wh = final ? (to > a ? wentHtml(a, to, before, after) : '') : wentHtml(a, b, before, after); wb.innerHTML = wh; wb.hidden = !wh;
     $('beat').hidden = false; $('beat').classList.toggle('still', !!reduce);
     if (!final) meters(after);
     var gone = false;
@@ -692,15 +871,17 @@ button.opt:not(:disabled):active{transform:scale(.98)}
   function chart(o, base, stop, x) {
     var vw = document.documentElement.clientWidth || 640, W = vw < 700 ? Math.max(280, vw - 76) : 640, H = W < 640 ? Math.round(240 * Math.max(0.8, W / 640)) : 240, P = { l: 66, r: 12, t: 18, b: 26 }, h = o.hist, a0 = h[0].age, a1 = h[h.length - 1].age;
     var vals = h.map(function (q) { return q.money; }).concat(base ? base.hist.map(function (q) { return q.money; }) : []);
-    var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(1, Math.max.apply(null, vals));
+    var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(1, Math.max.apply(null, vals)), clip = false;
+    /* deep debt late in life would squash the whole chart, so the floor stops a little below zero */
+    if (hi > 100000 && lo < -0.3 * hi) { lo = -0.3 * hi; clip = true; }
     var X = function (a) { return P.l + (a - a0) / Math.max(1, a1 - a0) * (W - P.l - P.r); };
     var Y = function (v) { return P.t + (hi - v) / (hi - lo) * (H - P.t - P.b); };
-    var pts = function (hs) { return hs.map(function (q) { return X(q.age).toFixed(1) + ',' + Y(q.money).toFixed(1); }).join(' '); };
+    var pts = function (hs) { return hs.map(function (q) { return X(q.age).toFixed(1) + ',' + Y(Math.max(lo, q.money)).toFixed(1); }).join(' '); };
     var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Your money by age, from ' + a0 + ' to ' + a1 + '. Highest ' + esc(S(hi)) + '.">';
     g += '<defs><linearGradient id="eGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e7d52" stop-opacity=".32"/><stop offset="1" stop-color="#2e7d52" stop-opacity="0"/></linearGradient></defs>';
     /* short labels so a minus sign is never cut off on a phone */
     var yl = function (v) { var a = Math.abs(v), m = v < 0 ? '−' : ''; if (a < 1000) return '₹0'; return m + '₹' + (a >= 1e7 ? (a / 1e7).toFixed(1).replace(/\.0$/, '') + ' Cr' : a >= 1e5 ? Math.round(a / 1e5) + ' L' : Math.round(a / 1e3) + 'k'); };
-    (lo < 0 ? [hi, 0, lo] : [hi, (hi + lo) / 2, lo]).forEach(function (v) { g += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#efe9d8"/><text x="' + (P.l - 14) + '" y="' + (Y(v) + 4) + '" font-size="11" text-anchor="end" fill="#56645d">' + esc(yl(v)) + '</text>'; });
+    (lo < 0 ? (clip ? [hi, 0] : [hi, 0, lo]) : [hi, (hi + lo) / 2, lo]).forEach(function (v) { g += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#efe9d8"/><text x="' + (P.l - 14) + '" y="' + (Y(v) + 4) + '" font-size="11" text-anchor="end" fill="#56645d">' + esc(yl(v)) + '</text>'; });
     if (lo < 0) g += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="#b4442f" stroke-dasharray="4 4"/>';
     /* the working years get a soft warm band, so the shape of a life is easy to see */
     if (stop > a0) g += '<rect class="wk" x="' + X(a0) + '" y="' + P.t + '" width="' + Math.max(0, X(Math.min(stop, a1)) - X(a0)) + '" height="' + (H - P.t - P.b) + '" fill="#fbf4e2"/><text x="' + (X(a0) + 6) + '" y="' + (P.t + 13) + '" font-size="10.5" fill="#8f6f22" letter-spacing=".06em">WORKING YEARS</text>';
@@ -719,6 +900,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
       if (dd.age < a0 || dd.age > a1) return; var q = G.at(o.s, dd.age);
       g += '<g class="mk" data-i="' + i + '" tabindex="0" role="button" aria-label="Choice ' + (i + 1) + ' at age ' + dd.age + '" style="animation-delay:' + (1.2 + i * 0.18).toFixed(2) + 's"><circle cx="' + X(dd.age) + '" cy="' + Y(q.money) + '" r="9" fill="#fff" stroke="#1f6b45" stroke-width="1.6"/><text x="' + X(dd.age) + '" y="' + (Y(q.money) + 3.6) + '" font-size="10" font-weight="700" text-anchor="middle" fill="#144c30">' + (i + 1) + '</text></g>';
     });
+    if (o.lastsTo < G.END && o.lastsTo > a0) g += '<line x1="' + X(o.lastsTo) + '" x2="' + X(o.lastsTo) + '" y1="' + P.t + '" y2="' + (H - P.b) + '" stroke="#b4442f" stroke-dasharray="2 4"/><text x="' + (X(o.lastsTo) + (X(o.lastsTo) > W - 120 ? -6 : 6)) + '" y="' + (H - P.b - 8) + '" font-size="10.5" fill="#b4442f" text-anchor="' + (X(o.lastsTo) > W - 120 ? 'end' : 'start') + '">Money runs out, ' + o.lastsTo + '</text>';
     for (var a = Math.ceil(a0 / 10) * 10; a <= a1; a += 10) g += '<text x="' + X(a) + '" y="' + (H - 8) + '" font-size="11" text-anchor="middle" fill="#56645d">' + a + '</text>';
     return g + '</svg>';
   }
@@ -749,7 +931,7 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     var ring = '<svg class="ring" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="' + r + '" fill="none" stroke="#efe9d8" stroke-width="8"/><circle class="rf" cx="42" cy="42" r="' + r + '" fill="none" stroke="' + (f >= 0.6 ? '#2e7d52' : f >= 0.3 ? '#c08a24' : '#b4442f') + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + L.toFixed(1) + '" stroke-dashoffset="' + (L * (1 - f)).toFixed(1) + '" style="--L:' + L.toFixed(1) + '" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="#144c30">' + (c.all ? '100+' : c.yrs + ' yrs') + '</text></svg>';
     return '<div class="tile"><span class="tl">When you stop at ' + x.stop + '</span><b class="tv cnt' + (o.money < 0 ? ' neg' : '') + '" data-v="' + Math.round(o.money) + '">' + esc(S(o.money)) + '</b><span class="ts">savings and investments, less loans</span></div>' +
       '<div class="tile tr">' + ring + '<span class="ts">' + (c.all ? 'your money carries you past 100' : c.yrs ? 'years your money carries you after work' : 'your money runs out as work stops') + '</span></div>' +
-      (best ? '<div class="tile tb"><span class="tl">Your best choice</span><b class="tv cnt" data-v="' + Math.round(best.diff) + '" data-p="+">+' + esc(S(best.diff)) + '</b><span class="ts">by 80, from “' + esc(best.picked) + '” at ' + best.age + '</span></div>' :
+      (best ? '<div class="tile tb"><span class="tl">Choice that helped most</span><b class="tv cnt" data-v="' + Math.round(best.diff) + '" data-p="+">+' + esc(S(best.diff)) + '</b><span class="ts">by 80, from “' + esc(best.picked) + '” at ' + best.age + '</span></div>' :
       '<div class="tile"><span class="tl">At 80</span><b class="tv' + (o.at80 < 0 ? ' neg' : '') + '">' + esc(S(o.at80)) + '</b><span class="ts">everything you own, home included, less loans</span></div>');
   }
   /* one small, realistic change, tried on the same life */
@@ -784,7 +966,8 @@ button.opt:not(:disabled):active{transform:scale(.98)}
         var dd = dec[+m.dataset.i], c = dd && G.CARDS[dd.id]; if (!c) return;
         box.querySelectorAll('.mk.on').forEach(function (z) { z.classList.remove('on'); }); m.classList.add('on');
         var res = BASE && BASE.s.outcomes ? BASE.s.outcomes[dd.age] : '';
-        tx.innerHTML = '<b>Age ' + dd.age + ' · ' + esc(c.kick) + '.</b> You chose “' + esc(G.optLb(c, dd.opt, dd.amt)) + '”. ' + esc(res || '');
+        var ps = G.run(inp, seed, dec.filter(function (q) { return q.age < dd.age; }), dd.age);
+        tx.innerHTML = '<b>Age ' + dd.age + ' · ' + esc(c.kick) + '.</b> You chose “' + esc(G.optLb(c, dd.opt, dd.amt, ps)) + '”. ' + esc(res || '');
       }
       m.addEventListener('click', say);
       m.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); say(); } });
@@ -812,10 +995,10 @@ button.opt:not(:disabled):active{transform:scale(.98)}
         x.fillStyle = '#e9e3d2'; x.fillRect(90, top + 40, 900, 2);
         var after = function () {
           if (--left > 0) return;
-          var fy = top + 330; x.fillStyle = '#e9e3d2'; x.fillRect(90, fy, 900, 2);
-          x.fillStyle = '#22332b'; x.font = '400 38px ' + sans; var y2 = wrap('One life, six money choices, played on India\u2019s real market years. What would yours be?', 900, fy + 80, 52);
-          x.fillStyle = '#144c30'; x.font = '700 44px ' + sans; x.fillText('yearonyear.in/play', 90, y2 + 40);
-          x.fillStyle = '#6b7a72'; x.font = '400 26px ' + sans; x.fillText('A game for learning. Past years are not a forecast.', 90, H - 70);
+          var fy = top + 320; x.fillStyle = '#e9e3d2'; x.fillRect(90, fy, 900, 2);
+          x.fillStyle = '#22332b'; x.font = '400 38px ' + sans; x.fillText('What would yours be?', 90, fy + 76);
+          x.fillStyle = '#144c30'; x.font = '700 44px ' + sans; x.fillText('yearonyear.in/play', 90, Math.min(fy + 140, H - 50));
+          if (fy + 200 <= H - 40) { x.fillStyle = '#6b7a72'; x.font = '400 26px ' + sans; x.fillText('A game for learning. Past years are not a forecast.', 90, Math.max(fy + 200, H - 70)); }
           try { cv.toBlob(function (b) { done(b || null); }, 'image/png'); } catch (e) { done(null); }
         };
         cells.forEach(function (c, k) {
@@ -857,6 +1040,23 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     li += '<li><span class="ev sm good">' + C.icon('retire') + '</span><span><b>At ' + endAge + ':</b> ' + wx(end) + ' ' + C.sky(end).word.toLowerCase() + ', calm ' + Math.round(end) + ' out of 100.</span></li>';
     return '<div class="panel feel"><h3>How it felt</h3>' + g + '<ul>' + li + '</ul></div>';
   }
+  /* the same life, same luck and same choices, with the saving in each place from the start */
+  function altHtml(o) {
+    var mine = !(inp.plans && inp.plans.length), ps = G.PLANS.slice(); if (ps.indexOf(inp.plan) < 0) ps.unshift(inp.plan);
+    var exp = mine ? inp.plan : inp.plans[inp.plans.length - 1].plan, fin = o.s, moved = '';
+    if (G.PLANS.indexOf(inp.plan) < 0) moved = (mine ? 'Your split was ' : 'Your first split was ') + G.shortOf(inp.plan) + '. ';
+    if (!fin.safe && fin.plan !== G.planOf(exp)) moved += 'A card choice moved your money to ' + G.nameOf(fin.plan) + ', and every row makes the same move. ';
+    else if (fin.safe) moved += 'Every row also makes your move to safe deposits. ';
+    var rows = ps.map(function (p) {
+      var oo = G.outcome(Object.assign({}, inp, { plan: p, plans: [] }), seed, dec); return { p: p, lb: p === inp.plan && G.PLANS.indexOf(p) < 0 ? (mine ? 'Your split' : 'Your first split') : G.PLAN_SHORT[p], o: oo, me: mine && p === inp.plan }; });
+    if (!mine) rows.push({ p: 'you', lb: 'What you did', o: o, me: true });
+    var top = Math.max(1, Math.max.apply(null, rows.map(function (r) { return r.o.money; })));
+    var last = function (q) { return q.money < 0 || q.lastsTo <= inp.stop + 1 ? 'runs out at once' : q.lastsTo >= G.END ? 'lasts past 100' : 'lasts to ' + q.lastsTo; };
+    var h = '<div class="panel alt"><h3>Same life, other places for your saving</h3>';
+    rows.forEach(function (r) { h += '<div class="ar2' + (r.me ? ' me' : '') + '"><span>' + esc(r.lb) + (r.me ? ' (you)' : '') + '</span><div class="tk"><i style="--w:' + Math.max(2, r.o.money / top * 100).toFixed(1) + '%"></i></div><b>' + esc(S(r.o.money)) + '</b></div>'; });
+    h += '<p class="cap">Money when you stop work at ' + inp.stop + '. Same luck and same choices; only where the monthly saving went is different. ' + esc(moved) + esc(rows.filter(function (r) { return r.me; })[0] ? 'Yours ' + last(rows.filter(function (r) { return r.me; })[0].o) + '. ' : '') + 'These replay India\'s past years, before tax and fees. With a different start year the order can change. The past does not promise the future.</p></div>';
+    return h;
+  }
   function finish() {
     var o = G.outcome(inp, seed, dec), arch = G.archetype(inp, o), hd = headline(o, inp);
     BASE = o; END_IN = Object.assign({}, inp); slid = {};
@@ -865,20 +1065,21 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     h += '<p class="arch"><b>' + esc(arch[0]) + '.</b> ' + esc(arch[1]) + '</p></div>';
     h += '<div class="tiles" id="eTiles">' + tiles(o, inp, mm) + '</div>';
     h += '<div class="eg">';
-    h += '<div class="panel g-ch"><h3>Your money by age</h3><div id="eChart">' + chart(o, null, inp.stop, dec) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div><p class="mkt" id="eMk">Tap a numbered dot to see the choice you made at that age.</p><p class="rd"><b>How to read it:</b> the green line is what you have at each age: savings plus investments, minus loans, not counting a home. The shaded part is your working years, and the gold dot is the age you stop. A gold ring, when there is one, marks your highest point. If the line drops below the red dashed line, you owe more than you have.</p></div>';
+    h += '<div class="panel g-ch"><h3>Your money by age</h3><p class="yrs">' + esc(yrsLine()) + '</p><div id="eChart">' + chart(o, null, inp.stop, dec) + '</div><div class="leg" id="eLeg" hidden><span><i></i>New numbers</span><span><i class="o"></i>Your game</span></div><p class="mkt" id="eMk">Tap a numbered dot to see the choice you made at that age.</p><details class="rdx"><summary>How to read this chart</summary><p class="rd">The green line is what you have at each age: savings plus investments, minus loans, not counting a home. The shaded part is your working years, and the gold dot is the age you stop. A gold ring, when there is one, marks your highest point. If the line drops below the red dashed line, you owe more than you have.</p></details></div>';
+    h += altHtml(o);
     h += feelHtml();
-    h += '<div class="panel g-mo"><h3>Choices that mattered</h3><ul class="mom" id="eMom">' + momHtml(mm, o.s) + '</ul></div>';
+    h += '<div class="panel g-mo"><h3>Choices that mattered</h3><p class="yrs">Each line keeps the same past years and changes only that one choice.</p><ul class="mom" id="eMom">' + momHtml(mm, o.s) + '</ul></div>';
     h += smallHtml(sc, inp) + '<div id="eStep"></div>';
-    h += '<div class="panel" id="eSl"><h3>Drag to try other numbers <span class="diff" id="eDiff" hidden></span></h3>';
+    h += '<details class="panel slx" id="eSl"><summary>Try other numbers <span class="diff" id="eDiff" hidden></span></summary>';
     sliders(inp).forEach(function (z) {
       h += '<div class="sl"><div class="row"><label for="s_' + z.k + '">' + esc(z.lb) + '</label><output id="o_' + z.k + '" for="s_' + z.k + '">' + esc(z.f(inp[z.k])) + '</output></div><input type="range" id="s_' + z.k + '" min="' + z.min + '" max="' + Math.round(z.max) + '" step="' + z.step + '" value="' + inp[z.k] + '"></div>';
     });
-    h += '<p class="lo" id="eLeft"></p><p class="lo">Same luck, same choices.</p></div>';
+    h += '<p class="lo" id="eLeft"></p><p class="lo">Same luck, same choices.</p></details>';
     h += '</div>';
     h += '<div id="eShare" hidden></div>';
     h += '<p class="hope">This was one possible life, played on past years. Your real one is still being written, and it changes the same way: one small choice at a time.</p>';
     h += '<div class="btns"><button class="b1" type="button" id="eSame">Same luck, different choices</button><button class="b2" type="button" id="eNew">Play with new luck</button><button class="b3" type="button" id="eNums">Change my numbers</button></div>';
-    h += '<p class="disc">The events are made up. Your markets followed India\'s real years from ' + G.marketYear(seed) + ' onward, wrapping back to 2000 after 2025: half bank deposits, half the Nifty 50 index, after rising prices. The crash card is made up, to show how a sudden fall feels. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="/">Back to Year on Year</a></p>';
+    h += '<p class="disc">The events are made up. Your investments followed India\'s real years from ' + G.marketYear(seed) + ' onward, wrapping back to 2000 after 2025, for where you put your saving, after rising prices and before tax. The crash card is made up, to show how a sudden fall feels. Past years are not a forecast. A game, not advice.</p><p class="disc"><a href="/">Back to Year on Year</a></p>';
     var root = $('endIn'); root.innerHTML = h;
     $('game').hidden = true; $('end').hidden = false; window.scrollTo(0, 0);
     if (!reduce) {
@@ -905,13 +1106,17 @@ button.opt:not(:disabled):active{transform:scale(.98)}
     if (sc) $('eTry').addEventListener('click', function () {
       ['save', 'spend'].forEach(function (k) { END_IN[k] = sc.nx[k]; var el = $('s_' + k); el.value = sc.nx[k]; $('o_' + k).textContent = G.inr(sc.nx[k]); });
       T('game_small_change', { step: sc.step }); relive(true);
-      var p = $('eSl'); if (p && p.scrollIntoView) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      var p = $('eSl'); if (p) p.open = true; if (p && p.scrollIntoView) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     });
     T('game_end', { archetype: slug(arch[0]), net_band: G.netBand(o.money), money_at_stop: Math.round(o.money / 1000) * 1000, lasts_to: o.lastsTo >= G.END ? '100+' : String(o.lastsTo), cards: dec.length, seconds: Math.round((Date.now() - t0) / 1000) });
     $('eSame').addEventListener('click', function () { T('game_replay', { mode: 'same_luck' }); begin(Object.assign({}, END_IN), seed); });
     $('eNew').addEventListener('click', function () { T('game_replay', { mode: 'new_luck' }); begin(Object.assign({}, END_IN), newSeed()); });
     $('eNums').addEventListener('click', function () { T('game_replay', { mode: 'change_numbers' }); fill(END_IN); $('end').hidden = true; $('setup').hidden = false; window.scrollTo(0, 0); focusEl($('fAge')); });
     focusEl($('eT'));
+  }
+  function yrsLine() {
+    var y = G.marketYear(seed);
+    return 'Your investments went through India\'s real years from ' + y + (y > 2000 ? ' to 2025, then from 2000 again' : ' onward') + '. A different start year changes the result a lot, which is luck, not your choices. Play with new luck to see.';
   }
   function leftLine(x) {
     var left = x.pay - x.save - x.spend - x.emi, el = $('eLeft');

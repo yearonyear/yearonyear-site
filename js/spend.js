@@ -212,7 +212,7 @@
       dots.querySelectorAll('i').forEach(function (el) { el.className = +el.dataset.a < age ? 'gone' : ''; });
       var e = null; for (var j = 0; j < LIFE.length; j++) if (age >= LIFE[j][0]) { e = LIFE[j]; break; }
       $('spAgeSay').textContent = e
-        ? 'In India, people who reach ' + e[0] + ' live about ' + String(e[1]).replace('.0', '') + ' more years on average. Many live well past that, so planning to ' + END + ' keeps you from running short.'
+        ? 'In India, people ' + (e[0] === 85 ? 'aged 85 and over' : 'who reach ' + e[0]) + ' live about ' + String(e[1]).replace('.0', '') + ' more years on average. Many live well past that, so planning to ' + END + ' keeps you from running short.'
         : 'People in India who reach 60 live about 18 more years on average, and many live well past that. So plan for longer than feels likely.';
     }
     a.addEventListener('input', function () {

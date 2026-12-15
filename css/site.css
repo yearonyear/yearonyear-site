@@ -857,7 +857,6 @@ footer .social a{margin:0}
 .sp-hurt .gchips{margin-bottom:6px}
 .sp-mixes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .sp-mx{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fffdf7}
-.sp-mx.ok{background:#f3f8f4;border-color:#cfe0d6}
 .sp-mn{margin:0 0 8px!important}
 .sp-mn b{display:block;font-family:Fraunces,Georgia,serif;font-weight:500;color:var(--green);font-size:1.02rem}
 .sp-mn span{font-size:.8rem;color:var(--muted)}
@@ -868,8 +867,6 @@ footer .social a{margin:0}
 .sp-mt i.c{background:#c97a5a}
 .sp-mt i.l{background:var(--green2)}
 .sp-mt em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--gold-d);border-radius:1px}
-.sp-mk{margin:8px 0 0!important;font-size:.8rem!important;color:var(--muted)!important}
-.sp-mx.ok .sp-mk{color:var(--green2)!important;font-weight:600}
 #spHurtOut.sp-in{animation:spFade 1s var(--calm) both}
 @keyframes spFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .sp-dots{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 4px}

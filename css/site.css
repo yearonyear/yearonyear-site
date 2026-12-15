@@ -825,7 +825,7 @@ footer .social a{margin:0}
 .trap .tc:hover{background:#eef5ef;color:var(--green)}
 .tmarks i.mh{background:#e3c47e}.trap .lesson.mh{border-left-color:#c9a447}
 .upi,.fapp{position:relative;overflow:hidden}
-.wm{position:absolute;top:8px;right:-26px;transform:rotate(35deg);font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.08em;padding:2px 30px;background:#e3c47e;color:#3b2d0a}
+.upi .wm,.fapp .wm{position:absolute;top:8px;right:-26px;transform:rotate(35deg);font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.08em;padding:2px 30px;background:#e3c47e;color:#3b2d0a}
 .sph-body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Ctext x='20' y='90' transform='rotate(-25 110 70)' font-family='Arial' font-weight='700' font-size='22' fill='%23000' fill-opacity='.05'%3EPRACTICE%3C/text%3E%3C/svg%3E")}
 .sph-wa .sph-body{background-color:#ece5d8}
 .sph-call .sph-body,.sph-video .sph-body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Ctext x='20' y='90' transform='rotate(-25 110 70)' font-family='Arial' font-weight='700' font-size='22' fill='%23fff' fill-opacity='.06'%3EPRACTICE%3C/text%3E%3C/svg%3E"),linear-gradient(#24342c,#14201a)}

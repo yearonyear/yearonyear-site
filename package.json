@@ -1,8 +1,11 @@
 {
   "name": "yearonyear-site",
   "private": true,
-  "description": "Year on Year website. Static pages plus two small Netlify Functions for anonymous visitor analytics.",
+  "description": "Year on Year website. Static pages plus two small functions for anonymous visitor counts (Cloudflare Pages Functions in functions/, older Netlify versions in netlify/functions/).",
   "dependencies": {
     "@netlify/blobs": "8.2.0"
+  },
+  "scripts": {
+    "build": "node checks/keep-links.mjs && rm -rf dist && mkdir dist && cp -r index.html 404.html _headers grow goals spend time-machine ready safe puzzles about play privacy disclaimer stats assets css js favicon.ico favicon-32.png apple-touch-icon.png robots.txt sitemap.xml dist/"
   }
 }

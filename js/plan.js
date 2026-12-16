@@ -144,10 +144,17 @@
       bars.querySelectorAll('b[data-v]').forEach(function (b) { b._v = 100000; glide(b, +b.dataset.v, rs, animate ? 1400 : 500); });
       var right = guessed === win, keep = 100000 / g.cpi;
       var worst = null; for (var i = y - D.y0; i < NY; i++) if (worst === null || D.eq[i] < D.eq[worst]) worst = i;
-      var shareNote = D.eq[worst] < 0 ? 'The worst year for shares in this stretch was ' + (D.y0 + worst) + ', when they fell ' + Math.round(-D.eq[worst] * 100) + '%.' : 'Shares rose every single year in this stretch, which is unusual.';
+      var back = null, lv = 1 + D.eq[worst];
+      for (var k = worst + 1; k < NY && back === null; k++) { lv *= 1 + D.eq[k]; if (lv >= 1) back = k; }
+      var lastY = D.y0 + NY - 1, gap = back === null ? 0 : back - worst;
+      var shareNote = D.eq[worst] < 0 ? 'The worst year for shares in this stretch was ' + (D.y0 + worst) + ', when they fell ' + Math.round(-D.eq[worst] * 100) + '%. ' +
+        (worst === NY - 1 ? '' : back === null ? 'By the end of ' + lastY + ' they had not yet climbed back to where they started that year.' :
+          'By the end of ' + (D.y0 + back) + (gap === 1 ? ', a year later,' : ', ' + gap + ' years later,') + ' they were back above where they started ' + (D.y0 + worst) + '.') : 'Shares rose every single year in this stretch, which is unusual.';
+      var fdReal = g.fd / g.cpi, fdNote = fdReal >= 1.005 ? ' After rising prices, the FD\'s money buys about <b>' + Math.round((fdReal - 1) * 100) + '% more</b> than ' + R + '1 lakh did in ' + y + ', with no big falls along the way.' :
+        fdReal <= 0.995 ? ' After rising prices, the FD\'s money buys about <b>' + Math.round((1 - fdReal) * 100) + '% less</b> than ' + R + '1 lakh did in ' + y + '.' : ' After rising prices, the FD\'s money buys about what ' + R + '1 lakh did in ' + y + '.';
       tmSay.innerHTML = (animate ? (right ? '<b>You called it.</b> ' : '<b>Not quite.</b> ') : '') +
         'Prices rose ' + (g.cpi < 1.5 ? 'about <b>' + Math.round((g.cpi - 1) * 100) + '%</b>' : 'about <b>' + g.cpi.toFixed(1) + ' times</b>') + ' over these years, so the ' + R + '1 lakh in the locker now buys what about <b>' + rs(keep) + '</b> bought in ' + y + '. ' +
-        (win === 'gold' ? 'Gold grew the most from this year. It can also go nowhere for years: it was lower at the end of 2017 than at the start of 2013. ' : win === 'eq' ? 'Shares grew the most from this year. ' : 'Deposits grew the most from this year. ') + shareNote;
+        (win === 'gold' ? 'Gold grew the most from this year. It can also go nowhere for years: it was lower at the end of 2017 than at the start of 2013. ' : win === 'eq' ? 'Shares grew the most from this year. ' : 'Deposits grew the most from this year. ') + shareNote + fdNote;
       state.tm = { y: y, win: win, right: right }; picture();
       if (animate && window.yoyShare && $('tmShare') && !$('tmShare').dataset.on) { $('tmShare').dataset.on = 1;
         tmShareApi = yoyShare.mount($('tmShare'), { from: 'tm', path: '/time-machine/', title: 'Ask someone else to guess',

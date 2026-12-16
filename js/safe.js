@@ -1,4 +1,4 @@
-/* Year on Year: scam simulator. Seven practice scenes on a pretend phone, built from tricks
+/* Year on Year: scam simulator. Ten practice scenes on a pretend phone, built from tricks
    that India's cybercrime centre (I4C), the RBI, PIB and banks have warned about. Every name,
    number and link here is made up (".example" links cannot open), and every screen says PRACTICE. */
 (function () {
@@ -17,6 +17,10 @@
   var VOICE_OK = 'They picked up at home, puzzled. The voice was a copy.';
   var ARREST_OK = 'The helpline confirmed it was a scam. No agency questions or arrests anyone on a video call.';
   var STOCK_GONE = 'The profit on screen was never real, and nothing can be withdrawn.';
+  var HACK_LOST = 'Later you ring Didi’s phone. Someone had taken over her chat account that morning and sent the same message to everyone in her contacts.';
+  var HACK_OK = 'Didi picked up at home, surprised. Someone had taken over her chat account that morning and was messaging all her contacts.';
+  var POWER_OK = 'Your bill was already paid and nothing was due. The message was fake.';
+  var TASK_GONE = 'The wallet was only a web page showing whatever they typed. Nothing could be withdrawn.';
   var S = [
     { id: 'challan', app: 'wa', head: '+91 9X••• ••213', sub: 'Not in your contacts',
       steps: {
@@ -88,6 +92,24 @@
       sign: 'The first OTP was real: you started it and typed it into your own app. The call was the trap. The moment someone else asks for a code, it’s a scam, and the SMS itself said what the code was really for.',
       src: 'RBI: banks never ask for your password, PIN, OTP or CVV.' },
 
+    { id: 'power', app: 'sms', head: '+91 8X••• ••094', sub: 'Not in your contacts',
+      steps: {
+        a: { msgs: [
+              { t: 'Dear Consumer, your electricity connection will be disconnected tonight at 9:30 pm because your previous month bill was not updated. Please contact our electricity officer immediately on 9X•••••271.' }],
+             ch: [
+              { t: 'Call the officer’s number', go: 'b' },
+              { t: 'Check my bill in the electricity company’s own app', r: 'good', say: POWER_OK }] },
+        b: { scr: { app: 'call', head: 'Electricity Officer', sub: '+91 9X••• ••271' },
+             msgs: [
+              { t: '“Sir, your last payment is not showing in our system. Pay a ₹10 update fee and it will be fixed. I am sending a link for our support app, install it and I will guide you step by step.”' },
+              { t: 'Link: billhelp-support.example' }],
+             ch: [
+              { t: 'Install it and pay the ₹10', r: 'bad', loss: 62000, say: 'The app let them see your screen. While you typed your card details for ₹10, they watched, and ₹62,000 went out that night.' },
+              { t: 'Hang up and call the number on my bill', r: 'good', say: POWER_OK }] }
+      },
+      sign: 'A real disconnection notice gives you days to pay, not “tonight”, and no power company asks you to install an app or pay a small fee to a person on the phone. Check only in your electricity company’s own app or on the number printed on your bill. The same trick comes as a “KYC update” from a “bank”: the RBI says to check such requests only with your bank, on its own number.',
+      src: 'PIB Fact Check on fake electricity disconnection messages, February 2023; RBI caution on frauds in the name of KYC updates, February 2024.' },
+
     { id: 'stocks', app: 'wa', head: 'Alpha Wealth Club VIP', sub: '238 members',
       steps: {
         a: { msgs: [
@@ -127,6 +149,24 @@
       sign: 'Big steady returns, a registration you can’t check, an app from a private link, profits that grow on screen, then a fee before you can withdraw. A real platform never asks you to pay to get your own money out. Any adviser’s registration can be checked on SEBI’s own website.',
       src: 'I4C (Ministry of Home Affairs) advisory on WhatsApp and Telegram investment scams, July 2026.' },
 
+    { id: 'hacked', app: 'wa', head: 'Sunita Didi', sub: 'Saved contact',
+      steps: {
+        a: { msgs: [
+              { t: 'Hi, are you free? Need a small help, urgent' },
+              { t: 'I am at the hospital with Papa and my UPI is not working. Can you send ₹18,000 to the hospital desk? I will return it tonight.' },
+              { t: 'Pay to cityhosp.desk@paydemo. Please hurry, they won’t start until it’s paid 🙏' }],
+             ch: [
+              { t: 'Send it. It’s Didi', r: 'bad', loss: 18000, say: HACK_LOST },
+              { t: 'Reply: call me, I’ll pay right away', go: 'b' },
+              { t: 'Call Didi on her phone number', r: 'good', say: HACK_OK }] },
+        b: { msgs: [{ me: 'Call me na, I’ll pay right away' }, { t: 'Can’t talk, doctor is with us and the network is bad. Please just send, I’ll explain everything later' }],
+             ch: [
+              { t: 'She sounds stressed. Send it', r: 'bad', loss: 18000, say: HACK_LOST },
+              { t: 'Ring her phone, not this chat', r: 'good', say: HACK_OK }] }
+      },
+      sign: 'A message can come from a name you have saved and still not be from that person. Scammers take over chat accounts by tricking the owner into sharing a six-digit code. A normal phone call to the person settles it in a minute. Turning on two-step verification in your own chat app makes your account much harder to take.',
+      src: 'I4C (Ministry of Home Affairs) advisory on criminals taking over WhatsApp accounts to cheat people.' },
+
     { id: 'arrest', app: 'call', head: 'FastShip Courier', sub: '+91 2X••• ••740',
       steps: {
         a: { msgs: [
@@ -151,6 +191,31 @@
       },
       sign: 'This is the scam the news calls “digital arrest”: fear, a uniform, secrecy and a video call you must not leave. The government’s cybercrime centre says people making such video calls are not police, CBI, customs or judges. Real agencies never ask you to move money to “verify” it.',
       src: 'I4C (Ministry of Home Affairs) advisory on “digital arrest” scams.' },
+
+    { id: 'tasks', app: 'wa', head: '+91 7X••• ••518', sub: 'Not in your contacts',
+      steps: {
+        a: { msgs: [
+              { t: 'Hello! I am Priya from a digital marketing agency. We are hiring part-time, work from home. Just like videos and rate shops on maps. Earn ₹1,500 to ₹5,000 a day. Interested?' }],
+             ch: [
+              { t: 'Sure, what do I have to do?', go: 'b' },
+              { t: 'Ignore it and block the number', r: 'good', say: 'Nothing more came. A real job doesn’t pay you to like videos.' }] },
+        b: { msgs: [
+              { t: 'Like these 3 videos and send screenshots. You get ₹150.' },
+              { sys: 'You do it. A minute later:' },
+              { t: 'Rs 150.00 credited to A/c XX4417 by UPI from task.pay@paydemo.' },
+              { t: 'Good work! 👏 Now our prepaid task: put in ₹5,000 and get ₹6,500 back in 30 minutes. Use our wallet: taskpay.example' }],
+             ch: [
+              { t: 'Try the ₹5,000 task', go: 'c' },
+              { t: 'Stop here and block them', r: 'good', say: 'The ₹150 was bait to win your trust. The money was meant to come from the next step.' }] },
+        c: { msgs: [
+              { app: { name: 'TaskPay', bal: 6500, put: 5000 } },
+              { t: 'Next set of tasks needs ₹30,000 to unlock. Your full balance pays out after the set is complete.' }],
+             ch: [
+              { t: 'Put in ₹30,000 to unlock it', r: 'bad', loss: 35000, say: 'The next set needed ₹80,000. Then the group went quiet. ' + TASK_GONE },
+              { t: 'Withdraw my ₹6,500 first', r: 'bad', loss: 5000, h: 'You stopped, but the ₹5,000 was already gone.', say: 'The withdrawal “needs the set completed”. ' + TASK_GONE + ' Calling 1930 quickly gives the best chance of tracing it.' }] }
+      },
+      sign: 'Easy money for likes or ratings, a small payment to win your trust, then “prepaid tasks” that need bigger and bigger deposits, with a balance you can see but never withdraw. A real job pays you. It never asks you to pay in first.',
+      src: 'Ministry of Home Affairs on task-based part-time job frauds, December 2023.' },
 
     { id: 'voice', app: 'call', head: 'Unknown number', sub: '+91 6X••• ••382',
       steps: {
@@ -237,7 +302,7 @@
     nx.focus({ preventScroll: true });
   }
   function end() {
-    var n = S.length, said = right === n ? 'All seven right. You’d be very hard to fool.' : right >= 5 ? right + ' of ' + n + ' right. Sharp. Now you know the rest too.' : right + ' of ' + n + ' right. These fool careful people every day. Now you know the signs.';
+    var n = S.length, said = right === n ? 'All ten right. You’d be very hard to fool.' : right >= 7 ? right + ' of ' + n + ' right. Sharp. Now you know the rest too.' : right + ' of ' + n + ' right. These fool careful people every day. Now you know the signs.';
     box.innerHTML = marks() + '<h2 class="tend">' + esc(said) + '</h2>' +
       '<p class="tkept">You kept <b>' + rs(bal) + '</b> of your practice ' + rs(START) + '.</p>' +
       '<p class="tsub">Three habits that stop almost every one of these:</p><ol class="thab">' +
@@ -249,8 +314,8 @@
     T('safe_end', { score: right, kept: bal });
     var sc = right;
     if (window.yoyShare) yoyShare.mount(box.querySelector('.tshare'), { from: 'safe', path: '/safe/', title: 'Send it to someone you look out for',
-      why: 'Scam calls often reach parents and grandparents first. Two minutes here could save them a lot.',
-      result: 'Include my score', text: function (r) { return 'A practice phone with seven calls and messages. Some are scams catching people in India right now (fake challans, “digital arrest”, stock tip groups, cloned voices), some are real. Free, no sign-up, two minutes. Can you tell which is which?' + (r ? ' I got ' + sc + ' of 7 right.' : ''); } });
+      why: 'Scam calls often reach parents and grandparents first. A few minutes here could save them a lot.',
+      result: 'Include my score', text: function (r) { return 'A practice phone with ten calls and messages. Some are scams catching people in India right now (fake challans, “digital arrest”, stock tip groups, part-time job tasks, cloned voices), some are real. Free, no sign-up, a few minutes. Can you tell which is which?' + (r ? ' I got ' + sc + ' of ' + S.length + ' right.' : ''); } });
     box.querySelector('.tagain').addEventListener('click', function () { i = 0; right = 0; bal = START; res = []; show(); });
   }
   show();

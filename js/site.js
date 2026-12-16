@@ -147,7 +147,7 @@
       var e = endEl.getBoundingClientRect(), done = e.bottom < off;
       cb.classList.toggle('on', cur >= 0 && !done);
       if (cur < 0 || done) return;
-      if (cur !== last) { last = cur; var t = chs[cur].querySelector('h2'); cn.textContent = 'Part ' + (cur + 1) + ' of ' + chs.length; ct.textContent = t ? t.textContent : ''; }
+      if (cur !== last) { last = cur; var t = chs[cur].querySelector('h2'); cn.textContent = (d.body.getAttribute('data-part') || 'Part') + ' ' + (cur + 1) + ' of ' + chs.length; ct.textContent = t ? t.textContent : ''; }
       var a = chs[0].getBoundingClientRect().top, span = e.bottom - a, f = span > 0 ? Math.min(1, Math.max(0, (off - a) / span)) : 0;
       cf.style.transform = 'scaleX(' + f.toFixed(3) + ')';
     };

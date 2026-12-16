@@ -77,7 +77,7 @@
   /* ---------- replays of India's past ---------- */
   var WAYS = [
     { k: 'fd', t: 'Bank deposits', s: '1 to 3 year FDs at big banks', w: 0 },
-    { k: 'mix', t: 'Half and half', s: 'Half FDs, half shares, rebalanced yearly', w: 0.5 },
+    { k: 'mix', t: 'Half and half', s: 'Half FDs, half shares, evened out once a year', w: 0.5 },
     { k: 'eq', t: 'Shares', s: "India's 50 biggest companies (Nifty 50 index)", w: 1 }
   ];
   var PATHS = 1000, BLOCK = 5, cache = {};

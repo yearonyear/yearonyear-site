@@ -695,7 +695,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px}
 .short .sm{margin:8px 0 0;color:var(--muted);font-size:.88rem}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.chap{scroll-margin-top:72px}
+.chap{scroll-margin-top:112px}
 /* v10: guess before the home chart draws */
 .hguess{background:#f7f2e4;border-radius:16px;padding:14px 14px 10px;margin:6px 0 10px}
 .hguess .gq{margin:0 0 10px;color:var(--ink,#1d2a24);font-size:1rem;line-height:1.45}
@@ -941,3 +941,18 @@ html[data-goal=retire] .nlinks a[data-not~=retire]{display:none}
 .keep .kbox .eyebrow{margin:0 0 6px}
 .keep .kbox p.krule{margin:0;font-size:1.05rem;line-height:1.6}
 .keep .keepshare{max-width:760px}
+/* Year rings: one faint ring for each real year from 2000 to 2025, wider in good market years, thin in bad ones. Static, under 1 KB. */
+.hero.home.dark::after,.phead::after{content:"";position:absolute;width:760px;height:760px;right:-200px;top:50%;margin-top:-380px;background:url(/assets/rings.svg) center/contain no-repeat;opacity:.11;pointer-events:none}
+.hero.home.dark>.wrap{z-index:1}
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+@media(max-width:640px){.hero.home.dark::after,.phead::after{width:520px;height:520px;right:-230px;top:0;margin-top:-140px;opacity:.09}}
+/* Part bar on long pages */
+.chbar{position:absolute;left:0;right:0;top:100%;display:flex;align-items:center;gap:10px;padding:7px max(22px,calc((100% - 1080px)/2 + 22px)) 9px;background:rgba(250,247,238,.96);border-bottom:1px solid var(--line);font-size:.82rem;color:var(--ink);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .5s var(--calm),transform .5s var(--calm),visibility 0s .5s}
+.chbar.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s var(--calm),transform .5s var(--calm),visibility 0s}
+.chbar .chn{flex:none;color:var(--gold-d);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.7rem}
+.chbar .cht{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Fraunces,Georgia,serif;color:var(--green)}
+.chbar i{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent}
+.chbar i b{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .2s linear}
+@media(prefers-reduced-motion:reduce){.chbar,.chbar.on{transition:none;transform:none}.chbar i b{transition:none}}
+.mmenu.open{z-index:2}.chbar{z-index:1}

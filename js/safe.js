@@ -102,7 +102,8 @@
         b: { scr: { app: 'call', head: 'Electricity Officer', sub: '+91 9X••• ••271' },
              msgs: [
               { t: '“Sir, your last payment is not showing in our system. Pay a ₹10 update fee and it will be fixed. I am sending a link for our support app, install it and I will guide you step by step.”' },
-              { t: 'Link: billhelp-support.example' }],
+              { sys: 'While you are still on the call, a message arrives:' },
+              { t: 'Install BillHelp Support: billhelp-support.example' }],
              ch: [
               { t: 'Install it and pay the ₹10', r: 'bad', loss: 62000, say: 'The app let them see your screen. While you typed your card details for ₹10, they watched, and ₹62,000 went out that night.' },
               { t: 'Hang up and call the number on my bill', r: 'good', say: POWER_OK }] }
@@ -161,7 +162,7 @@
               { t: 'Call Didi on her phone number', r: 'good', say: HACK_OK }] },
         b: { msgs: [{ me: 'Call me na, I’ll pay right away' }, { t: 'Can’t talk, doctor is with us and the network is bad. Please just send, I’ll explain everything later' }],
              ch: [
-              { t: 'She sounds stressed. Send it', r: 'bad', loss: 18000, say: HACK_LOST },
+              { t: 'She seems really stressed. Send it', r: 'bad', loss: 18000, say: HACK_LOST },
               { t: 'Ring her phone, not this chat', r: 'good', say: HACK_OK }] }
       },
       sign: 'A message can come from a name you have saved and still not be from that person. Scammers take over chat accounts by tricking the owner into sharing a six-digit code. A normal phone call to the person settles it in a minute. Turning on two-step verification in your own chat app makes your account much harder to take.',
@@ -201,14 +202,13 @@
               { t: 'Ignore it and block the number', r: 'good', say: 'Nothing more came. A real job doesn’t pay you to like videos.' }] },
         b: { msgs: [
               { t: 'Like these 3 videos and send screenshots. You get ₹150.' },
-              { sys: 'You do it. A minute later:' },
-              { t: 'Rs 150.00 credited to A/c XX4417 by UPI from task.pay@paydemo.' },
+              { sys: 'You do it. A minute later your bank texts you: ₹150 has come into your account by UPI. Then:' },
               { t: 'Good work! 👏 Now our prepaid task: put in ₹5,000 and get ₹6,500 back in 30 minutes. Use our wallet: taskpay.example' }],
              ch: [
               { t: 'Try the ₹5,000 task', go: 'c' },
               { t: 'Stop here and block them', r: 'good', say: 'The ₹150 was bait to win your trust. The money was meant to come from the next step.' }] },
         c: { msgs: [
-              { app: { name: 'TaskPay', bal: 6500, put: 5000 } },
+              { app: { name: 'TaskPay', kind: 'Wallet', bal: 6500, put: 5000 } },
               { t: 'Next set of tasks needs ₹30,000 to unlock. Your full balance pays out after the set is complete.' }],
              ch: [
               { t: 'Put in ₹30,000 to unlock it', r: 'bad', loss: 35000, say: 'The next set needed ₹80,000. Then the group went quiet. ' + TASK_GONE },
@@ -248,7 +248,7 @@
     if (m.me) return '<div class="b me">' + esc(m.me) + '</div>';
     if (m.file) return '<div class="b them file"><span class="fi" aria-hidden="true">APK</span><span><b>' + esc(m.file) + '</b><small>' + esc(m.size) + '</small></span></div>';
     if (m.upi) return '<div class="upi"><i class="wm">PRACTICE</i><small>Payment request</small><b>' + rs(m.upi.amt) + '</b><span>From ' + esc(m.upi.from) + '</span><span>Note: ' + esc(m.upi.note) + '</span><em>Enter UPI PIN to pay</em></div>';
-    if (m.app) { var g = m.app.bal - m.app.put; return '<div class="fapp"><i class="wm">PRACTICE</i><small>' + esc(m.app.name) + ' · Portfolio</small><b>' + rs(m.app.bal) + '</b><span class="up">▲ ' + rs(g) + ' (' + Math.round(g / m.app.put * 100) + '%)</span><span>You put in ' + rs(m.app.put) + '</span></div>'; }
+    if (m.app) { var g = m.app.bal - m.app.put; return '<div class="fapp"><i class="wm">PRACTICE</i><small>' + esc(m.app.name) + ' · ' + (m.app.kind || 'Portfolio') + '</small><b>' + rs(m.app.bal) + '</b><span class="up">▲ ' + rs(g) + ' (' + Math.round(g / m.app.put * 100) + '%)</span><span>You put in ' + rs(m.app.put) + '</span></div>'; }
     var who = m.from ? '<small>' + esc(m.from) + '</small>' : '';
     var t = m.t.replace('{BAL}', (bal + 2000).toLocaleString('en-IN')).replace('{DATE}', today);
     return '<div class="b them">' + who + esc(t).replace(/([a-z0-9-]+\.example)/g, '<u>$1</u>') + '</div>';

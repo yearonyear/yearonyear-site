@@ -149,7 +149,7 @@
       var lastY = D.y0 + NY - 1, gap = back === null ? 0 : back - worst;
       var shareNote = D.eq[worst] < 0 ? 'The worst year for shares in this stretch was ' + (D.y0 + worst) + ', when they fell ' + Math.round(-D.eq[worst] * 100) + '%. ' +
         (worst === NY - 1 ? '' : back === null ? 'By the end of ' + lastY + ' they had not yet climbed back to where they started that year.' :
-          'By the end of ' + (D.y0 + back) + (gap === 1 ? ', a year later,' : ', ' + gap + ' years later,') + ' they were back above where they started ' + (D.y0 + worst) + '.') : 'Shares rose every single year in this stretch, which is unusual.';
+          'By the end of ' + (D.y0 + back) + (gap === 1 ? ', a year later,' : ', ' + (['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][gap] || gap) + ' years later,') + ' they were back above where they started ' + (D.y0 + worst) + '.') : 'Shares rose every single year in this stretch, which is unusual.';
       var fdReal = g.fd / g.cpi, fdNote = fdReal >= 1.005 ? ' After rising prices, the FD\'s money buys about <b>' + Math.round((fdReal - 1) * 100) + '% more</b> than ' + R + '1 lakh did in ' + y + ', with no big falls along the way.' :
         fdReal <= 0.995 ? ' After rising prices, the FD\'s money buys about <b>' + Math.round((1 - fdReal) * 100) + '% less</b> than ' + R + '1 lakh did in ' + y + '.' : ' After rising prices, the FD\'s money buys about what ' + R + '1 lakh did in ' + y + '.';
       tmSay.innerHTML = (animate ? (right ? '<b>You called it.</b> ' : '<b>Not quite.</b> ') : '') +

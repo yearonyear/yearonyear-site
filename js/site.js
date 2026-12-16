@@ -132,4 +132,26 @@
     if (reduce) return; paint(0);
     onView(el, function () { var t0 = null; function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1800), e = 1 - Math.pow(1 - p, 3); paint(to * e); if (p < 1) requestAnimationFrame(step); } requestAnimationFrame(step); });
   });
+  /* Long pages: a thin bar under the header says which part you are in and how far along you are.
+     Goal-gradient research: people keep going when they can see the finish. Tap it to see all the parts. */
+  var chs = [].slice.call(d.querySelectorAll('section.chap[id]')).filter(function (s) { return s.querySelector('.cnum'); }), sv = d.querySelector('.short');
+  if (h && chs.length > 2) {
+    if (sv && !sv.id) sv.id = 'parts';
+    var cb = d.createElement('a'); cb.className = 'chbar'; cb.href = sv ? '#parts' : '#top'; cb.setAttribute('data-track', 'chbar');
+    cb.innerHTML = '<span class="chn"></span><span class="cht"></span><i aria-hidden="true"><b></b></i>';
+    h.appendChild(cb);
+    var cn = cb.querySelector('.chn'), ct = cb.querySelector('.cht'), cf = cb.querySelector('b'), last = -2, endEl = chs[chs.length - 1];
+    var tick = function () {
+      var off = h.offsetHeight + 24, cur = -1;
+      chs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= off) cur = i; });
+      var e = endEl.getBoundingClientRect(), done = e.bottom < off;
+      cb.classList.toggle('on', cur >= 0 && !done);
+      if (cur < 0 || done) return;
+      if (cur !== last) { last = cur; var t = chs[cur].querySelector('h2'); cn.textContent = 'Part ' + (cur + 1) + ' of ' + chs.length; ct.textContent = t ? t.textContent : ''; }
+      var a = chs[0].getBoundingClientRect().top, span = e.bottom - a, f = span > 0 ? Math.min(1, Math.max(0, (off - a) / span)) : 0;
+      cf.style.transform = 'scaleX(' + f.toFixed(3) + ')';
+    };
+    var qd = false; addEventListener('scroll', function () { if (!qd) { qd = true; requestAnimationFrame(function () { qd = false; tick(); }); } }, { passive: true });
+    addEventListener('resize', tick); tick();
+  }
 })();

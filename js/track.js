@@ -6,7 +6,7 @@
   function noop() {}
   var off = n.globalPrivacyControl === true || n.doNotTrack === '1' || w.doNotTrack === '1';
   var host = location.hostname;
-  var live = /(^|\.)yearonyear\.in$/.test(host) || /\.netlify\.app$/.test(host);
+  var live = /(^|\.)yearonyear\.in$/.test(host) || /\.netlify\.app$/.test(host) || /\.pages\.dev$/.test(host);
   if (off || !live) { w.yoyTrack = noop; return; }
 
   var sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);

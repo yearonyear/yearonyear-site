@@ -37,6 +37,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--green2);margin:6px 0}
 <p class="muted">Anonymous counts from yearonyear.in. No cookies and no IP addresses kept. Numbers people type into the earnings box, the puzzles, the surprise check and the game are recorded as typed, with no name or contact details. A "visitor" is counted once per day.</p>
 <div id="out"></div>
 </div>
+<script src="/js/stats-sum.js"></script>
 <script>
 (function(){
 var key='',data=null,out=document.getElementById('out');
@@ -94,10 +95,10 @@ document.getElementById('days').addEventListener('change',function(){if(key)load
 function load(){
   out.innerHTML='<p class="muted">Loading&hellip;</p>';
   fetch('/api/stats?days='+document.getElementById('days').value,{headers:{'x-stats-key':key}}).then(function(r){return r.json().then(function(j){return{ok:r.ok,status:r.status,j:j}})}).then(function(x){
-    if(x.status===503){out.innerHTML='<div class="msg">The stats key hasn\'t been set up in Netlify yet. Add an environment variable called STATS_KEY, then redeploy the site.</div>';return}
+    if(x.status===503){out.innerHTML='<div class="msg">The stats tool isn\'t fully set up on the host yet: it needs the STATS_KEY secret and the visits database.</div>';return}
     if(x.status===401){out.innerHTML='<div class="msg">That key didn\'t match. Check it and try again.</div>';return}
     if(!x.ok){out.innerHTML='<div class="msg">Something went wrong loading the numbers.</div>';return}
-    data=x.j;render();
+    data=x.j.records?(function(){var d=window.yoySummarise(x.j.records,x.j.days);d.truncated=x.j.truncated;return d})():x.j;render();
   }).catch(function(){out.innerHTML='<div class="msg">Couldn\'t reach the stats service. It only works on the live site.</div>'});
 }
 })();

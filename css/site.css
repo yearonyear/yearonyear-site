@@ -1057,11 +1057,11 @@ nav a[aria-current=page]{font-weight:600}
 footer{padding:64px 0 36px}
 /* the year on year statement on the home page */
 .yoy-s{position:relative;overflow:hidden;padding:120px 0 96px;background:var(--paper2);border-bottom:1px solid var(--line)}
-.yoy-art{position:absolute;left:0;right:0;top:40px;bottom:150px;pointer-events:none}
+.yoy-art{position:relative;height:260px;margin:48px 0 0;pointer-events:none}
 .yoy-art svg{width:100%;height:100%;display:block}
 .yoy-h{position:relative;font-size:clamp(2.6rem,8.4vw,6.6rem);line-height:.98;letter-spacing:-.035em;color:var(--green);max-width:11em;margin:0 auto;text-align:center}
 .yoy-h em{font-style:italic;color:var(--gold-d)}
-.yoy-c{position:relative;max-width:620px;margin:56px auto 0;text-align:center;color:var(--muted);font-size:1.02rem}
+.yoy-c{position:relative;max-width:620px;margin:28px auto 0;text-align:center;color:var(--muted);font-size:1.02rem}
 .yoy-c b{color:var(--ink);font-weight:600}
 .yoy-k{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;font-size:.8rem;color:var(--muted)}
 .yoy-k i{display:inline-block;vertical-align:middle;margin-right:7px}
@@ -1078,8 +1078,8 @@ section{padding:68px 0}
 .mind a i{width:28px;height:28px}
 .phead{padding:44px 0 36px}
 .yoy-s{padding:80px 0 64px}
-.yoy-art{top:30px;bottom:190px}
-.yoy-c{margin-top:40px;font-size:.96rem}
+.yoy-art{height:190px;margin-top:32px}
+.yoy-c{margin-top:20px;font-size:.96rem}
 .stat .num{font-size:2.4rem}
 .door b{font-size:1.12rem}
 }

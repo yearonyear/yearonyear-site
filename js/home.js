@@ -144,7 +144,7 @@
       var svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', focusable: 'false' });
       var pad = Math.max(16, W * .04), bw = (W - 2 * pad) / NY, base = H * .6, mx = 0;
       for (var i = 0; i < NY; i++) mx = Math.max(mx, Math.abs(D.eq[i]));
-      var up = (H * .56) / mx, bars = mk('g', { class: 'yb' }, svg);
+      var up = (H * .58) / mx, bars = mk('g', { class: 'yb' }, svg);
       for (i = 0; i < NY; i++) {
         var r = D.eq[i], h = Math.max(2, Math.abs(r) * up), x = pad + i * bw + bw * .18;
         mk('rect', { x: x.toFixed(1), y: (r >= 0 ? base - h : base).toFixed(1), width: (bw * .64).toFixed(1), height: h.toFixed(1), rx: Math.min(3, bw * .1).toFixed(1), fill: r >= 0 ? '#dfe9e2' : '#f1d9cf' }, bars);

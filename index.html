@@ -34,7 +34,7 @@
 <script src="js/about.js" defer></script>
 </head>
 <body>
-<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: fresh look v28. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href=""+p+m[2]})</script>
+<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: fresh look v28, decluttered. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href=""+p+m[2]})</script>
 <header id="hdr"><div class="wrap nav">
 <a class="brand" href="index.html" aria-label="Year on Year home"><img src="assets/logo-mark.svg" alt="" width="38" height="38"><span>Year on Year</span></a>
 <nav aria-label="Main"><a href="grow/index.html">Grow</a><a href="goals/index.html">Goals</a><a href="time-machine/index.html" class="wide">Time machine</a><a href="play/index.html">Game</a><a href="about/index.html" class="wide">About</a></nav>
@@ -44,23 +44,21 @@
 <div class="wrap inner">
 <div class="hcopy">
 <h1>Working hard, but money still feels tight? <em>You're not alone, and this can be learned.</em></h1>
-<p>Wherever you're starting from, you're not too late. This is a calm place to understand your own money, in plain words and with India's real numbers. Free, with nothing to sign up for.</p>
+<p class="hlead">A calm place to understand your own money, with India's real numbers. Free, with nothing to sign up for.</p>
 <div id="myStep" hidden></div>
 <div class="mind"><p class="mq">What's on your mind today?</p>
 <a href="grow/index.html?w=grow" data-track="mind_grow">I save, but it never seems to grow<i aria-hidden="true">&rarr;</i></a>
 <a href="goals/index.html?w=goal" data-track="mind_goal">There's something I want to afford<i aria-hidden="true">&rarr;</i></a>
 <a href="goals/index.html?g=debt&amp;w=debt" data-track="mind_debt">A loan or a card feels heavy<i aria-hidden="true">&rarr;</i></a>
 <a href="ready/index.html?w=ready" data-track="mind_ready">I worry about a sudden big expense<i aria-hidden="true">&rarr;</i></a>
-<a href="spend/index.html?w=spend" data-track="mind_spend">I've stopped working, or will soon. Will my savings last?<i aria-hidden="true">&rarr;</i></a>
-<p class="mplay">Just curious? <a href="play/index.html" data-track="mind_play">Play your life forward in two minutes</a>.</p></div>
+<a href="spend/index.html?w=spend" data-track="mind_spend">I've stopped working, or will soon. Will my savings last?<i aria-hidden="true">&rarr;</i></a></div>
 </div>
 <figure class="hfig reveal" id="hFig">
 <figcaption>&#8377;1 lakh put away in 2000. <span id="hCapT">What it shows at the end of 2025:</span></figcaption>
 <div class="howto"><span class="hlab">How to use it</span><ol><li>Tap <b>On paper</b>, then <b>What it buys</b></li><li>Touch the chart to see any year</li></ol></div><div class="seg2" role="group" aria-label="Show amounts as"><button type="button" aria-pressed="true" data-m="0">On paper</button><button type="button" aria-pressed="false" data-m="1">What it buys</button></div>
 <div class="hguess" id="hGuess"><p class="gq">Before the lines appear, have a guess. Where did &#8377;1 lakh from 2000 grow the most?</p><div class="gopts" role="group" aria-label="Your guess"><button type="button" data-k="cash" data-track="hguess_cash">Cash at home</button><button type="button" data-k="fd" data-track="hguess_fd">Bank FD</button><button type="button" data-k="gold" data-track="hguess_gold">Gold</button><button type="button" data-k="eq" data-track="hguess_eq">Nifty 50 shares</button></div><button type="button" class="gskip" data-track="hguess_skip">Just show me</button></div><div class="hchart" id="hChart"></div><p class="hres" id="hRes" aria-live="polite" hidden></p>
 <p class="hmsg" id="hSay" aria-live="polite"></p><p class="readit"><b>How to read it:</b> each line is the same &#8377;1 lakh, kept in a different place: <button type="button" class="term" data-term="nifty">Nifty 50</button> shares, gold, a <button type="button" class="term" data-term="fd">bank FD</button>, or cash at home. Higher means it grew more. <b>What it buys</b> takes out <button type="button" class="term" data-term="prices">rising prices</button>, so you see what the money could really buy.</p>
-<p class="small">2025 is the last full year. Before tax, with interest and dividends left in. FD interest is taxed every year, so an FD keeps less than this. Sources: NSE Indices, RBI.</p>
-<p class="small y26"><b>2026 so far:</b> the Nifty 50 with dividends was up about 1% to the end of November, and prices in November were 6.2% higher than a year earlier (NSE; MOSPI, provisional).</p>
+<details class="fnote"><summary>About these numbers</summary><p>2025 is the last full year. Before tax, with interest and dividends left in. FD interest is taxed every year, so an FD keeps less than this. Sources: NSE Indices, RBI.</p><p><b>2026 so far:</b> the Nifty 50 with dividends was up about 1% to the end of November, and prices in November were 6.2% higher than a year earlier (NSE; MOSPI, provisional).</p></details>
 </figure>
 </div></div>
 
@@ -72,16 +70,8 @@
 <svg role="img" aria-label="Bar chart. Risk and return 84%, inflation 81%, diversification 61%, simple interest 58%, time value of money 46%, compound interest 6%."></svg><div class="tip"></div>
 <details><summary>See the numbers</summary><table><tr><th>Question about</th><th class="n">Correct</th></tr><tr><td>Risk and return</td><td class="n">84%</td></tr><tr><td>Inflation</td><td class="n">81%</td></tr><tr><td>Diversification</td><td class="n">61%</td></tr><tr><td>Simple interest</td><td class="n">58%</td></tr><tr><td>Time value of money</td><td class="n">46%</td></tr><tr><td>Compound interest</td><td class="n">6%</td></tr></table></details>
 </div>
-<div class="stats" style="margin-top:22px">
-<div class="stat reveal"><div class="num" data-count="27" data-suffix="%">27<small>%</small></div><div class="lbl">of adults met the minimum score for financial literacy</div><div class="src">NCFE, 2019</div></div>
-<div class="stat reveal"><div class="num" data-count="24" data-suffix=" lakh">24<small> lakh</small></div><div class="lbl">financial fraud complaints on the national cybercrime portal in 2025. If it ever happens to you, call 1930 straight away. <a href="safe/index.html" data-track="stat_safe">Can you spot one?</a></div><div class="src">Ministry of Home Affairs</div></div>
-</div>
-<p class="cred reveal">That's why we start with your own numbers and real stories, not lectures. Learning sticks better when you guess first and then see the answer.</p>
 <details class="sources reveal"><summary>Sources</summary><ol>
 <li><a href="https://ncfe.org.in/wp-content/uploads/2023/12/NCFE-2019_Final_Report.pdf" target="_blank" rel="noopener">NCFE, Financial Literacy and Inclusion in India, final report</a>: share answering each question correctly (p. 57).</li>
-<li><a href="https://ncfe.org.in/wp-content/uploads/2023/12/NSFE_20-25_ENG.pdf" target="_blank" rel="noopener">National Strategy for Financial Education 2020-25</a>: 27.18% met the minimum target score (p. 11).</li>
-<li><a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2226441&amp;reg=3&amp;lang=2" target="_blank" rel="noopener">Ministry of Home Affairs, PIB, 11 February 2026</a>: 24,02,579 financial fraud complaints in 2025.</li>
-<li>Guessing before learning: Richland, Kornell and Kao (2009), Journal of Experimental Psychology: Applied; St. Hilaire, Chan and Ahn (2023), Psychonomic Bulletin and Review.</li>
 </ol></details>
 </div></section>
 
@@ -107,7 +97,6 @@
 
 <section class="doors-s"><div class="wrap">
 <h2 class="reveal">When you have two minutes</h2>
-<p class="lead reveal">No forms, no sign-up. Just a quick way to see how money behaves.</p>
 <div class="doors">
 <a class="door t4 reveal" href="time-machine/index.html" data-track="door_tm"><span class="di"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M4 4l3 2M20 4l-3 2"/></svg></span><b>Money time machine</b><span>Pick a year you remember. Guess what grew the most.</span><i aria-hidden="true">&rarr;</i></a>
 <a class="door t3 reveal" href="safe/index.html" data-track="door_safe"><span class="di"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Could a scam fool you?</b><span>A practice phone with scams catching people right now, mixed with real messages. Can you tell which?</span><i aria-hidden="true">&rarr;</i></a>
@@ -120,7 +109,6 @@
 <section class="band"><div class="wrap">
 <div class="bandin reveal"><div><h2>Founded by two former Indian Air Force officers</h2><p>Two former helicopter pilots who now trade Indian markets full time.</p></div><a class="btn alt" href="about/index.html" data-track="home_about">Meet the founders</a></div>
 <p class="wa reveal"><a class="btn wa-btn" href="https://chat.whatsapp.com/E9TbHKom80sGqCtiqYQUb0" target="_blank" rel="noopener" data-track="wa_home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>Join our WhatsApp group</a></p>
-<p class="follow reveal">Or follow us on <a href="https://www.instagram.com/yearonyearllp/" target="_blank" rel="noopener" data-track="follow_instagram">Instagram</a>, <a href="https://www.youtube.com/@yearonyearllp" target="_blank" rel="noopener" data-track="follow_youtube">YouTube</a> and <a href="https://x.com/yearonyearllp" target="_blank" rel="noopener" data-track="follow_x">X</a>, all @yearonyearllp.</p>
 </div></section>
 
 </main>

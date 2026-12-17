@@ -34,13 +34,13 @@
 <script src="js/about.js" defer></script>
 </head>
 <body>
-<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Before: the current look. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href=""+p+m[2]})</script>
+<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: fresh look v28. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href=""+p+m[2]})</script>
 <header id="hdr"><div class="wrap nav">
 <a class="brand" href="index.html" aria-label="Year on Year home"><img src="assets/logo-mark.svg" alt="" width="38" height="38"><span>Year on Year</span></a>
 <nav aria-label="Main"><a href="grow/index.html">Grow</a><a href="goals/index.html">Goals</a><a href="time-machine/index.html" class="wide">Time machine</a><a href="play/index.html">Game</a><a href="about/index.html" class="wide">About</a></nav>
 </div></header>
 <main id="top">
-<div class="hero home dark">
+<div class="hero home">
 <div class="wrap inner">
 <div class="hcopy">
 <h1>Working hard, but money still feels tight? <em>You're not alone, and this can be learned.</em></h1>
@@ -96,6 +96,13 @@
 <div class="nstage"><div class="nghost"></div><div class="rnote" id="rNote"><span class="rs">&#8377;100</span></div></div>
 <p class="nbuy">Buys what &#8377;<b id="nVal">100</b> bought in 2000</p>
 </div>
+</div></section>
+
+<section class="yoy-s" aria-labelledby="yoyH"><div class="wrap">
+<div class="yoy-art" id="yoyArt" aria-hidden="true"></div>
+<h2 class="yoy-h reveal" id="yoyH">Not one year. <em>Year on year.</em></h2>
+<p class="yoy-c reveal" id="yoyC">Each bar is one year of the Nifty 50 with dividends, from 2000 to 2025. Single years jump around, and some fell hard. The gold line is what &#8377;1 lakh became if it simply stayed through all of them. Past years, before tax. The years ahead can be different.</p>
+<p class="yoy-k reveal" aria-hidden="true"><span><i class="kb"></i>A year that rose</span><span><i class="kd"></i>A year that fell</span><span><i class="kl"></i>&#8377;1 lakh kept in</span></p>
 </div></section>
 
 <section class="doors-s"><div class="wrap">

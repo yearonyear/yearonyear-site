@@ -963,3 +963,124 @@ html[data-goal=retire] .nlinks a[data-not~=retire]{display:none}
 .chap{position:relative}
 .chap+.chap::before{content:"";position:absolute;top:0;left:50%;width:min(260px,56%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent 0,var(--gold-l) 30%,var(--gold-l) 44%,transparent 46%,transparent 54%,var(--gold-l) 56%,var(--gold-l) 70%,transparent 100%);pointer-events:none}
 .chap+.chap::after{content:"";position:absolute;top:-4.5px;left:50%;width:9px;height:9px;margin-left:-4.5px;border:1px solid var(--gold);border-radius:50%;box-sizing:border-box;pointer-events:none}
+
+/* v28: a fresher, lighter look for every page.
+   Warm paper instead of the dark green band, light large headings, small spaced-out labels with our gold line and ring,
+   round buttons, hairline rules, white cards with soft edges. Same brand colours, more air. */
+:root{--paper:#f4f0e8;--paper2:#fbf9f4;--ink:#18231d;--muted:#55625b;--line:#e2d9c8;--rule:#d8cdb8;--btn:#1d6b45}
+body{background:var(--paper);font-size:1.02rem;line-height:1.7}
+h1,h2{font-weight:300;letter-spacing:-.022em;color:var(--green)}
+h3{font-weight:400;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.2vw,3.05rem);line-height:1.1}
+.doors-s h2,.chap h2,.band h2,.note-s h2{font-size:clamp(1.9rem,3.8vw,2.75rem);line-height:1.12}
+section{padding:104px 0}
+.alt-bg{background:var(--paper2);border-color:var(--line)}
+.alt-bg .card,.alt-bg .qa,.alt-bg .stage-list li{background:#fff}
+.lead{color:var(--muted);font-size:1.1rem;line-height:1.7;max-width:640px}
+/* labels: small spaced capitals after a short gold line that ends in a ring */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--ink);font-size:.72rem;font-weight:600;letter-spacing:.2em;margin-bottom:16px}
+.eyebrow::before{content:"";flex:none;width:40px;height:9px;background:linear-gradient(var(--gold),var(--gold)) 0 4px/31px 1px no-repeat,radial-gradient(circle 4.5px at 35.5px 4.5px,transparent 3.4px,var(--gold) 3.5px,var(--gold) 4.4px,transparent 4.6px)}
+/* header */
+header{background:rgba(244,240,232,.9)}
+header.scrolled{border-color:var(--rule);box-shadow:none}
+.brand span{letter-spacing:.09em}
+nav a{font-size:.76rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+nav a::after{height:1px;bottom:-6px}
+nav a[aria-current=page]{font-weight:600}
+.menub{background:transparent;border-color:var(--rule);color:var(--ink);font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;padding:8px 15px;font-weight:500}
+.menub:hover{background:#fff}
+.mmenu.open{background:var(--paper)}
+.mmenu a:hover,.mmenu a[aria-current=page]{background:#fff}
+.chbar{background:rgba(244,240,232,.96)}
+/* buttons: round, quiet capitals */
+.btn{border-radius:999px;padding:15px 30px;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;font-weight:600;background:var(--btn);border-color:var(--btn);line-height:1.3}
+.btn:hover{background:var(--green);border-color:var(--green);box-shadow:0 12px 28px -12px rgba(20,76,48,.45)}
+.btn.alt{background:transparent;color:var(--green);border:1px solid var(--green)}
+.btn.alt:hover{background:var(--green);color:#fff}
+.btn.sm{padding:11px 20px;font-size:.74rem}
+.wa-btn{font-size:.8rem;padding:15px 28px}
+/* cards and charts */
+.card,.chart,.stat,.short,.gcard{border-color:var(--line);border-radius:18px}
+.card:hover{transform:translateY(-3px);box-shadow:0 24px 48px -28px rgba(20,60,40,.35)}
+.stat{padding:26px 26px 22px}
+.stat .num{font-weight:300;font-size:3.1rem;letter-spacing:-.02em}
+.stat .lbl{font-weight:500}
+.chart h3{font-size:1.3rem}
+/* home hero: light paper, the year rings drawn faintly on the right */
+.hero.home{background:var(--paper);text-align:left;padding:72px 0 96px;border-bottom:1px solid var(--line)}
+.hero.home::after{content:"";position:absolute;width:900px;height:900px;right:-260px;top:50%;margin-top:-450px;background:url(../assets/rings.svg) center/contain no-repeat;opacity:.22;pointer-events:none}
+.hero.home>.wrap{position:relative;z-index:1}
+.hero.home .inner{align-items:center;gap:64px}
+.hero.home h1{font-size:clamp(2.5rem,5.4vw,4.3rem);line-height:1.04;margin:0 0 26px;max-width:none}
+.hero.home h1 em{display:block;margin-top:.14em;font-style:italic;font-weight:300;color:var(--gold-d);background:none;-webkit-text-fill-color:currentColor;letter-spacing:-.015em}
+.hero.home p{color:var(--muted);font-size:1.12rem;max-width:520px}
+.hfig{border-color:var(--line);border-radius:20px;box-shadow:0 1px 0 rgba(0,0,0,.02),0 40px 80px -40px rgba(20,60,40,.32)}
+.hfig figcaption{font-size:1.25rem;font-weight:400}
+/* what's on your mind: a quiet list with hairlines, not boxes */
+.mind{margin-top:34px}
+.mind .mq{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;color:var(--ink)!important;font-size:.72rem!important;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin:0 0 6px!important}
+.mind a:not(.inl){margin:0;padding:15px 2px;border:0;border-top:1px solid var(--rule);border-radius:0;background:none;color:var(--ink);font-family:Fraunces,Georgia,serif;font-size:1.12rem;font-weight:400;line-height:1.35}
+.mind a:not(.inl):last-of-type{border-bottom:1px solid var(--rule)}
+.mind a:not(.inl):hover,.mind a:not(.inl):focus-visible{background:none;border-color:var(--rule);color:var(--green);transform:none}
+.mind a i{flex:none;display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;color:var(--gold-d);font-size:.95rem;transition:background .6s var(--calm),color .6s var(--calm),transform .6s var(--calm)}
+.mind a:not(.inl):hover i,.mind a:not(.inl):focus-visible i{background:var(--gold-l);color:var(--green);transform:translateX(3px)}
+.mind .mplay{color:var(--muted)}
+.mind .mplay a{color:var(--green)!important}
+/* the saved step, on the light hero */
+.hero.home .mystep{border:1px solid var(--line);border-left:3px solid var(--gold);background:#fff;color:var(--ink);border-radius:0 16px 16px 0}
+.hero.home .mystep .ms-k{color:var(--gold-d)!important}
+.hero.home .mystep .ms-s{color:var(--green)!important}
+.hero.home .mystep .ms-m li{color:var(--muted)}
+.hero.home .mystep .ms-m li.now span{color:var(--ink)}
+.hero.home .mystep .ms-m i{border-color:var(--gold)}
+.hero.home .mystep .ms-m li.on i{background:var(--gold);border-color:var(--gold)}
+.hero.home .mystep button.ms-d{background:var(--btn);color:#fff;border-radius:999px;padding:10px 20px}
+.hero.home .mystep button.ms-d[disabled]{background:#e9e2d2;color:var(--muted)}
+.hero.home .mystep a,.hero.home .mystep button.ms-x{color:var(--green)}
+.hero.home .mystep .ms-n{color:var(--muted)!important}
+/* the quiet thief */
+.note-s{background:var(--paper);border-bottom:1px solid var(--line)}
+/* when you have two minutes */
+.door{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:none}
+.door.t1,.door.t2,.door.t3,.door.t4,.door.t5,.door.t6{background:#fff}
+.door.t1 .di{background:var(--mint)}.door.t2 .di{background:var(--sand)}.door.t3 .di{background:var(--sky)}.door.t4 .di{background:var(--lilac)}.door.t5 .di{background:var(--blush)}.door.t6 .di{background:var(--amber)}
+.door .di{border-radius:50%}
+.door b{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.3rem;color:var(--green);letter-spacing:-.01em}
+.door:hover{transform:translateY(-3px);border-color:var(--gold-l);box-shadow:0 24px 48px -28px rgba(20,60,40,.35)}
+/* inner page headers: light, the same as the home page */
+.phead{background:var(--paper);border-bottom:1px solid var(--line);padding:72px 0 56px;margin-bottom:0}
+.phead::after{opacity:.2}
+.phead h1{color:var(--green);font-size:clamp(2.4rem,5vw,3.9rem);line-height:1.06}
+.phead .eyebrow{color:var(--ink)}
+.phead .lead{color:var(--muted)}
+/* footer stays deep green, with more air */
+footer{padding:64px 0 36px}
+/* the year on year statement on the home page */
+.yoy-s{position:relative;overflow:hidden;padding:120px 0 96px;background:var(--paper2);border-bottom:1px solid var(--line)}
+.yoy-art{position:absolute;left:0;right:0;top:40px;bottom:150px;pointer-events:none}
+.yoy-art svg{width:100%;height:100%;display:block}
+.yoy-h{position:relative;font-size:clamp(2.6rem,8.4vw,6.6rem);line-height:.98;letter-spacing:-.035em;color:var(--green);max-width:11em;margin:0 auto;text-align:center}
+.yoy-h em{font-style:italic;color:var(--gold-d)}
+.yoy-c{position:relative;max-width:620px;margin:56px auto 0;text-align:center;color:var(--muted);font-size:1.02rem}
+.yoy-c b{color:var(--ink);font-weight:600}
+.yoy-k{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;font-size:.8rem;color:var(--muted)}
+.yoy-k i{display:inline-block;vertical-align:middle;margin-right:7px}
+.yoy-k .kb{width:10px;height:14px;background:#dfe9e2;border-radius:2px 2px 0 0}
+.yoy-k .kd{width:10px;height:14px;background:#f1d9cf;border-radius:0 0 2px 2px}
+.yoy-k .kl{width:20px;height:0;border-top:1.5px solid var(--gold)}
+@media(max-width:900px){.hero.home .inner{gap:40px}.hero.home::after{opacity:.16}}
+@media(max-width:640px){
+section{padding:68px 0}
+.hero.home{padding:40px 0 56px}
+.hero.home::after{width:560px;height:560px;right:-260px;top:0;margin-top:-120px;opacity:.14}
+.hero.home h1{font-size:clamp(2.3rem,10.4vw,3rem)}
+.mind a:not(.inl){font-size:1.04rem;padding:13px 0}
+.mind a i{width:28px;height:28px}
+.phead{padding:44px 0 36px}
+.yoy-s{padding:80px 0 64px}
+.yoy-art{top:30px;bottom:190px}
+.yoy-c{margin-top:40px;font-size:.96rem}
+.stat .num{font-size:2.4rem}
+.door b{font-size:1.12rem}
+}
+@media(prefers-reduced-motion:reduce){.mind a i{transition:none}}

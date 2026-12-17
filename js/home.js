@@ -135,6 +135,38 @@
   })();
 
   /* ---------- 2. the ₹100 note ---------- */
+  /* ---------- 3. the statement band: each year's Nifty 50 return as a soft bar, and ₹1 lakh kept in as a gold line ---------- */
+  var art = document.getElementById('yoyArt');
+  if (art) (function () {
+    function draw(anim) {
+      var W = art.clientWidth, H = art.clientHeight; if (W < 50 || H < 50) return;
+      art.textContent = '';
+      var svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', focusable: 'false' });
+      var pad = Math.max(16, W * .04), bw = (W - 2 * pad) / NY, base = H * .6, mx = 0;
+      for (var i = 0; i < NY; i++) mx = Math.max(mx, Math.abs(D.eq[i]));
+      var up = (H * .56) / mx, bars = mk('g', { class: 'yb' }, svg);
+      for (i = 0; i < NY; i++) {
+        var r = D.eq[i], h = Math.max(2, Math.abs(r) * up), x = pad + i * bw + bw * .18;
+        mk('rect', { x: x.toFixed(1), y: (r >= 0 ? base - h : base).toFixed(1), width: (bw * .64).toFixed(1), height: h.toFixed(1), rx: Math.min(3, bw * .1).toFixed(1), fill: r >= 0 ? '#dfe9e2' : '#f1d9cf' }, bars);
+      }
+      mk('line', { x1: pad, x2: W - pad, y1: base, y2: base, stroke: '#d8cdb8', 'stroke-width': 1 }, svg);
+      var v = N.eq, lo = Math.log(v[0]), hi = Math.log(v[NY]), d = '';
+      for (i = 0; i <= NY; i++) d += (i ? 'L' : 'M') + (pad + i * bw).toFixed(1) + ' ' + (H * .92 - (Math.log(v[i]) - lo) / (hi - lo) * H * .8).toFixed(1);
+      var ln = mk('path', { d: d, fill: 'none', stroke: '#b8892b', 'stroke-width': 1.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: .85 }, svg);
+      art.appendChild(svg);
+      if (anim) {
+        var L = ln.getTotalLength();
+        bars.style.opacity = 0; ln.style.strokeDasharray = L; ln.style.strokeDashoffset = L;
+        bars.getBoundingClientRect();
+        bars.style.transition = 'opacity 1.8s ease'; ln.style.transition = 'stroke-dashoffset 4.5s cubic-bezier(.33,0,.2,1) .6s';
+        bars.style.opacity = 1; ln.style.strokeDashoffset = 0;
+      }
+    }
+    if (reduce) draw(false); else Y.onView(art, function () { draw(true); }, .2);
+    var t, w0 = innerWidth;
+    addEventListener('resize', function () { if (innerWidth === w0) return; w0 = innerWidth; clearTimeout(t); t = setTimeout(function () { draw(false); }, 250); });
+  })();
+
   var vis = document.getElementById('noteVis'), note = document.getElementById('rNote'), nv = document.getElementById('nVal'), ny = document.getElementById('nYear'), buys = document.getElementById('nBuys');
   if (vis && note) {
     if (buys) buys.textContent = '₹' + Math.round(100 / PX);

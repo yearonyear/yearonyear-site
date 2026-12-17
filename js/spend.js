@@ -169,7 +169,7 @@
       var ch = $('spLuckChart');
       if (!svg) {
         var F = fit(ch, 560, 220); W = F[0]; H = F[1];
-        svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' }); ch.appendChild(svg);
+        svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img' }); ch.appendChild(svg);
         base = mk('line', { x1: X(0), x2: X(SPAN), 'class': 'sp-base' }, svg);
         mk('line', { x1: X(0), x2: X(SPAN), y1: Yv(0), y2: Yv(0), 'class': 'sp-axis' }, svg);
         [0, 5, 10, 15].forEach(function (k) { var t = mk('text', { x: X(k), y: H - 5, 'class': 'sp-tick', 'text-anchor': k === 0 ? 'start' : k === SPAN ? 'end' : 'middle' }, svg); t.textContent = k ? 'Year ' + k : 'Start'; });
@@ -183,6 +183,7 @@
       if (!lines[y]) lines[y] = mk('path', { d: pathOf(r.pot) }, gl);
       var p = lines[y]; gl.appendChild(p); p.setAttribute('class', 'sp-now');
       var ev = r.pot[r.pot.length - 1], ek = r.pot.length - 1; endT.setAttribute('x', X(ek) - 2); endT.setAttribute('y', Math.min(Yv(ev) - 8, H - Bm - 6)); endT.textContent = r.out ? 'Nothing left' : rs(ev); svg.appendChild(endT);
+      svg.setAttribute('aria-label', 'Line chart of the money left each year for fifteen years after stopping work in ' + y + ', starting from ' + rs(U.pot) + ', in today\'s money. ' + (r.out ? 'It ran out in ' + r.out + '.' : rs(ev) + ' was left at the end.'));
       if (draw && !reduce && p.getTotalLength) {
         var len = p.getTotalLength(); p.style.transition = 'none'; p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
         p.getBoundingClientRect(); p.style.transition = 'stroke-dashoffset 2.2s cubic-bezier(.22,.61,.36,1)'; p.style.strokeDashoffset = 0;
@@ -219,7 +220,7 @@
       f.take.concat(s.take).forEach(function (v) { if (v > top) top = v; }); top *= 1.08;
       var slot = (W - L - Rm) / yrs, bw = Math.max(2, slot * .36);
       box.innerHTML = '';
-      svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' }); box.appendChild(svg);
+      svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img' }); box.appendChild(svg);
       mk('line', { x1: L, x2: W - Rm, y1: H - Bm, y2: H - Bm, 'class': 'sp-axis' }, svg);
       var gy = H - Bm - (FIX / top) * (H - Tp - Bm); mk('line', { x1: L, x2: W - Rm, y1: gy, y2: gy, 'class': 'sp-guide' }, svg);
       var gt = mk('text', { x: W - Rm, y: gy - 4, 'class': 'sp-tick', 'text-anchor': 'end' }, svg); gt.textContent = rs(U.mon) + ' a month';
@@ -238,6 +239,7 @@
       var full = year - 1; f.take.every(function (v, k) { if (v >= FIX - 1) { full = year + k; return true; } return false; });
       var part = f.out && f.take[full - year + 1] > 1 ? f.take[full - year + 1] : 0;
       var M = esc(rs(U.mon));
+      svg.setAttribute('aria-label', 'Bar chart of what you could spend each month, year by year from ' + year + ' to ' + endLbl() + '. Same amount every month: ' + (f.out ? rs(U.mon) + ' until ' + full + ', then it ran out.' : rs(U.mon) + ' every year.') + ' ' + pctS(share()) + ' of what\'s left: lowest ' + month(low) + ' a month in ' + lowY + ', highest ' + month(hi) + ' in ' + hiY + '.');
       var fx = f.out
         ? '<b>' + M + ' every month until ' + full + '.</b> ' + (part ? 'In ' + (full + 1) + ' only ' + month(part) + ' a month was left, then nothing.' : 'Then the money ran out.')
         : '<b>' + M + ' every month to ' + endLbl() + '.</b> ' + rs(f.end) + ' was left at the end.';

@@ -1147,3 +1147,9 @@ section{padding:68px 0}
 @media(max-width:760px){.trust-l{grid-template-columns:1fr;gap:16px;padding:22px 0}}
 .wa-mail{margin:14px 0 0;color:var(--muted);font-size:.95rem}.wa-mail a{color:var(--green)}
 .tstrip .wrap{text-align:left}.trust-l span{align-items:flex-start;text-align:left}
+
+/* v30: a morning sunrise behind the opening. Drawn by js/sunrise.js, plays once, still for reduced motion. */
+.yoy-top{isolation:isolate}
+.yoy-top>.wrap{position:relative;z-index:1}
+.sunrise{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none}
+.sunrise svg{display:block;width:100%;height:100%}

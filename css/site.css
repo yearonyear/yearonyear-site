@@ -1084,3 +1084,29 @@ section{padding:68px 0}
 .door b{font-size:1.12rem}
 }
 @media(prefers-reduced-motion:reduce){.mind a i{transition:none}}
+
+/* v28b declutter: fewer boxes and tints, so each page reads as one calm column */
+.hero.home .hlead{max-width:30em}
+.howto{background:none;padding:0;border-radius:0;margin:0 0 16px}
+.howto .hlab{font-weight:600;letter-spacing:.14em;font-size:.68rem;margin-bottom:8px}
+.howto li::before{background:none;border:1px solid var(--gold);color:var(--gold-d);font-weight:600;width:20px;height:20px}
+.readit{background:none;border-left:1px solid var(--rule);border-radius:0;padding:2px 0 2px 14px;color:var(--muted)}
+.readit>b:first-child{color:var(--ink);font-weight:600}
+.hsay{gap:0}
+.hsay li{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0}
+.hsay li:first-child{border-top:1px solid var(--line)}
+.chap .cnum{background:none;border:1px solid var(--gold);color:var(--gold-d);font-weight:400;width:42px;height:42px;font-size:1.1rem}
+.keep .kbox{background:none;border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);border-radius:0;padding:22px 0}
+.fnote{margin:16px 0 0;font-size:.82rem;color:var(--muted)}
+.fnote summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.fnote summary::-webkit-details-marker{display:none}
+.fnote summary::after{content:"+";font-size:1rem;line-height:1;color:var(--gold-d)}
+.fnote[open] summary::after{content:"\2212"}
+.fnote p{margin:8px 0 0;line-height:1.55}
+#why .chart{margin-top:8px}
+.doors-s h2{margin-bottom:28px}
+.chap .hook h2{font-size:1.3rem;font-weight:400;margin:0 0 12px}
+.readit{margin:16px 0}
+.hero.home .hlead{margin-bottom:28px}
+.short{margin-top:24px}
+.sp-using{background:none;padding:0;border-radius:0;margin:0 0 18px}

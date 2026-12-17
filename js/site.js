@@ -168,6 +168,7 @@
       var sb = rt.style.scrollBehavior; rt.style.scrollBehavior = 'auto';
       try { hs.scrollIntoView(true); } catch (e) {}
       rt.style.scrollBehavior = sb;
+      if (typeof tick === 'function') tick();
     };
     /* charts that draw as they come into view keep pushing it down for a moment, so stay on it for the first few seconds */
     addEventListener('load', function () {

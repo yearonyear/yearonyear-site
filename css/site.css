@@ -1135,3 +1135,4 @@ section{padding:68px 0}
 .yoy-f{max-width:620px;margin:12px auto 0;text-align:center}
 .yoy-f p{text-align:left}
 @media(max-width:640px){.yoy-m{margin-top:26px}.yoy-m button{padding:8px 13px;font-size:.86rem}.yoy-top .yoy-art{height:200px}}
+.yoy-h em{white-space:nowrap}

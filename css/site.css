@@ -1148,21 +1148,8 @@ section{padding:68px 0}
 .wa-mail{margin:14px 0 0;color:var(--muted);font-size:.95rem}.wa-mail a{color:var(--green)}
 .tstrip .wrap{text-align:left}.trust-l span{align-items:flex-start;text-align:left}
 
-/* v30: quiet backgrounds with meaning.
-   1. Year rings behind the opening line: 26 rings, one for each year 2000 to 2025, that grow outward once.
-   2. A soft morning light rising under the chart, once.
-   All of it stays still for people who ask their device for less motion, and nothing repeats. */
-@property --ring{syntax:'<percentage>';inherits:false;initial-value:72%}
-@property --dawn{syntax:'<number>';inherits:false;initial-value:1}
+/* v30: a morning sunrise behind the opening. Drawn by js/sunrise.js, plays once, still for reduced motion. */
 .yoy-top{isolation:isolate}
 .yoy-top>.wrap{position:relative;z-index:1}
-.yoy-top::before{content:"";position:absolute;z-index:0;left:50%;top:430px;width:min(1400px,210vw);aspect-ratio:1;transform:translate(-50%,-50%);background:url(../assets/rings.svg) center/contain no-repeat;opacity:.2;pointer-events:none;
-  -webkit-mask:radial-gradient(circle closest-side,#000 calc(var(--ring) - 8%),transparent var(--ring)),radial-gradient(circle closest-side,transparent 22%,#000 40%,#000 66%,transparent 92%);-webkit-mask-composite:source-in;
-  mask:radial-gradient(circle closest-side,#000 calc(var(--ring) - 8%),transparent var(--ring)),radial-gradient(circle closest-side,transparent 22%,#000 40%,#000 66%,transparent 92%);mask-composite:intersect;
-  animation:yoyRings 3.6s cubic-bezier(.22,.61,.36,1) .15s both}
-@keyframes yoyRings{from{--ring:6%}to{--ring:108%}}
-.yoy-top::after{content:"";position:absolute;z-index:0;left:-10%;right:-10%;bottom:-30%;height:75%;background:radial-gradient(ellipse 55% 48% at 50% 100%,rgba(227,196,126,calc(.30 * var(--dawn))),transparent 72%);pointer-events:none;animation:yoyLight 4.2s ease-out .6s both}
-@keyframes yoyLight{from{--dawn:0}to{--dawn:1}}
-.hero.home:not(.dark)::after{content:none}
-@media(max-width:640px){.yoy-top::before{top:360px;opacity:.18}}
-@media(prefers-reduced-motion:reduce){.yoy-top::before,.yoy-top::after{animation:none}}
+.sunrise{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none}
+.sunrise svg{display:block;width:100%;height:100%}

@@ -1157,8 +1157,8 @@ section{padding:68px 0}
 .yoy-top{isolation:isolate}
 .yoy-top>.wrap{position:relative;z-index:1}
 .yoy-top::before{content:"";position:absolute;z-index:0;left:50%;bottom:0;width:min(1500px,190vw);aspect-ratio:1;transform:translate(-50%,50%);background:url(../assets/rings.svg) center/contain no-repeat;opacity:.17;pointer-events:none;
-  -webkit-mask:radial-gradient(circle closest-side,#000 calc(var(--ring) - 8%),transparent var(--ring)),linear-gradient(to top,transparent 0,#000 6%,#000 30%,transparent 50%);-webkit-mask-composite:source-in;
-  mask:radial-gradient(circle closest-side,#000 calc(var(--ring) - 8%),transparent var(--ring)),linear-gradient(to top,transparent 0,#000 6%,#000 30%,transparent 50%);mask-composite:intersect;
+  -webkit-mask:radial-gradient(circle closest-side,#000 calc(var(--ring) - 8%),transparent var(--ring)),linear-gradient(to top,transparent 49%,#000 51%,#000 64%,transparent 88%);-webkit-mask-composite:source-in;
+  mask:radial-gradient(circle closest-side,#000 calc(var(--ring) - 8%),transparent var(--ring)),linear-gradient(to top,transparent 49%,#000 51%,#000 64%,transparent 88%);mask-composite:intersect;
   animation:yoyRings 3.6s cubic-bezier(.22,.61,.36,1) .15s both}
 @keyframes yoyRings{from{--ring:6%}to{--ring:108%}}
 .yoy-top::after{content:"";position:absolute;z-index:0;left:-10%;right:-10%;bottom:-30%;height:75%;background:radial-gradient(ellipse 55% 48% at 50% 100%,rgba(227,196,126,calc(.30 * var(--dawn))),transparent 72%);pointer-events:none;animation:yoyLight 4.2s ease-out .6s both}

@@ -161,7 +161,15 @@
   if (hs) {
     var moved = false, mv = function () { moved = true; };
     ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (k) { addEventListener(k, mv, { passive: true, once: true }); });
-    var go = function () { if (!moved) try { hs.scrollIntoView({ block: 'start' }); } catch (e) {} };
+    /* jump straight there: the page scrolls smoothly by default, and a smooth scroll passes through the charts above,
+       which then draw and push the part down again */
+    var rt = d.documentElement, go = function () {
+      if (moved) return;
+      var sb = rt.style.scrollBehavior; rt.style.scrollBehavior = 'auto';
+      try { hs.scrollIntoView(true); } catch (e) {}
+      rt.style.scrollBehavior = sb;
+      if (typeof tick === 'function') tick();
+    };
     /* charts that draw as they come into view keep pushing it down for a moment, so stay on it for the first few seconds */
     addEventListener('load', function () {
       setTimeout(go, 350);

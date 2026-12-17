@@ -154,4 +154,13 @@
     var qd = false; addEventListener('scroll', function () { if (!qd) { qd = true; requestAnimationFrame(function () { qd = false; tick(); }); } }, { passive: true });
     addEventListener('resize', tick); tick();
   }
+  /* A link straight to a part (like /spend/#c3) can land in the wrong place, because charts above it
+     finish drawing after the jump and push it down. Once the page has settled, go back to that part,
+     unless the visitor has already started scrolling. */
+  var hs = location.hash && /^#[\w-]+$/.test(location.hash) ? d.getElementById(location.hash.slice(1)) : null;
+  if (hs) {
+    var moved = false, mv = function () { moved = true; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (k) { addEventListener(k, mv, { passive: true, once: true }); });
+    addEventListener('load', function () { setTimeout(function () { if (!moved) try { hs.scrollIntoView({ block: 'start' }); } catch (e) {} }, 350); });
+  }
 })();

@@ -131,6 +131,9 @@
         { transform: 'rotate(' + r[1].toFixed(2) + 'deg) scale(1)', opacity: 1 }
       ], 9000, 5000 + d * 1200, 'cubic-bezier(.33,0,.2,1)');
     });
+    // Preview aid: #sr=6000 holds the scene at 6 seconds, to check a moment by eye.
+    var m = /[#&]sr=(\d+)/.exec(location.hash);
+    if (m && box.getAnimations) box.getAnimations({ subtree: true }).forEach(function (a) { a.pause(); a.currentTime = +m[1]; });
   }
   var started = false;
   function go() { if (started) return; started = true; build(); }

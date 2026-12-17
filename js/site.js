@@ -142,7 +142,7 @@
     h.appendChild(cb);
     var cn = cb.querySelector('.chn'), ct = cb.querySelector('.cht'), cf = cb.querySelector('b'), last = -2, endEl = chs[chs.length - 1];
     var tick = function () {
-      var off = h.offsetHeight + 24, cur = -1;
+      var off = h.offsetHeight + cb.offsetHeight + 16, cur = -1;
       chs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= off) cur = i; });
       var e = endEl.getBoundingClientRect(), done = e.bottom < off;
       cb.classList.toggle('on', cur >= 0 && !done);

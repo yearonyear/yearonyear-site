@@ -695,7 +695,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px}
 .short .sm{margin:8px 0 0;color:var(--muted);font-size:.88rem}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.chap{scroll-margin-top:72px}
+.chap{scroll-margin-top:112px}
 /* v10: guess before the home chart draws */
 .hguess{background:#f7f2e4;border-radius:16px;padding:14px 14px 10px;margin:6px 0 10px}
 .hguess .gq{margin:0 0 10px;color:var(--ink,#1d2a24);font-size:1rem;line-height:1.45}

@@ -153,6 +153,9 @@
       var v = N.eq, lo = Math.log(v[0]), hi = Math.log(v[NY]), d = '';
       for (i = 0; i <= NY; i++) d += (i ? 'L' : 'M') + (pad + i * bw).toFixed(1) + ' ' + (H * .92 - (Math.log(v[i]) - lo) / (hi - lo) * H * .8).toFixed(1);
       var ln = mk('path', { d: d, fill: 'none', stroke: '#b8892b', 'stroke-width': 1.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: .85 }, svg);
+      var y0 = H * .92, yN = H * .12, fs = W < 520 ? 11 : 12;
+      var t1 = mk('text', { x: pad, y: Math.min(H - 2, y0 + 16), 'font-size': fs, fill: '#8a6a1f' }, svg); t1.textContent = rs(v[0]) + ' in ' + D.y0;
+      var t2 = mk('text', { x: W - pad, y: yN - 10, 'font-size': fs, fill: '#8a6a1f', 'text-anchor': 'end' }, svg); t2.textContent = rs(v[NY]) + ' by ' + END;
       art.appendChild(svg);
       if (anim) {
         var L = ln.getTotalLength();

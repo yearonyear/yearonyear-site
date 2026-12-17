@@ -33,7 +33,7 @@
 <script src="../js/grow.js" defer></script>
 </head>
 <body>
-<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: year on year on top. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
+<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: easier and more trusted. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
 <header id="hdr"><div class="wrap nav">
 <a class="brand" href="../index.html" aria-label="Year on Year home"><img src="../assets/logo-mark.svg" alt="" width="38" height="38"><span>Year on Year</span></a>
 <nav aria-label="Main"><a href="../grow/index.html" aria-current="page">Grow</a><a href="../goals/index.html">Goals</a><a href="../time-machine/index.html" class="wide">Time machine</a><a href="../play/index.html">Game</a><a href="../about/index.html" class="wide">About</a></nav>
@@ -49,7 +49,7 @@
 <li><a href="#c3">Save a little more each time your pay rises, and you barely feel it.</a></li>
 <li><a href="#c4">Selling in a crash is what hurts most. Sitting still is the hard part.</a></li>
 <li><a href="#c5">Checking less often makes it easier to stay calm.</a></li>
-</ol><p class="sm">Tap any line to try it with your own numbers. Reading the whole page takes about 6 minutes.</p></div>
+</ol><p class="sm">Tap any line to try it with your own numbers. Each idea takes about a minute.</p></div>
 </div></section>
 
 <section class="chap" id="c1"><div class="wrap">
@@ -67,7 +67,7 @@
 <p class="elegend" aria-hidden="true"><i class="k1"></i>Pay each year <i class="k2"></i>10% of it, if saved</p><p class="readit"><b>How to read it:</b> each bar is one year of your pay, from now until 60. Bars get taller as your raises add up. The gold top of each bar is the 10% you could keep.</p>
 <p id="hLine"></p>
 <ul class="hsay" id="hSay"></ul>
-<p class="sm">Take-home pay &times; 12, rising by your raise every year, until 60. Aon's salary survey puts the average raise at Indian companies at about 9% (8.9% in 2025, <a href="https://www.aon.com/apac/in-the-press/asia-newsroom/2026/aon-survey-projects-slight-uptick-in-salaries-in-india-2026" target="_blank" rel="noopener">source</a>), though many jobs give less. "Today's prices" assumes prices rise 6% a year, close to India's average from 2000 to 2025 (CPI-IW, RBI).</p>
+<details class="fnote mfold"><summary>How this is worked out</summary><p>Take-home pay &times; 12, rising by your raise every year, until 60. Aon's salary survey puts the average raise at Indian companies at about 9% (8.9% in 2025, <a href="https://www.aon.com/apac/in-the-press/asia-newsroom/2026/aon-survey-projects-slight-uptick-in-salaries-in-india-2026" target="_blank" rel="noopener">source</a>), though many jobs give less. "Today's prices" assumes prices rise 6% a year, close to India's average from 2000 to 2025 (CPI-IW, RBI).</p></details>
 </div></div>
 </div></section>
 
@@ -85,7 +85,7 @@
 <div id="gcOut"></div>
 <div id="gcMore" hidden><label for="gcYears">Now try other lengths: <b id="gcYearsV">20 years</b>, putting in <b id="gcPut">&#8377;12 lakh</b></label><input type="range" id="gcYears" min="5" max="35" step="1" value="20"></div>
 </div>
-<p class="small reveal">Shares grew about <span data-rate="eqreal"></span> a year more than prices from 2000 to 2025, and bank deposits about <span data-rate="fdreal"></span> (NSE Nifty 50 Total Return Index; RBI deposit rates and CPI-IW). Real years were bumpier than this average. Thinking growth is a straight line is so common that economists have a name for it, exponential growth bias (Stango and Zinman, 2009).</p>
+<details class="fnote mfold"><summary>How this is worked out</summary><p>Shares grew about <span data-rate="eqreal"></span> a year more than prices from 2000 to 2025, and bank deposits about <span data-rate="fdreal"></span> (NSE Nifty 50 Total Return Index; RBI deposit rates and CPI-IW). Real years were bumpier than this average. Thinking growth is a straight line is so common that economists have a name for it, exponential growth bias (Stango and Zinman, 2009).</p></details>
 </div></section>
 
 <section class="chap" id="c3"><div class="wrap">

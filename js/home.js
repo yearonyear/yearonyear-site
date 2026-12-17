@@ -153,19 +153,30 @@
       var v = N.eq, lo = Math.log(Math.min.apply(null, v)), hi = Math.log(v[NY]), d = '';
       for (i = 0; i <= NY; i++) d += (i ? 'L' : 'M') + (pad + i * bw).toFixed(1) + ' ' + (H * .84 - (Math.log(v[i]) - lo) / (hi - lo) * H * .72).toFixed(1);
       var ln = mk('path', { d: d, fill: 'none', stroke: '#b8892b', 'stroke-width': 1.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: .85 }, svg);
-      var yN = H * .12, fs = W < 520 ? 11 : 12;
+      var fs = W < 520 ? 11 : 12, ex = W - pad, ey = H * .12;
       var t1 = mk('text', { x: pad, y: H - 3, 'font-size': fs, fill: '#8a6a1f' }, svg); t1.textContent = rs(v[0]) + ' in ' + D.y0;
-      var t2 = mk('text', { x: W - pad, y: yN - 10, 'font-size': fs, fill: '#8a6a1f', 'text-anchor': 'end' }, svg); t2.textContent = rs(v[NY]) + ' by ' + END;
+      var dot = mk('circle', { cx: ex, cy: ey, r: 4.5, fill: '#b8892b' }, svg);
       art.appendChild(svg);
-      if (anim) {
-        var L = ln.getTotalLength();
-        bars.style.opacity = 0; ln.style.strokeDasharray = L; ln.style.strokeDashoffset = L;
-        bars.getBoundingClientRect();
-        bars.style.transition = 'opacity 1.8s ease'; ln.style.transition = 'stroke-dashoffset 4.5s cubic-bezier(.33,0,.2,1) .6s';
-        bars.style.opacity = 1; ln.style.strokeDashoffset = 0;
-      }
+      var now = document.getElementById('yoyNow'), yr = document.getElementById('yoyYr');
+      function done() { dot.style.opacity = 1; if (now) now.textContent = rs(v[NY]); if (yr) yr.textContent = 'by the end of ' + END; }
+      if (!anim) { done(); return; }
+      /* the pen and the number move together: the number shows what the ₹1 lakh was worth where the line has reached */
+      var L = ln.getTotalLength(), seg = [0], pts = d.slice(1).split('L').map(function (q) { return q.split(' ').map(Number); });
+      for (i = 1; i < pts.length; i++) seg.push(seg[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      bars.style.opacity = 0; dot.style.opacity = 0; dot.style.transition = 'opacity .8s ease';
+      ln.style.strokeDasharray = L; ln.style.strokeDashoffset = L;
+      bars.getBoundingClientRect(); bars.style.transition = 'opacity 1.8s ease'; bars.style.opacity = 1;
+      var t0 = null, ms = 5200, wait = 600;
+      requestAnimationFrame(function f(ts) {
+        if (!t0) t0 = ts; var q = Math.max(0, Math.min(1, (ts - t0 - wait) / ms)), e = 1 - Math.pow(1 - q, 2), at = e * seg[seg.length - 1];
+        ln.style.strokeDashoffset = (L * (1 - e)).toFixed(1);
+        var k = 1; while (k < seg.length - 1 && seg[k] < at) k++;
+        var fr = seg[k] > seg[k - 1] ? (at - seg[k - 1]) / (seg[k] - seg[k - 1]) : 1, val = v[k - 1] * Math.pow(v[k] / v[k - 1], Math.min(1, fr));
+        if (now) now.textContent = rs(val); if (yr) yr.textContent = 'in ' + (D.y0 + Math.min(NY - 1, k - 1));
+        if (q < 1) requestAnimationFrame(f); else done();
+      });
     }
-    if (reduce) draw(false); else Y.onView(art, function () { draw(true); }, .2);
+    if (reduce) draw(false); else Y.onView(art, function () { draw(true); }, .1);
     var t, w0 = innerWidth;
     addEventListener('resize', function () { if (innerWidth === w0) return; w0 = innerWidth; clearTimeout(t); t = setTimeout(function () { draw(false); }, 250); });
   })();

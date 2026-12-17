@@ -34,16 +34,26 @@
 <script src="js/about.js" defer></script>
 </head>
 <body>
-<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: fresh look v28, decluttered. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href=""+p+m[2]})</script>
+<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: year on year on top. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href=""+p+m[2]})</script>
 <header id="hdr"><div class="wrap nav">
 <a class="brand" href="index.html" aria-label="Year on Year home"><img src="assets/logo-mark.svg" alt="" width="38" height="38"><span>Year on Year</span></a>
 <nav aria-label="Main"><a href="grow/index.html">Grow</a><a href="goals/index.html">Goals</a><a href="time-machine/index.html" class="wide">Time machine</a><a href="play/index.html">Game</a><a href="about/index.html" class="wide">About</a></nav>
 </div></header>
 <main id="top">
-<div class="hero home">
+<section class="yoy-s yoy-top" aria-labelledby="yoyH"><div class="wrap">
+<h1 class="yoy-h" id="yoyH">Not one year. <em>Year on year.</em></h1>
+<p class="yoy-sub">Money grows slowly at first, then faster. You don't need to be an expert, or rich, to begin. You need time, and a steady habit.</p>
+<p class="yoy-n"><span class="yn-a">&#8377;1 lakh in 2000 became</span><b id="yoyNow">&#8377;25.1 lakh</b><span class="yn-c"><span id="yoyYr">by the end of 2025</span>, kept in the Nifty 50 with dividends</span></p>
+<div class="yoy-art" id="yoyArt" aria-hidden="true"></div>
+<p class="yoy-c" id="yoyC">Each bar is one year. Some years fell hard, and that is normal. What grew it was staying through all of them. Past years, before tax. The years ahead can be different.</p>
+<p class="yoy-k" aria-hidden="true"><span><i class="kb"></i>A year that rose</span><span><i class="kd"></i>A year that fell</span><span><i class="kl"></i>&#8377;1 lakh kept in</span></p>
+<p class="yoy-go"><a class="btn" href="#mind" data-track="yoy_start">Start with what's on your mind</a></p>
+</div></section>
+
+<div class="hero home" id="mind">
 <div class="wrap inner">
 <div class="hcopy">
-<h1>Working hard, but money still feels tight? <em>You're not alone, and this can be learned.</em></h1>
+<h2 class="hh">Working hard, but money still feels tight? <em>You're not alone, and this can be learned.</em></h2>
 <p class="hlead">A calm place to understand your own money, with India's real numbers. Free, with nothing to sign up for.</p>
 <div id="myStep" hidden></div>
 <div class="mind"><p class="mq">What's on your mind today?</p>
@@ -86,13 +96,6 @@
 <div class="nstage"><div class="nghost"></div><div class="rnote" id="rNote"><span class="rs">&#8377;100</span></div></div>
 <p class="nbuy">Buys what &#8377;<b id="nVal">100</b> bought in 2000</p>
 </div>
-</div></section>
-
-<section class="yoy-s" aria-labelledby="yoyH"><div class="wrap">
-<h2 class="yoy-h reveal" id="yoyH">Not one year. <em>Year on year.</em></h2>
-<div class="yoy-art" id="yoyArt" aria-hidden="true"></div>
-<p class="yoy-c reveal" id="yoyC">Each bar is one year of the Nifty 50 with dividends, from 2000 to 2025. Single years jump around, and some fell hard. The gold line is what &#8377;1 lakh became if it simply stayed through all of them. Past years, before tax. The years ahead can be different.</p>
-<p class="yoy-k reveal" aria-hidden="true"><span><i class="kb"></i>A year that rose</span><span><i class="kd"></i>A year that fell</span><span><i class="kl"></i>&#8377;1 lakh kept in</span></p>
 </div></section>
 
 <section class="doors-s"><div class="wrap">

@@ -1104,3 +1104,8 @@ section{padding:68px 0}
 .fnote[open] summary::after{content:"\2212"}
 .fnote p{margin:8px 0 0;line-height:1.55}
 #why .chart{margin-top:8px}
+.doors-s h2{margin-bottom:28px}
+.chap .hook h2{font-size:1.3rem;font-weight:400;margin:0 0 12px}
+.readit{margin:16px 0}
+.hero.home .hlead{margin-bottom:28px}
+.short{margin-top:24px}

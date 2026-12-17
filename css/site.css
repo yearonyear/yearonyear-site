@@ -1137,7 +1137,7 @@ section{padding:68px 0}
 @media(max-width:640px){.yoy-m{margin-top:26px}.yoy-m button{padding:8px 13px;font-size:.86rem}.yoy-top .yoy-art{height:200px}}
 .yoy-h em{white-space:nowrap}
 /* v29 trust strip */
-.trust{padding:0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tstrip{padding:0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .trust-l{list-style:none;margin:0 auto;padding:26px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1040px}
 .trust-l li{display:flex;gap:14px;align-items:flex-start}
 .trust-l svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--gold-d);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
@@ -1146,3 +1146,4 @@ section{padding:68px 0}
 .trust-l a{color:var(--gold-d);font-weight:500;text-decoration:underline;text-underline-offset:3px;width:max-content}
 @media(max-width:760px){.trust-l{grid-template-columns:1fr;gap:16px;padding:22px 0}}
 .wa-mail{margin:14px 0 0;color:var(--muted);font-size:.95rem}.wa-mail a{color:var(--green)}
+.tstrip .wrap{text-align:left}.trust-l span{align-items:flex-start;text-align:left}

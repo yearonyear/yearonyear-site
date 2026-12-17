@@ -72,7 +72,7 @@
       if (!ch) return; var F = svg ? [+svg.getAttribute('data-w'), +svg.getAttribute('data-h')] : (window.yoyFit ? yoyFit(ch, 460, 200) : [460, 200]), W = F[0], H = F[1], L = 6, Rm = 6, Tp = 14, Bm = 22, a = yearly(m0, 0), b = yearly(m0, s), mx = Math.max(b[N], a[N]) * 1.06;
       var X = function (k) { return L + k / N * (W - L - Rm); }, Yy = function (v) { return Tp + (1 - v / mx) * (H - Tp - Bm); };
       if (!svg) {
-        svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', 'data-w': W, 'data-h': H });
+        svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'data-w': W, 'data-h': H });
         gy = mk('g', {}, svg);
         pb = mk('path', { fill: 'rgba(29,107,69,.16)', stroke: '#1d6b45', 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, svg);
         pa = mk('path', { fill: 'rgba(200,150,46,.22)', stroke: '#c8962e', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, svg);
@@ -81,6 +81,7 @@
       }
       function area(v) { return 'M' + X(0) + ',' + Yy(0) + v.map(function (x, k) { return 'L' + X(k).toFixed(1) + ',' + Yy(x).toFixed(1); }).join('') + 'L' + X(N) + ',' + Yy(0) + 'Z'; }
       pb.setAttribute('d', area(b)); pa.setAttribute('d', area(a));
+      svg.setAttribute('aria-label', 'Chart of what you build over 20 years in today\'s rupees. Saving the same ' + rs(m0) + ' every month ends at ' + rs(a[N]) + '. Raising it ' + Math.round(s * 100) + '% every year ends at ' + rs(b[N]) + '.');
     }
     function run(user) {
       var m0 = +m.value; mv.textContent = R + fmt.format(m0) + ' a month';

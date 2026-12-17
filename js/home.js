@@ -150,11 +150,11 @@
         mk('rect', { x: x.toFixed(1), y: (r >= 0 ? base - h : base).toFixed(1), width: (bw * .64).toFixed(1), height: h.toFixed(1), rx: Math.min(3, bw * .1).toFixed(1), fill: r >= 0 ? '#dfe9e2' : '#f1d9cf' }, bars);
       }
       mk('line', { x1: pad, x2: W - pad, y1: base, y2: base, stroke: '#d8cdb8', 'stroke-width': 1 }, svg);
-      var v = N.eq, lo = Math.log(v[0]), hi = Math.log(v[NY]), d = '';
-      for (i = 0; i <= NY; i++) d += (i ? 'L' : 'M') + (pad + i * bw).toFixed(1) + ' ' + (H * .92 - (Math.log(v[i]) - lo) / (hi - lo) * H * .8).toFixed(1);
+      var v = N.eq, lo = Math.log(Math.min.apply(null, v)), hi = Math.log(v[NY]), d = '';
+      for (i = 0; i <= NY; i++) d += (i ? 'L' : 'M') + (pad + i * bw).toFixed(1) + ' ' + (H * .84 - (Math.log(v[i]) - lo) / (hi - lo) * H * .72).toFixed(1);
       var ln = mk('path', { d: d, fill: 'none', stroke: '#b8892b', 'stroke-width': 1.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: .85 }, svg);
-      var y0 = H * .92, yN = H * .12, fs = W < 520 ? 11 : 12;
-      var t1 = mk('text', { x: pad, y: Math.min(H - 2, y0 + 16), 'font-size': fs, fill: '#8a6a1f' }, svg); t1.textContent = rs(v[0]) + ' in ' + D.y0;
+      var yN = H * .12, fs = W < 520 ? 11 : 12;
+      var t1 = mk('text', { x: pad, y: H - 3, 'font-size': fs, fill: '#8a6a1f' }, svg); t1.textContent = rs(v[0]) + ' in ' + D.y0;
       var t2 = mk('text', { x: W - pad, y: yN - 10, 'font-size': fs, fill: '#8a6a1f', 'text-anchor': 'end' }, svg); t2.textContent = rs(v[NY]) + ' by ' + END;
       art.appendChild(svg);
       if (anim) {

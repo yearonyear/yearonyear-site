@@ -1182,7 +1182,7 @@ h3{font-weight:400}
   }
   function yrsLine() {
     var y = G.marketYear(seed);
-    return 'Your investments went through India\'s real years from ' + y + (y > 2000 ? ' to 2025, then from 2000 again' : ' onward') + '. A different start year changes the result a lot, which is luck, not your choices. Play with new luck to see.';
+    return 'Your investments went through India\'s real years from ' + y + (y === 2025 ? ', then from 2000 again' : y > 2000 ? ' to 2025, then from 2000 again' : ' onward') + '. A different start year changes the result a lot, which is luck, not your choices. Play with new luck to see.';
   }
   function leftLine(x) {
     var left = x.pay - x.save - x.spend - x.emi, el = $('eLeft');

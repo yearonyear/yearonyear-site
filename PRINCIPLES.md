@@ -19,6 +19,8 @@ In practice: search what already exists, write one line on what ours adds, and d
 8. "work on visualization, animations, fonts, movements, add some fun"
 9. "making things more crisp, lively, adding some emotions, adding feelings ... research on the psychology part and then build it"
 
+10a. "our website should be effortless, comfortable, easy, promising, boosting trust and confidence of the user" (Delta, 12-17). In practice: examples already filled in, short leads, method notes folded away, the people and the sources behind the numbers easy to see, and hope shown with real past numbers, never promised returns.
+
 ## What we never do
 10. No promised or implied returns. Projections are labelled as past data, with market-risk wording (SEBI and AMFI rules).
 11. No product promotion. No NISM mention. Never mention Hyderabad. No SEBI F&O "9 in 10 lose" figure.

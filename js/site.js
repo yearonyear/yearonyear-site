@@ -161,6 +161,11 @@
   if (hs) {
     var moved = false, mv = function () { moved = true; };
     ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (k) { addEventListener(k, mv, { passive: true, once: true }); });
-    addEventListener('load', function () { setTimeout(function () { if (!moved) try { hs.scrollIntoView({ block: 'start' }); } catch (e) {} }, 350); });
+    var go = function () { if (!moved) try { hs.scrollIntoView({ block: 'start' }); } catch (e) {} };
+    /* charts that draw as they come into view keep pushing it down for a moment, so stay on it for the first few seconds */
+    addEventListener('load', function () {
+      setTimeout(go, 350);
+      if ('ResizeObserver' in w) { var ro = new ResizeObserver(go); ro.observe(d.body); setTimeout(function () { ro.disconnect(); }, 3000); }
+    });
   }
 })();

@@ -956,3 +956,8 @@ html[data-goal=retire] .nlinks a[data-not~=retire]{display:none}
 .chbar i b{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .2s linear}
 @media(prefers-reduced-motion:reduce){.chbar,.chbar.on{transition:none;transform:none}.chbar i b{transition:none}}
 .mmenu.open{z-index:2}.chbar{z-index:1}
+
+/* A thin gold line with a small ring between one chapter and the next, so long pages read as calm, separate steps */
+.chap{position:relative}
+.chap+.chap::before{content:"";position:absolute;top:0;left:50%;width:min(260px,56%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent 0,var(--gold-l) 30%,var(--gold-l) 44%,transparent 46%,transparent 54%,var(--gold-l) 56%,var(--gold-l) 70%,transparent 100%);pointer-events:none}
+.chap+.chap::after{content:"";position:absolute;top:-4.5px;left:50%;width:9px;height:9px;margin-left:-4.5px;border:1px solid var(--gold);border-radius:50%;box-sizing:border-box;pointer-events:none}

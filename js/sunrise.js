@@ -78,7 +78,7 @@
     }
     var halo = el('circle', { r: R * 4.6, fill: grad(defs, 'radialGradient', 'srH', [[0, '#fcd88c', .6], [.3, '#fce2ac', .25], [1, '#fce9c4', 0]]) }, c0);
     var sunEarly = el('circle', { r: R, fill: grad(defs, 'radialGradient', 'srE', [[0, '#ffc98a', 1], [.7, '#f99a57', 1], [1, '#f2793f', 1]]) }, c0);
-    var sunLate = el('circle', { r: R, fill: grad(defs, 'radialGradient', 'srL', [[0, '#fffbf2', 1], [.65, '#feeec8', 1], [1, '#f8d68e', 1]]) }, c0);
+    var sunLate = el('circle', { r: R, fill: grad(defs, 'radialGradient', 'srL', [[0, '#fff7e2', 1], [.55, '#fde7b4', 1], [1, '#f5c56a', 1]]) }, c0);
 
     // Hills in three layers, paler the further away, each fading into the page below.
     var far = ridge(W, H, hz - 2, 44, 1.2), mid = ridge(W, H, hz + 8, 26, 4.1), near = ridge(W, H, hz + 18, 16, 7.3);
@@ -94,7 +94,7 @@
     // Low mist on the hills that thins as it warms.
     var mist = el('rect', { x: 0, y: hz - 40, width: W, height: 110, fill: grad(defs, 'linearGradient', 'srMist', [[0, '#fdfbf6', 0], [.45, '#fdfbf6', .7], [1, '#fdfbf6', 0]]) }, svg);
 
-    var rise = R * 1.05, from = 'translateY(' + (R * 1.15) + 'px)', to = 'translateY(' + -rise + 'px)';
+    var rise = R * (W < 640 ? 1.5 : 1.05), from = 'translateY(' + (R * 1.15) + 'px)', to = 'translateY(' + -rise + 'px)';
     function still() {
       g.setAttribute('transform', 'translate(0 ' + -rise + ')');
       cc.concat([skyDawn, skyRise, glowO, sunEarly, dusk]).forEach(function (e) { e.setAttribute('opacity', 0); });

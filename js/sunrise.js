@@ -21,7 +21,7 @@
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, preserveAspectRatio: 'none', focusable: 'false' }, box);
     var defs = el('defs', {}, svg);
     var sky = el('linearGradient', { id: 'srSky', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-    stops(sky, [[0, '#fbf9f4', 0], [.45, '#fbeed3', .55], [1, '#f8dba0', .75]]);
+    stops(sky, [[0, '#fbf9f4', 0], [.5, '#fbeed3', .5], [1, '#f8dca4', .65]]);
     var dawn = el('linearGradient', { id: 'srDawn', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
     stops(dawn, [[0, '#eeeaf1', 0], [1, '#e7e1ee', .7]]);
     var sun = el('radialGradient', { id: 'srSun' }, defs);
@@ -29,15 +29,15 @@
     var halo = el('radialGradient', { id: 'srHalo' }, defs);
     stops(halo, [[0, '#fbd98f', .55], [.35, '#fbe2a8', .22], [1, '#fbe9c2', 0]]);
     var ray = el('linearGradient', { id: 'srRay', gradientUnits: 'userSpaceOnUse', x1: cx, y1: hz, x2: cx, y2: hz - W * .55 }, defs);
-    stops(ray, [[0, '#f4c96f', .32], [1, '#f4c96f', 0]]);
+    stops(ray, [[0, '#f4c96f', .2], [.7, '#f4c96f', .05], [1, '#f4c96f', 0]]);
     var land = el('linearGradient', { id: 'srLand', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-    stops(land, [[0, '#e3e9dc', .9], [1, '#fbf9f4', 0]]);
+    stops(land, [[0, '#e6ead8', .55], [.6, '#f3f1e4', .25], [1, '#fbf9f4', 0]]);
     var clip = el('clipPath', { id: 'srClip' }, defs); el('rect', { x: 0, y: 0, width: W, height: hz }, clip);
     var skyR = el('rect', { x: 0, y: 0, width: W, height: hz + 1, fill: 'url(#srSky)' }, svg);
     var dawnR = el('rect', { x: 0, y: 0, width: W, height: hz + 1, fill: 'url(#srDawn)' }, svg);
     var up = el('g', { 'clip-path': 'url(#srClip)' }, svg);
     var g = el('g', {}, up);
-    var beams = el('g', {}, g), n = 15, L = Math.max(W, 900) * .75, i, a, w = .045;
+    var beams = el('g', {}, g), n = 15, L = Math.max(W, 900) * .75, i, a, w = .03;
     for (i = 0; i < n; i++) {
       a = Math.PI * (i + .5) / n;
       var x1 = cx + Math.cos(a - w) * L, y1 = hz - Math.sin(a - w) * L, x2 = cx + Math.cos(a + w) * L, y2 = hz - Math.sin(a + w) * L;
@@ -51,7 +51,7 @@
     hill += ' L' + W + ' ' + H + ' L0 ' + H + 'Z';
     el('path', { d: hill, fill: 'url(#srLand)' }, svg);
     el('line', { x1: 0, x2: W, y1: hz, y2: hz, stroke: '#ead9b6', 'stroke-width': 1, opacity: .6 }, svg);
-    var rise = R * 1.05, from = 'translateY(' + (R * 1.25 + rise) + 'px)', to = 'translateY(' + -rise + 'px)';
+    var rise = R * .5, from = 'translateY(' + (R * 1.25 + rise) + 'px)', to = 'translateY(' + -rise + 'px)';
     if (reduce || played || !g.animate) {
       g.setAttribute('transform', 'translate(0 ' + -rise + ')'); dawnR.setAttribute('opacity', 0); return;
     }

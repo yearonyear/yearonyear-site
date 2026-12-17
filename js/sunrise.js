@@ -53,12 +53,12 @@
     var glowY = el('ellipse', { cx: cx, cy: hz, rx: gx, ry: gy, fill: grad(defs, 'radialGradient', 'srG2', [[0, '#fbd27e', .55], [.45, '#fbe0a6', .22], [1, '#fbe9c2', 0]]) }, svg);
 
     // Thin clouds, cool grey-lilac at first, lit gold from below as the sun climbs.
-    var cg = el('g', {}, svg), cl = [];
+    var cg = el('g', {}, svg), cl = [], cc = [];
     var cCool = grad(defs, 'radialGradient', 'srC1', [[0, '#d6c6d8', .7], [1, '#d6c6d8', 0]]);
-    var cLit = grad(defs, 'radialGradient', 'srC2', [[0, '#fde3b8', .85], [.6, '#fbd59a', .4], [1, '#fbd59a', 0]]);
-    [[-.24, .42, .34, 9], [.27, .28, .28, 7], [.05, .6, .42, 8]].forEach(function (c) {
+    var cLit = grad(defs, 'radialGradient', 'srC2', [[0, '#fff2d8', .8], [.6, '#fde6bd', .35], [1, '#fde6bd', 0]]);
+    [[-.3, .24, .22, 7], [.3, .34, .24, 8], [.38, .14, .16, 5]].forEach(function (c) {
       var x = cx + c[0] * W, y = hz * c[1], rx = Math.min(W * c[2], 420), ry = c[3];
-      el('ellipse', { cx: x, cy: y, rx: rx, ry: ry, fill: cCool }, cg);
+      cc.push(el('ellipse', { cx: x, cy: y, rx: rx, ry: ry, fill: cCool }, cg));
       cl.push(el('ellipse', { cx: x, cy: y + 1, rx: rx, ry: ry, fill: cLit }, cg));
     });
 
@@ -81,23 +81,23 @@
     var sunLate = el('circle', { r: R, fill: grad(defs, 'radialGradient', 'srL', [[0, '#fffbf2', 1], [.65, '#feeec8', 1], [1, '#f8d68e', 1]]) }, c0);
 
     // Hills in three layers, paler the further away, each fading into the page below.
-    var far = ridge(W, H, hz - 4, 30, 1.2), mid = ridge(W, H, hz + 6, 18, 4.1), near = ridge(W, H, hz + 16, 12, 7.3);
+    var far = ridge(W, H, hz - 2, 44, 1.2), mid = ridge(W, H, hz + 8, 26, 4.1), near = ridge(W, H, hz + 18, 16, 7.3);
     function fade(id, col, a) { return grad(defs, 'linearGradient', id, [[0, col, a], [.3, col, a * .75], [.75, '#fbf9f4', 0]]); }
     el('path', { d: far, fill: fade('srF', '#dcd8e6', .8) }, svg);
-    el('path', { d: mid, fill: fade('srM', '#d6dfd2', .85) }, svg);
-    el('path', { d: near, fill: fade('srN', '#d2dfc9', .9) }, svg);
+    el('path', { d: mid, fill: fade('srM', '#dde2d6', .8) }, svg);
+    el('path', { d: near, fill: fade('srN', '#dbe4cf', .8) }, svg);
     // The same hills in the darker colours of first light, faded out as the morning comes.
     var dusk = el('g', {}, svg);
-    el('path', { d: far, fill: fade('srF2', '#b4aec8', .75) }, dusk);
-    el('path', { d: mid, fill: fade('srM2', '#a9b3b6', .8) }, dusk);
-    el('path', { d: near, fill: fade('srN2', '#9fb0a2', .85) }, dusk);
+    el('path', { d: far, fill: fade('srF2', '#b9b2cc', .6) }, dusk);
+    el('path', { d: mid, fill: fade('srM2', '#b1b8bf', .6) }, dusk);
+    el('path', { d: near, fill: fade('srN2', '#a9b7ab', .6) }, dusk);
     // Low mist on the hills that thins as it warms.
     var mist = el('rect', { x: 0, y: hz - 40, width: W, height: 110, fill: grad(defs, 'linearGradient', 'srMist', [[0, '#fdfbf6', 0], [.45, '#fdfbf6', .7], [1, '#fdfbf6', 0]]) }, svg);
 
-    var rise = R * 1.05, from = 'translateY(' + (R * 1.6 + rise) + 'px)', to = 'translateY(' + -rise + 'px)';
+    var rise = R * 1.05, from = 'translateY(' + (R * 1.15) + 'px)', to = 'translateY(' + -rise + 'px)';
     function still() {
       g.setAttribute('transform', 'translate(0 ' + -rise + ')');
-      [skyDawn, skyRise, glowO, sunEarly, dusk].forEach(function (e) { e.setAttribute('opacity', 0); });
+      cc.concat([skyDawn, skyRise, glowO, sunEarly, dusk]).forEach(function (e) { e.setAttribute('opacity', 0); });
       mist.setAttribute('opacity', .3);
       rays.forEach(function (r) { r[0].setAttribute('transform', 'rotate(' + r[1].toFixed(2) + ')'); });
     }
@@ -112,7 +112,7 @@
     an(glowO, [{ opacity: 0 }, { opacity: 1, offset: .45 }, { opacity: 0 }], 10000, 500);
     an(glowY, [{ opacity: 0 }, { opacity: 1 }], 7000, 5000);
     // The sun climbs slowly from behind the hills, deep orange at first, golden by the end.
-    an(g, [{ transform: from }, { transform: to }], 11000, 700, 'cubic-bezier(.35,.05,.25,1)');
+    an(g, [{ transform: from }, { transform: to }], 12000, 300, 'cubic-bezier(.2,.25,.35,1)');
     an(sunEarly, [{ opacity: 1 }, { opacity: 1, offset: .3 }, { opacity: 0 }], 10000, 700);
     an(sunLate, [{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }], 10000, 700);
     an(halo, [{ transform: 'scale(.4)', opacity: .5 }, { transform: 'scale(1)', opacity: 1 }], 11000, 1500);
@@ -121,7 +121,7 @@
     an(mist, [{ opacity: 1 }, { opacity: .3 }], 10000, 3000);
     // Clouds drift a little and catch the light.
     an(cg, [{ transform: 'translateX(-14px)' }, { transform: 'translateX(14px)' }], 24000, 0, 'linear');
-    cl.forEach(function (c, k) { an(c, [{ opacity: 0 }, { opacity: 1 }], 6000, 3500 + k * 700); });
+    cl.forEach(function (c, k) { an(c, [{ opacity: 0 }, { opacity: 1 }], 6000, 3500 + k * 700); an(cc[k], [{ opacity: 1 }, { opacity: 0 }], 6000, 3500 + k * 700); });
     // Beams open out from straight above the sun and lengthen, the middle ones first, then settle.
     rays.forEach(function (r) {
       var d = Math.abs(r[1]) / 90;

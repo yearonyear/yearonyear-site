@@ -399,10 +399,10 @@
   card({ id: 'bonus', cat: 'other', kick: 'Good news', win: [21, 62], need: function (inp, a) { return a < inp.stop; },
     text: function (s) { return 'A bonus of ' + short(s.pay * 2) + ' lands. Everyone at home has an idea for it.'; },
     opts: [
-      { lb: 'Pay down loans', chip: function (s) { return s.loans.length || s.card > 0 ? ['Less interest from now'] : ['No loans, so it is saved']; },
-        apply: function (s) { if (!working(s)) return 'No bonus after work stops.'; var b = s.pay * 2, c = Math.min(b, s.card); s.card -= c; b -= c;
+      { lb: 'Pay down loans', chip: function (s) { return s.loans.length || s.card > 0 ? ['Less interest from now'] : ['No loans, so it goes to your bank']; },
+        apply: function (s) { if (!working(s)) return 'No bonus after work stops.'; var had = s.loans.length || s.card > 0; var b = s.pay * 2, c = Math.min(b, s.card); s.card -= c; b -= c;
           s.loans.slice().sort(function (x, y) { return y.rate - x.rate; }).forEach(function (l) { if (b <= 0) return; var f = Math.pow(1 + INFL, l.k), cut = Math.min(b * f, l.bal); l.bal -= cut; b -= cut / f; });
-          s.loans = s.loans.filter(function (l) { return l.bal > 1; }); s.bank += b; calm(s, 3); return 'Fewer EMIs to think about.'; } },
+          s.loans = s.loans.filter(function (l) { return l.bal > 1; }); s.bank += b; calm(s, 3); return had ? 'Fewer EMIs to think about.' : 'No loans to clear, so it went to your bank.'; } },
       { lb: 'Invest it all', chip: function (s) { return [short(s.pay * 2) + ' invested']; }, apply: function (s) { if (!working(s)) return 'No bonus after work stops.'; s.pot += s.pay * 2; return 'Straight into investments.'; } },
       { lb: 'Phone and a family trip', chip: function () { return ['All spent']; }, apply: function (s) { calm(s, 7); return 'Everyone loves the trip.'; } }
     ] });

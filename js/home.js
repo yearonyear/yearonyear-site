@@ -135,6 +135,77 @@
   })();
 
   /* ---------- 2. the ₹100 note ---------- */
+  /* ---------- 3. the opening: "Not one year. Year on year." ----------
+     A gold line grows from left to right while the number above it counts up, year by year.
+     ₹2,000 a month: ₹24,000 a year, each year's amount counted as if added mid-year (half that year's return).
+     ₹1 lakh once: put away at the start of 2000. Both kept in the Nifty 50 Total Return Index, before tax.
+     The dashed line is what was put in, so the gap between the two lines is what growth added. */
+  var art = document.getElementById('yoyArt');
+  if (art) (function () {
+    var SIP = [0], PUT = [0], ONE = N.eq, ONEPUT = [], i, run = 0, mode = 'sip';
+    for (i = 0; i < NY; i++) { SIP.push(SIP[i] * (1 + D.eq[i]) + 24000 * Math.sqrt(1 + D.eq[i])); PUT.push(24000 * (i + 1)); }
+    for (i = 0; i <= NY; i++) ONEPUT.push(100000);
+    var now = document.getElementById('yoyNow'), yr = document.getElementById('yoyYr'), lead = document.getElementById('yoyA');
+    var TXT = { sip: '₹2,000 a month (about ₹66 a day) from 2000 became', once: '₹1 lakh put away once in 2000 became' };
+    function say(m, val, put, k, end) {
+      if (now) now.textContent = rs(val);
+      if (!yr) return;
+      if (m === 'sip') yr.textContent = end ? 'by the end of ' + END + '. You put in ' + rs(put) + ' of your own.' : 'in ' + k + '. Put in so far: ' + rs(put) + '.';
+      else yr.textContent = end ? 'by the end of ' + END + ', from one ₹1 lakh.' : 'in ' + k + '.';
+    }
+    function draw(anim) {
+      var my = ++run, W = art.clientWidth, H = art.clientHeight; if (W < 50 || H < 50) return;
+      var v = mode === 'sip' ? SIP : ONE, put = mode === 'sip' ? PUT : ONEPUT;
+      if (lead) lead.textContent = TXT[mode];
+      art.textContent = '';
+      var svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', focusable: 'false' });
+      var pad = Math.max(16, W * .04), bw = (W - 2 * pad) / NY, base = H * .88, mx = 0;
+      for (i = 0; i < NY; i++) mx = Math.max(mx, Math.abs(D.eq[i]));
+      var up = (H * .15) / mx, bars = mk('g', {}, svg);
+      for (i = 0; i < NY; i++) {
+        var r = D.eq[i], h = Math.max(2, Math.abs(r) * up), x = pad + i * bw + bw * .2;
+        mk('rect', { x: x.toFixed(1), y: (r >= 0 ? base - h : base).toFixed(1), width: (bw * .6).toFixed(1), height: h.toFixed(1), rx: Math.min(3, bw * .1).toFixed(1), fill: r >= 0 ? '#dfe9e2' : '#f1d9cf' }, bars);
+      }
+      mk('line', { x1: pad, x2: W - pad, y1: base, y2: base, stroke: '#e3d9c6', 'stroke-width': 1 }, svg);
+      var top = v[NY], X = function (k) { return pad + k * bw; }, Yv = function (q) { return H * .74 - q / top * H * .68; };
+      var d = '', dp = '', area = '';
+      for (i = 0; i <= NY; i++) { d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Yv(v[i]).toFixed(1); dp += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Yv(put[i]).toFixed(1); }
+      area = d; for (i = NY; i >= 0; i--) area += 'L' + X(i).toFixed(1) + ' ' + Yv(Math.min(put[i], v[i])).toFixed(1); area += 'Z';
+      var cid = 'yc' + my, clip = mk('clipPath', { id: cid }, mk('defs', {}, svg)), cr = mk('rect', { x: 0, y: 0, width: anim ? 0 : W, height: H }, clip);
+      var gg = mk('g', { 'clip-path': 'url(#' + cid + ')' }, svg);
+      mk('path', { d: area, fill: '#e9c977', opacity: .22 }, gg);
+      mk('path', { d: dp, fill: 'none', stroke: '#9a8f78', 'stroke-width': 1.2, 'stroke-dasharray': '3 4', opacity: .8 }, gg);
+      mk('path', { d: d, fill: 'none', stroke: '#b8892b', 'stroke-width': 2.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, gg);
+      var dot = mk('circle', { cx: X(NY), cy: Yv(v[NY]), r: 5.5, fill: '#b8892b' }, svg);
+      art.appendChild(svg);
+      if (!anim) { dot.style.opacity = 1; say(mode, v[NY], put[NY], END, true); return; }
+      bars.style.opacity = 0; dot.style.opacity = 0; dot.style.transition = 'opacity .8s ease';
+      bars.getBoundingClientRect(); bars.style.transition = 'opacity 1.6s ease'; bars.style.opacity = 1;
+      var t0 = null, ms = 5600, wait = 500;
+      say(mode, v[0] || put[1] / 2, put[0], D.y0, false);
+      requestAnimationFrame(function f(ts) {
+        if (my !== run) return;
+        if (!t0) t0 = ts;
+        var q = Math.max(0, Math.min(1, (ts - t0 - wait) / ms)), e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2, xk = e * NY;
+        cr.setAttribute('width', (X(xk) + 3).toFixed(1));
+        var k = Math.min(NY - 1, Math.floor(xk)), fr = xk - k, a = v[k], b2 = v[k + 1];
+        var val = a > 0 ? a * Math.pow(b2 / a, fr) : b2 * fr, pv = put[k] + (put[k + 1] - put[k]) * fr;
+        if (q < 1) { say(mode, val, pv, D.y0 + k, false); requestAnimationFrame(f); }
+        else { dot.style.opacity = 1; say(mode, v[NY], put[NY], END, true); }
+      });
+    }
+    document.querySelectorAll('.yoy-m button').forEach(function (bt) {
+      bt.addEventListener('click', function () {
+        if (bt.dataset.m === mode) return; mode = bt.dataset.m;
+        document.querySelectorAll('.yoy-m button').forEach(function (o) { o.setAttribute('aria-pressed', o === bt ? 'true' : 'false'); });
+        draw(!reduce);
+      });
+    });
+    if (reduce) draw(false); else Y.onView(art, function () { draw(true); }, .1);
+    var t, w0 = innerWidth;
+    addEventListener('resize', function () { if (innerWidth === w0) return; w0 = innerWidth; clearTimeout(t); t = setTimeout(function () { draw(false); }, 250); });
+  })();
+
   var vis = document.getElementById('noteVis'), note = document.getElementById('rNote'), nv = document.getElementById('nVal'), ny = document.getElementById('nYear'), buys = document.getElementById('nBuys');
   if (vis && note) {
     if (buys) buys.textContent = '₹' + Math.round(100 / PX);

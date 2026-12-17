@@ -783,7 +783,9 @@ html{scroll-behavior:smooth}
 @media (max-width:700px){.person{grid-template-columns:1fr}.person .pin{padding:24px 22px 26px}}
 
 footer .social{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:14px 0 0;font-size:.9rem;color:#c9d8ce}
-footer .social a{margin:0}
+footer .social a{margin:0;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.social a:hover span{text-decoration:underline}
+.social svg{width:18px;height:18px;flex:none}
 .follow{text-align:left;font-size:.92rem;color:var(--muted,#5b6b63);margin:12px 0 0}
 /* scam simulator phone */
 .sbal{display:flex;justify-content:space-between;align-items:baseline;max-width:360px;margin:0 auto 10px;font-size:.88rem;color:var(--muted)}

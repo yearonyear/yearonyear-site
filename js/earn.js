@@ -17,6 +17,7 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
   }
   var bx=document.getElementById('hBars');
   function bars(pay,r,yrs,age){if(!bx)return;var mx=pay*12*Math.pow(1+r,yrs-1),h='';
+    bx.setAttribute('aria-label','Bar chart of your pay each year from age '+age+' to '+(age+yrs-1)+', rising from '+rs(pay*12)+' to '+rs(mx)+' a year. The top tenth of each bar is the 10% you could keep.');
     for(var t=0;t<yrs;t++){var v=pay*12*Math.pow(1+r,t),hh=Math.max(2,v/mx*100);h+='<i title="Age '+(age+t)+': '+rs(v)+'" style="height:'+hh.toFixed(1)+'%;transition-delay:'+(reduce?0:t*18)+'ms"><b style="height:10%"></b></i>'}
     var fresh=bx.children.length!==yrs;if(fresh){bx.innerHTML=h;if(!reduce){[].forEach.call(bx.children,function(c){c._h=c.style.height;c.style.height='0'});requestAnimationFrame(function(){requestAnimationFrame(function(){[].forEach.call(bx.children,function(c){c.style.height=c._h})})})}}
     else{var tmp=document.createElement('div');tmp.innerHTML=h;[].forEach.call(tmp.children,function(c,i){bx.children[i].style.height=c.style.height;bx.children[i].title=c.title})}}

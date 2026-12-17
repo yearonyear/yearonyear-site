@@ -154,7 +154,9 @@
       else yr.textContent = end ? 'by the end of ' + END + ', from one ₹1 lakh.' : 'in ' + k + '.';
     }
     function draw(anim) {
-      var my = ++run, W = art.clientWidth, H = art.clientHeight; if (W < 50 || H < 50) return;
+      var my = ++run, W = art.clientWidth, H = art.clientHeight;
+      if (H < 50) { art.style.height = (W < 600 ? 200 : 280) + 'px'; H = art.clientHeight; }
+      if (W < 50 || H < 50) { if ((draw.n = (draw.n || 0) + 1) < 20) setTimeout(function () { if (my === run) draw(false); }, 400); return; }
       var v = mode === 'sip' ? SIP : ONE, put = mode === 'sip' ? PUT : ONEPUT;
       if (lead) lead.textContent = TXT[mode];
       art.textContent = '';

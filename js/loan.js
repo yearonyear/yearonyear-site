@@ -78,8 +78,8 @@
     $('lnB2').textContent = 'Built up by the time the loan would end, if it earns ' + inv + '% every year.';
     var top = Math.max(o.wA, o.wB) || 1;
     $('lnBars').innerHTML = '<p class="ln-bh">Money you would have when the loan would have ended</p>' +
-      '<div class="ln-bar a"><span>Pay early, then invest the whole EMI</span><i style="width:' + (o.wA / top * 100).toFixed(1) + '%"></i><b>' + esc(rs(o.wA)) + '</b></div>' +
-      '<div class="ln-bar b"><span>Keep the loan, invest the extra</span><i style="width:' + (o.wB / top * 100).toFixed(1) + '%"></i><b>' + esc(rs(o.wB)) + '</b></div>';
+      '<div class="ln-bar lb-a"><span>Pay early, then invest the whole EMI</span><i style="width:' + (o.wA / top * 100).toFixed(1) + '%"></i><b>' + esc(rs(o.wA)) + '</b></div>' +
+      '<div class="ln-bar lb-b"><span>Keep the loan, invest the extra</span><i style="width:' + (o.wB / top * 100).toFixed(1) + '%"></i><b>' + esc(rs(o.wB)) + '</b></div>';
     var gap = o.wB - o.wA, near = Math.abs(gap) < Math.max(25000, o.wA * .02);
     $('lnV').innerHTML = near ? 'At ' + inv + '% a year the two come out about the same. The rate to beat is your loan rate, <b>' + a + '%</b>, after tax.'
       : gap > 0 ? 'At ' + inv + '% a year, investing ends about <b>' + esc(rs(gap)) + '</b> ahead, but only if it beats <b>' + a + '%</b> after tax, on average, through the ups and downs.'

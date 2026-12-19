@@ -51,7 +51,7 @@
     for (var j = 0; j <= o.known; j++) g[j] = o.real[j];
     qEl.textContent = o.q; num.textContent = 'Round ' + (r + 1) + ' of 3';
     [].forEach.call(dots, function (d, k) { d.className = k < r ? 'was' : k === r ? 'now' : ''; });
-    say.innerHTML = ''; key.hidden = true; score.textContent = ''; score.hidden = true; next.hidden = true; show.hidden = false; show.disabled = true;
+    say.innerHTML = ''; key.hidden = true; score.textContent = ''; score.hidden = true; next.hidden = true; box.querySelector('.gl-end').hidden = false; show.hidden = false; show.disabled = true;
     hint.hidden = false; hint.textContent = 'Draw with your finger or mouse, from the dot to the right edge.';
     slider.max = o.max; slider.step = o.max / 200; slider.value = o.real[o.known]; sliderL.textContent = o.fmt(+slider.value);
     draw();
@@ -96,7 +96,7 @@
     for (var k = o.known + 1; k <= N; k++) { s += Math.abs((g[k] == null ? g[o.known] : g[k]) - o.real[k]) / o.max; c++; }
     var close = Math.max(0, Math.min(100, Math.round(100 - 200 * s / c)));
     scores[r] = close; guesses[r] = g.slice(); done = true; draw();
-    show.hidden = true; hint.hidden = true;
+    show.hidden = true; hint.hidden = true; box.querySelector('.gl-end').hidden = true;
     key.hidden = false; score.hidden = false; score.innerHTML = '<b>' + close + '%</b> close';
     say.innerHTML = o.say(g[N], o.real[N]);
     next.hidden = false; next.textContent = r < 2 ? 'Next round' : 'See how you did';

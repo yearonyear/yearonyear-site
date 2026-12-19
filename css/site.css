@@ -1175,7 +1175,7 @@ section{padding:68px 0}
 .gl-mini svg{display:block;width:100%;height:auto}.gl-mini figcaption{font-size:.82rem;color:var(--muted)}.gl-mini figcaption b{display:block;font-size:1.05rem;color:var(--green)}
 .gl-key{margin:10px 0 0;font-size:.85rem;color:var(--muted)}.gl-key i{display:inline-block;width:20px;height:0;vertical-align:middle;margin:0 6px 0 12px;border-top:3px solid var(--green)}.gl-key i.g{border-top:3px dashed var(--gold)}
 .gl-take{margin:14px auto 0;max-width:520px;font-size:1rem;color:var(--ink)}
-@media(max-width:560px){.glc{padding:16px 12px 14px;border-radius:14px}.gl-q{font-size:1.12rem}.gl-minis{grid-template-columns:1fr}.gl-mini{display:grid;grid-template-columns:1fr 110px;align-items:center;gap:8px;text-align:left}}
+@media(max-width:560px){.glc{padding:16px 12px 14px;border-radius:14px}.gl-q{font-size:1.12rem}.gl-minis{gap:6px}.gl-mini{padding:4px}.gl-mini figcaption{font-size:.7rem;line-height:1.25}}
 .newtag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--gold);color:#fff;font:700 .66rem/1.6 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
 .gl-door{grid-column:1/-1;background:linear-gradient(120deg,#fff 55%,#fbf3dc)}
 .gl-act .btn[hidden],.gl-fin[hidden],.glc[hidden]{display:none}
@@ -1187,3 +1187,4 @@ section{padding:68px 0}
 .readbtn[aria-expanded=true]{background:#edf4ef}
 .readbtn[hidden]{display:none}
 .gl-key[hidden]{display:none}.glc .gl-key{text-align:center;margin:6px 0 0}
+.gl-end[hidden]{display:none}

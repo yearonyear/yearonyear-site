@@ -54,7 +54,7 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
     if(guess!==null){var mx=Math.max(guess,p.ans)*1.1;h+='<div class="cmp"><div class="row you"><span>Your guess</span><div class="track"><div class="fill" data-w="'+(guess/mx*100)+'"></div></div><b>'+esc(p.show(guess))+'</b></div><div class="row ans"><span>Answer</span><div class="track"><div class="fill" data-w="'+(p.ans/mx*100)+'"></div></div><b>'+esc(p.show(p.ans))+'</b></div></div>'}
     h+='<p class="why">'+esc(p.why)+'</p><p class="fact">'+esc(p.fact)+'</p>'+ownHtml(p);
     h+='<div class="actions">'+(k<P.length-1?'<button type="button" class="btn sm" id="nx">Next puzzle</button>':'<button type="button" class="btn sm" id="nx">See how you did</button>')+'</div></div>';
-    var rv=document.getElementById('rv');rv.innerHTML=h;if(v[0]==='good'&&window.yoyFun)setTimeout(function(){yoyFun.burst(rv.querySelector('.verdict'))},250);
+    var rv=document.getElementById('rv');rv.innerHTML=h;
     setTimeout(function(){rv.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%'})},30);
     wireOwn(p);
     document.getElementById('nx').addEventListener('click',function(){if(k<P.length-1)show(k+1);else done();top()});
@@ -63,7 +63,7 @@ var Y=window.Y;if(!Y)return;var num=Y.num,money=Y.money,rs=Y.rs,T=Y.T,esc=Y.esc,
     var c=res.filter(function(x){return x}).length;nEl.textContent='Your result';paintDots();T('puzzle_done',{score:c});try{document.dispatchEvent(new CustomEvent('yoy:pz',{detail:c}))}catch(e){}
     var line=c===3?'Three out of three. You already think the way money actually grows.':c===2?'Two of three close. The one most people miss is the credit card, or how much starting early matters.':'That\'s normal: these are exactly the ones most people get wrong, and now you know them.';
     body.innerHTML='<div class="fade"><div class="pzmarks" aria-hidden="true">'+res.map(function(x){return '<i class="'+(x?'ok':'')+'">'+(x?'✓':'·')+'</i>'}).join('')+'</div><div class="guessv">'+c+' of 3</div><p class="why">'+esc(line)+'</p><div class="actions"><a class="btn sm" href="../grow/index.html" data-track="pz_to_grow">Next: how money grows</a><button type="button" class="btn sm alt" id="again">Play again</button></div><div class="pzshare"></div></div>';
-    if(window.yoyFun)setTimeout(function(){if(c>=2)yoyFun.burst(body.querySelector('.guessv'),c===3);yoyFun.badge('puzzles')},500);if(window.yoyShare)yoyShare.mount(body.querySelector('.pzshare'),{from:'puzzles',path:'/puzzles/',title:'Try them on a friend',why:'Most people get at least one of these wrong. They make a good question to throw at a friend or the family group.',result:'Include my score',text:function(r){return 'Three money puzzles most people get wrong. Guess first, then see the answer.'+(r?' I got '+c+' of 3.':'')}});
+    if(window.yoyShare)yoyShare.mount(body.querySelector('.pzshare'),{from:'puzzles',path:'/puzzles/',title:'Try them on a friend',why:'Most people get at least one of these wrong. They make a good question to throw at a friend or the family group.',result:'Include my score',text:function(r){return 'Three money puzzles most people get wrong. Guess first, then see the answer.'+(r?' I got '+c+' of 3.':'')}});
     document.getElementById('again').addEventListener('click',function(){res=[];show(0);top()});
   }
   show(0);

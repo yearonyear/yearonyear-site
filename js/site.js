@@ -177,3 +177,18 @@
     });
   }
 })();
+/* v33: less reading. "How to read it" notes fold behind a small button; the how-to steps are hidden by the stylesheet. */
+(function () {
+  function fold() {
+    [].forEach.call(document.querySelectorAll('.readit'), function (p) {
+      if (p.dataset.fold) return; p.dataset.fold = 1;
+      var b0 = p.firstElementChild; if (b0 && b0.tagName === 'B' && /how to read/i.test(b0.textContent)) { b0.remove(); p.innerHTML = p.innerHTML.replace(/^\s+/, ''); }
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'readbtn'; b.setAttribute('aria-expanded', 'false');
+      b.innerHTML = '<span aria-hidden="true">?</span> How to read this chart';
+      b.hidden = p.hidden; p.parentNode.insertBefore(b, p);
+      b.addEventListener('click', function () { var on = !p.classList.contains('open'); p.classList.toggle('open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+      if ('MutationObserver' in window) new MutationObserver(function () { b.hidden = p.hidden; }).observe(p, { attributes: true, attributeFilter: ['hidden'] });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fold); else fold();
+})();

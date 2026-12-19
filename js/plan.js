@@ -47,15 +47,15 @@
       what: 'Six months of essentials', cost: 210000, years: 2, saved: 50000, monthly: 8000, way: 'fd' },
     home: { t: 'A home of your own', kind: 'save', reply: 'A home of your own. Banks usually lend up to about 80% of the price, so the part you save is the down payment.',
       what: 'Down payment (20% of a ₹60 lakh home)', cost: 1200000, years: 6, saved: 100000, monthly: 12000, way: 'mix' },
-    edu: { t: "Your child's education", kind: 'save', reply: "Your child's education. Time is on your side here, and that matters more than the amount.",
-      what: 'College fees, in today\'s rupees', cost: 1500000, years: 14, saved: 0, monthly: 5000, way: 'eq' },
+    edu: { t: "Your child's education", kind: 'save', reply: "Your child's education. With a few years to go, a steady monthly amount and a calm mix matter most.",
+      what: 'College fees, in today\'s rupees', cost: 1500000, years: 6, saved: 200000, monthly: 15000, way: 'mix' },
     debt: { t: 'Clearing a loan', kind: 'debt', reply: 'Clearing a loan. Every rupee of interest you stop paying is a rupee that starts working for you.' },
-    retire: { t: 'A calm retirement', kind: 'retire', reply: 'A calm retirement. The earlier you look at this number, the smaller it feels.',
-      spend: 40000, years: 25, saved: 300000, monthly: 10000, way: 'mix' },
+    retire: { t: 'A calm retirement', kind: 'retire', reply: 'A calm retirement. Seeing the number now leaves you years to act on it.',
+      spend: 50000, years: 15, saved: 2000000, monthly: 25000, way: 'mix' },
     learn: { t: 'Something you want, in ten years', kind: 'save', reply: 'Just curious is a good way to start. Pick something you want, and see what time does to it.',
       what: 'Something you want', cost: 1000000, years: 10, saved: 0, monthly: 6000, way: 'mix' }
   };
-  var ORDER = ['safety', 'home', 'edu', 'debt', 'retire', 'learn'];
+  var ORDER = ['retire', 'edu', 'safety', 'debt', 'home', 'learn'];
   var SRC0 = '';
   var state = { goal: null, plan: null, debt: null, pz: null, sim: null, tm: null };
   window.YOY = window.YOY || {}; window.YOY.state = state;

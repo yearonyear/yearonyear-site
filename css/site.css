@@ -1207,3 +1207,4 @@ section{padding:68px 0}
 .cf-ft b{font-family:Fraunces,Georgia,serif;font-size:1.3rem}.cf-ft span{font-size:.9rem;color:#dfe9e2}
 .cf-feat i{flex:none;font-style:normal;font-weight:700;color:var(--gold-l)}
 @media(max-width:560px){.cf-feat a{flex-wrap:wrap}.cf-feat i{width:100%;text-align:right}}
+.cf-go .btn.alt:hover,.cf-go .btn.alt:focus-visible{background:var(--green);color:#fff}

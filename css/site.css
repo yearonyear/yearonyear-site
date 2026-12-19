@@ -1188,3 +1188,6 @@ section{padding:68px 0}
 .readbtn[hidden]{display:none}
 .gl-key[hidden]{display:none}.glc .gl-key{text-align:center;margin:6px 0 0}
 .gl-end[hidden]{display:none}
+.gl-ban{padding:14px 0 0}.gl-ban a{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:720px;margin:0 auto;padding:12px 18px;border:1px solid var(--gold-l);border-radius:14px;background:#fffaf0;color:var(--ink);text-decoration:none;transition:box-shadow .5s var(--calm),transform .5s var(--calm)}
+.gl-ban a:hover{box-shadow:0 10px 24px rgba(184,137,43,.15);transform:translateY(-1px)}
+.gl-ban .newtag{margin:0}.gl-ban b{font-family:Fraunces,Georgia,serif;color:var(--green);font-size:1.05rem}.gl-ban span{color:var(--muted);font-size:.92rem;flex:1;min-width:180px}.gl-ban i{font-style:normal;color:var(--gold-d);font-weight:700}

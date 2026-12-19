@@ -297,6 +297,7 @@
     var b = box.querySelector('.sbal b'); if (b) { b.textContent = rs(bal); if (lost && !reduce) { b.classList.remove('drop'); void b.offsetWidth; b.classList.add('drop'); } }
     box.querySelector('.tmarks').outerHTML = marks();
     T('safe_answer', { id: s.id, n: i + 1, said: c.r, right: c.r === 'good' ? 1 : 0, lost: lost });
+    if (c.r === 'good' && window.yoyFun) setTimeout(function () { yoyFun.burst(box.querySelector('.lesson b')); }, 200);
     var nx = box.querySelector('.tnext');
     nx.addEventListener('click', function () { i++; if (i < S.length) show(); else end(); var t = box.getBoundingClientRect().top; if (t < 70 && box.scrollIntoView) box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
     nx.focus({ preventScroll: true });
@@ -312,6 +313,7 @@
       '<div class="lesson"><b>If money does go:</b> call <a href="tel:1930">1930</a> straight away, or report it at cybercrime.gov.in. The sooner you report, the better the chance of stopping it. Suspicious calls and messages can also be reported on the government’s Sanchar Saathi site, under Chakshu.</div>' +
       '<div class="tbtn"><a class="btn sm" href="../ready/index.html" data-track="safe_to_ready">Next: could your savings take a sudden bill?</a> <button type="button" class="btn sm alt tagain">Play again</button></div><div class="tshare"></div>';
     T('safe_end', { score: right, kept: bal });
+    if (window.yoyFun) setTimeout(function () { if (right >= 7) yoyFun.burst(box.querySelector('.tend'), right >= 9); yoyFun.badge('safe'); }, 500);
     var sc = right;
     if (window.yoyShare) yoyShare.mount(box.querySelector('.tshare'), { from: 'safe', path: '/safe/', title: 'Send it to someone you look out for',
       why: 'Scam calls often reach parents and grandparents first. A few minutes here could save them a lot.',

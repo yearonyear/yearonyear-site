@@ -156,6 +156,7 @@
         'Prices rose ' + (g.cpi < 1.5 ? 'about <b>' + Math.round((g.cpi - 1) * 100) + '%</b>' : 'about <b>' + g.cpi.toFixed(1) + ' times</b>') + ' over these years, so the ' + R + '1 lakh in the locker now buys what about <b>' + rs(keep) + '</b> bought in ' + y + '. ' +
         (win === 'gold' ? 'Gold grew the most from this year. It can also go nowhere for years: it was lower at the end of 2017 than at the start of 2013. ' : win === 'eq' ? 'Shares grew the most from this year. ' : 'Deposits grew the most from this year. ') + shareNote + fdNote;
       state.tm = { y: y, win: win, right: right }; picture();
+      if (animate && window.yoyFun) setTimeout(function () { if (right) yoyFun.burst(tmSay.querySelector('b') || tmSay); yoyFun.badge('tm'); }, 400);
       if (animate && window.yoyShare && $('tmShare') && !$('tmShare').dataset.on) { $('tmShare').dataset.on = 1;
         tmShareApi = yoyShare.mount($('tmShare'), { from: 'tm', path: '/time-machine/', title: 'Ask someone else to guess',
           why: 'Pick a year that means something to both of you, like a wedding or a first job, and see who guesses right.',

@@ -22,6 +22,9 @@
     if (v >= 1e5) return '\u20b9' + (v / 1e5).toFixed(1).replace(/\.0$/, '') + ' lakh';
     return '\u20b9' + Math.round(v).toLocaleString('en-IN');
   }
+  var F = window.yoyFun || { burst: function () {}, count: function (el, to, f) { el.textContent = f(to); }, badge: function () {} };
+  function title(c) { return c >= 90 ? 'Spot on' : c >= 80 ? 'Sharp eye' : c >= 65 ? 'Close' : c >= 45 ? 'Getting there' : 'Most people start here'; }
+  var beat = (function () { var m = /[?&]beat=(\d{1,3})\b/.exec(location.search); var v = m ? +m[1] : NaN; return v >= 0 && v <= 100 ? v : null; })();
   var R = [
     { k: 'cash', q: '\u20b9100 kept at home in 2000. What could it buy each year after that?', unit: 'What it buys', max: 100, known: 5, real: cash,
       ticks: [0, 25, 50, 75, 100], fmt: function (v) { return '\u20b9' + Math.round(v); },
@@ -97,17 +100,35 @@
     var close = Math.max(0, Math.min(100, Math.round(100 - 200 * s / c)));
     scores[r] = close; guesses[r] = g.slice(); done = true; draw();
     show.hidden = true; hint.hidden = true; box.querySelector('.gl-end').hidden = true;
-    key.hidden = false; score.hidden = false; score.innerHTML = '<b>' + close + '%</b> close';
+    key.hidden = false; score.hidden = false; score.innerHTML = '<span class="gl-title">' + title(close) + '</span><b class="gl-pct">0%</b> close';
+    F.count(score.querySelector('.gl-pct'), close, function (v) { return Math.round(v) + '%'; }, 1100);
+    if (close >= 80) setTimeout(function () { F.burst(score, close >= 92); }, 700);
+    mark2008();
     say.innerHTML = o.say(g[N], o.real[N]);
     next.hidden = false; next.textContent = r < 2 ? 'Next round' : 'See how you did';
     T('guess_round', { r: r + 1, close: close });
   });
+  /* after the real line has drawn, mark its biggest one-year fall: the year that surprises people most */
+  function mark2008() {
+    var o = R[r], s = stage.querySelector('svg'), worst = 0, at = -1;
+    for (var k = o.known + 1; k <= N; k++) { var ch = o.real[k] / o.real[k - 1] - 1; if (ch < worst) { worst = ch; at = k; } }
+    if (!s || at < 0 || worst > -0.2) return;
+    setTimeout(function () {
+      var gx = el('g', { class: 'gl-mark' }, s), x0 = X(at), y0 = Y(o.real[at], o.max);
+      el('circle', { cx: x0, cy: y0, r: 6, class: 'gl-mdot' }, gx);
+      var t = el('text', { x: x0 + 8, y: y0 > H - B - 24 ? y0 - 10 : y0 + 18, class: 'gl-mtx' }, gx); t.textContent = (D.y0 + at - 1) + ': fell ' + Math.round(-worst * 100) + '%';
+    }, still ? 0 : 2300);
+  }
   next.addEventListener('click', function () { if (r < 2) { round(r + 1); box.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); } else finish(); });
 
   function finish() {
     var avg = Math.round((scores[0] + scores[1] + scores[2]) / 3);
     box.hidden = true; end.hidden = false;
-    end.querySelector('.gl-avg').textContent = avg + '%';
+    F.count(end.querySelector('.gl-avg'), avg, function (v) { return Math.round(v) + '%'; }, 1300);
+    end.querySelector('.gl-ftitle').textContent = title(avg);
+    var bt = end.querySelector('.gl-beat');
+    if (beat !== null) { bt.hidden = false; bt.textContent = avg > beat ? 'You beat your friend\'s ' + beat + '%.' : avg === beat ? 'A tie with your friend at ' + beat + '%.' : 'Your friend wins this time, by ' + (beat - avg) + ' points.'; }
+    setTimeout(function () { if (avg >= 75 || (beat !== null && avg > beat)) F.burst(end.querySelector('h2'), avg >= 88 || (beat !== null && avg > beat)); F.badge('guess'); }, 900);
     var minis = end.querySelector('.gl-minis'); minis.innerHTML = '';
     R.forEach(function (o, k) {
       var f = document.createElement('figure'); f.className = 'gl-mini'; minis.appendChild(f);
@@ -119,10 +140,10 @@
     });
     T('guess_done', { close: avg });
     if (window.yoyShare) yoyShare.mount(document.getElementById('glShare'), {
-      from: 'guess', path: '/guess/', title: 'Can someone you know get closer?',
-      why: 'Most people draw a straight line. Send it to the family group and compare.',
+      from: 'guess', path: '/guess/?beat=' + avg, title: 'Challenge someone to beat ' + avg + '%',
+      why: 'They get the same three rounds, with your score to beat.',
       result: 'Include my score and picture',
-      text: function (w) { return 'Guess the line: draw how money moved in India since 2000, then see what really happened. Takes two minutes.' + (w ? ' I was ' + avg + '% close.' : ''); },
+      text: function (w) { return (w ? 'I was ' + avg + '% close. Can you beat me? ' : '') + 'Guess the line: draw how money moved in India since 2000, then see what really happened. Two minutes.'; },
       card: function () { return card(avg); }, cardAlt: 'my three guesses against the real lines, ' + avg + '% close'
     });
     end.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
@@ -150,5 +171,6 @@
     });
   }
   end.querySelector('.gl-again').addEventListener('click', function () { end.hidden = true; box.hidden = false; scores = []; guesses = []; round(0); });
+  if (beat !== null) { var bn = box.querySelector('.gl-chal'); bn.hidden = false; bn.innerHTML = 'A friend scored <b>' + beat + '%</b>. Can you beat it?'; }
   round(0);
 })();

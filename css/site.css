@@ -1246,3 +1246,4 @@ section{padding:68px 0}
 .nb-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.nb-row a{display:flex;flex-direction:column;gap:2px;max-width:none;margin:0;padding:12px 14px}
 .nb-row a span{min-width:0;font-size:.85rem}
 @media(max-width:640px){.nb-row{grid-template-columns:1fr}}
+.gl-dots i.ok{background:var(--green2)}.gl-dots i.no{background:#d9a79c}

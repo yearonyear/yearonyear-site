@@ -14,7 +14,7 @@
   function rs(v) {
     if (v < 1) return Math.round(v * 100) + ' paise';
     if (v >= 1e5) return '\u20b9' + (v / 1e5).toFixed(v >= 1e6 ? 0 : 2).replace(/\.?0+$/, '') + ' lakh';
-    return '\u20b9' + (v < 100 && v % 1 ? v.toFixed(2) : Math.round(v).toLocaleString('en-IN'));
+    return '\u20b9' + (v < 1000 && v % 1 ? v.toFixed(2) : Math.round(v).toLocaleString('en-IN'));
   }
   var C = [
     { k: 'gold', s: 'Gold', what: '10 grams of gold', then: 4473.6, thenL: '2000-01, Mumbai average', now: 118420.9, nowL: '2025-26, Mumbai average',
@@ -22,7 +22,7 @@
     { k: 'petrol', s: 'Petrol', what: '1 litre of petrol in Delhi', then: 26.54, thenL: 'April 2002', now: 102.12, nowL: 'October 2026',
       opts: [55, 78, 102.12, 135], say: 'Petrol rose about 4 times. That sounds like a lot, until you see gold.', src: 'PIB and PPAC' },
     { k: 'pay', s: 'Lowest government pay', what: 'The lowest central government basic pay, a month', then: 2550, thenL: '2000 (5th Pay Commission)', now: 18000, nowL: 'Since 2016 (7th Pay Commission)',
-      opts: [9000, 18000, 32000, 45000], say: 'Pay rose about 7 times. Gold rose 26 times. Salaries and prices don\'t move together.', src: 'Department of Pension and Pensioners\' Welfare' },
+      opts: [9000, 18000, 32000, 45000], say: 'Pay rose about 7 times. Gold rose 26 times. Pay and prices don\'t move together.', src: 'Department of Pension and Pensioners\' Welfare' },
     { k: 'tax', s: 'Tax-free income', what: 'Income you could earn in a year and pay no income tax', then: 50000, thenL: '2000-01', now: 1200000, nowL: 'Income for 2025-26, new tax regime',
       opts: [250000, 500000, 700000, 1200000], say: 'The tax-free limit rose 24 times. Most people guess far lower.', src: 'Union Budget 2000-01 and Income Tax Department' },
     { k: 'silver', s: 'Silver', what: '1 kg of silver', then: 7868.39, thenL: '2000-01, Mumbai average', now: 162672.25, nowL: '2025-26, Mumbai average',

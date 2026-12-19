@@ -42,7 +42,7 @@
 
   var stage = box.querySelector('.gl-stage'), qEl = box.querySelector('.gl-q'), num = box.querySelector('.gl-n'),
     show = box.querySelector('.gl-show'), next = box.querySelector('.gl-next'), say = box.querySelector('.gl-say'),
-    score = box.querySelector('.gl-score'), hint = box.querySelector('.gl-hint'), dots = box.querySelectorAll('.gl-dots i'),
+    score = box.querySelector('.gl-score'), hint = box.querySelector('.gl-hint'), key = box.querySelector('.gl-key'), dots = box.querySelectorAll('.gl-dots i'),
     end = document.getElementById('glEnd'), slider = box.querySelector('.gl-end input'), sliderL = box.querySelector('.gl-end label b');
   var r = 0, g, done, scores = [], guesses = [];
 
@@ -51,7 +51,7 @@
     for (var j = 0; j <= o.known; j++) g[j] = o.real[j];
     qEl.textContent = o.q; num.textContent = 'Round ' + (r + 1) + ' of 3';
     [].forEach.call(dots, function (d, k) { d.className = k < r ? 'was' : k === r ? 'now' : ''; });
-    say.innerHTML = ''; score.textContent = ''; score.hidden = true; next.hidden = true; show.hidden = false; show.disabled = true;
+    say.innerHTML = ''; key.hidden = true; score.textContent = ''; score.hidden = true; next.hidden = true; show.hidden = false; show.disabled = true;
     hint.hidden = false; hint.textContent = 'Draw with your finger or mouse, from the dot to the right edge.';
     slider.max = o.max; slider.step = o.max / 200; slider.value = o.real[o.known]; sliderL.textContent = o.fmt(+slider.value);
     draw();
@@ -69,9 +69,6 @@
     if (done) {
       var rp = el('path', { d: path(o.real, o.max, o.known, N), class: 'gl-real' }, s);
       if (!still && rp.getTotalLength) { var len = rp.getTotalLength(); rp.style.strokeDasharray = len; rp.style.strokeDashoffset = len; rp.getBoundingClientRect(); rp.style.transition = 'stroke-dashoffset 2.4s cubic-bezier(.22,.61,.36,1)'; rp.style.strokeDashoffset = 0; }
-      var lg = el('g', { class: 'gl-lg' }, s), y0 = Tp + 4;
-      el('line', { x1: L + 8, x2: L + 26, y1: y0 + 6, y2: y0 + 6, class: 'gl-guess' }, lg); el('text', { x: L + 30, y: y0 + 10, class: 'gl-ax' }, lg).textContent = 'Your guess';
-      el('line', { x1: L + 100, x2: L + 118, y1: y0 + 6, y2: y0 + 6, class: 'gl-real' }, lg); el('text', { x: L + 122, y: y0 + 10, class: 'gl-ax' }, lg).textContent = 'What happened';
       return;
     }
     var hit = el('rect', { x: 0, y: 0, width: W, height: H, fill: 'transparent', class: 'gl-hit' }, s), down = false, last = o.known;
@@ -100,7 +97,7 @@
     var close = Math.max(0, Math.min(100, Math.round(100 - 200 * s / c)));
     scores[r] = close; guesses[r] = g.slice(); done = true; draw();
     show.hidden = true; hint.hidden = true;
-    score.hidden = false; score.innerHTML = '<b>' + close + '%</b> close';
+    key.hidden = false; score.hidden = false; score.innerHTML = '<b>' + close + '%</b> close';
     say.innerHTML = o.say(g[N], o.real[N]);
     next.hidden = false; next.textContent = r < 2 ? 'Next round' : 'See how you did';
     T('guess_round', { r: r + 1, close: close });

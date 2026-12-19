@@ -5,7 +5,7 @@
   var w = window, d = document, n = navigator;
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function T(k, p) { try { if (w.yoyTrack) w.yoyTrack(k, p || {}); } catch (e) {} }
-  function link(path, via) { return 'https://yearonyear.in' + path + (path.indexOf('?') < 0 ? '?' : '&') + 'utm_source=' + via; }
+  function link(path, via) { return 'https://yearonyear.in' + path + '?utm_source=' + via; }
 
   var CSS = '.yshare{margin:22px 0 0;padding:18px 20px;border:1px solid #e6dfca;border-radius:14px;background:#fffdf7;color:#1d2a24;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}' +
     '.yshare h3{margin:0 0 4px;font-family:Fraunces,Georgia,serif;font-size:1.12rem;color:#144c30;font-weight:600}' +
@@ -38,7 +38,7 @@
       '<button type="button" class="cp">Copy link</button></div><p class="sh-ok" aria-live="polite"></p>';
     var msg = el.querySelector('.sh-msg'), wa = el.querySelector('.wa'), ok = el.querySelector('.sh-ok');
     function text(via) { return o.text(withRes) + '\n' + link(o.path, via); }
-    function paint() { var pp = el.querySelector('.sh-pic'); if (pic) pp.hidden = !withRes; msg.textContent = text('share').replace(/[?&]utm_source=share$/, ''); wa.href = 'https://wa.me/?text=' + encodeURIComponent(text('wa')); }
+    function paint() { var pp = el.querySelector('.sh-pic'); if (pic) pp.hidden = !withRes; msg.textContent = text('share').replace(/\?utm_source=share$/, ''); wa.href = 'https://wa.me/?text=' + encodeURIComponent(text('wa')); }
     var box = el.querySelector('.sh-opt input');
     if (box) box.addEventListener('change', function () { withRes = box.checked; paint(); });
     wa.addEventListener('click', function () { T('share', { from: o.from, via: 'whatsapp', result: withRes ? 1 : 0 }); });

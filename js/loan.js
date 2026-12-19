@@ -55,7 +55,7 @@
     var pk = Math.min(K, o.payoff / 12);
     if (o.payoff < o.N) {
       g += '<circle cx="' + X(pk).toFixed(1) + '" cy="' + Yv(0).toFixed(1) + '" r="6" fill="#144c30"/>';
-      g += '<text x="' + X(pk).toFixed(1) + '" y="' + (Yv(0) - 14).toFixed(1) + '" text-anchor="middle" font-size="15" font-weight="600" fill="#144c30">Debt-free</text>';
+      g += '<text x="' + X(pk).toFixed(1) + '" y="' + (Yv(0) - 22).toFixed(1) + '" text-anchor="middle" font-size="15" font-weight="600" fill="#144c30">Debt-free</text>';
     }
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.innerHTML = g;

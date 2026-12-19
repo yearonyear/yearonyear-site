@@ -80,8 +80,7 @@
 
   function done(why) {
     var fin = Math.max(0, Math.min(bal, CAP));
-    while (path.length <= FLIPS) path.push(path[path.length - 1]);
-    var seq = flips.slice(); while (seq.length < FLIPS) seq.push(Math.random() < P);
+    var seq = flips.slice(), m = Math.max(1, seq.length);
     var k = replay(0.2, seq), allin = replay(1, seq);
     var tails = bets.filter(function (x) { return x.side === 't'; }).length, avgBet = bets.length ? bets.reduce(function (s, x) { return s + x.b; }, 0) / bets.length : 0;
     var everything = bets.some(function (x) { return x.b > 0.99; });
@@ -95,14 +94,17 @@
     if (beat !== null) { bt.hidden = false; bt.textContent = fin > beat ? 'You beat your friend\'s ' + rs(beat) + '.' : fin === beat ? 'A tie with your friend.' : 'Your friend\'s ' + rs(beat) + ' wins this time.'; }
     /* you vs the 20% rule on the same flips */
     var cmp = end.querySelector('.cf-cmp'); cmp.innerHTML = '';
-    var s = el('svg', { viewBox: '0 0 ' + W + ' 150', role: 'img', 'aria-label': 'Your money and the 20% rule on the same flips. You ended with ' + rs(fin) + ', the 20% rule with ' + rs(k[FLIPS]) + '.' }, cmp);
-    function ln(a, cls) { return el('path', { d: a.map(function (v, i) { return (i ? 'L' : 'M') + (W * i / FLIPS).toFixed(1) + ' ' + (146 - 140 * Math.min(1, v / CAP)).toFixed(1); }).join(''), class: cls }, s); }
-    el('line', { x1: 0, x2: W, y1: 146 - 140 * START / CAP, y2: 146 - 140 * START / CAP, class: 'cf-start' }, s);
+    var s = el('svg', { viewBox: '0 0 ' + W + ' 150', role: 'img', 'aria-label': 'Your money and the 20% rule on the same flips. You ended with ' + rs(fin) + ', the 20% rule with ' + rs(k[k.length - 1]) + '.' }, cmp);
+    /* only the flips you actually played; the scale follows the highest of the three lines */
+    var top = Math.min(CAP, Math.max(START * 1.6, Math.max.apply(null, path.concat(k, allin)) * 1.1));
+    function ln(a, cls) { return el('path', { d: a.map(function (v, i) { return (i ? 'L' : 'M') + (W * i / m).toFixed(1) + ' ' + (146 - 140 * Math.min(1, v / top)).toFixed(1); }).join(''), class: cls }, s); }
+    el('line', { x1: 0, x2: W, y1: 146 - 140 * START / top, y2: 146 - 140 * START / top, class: 'cf-start' }, s);
     ln(allin, 'cf-allin'); var kp = ln(k, 'cf-kelly'); ln(path, 'cf-you');
     if (!still && kp.getTotalLength) { var L = kp.getTotalLength(); kp.style.strokeDasharray = L; kp.style.strokeDashoffset = L; kp.getBoundingClientRect(); kp.style.transition = 'stroke-dashoffset 2.2s cubic-bezier(.22,.61,.36,1)'; kp.style.strokeDashoffset = 0; }
-    end.querySelector('.cf-kv').textContent = rs(k[FLIPS]);
+    end.querySelector('.cf-kv').textContent = rs(k[k.length - 1]);
     end.querySelector('.cf-yv').textContent = rs(fin);
-    end.querySelector('.cf-av').textContent = rs(allin[FLIPS]);
+    end.querySelector('.cf-av').textContent = rs(allin[allin.length - 1]);
+    end.querySelector('.cf-n').textContent = n + (n === 1 ? ' flip' : ' flips');
     var you = [];
     if (tails) you.push('You bet on tails ' + tails + (tails === 1 ? ' time' : ' times') + '. In 2016, 67% of players did too. Every tails bet was a bet against the odds.');
     if (everything) you.push('You bet everything at least once. About 3 in 10 players in 2016 did, and one tails ends the game.');

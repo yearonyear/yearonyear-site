@@ -6,6 +6,6 @@
     "@netlify/blobs": "8.2.0"
   },
   "scripts": {
-    "build": "node checks/keep-links.mjs && rm -rf dist && mkdir dist && cp -r index.html 404.html _headers grow goals spend time-machine ready safe puzzles about play privacy disclaimer stats assets css js favicon.ico yoy-icon.svg yoy-icon-192.png yoy-apple-touch-icon.png robots.txt sitemap.xml dist/ && node checks/stamp.mjs dist"
+    "build": "node checks/keep-links.mjs && rm -rf dist && mkdir dist && cp -r index.html 404.html _headers grow goals spend time-machine ready loan family safe puzzles about play privacy disclaimer stats assets css js favicon.ico yoy-icon.svg yoy-icon-192.png yoy-apple-touch-icon.png robots.txt sitemap.xml dist/ && node checks/stamp.mjs dist"
   }
 }

@@ -24,10 +24,11 @@
   function drawLive() {
     chart.innerHTML = '';
     var s = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', preserveAspectRatio: 'none' }, chart);
-    var y0 = H - 4 - (H - 8) * START / CAP;
+    /* the scale follows your money, so small moves still show; the dashed line is where you started */
+    var mx = Math.min(CAP, Math.max(START * 1.6, Math.max.apply(null, path) * 1.15)), y0 = H - 4 - (H - 8) * START / mx;
     el('line', { x1: 0, x2: W, y1: y0, y2: y0, class: 'cf-start' }, s);
-    el('line', { x1: 0, x2: W, y1: 4, y2: 4, class: 'cf-cap' }, s);
-    el('path', { d: line(path, CAP), class: 'cf-you' }, s);
+    if (mx >= CAP) el('line', { x1: 0, x2: W, y1: 4, y2: 4, class: 'cf-cap' }, s);
+    el('path', { d: line(path, mx), class: 'cf-you' }, s);
   }
   function paint() {
     balEl.textContent = rs(bal); leftEl.textContent = FLIPS - n;

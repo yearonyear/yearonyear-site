@@ -10,7 +10,7 @@ const SOCIAL = [
 const EMAIL = 'mailto:info@yearonyear.in';
 const WHATSAPP = 'https://chat.whatsapp.com/E9TbHKom80sGqCtiqYQUb0';
 
-const FOOTER_PAGES = ['index.html', 'about', 'disclaimer', 'goals', 'grow', 'puzzles', 'ready', 'safe', 'time-machine'];
+const FOOTER_PAGES = ['index.html', 'about', 'disclaimer', 'goals', 'grow', 'puzzles', 'ready', 'safe', 'time-machine', 'loan', 'family'];
 const need = {};
 for (const p of FOOTER_PAGES) need[p] = [...SOCIAL, EMAIL];
 need['index.html'].push(WHATSAPP);

@@ -223,16 +223,3 @@
     }, .45);
   }
 })();
-/* 100 dots: n of them filled, filled one by one when the card comes into view */
-(function () {
-  var d = document, boxes = d.querySelectorAll('.dots100'); if (!boxes.length) return;
-  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  boxes.forEach(function (b) {
-    var n = +b.dataset.on || 0, h = '';
-    for (var i = 0; i < 100; i++) h += '<i' + (i < n ? ' class="on"' : '') + '></i>';
-    b.innerHTML = h;
-    if (reduce || !('IntersectionObserver' in window)) { b.classList.add('lit'); return; }
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { b.classList.add('lit'); io.disconnect(); } }); }, { threshold: .4 });
-    io.observe(b);
-  });
-})();

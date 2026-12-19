@@ -1212,10 +1212,10 @@ section{padding:68px 0}
 .f3c .n{font-family:Fraunces,Georgia,serif;font-size:2rem;color:var(--green);margin:14px 0 4px;line-height:1}
 .f3c .l{margin:0 0 14px;line-height:1.5;flex:1}
 .f3c .go{font-weight:600;color:var(--green2);font-size:.92rem}
-.dots100{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;max-width:260px}
+.dots100{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:150px}
 .dots100 i{display:block;aspect-ratio:1;border-radius:50%;background:#e9e4d6}
 .dots100 i.on{background:#e9e4d6;transition:background .6s var(--calm)}
-.dots100.lit i.on{background:var(--gold)}
+.dots100.lit i.on{background:var(--gold-d)}
 .dots100.lit i.on:nth-child(n+5){transition-delay:.15s}.dots100.lit i.on:nth-child(n+10){transition-delay:.3s}.dots100.lit i.on:nth-child(n+15){transition-delay:.45s}
 .f3big{font-family:Fraunces,Georgia,serif;font-size:2.6rem;color:var(--gold-d);line-height:1;min-height:50px;display:flex;align-items:flex-end;gap:6px}
 .f3big small{font-size:1rem;color:var(--muted);font-family:inherit;padding-bottom:6px}

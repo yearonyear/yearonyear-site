@@ -1,0 +1,26 @@
+{
+  "note": "Changed by hand only when the government changes a rate. There is no daily price in this file.",
+  "bcdPct": 10,
+  "aidcPct": 5,
+  "gstPct": 3,
+  "hallmarkRs": 75,
+  "dutyChangedOn": "2026-05-13",
+  "dutyBeforePct": 6,
+  "example": {
+    "date": "2026-12-24",
+    "rate24Per10g": 125369
+  },
+  "history": {
+    "source": "RBI Handbook of Statistics on the Indian Economy, Table 35, average price of gold in Mumbai, rupees per 10 grams, financial years (April to March)",
+    "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23860",
+    "rbiYearly": [
+      ["2000-01", 4473.60], ["2001-02", 4579.12], ["2002-03", 5332.36], ["2003-04", 5718.95],
+      ["2004-05", 6145.38], ["2005-06", 6900.56], ["2006-07", 9240.32], ["2007-08", 9995.62],
+      ["2008-09", 12889.74], ["2009-10", 15756.09], ["2010-11", 19227.08], ["2011-12", 25722.42],
+      ["2012-13", 30163.93], ["2013-14", 29190.39], ["2014-15", 27414.55], ["2015-16", 26534.26],
+      ["2016-17", 29665.28], ["2017-18", 29300.08], ["2018-19", 31193.41], ["2019-20", 37017.91],
+      ["2020-21", 48723.22], ["2021-22", 47999.25], ["2022-23", 52730.77], ["2023-24", 60623.95],
+      ["2024-25", 75841.87], ["2025-26", 118420.90]
+    ]
+  }
+}

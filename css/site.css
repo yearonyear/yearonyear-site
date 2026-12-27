@@ -1222,3 +1222,28 @@ section{padding:68px 0}
 .ln-bar.lb-b i{background:var(--gold)}
 .ln-bar b{font-variant-numeric:tabular-nums;font-size:.95rem}
 @media (prefers-reduced-motion:reduce){.ln-bar i{transition:none}}
+/* Home: every day cards and the all-tools list */
+.today-s{padding:56px 0 24px}
+.today-s h2,.all-s h2{font-size:clamp(1.6rem,3.2vw,2.2rem)}
+.today{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tcard{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 22px 22px;border-radius:20px;text-decoration:none;color:var(--ink);background:#fff;transition:transform .6s var(--calm),box-shadow .6s var(--calm)}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(20,76,48,.12)}
+.tcard .tk{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold-d)}
+.tcard b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.25rem;line-height:1.25;color:var(--green);padding-right:22px}
+.tcard span:last-of-type{color:var(--muted);font-size:.95rem;line-height:1.45}
+.tcard i{position:absolute;right:20px;top:20px;font-style:normal;color:var(--gold-d)}
+.tcard.tg{background:var(--green)}.tcard.tg b{color:#fff}.tcard.tg .tk{color:#f3dc9a}.tcard.tg span:last-of-type{color:#d8e3dc}.tcard.tg i{color:#f3dc9a}
+.tcard.ts{background:var(--blush)}.tcard.tc{background:var(--sky)}.tcard.th{background:var(--mint)}
+.all-s{padding:40px 0 64px}
+.allg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ag{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.ag h3{margin:0 0 8px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d)}
+.ag a{display:block;padding:9px 0;border-top:1px solid var(--line);color:var(--green);text-decoration:none;font-weight:600}
+.ag a:first-of-type{border-top:0}
+.ag a:hover{color:var(--ink)}
+@media(max-width:900px){.today,.allg{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.today{grid-template-columns:1fr}.allg{grid-template-columns:1fr}.today-s{padding:40px 0 12px}}
+/* Menu in groups */
+.mmenu .mg{display:flex;flex-direction:column}
+.mmenu .mgh{margin:10px 12px 2px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold-d)}
+@media(max-width:640px){.mmenu .mgh{margin:14px 22px 4px}.mmenu .mg a:nth-child(2){border-top:0}}

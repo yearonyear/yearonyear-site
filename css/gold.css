@@ -124,3 +124,21 @@
 @media (min-width:900px){.gd-calc{grid-template-columns:1fr 1fr;align-items:start}.gd-mv{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:420px){.gd-duty{flex-direction:column;gap:8px}.gd-wf{padding:14px 14px 6px}.gd-in,.gd-out{padding:16px}}
 @media (prefers-reduced-motion:reduce){.gd-wt i,.gd-sb i,.gd-chips button{transition:none}}
+
+/* Today's rate, made prominent */
+.gd-hero{background:var(--green);color:#fff;border-radius:18px;padding:20px 20px 22px;margin:0 0 12px;box-shadow:0 18px 40px -24px rgba(20,76,48,.6)}
+.gd-hl{display:inline-block;margin:0 0 14px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#f3dc9a;font-weight:700;font-size:1rem}
+.gd-hrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gd-hc+.gd-hc{border-left:1px solid rgba(255,255,255,.22);padding-left:14px}
+.gd-hero .gd-k{color:#fff}.gd-hero .gd-k span{color:#cfdcd4}
+.gd-hero .gd-big{color:#fff;font-size:clamp(1.65rem,7.4vw,2.6rem)}
+.gd-hero .gd-s{color:#cfdcd4;font-size:.95rem}
+.gd-pg{margin:6px 0 0;font-size:1.05rem;color:#f3dc9a}.gd-pg b{font-variant-numeric:tabular-nums}
+.gd-hero .gd-with{margin:6px 0 0;font-size:.98rem;color:#fff}
+.gd-hact{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.gd-hact .btn{margin:0}
+.gd-hero .btn.alt{color:#fff;border-color:rgba(255,255,255,.6)}.gd-hero .btn.alt:hover{background:#fff;color:var(--green)}
+.gd-rh{margin:0 0 10px;font-weight:700;font-size:1.08rem;color:var(--ink)}
+#gdCalcH,#gdRin{scroll-margin-top:90px}
+#gdCalcH{display:inline-block;padding:6px 16px;border-radius:999px;background:#fbf4e2;border:1px solid #ead9ad;color:#5e470f}
+@media print{.gd-hero{background:#fff;color:#000;border:1px solid #999;box-shadow:none}.gd-hero *{color:#000!important}.gd-hact{display:none}}

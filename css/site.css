@@ -1206,21 +1206,6 @@ section{padding:68px 0}
 .fm-pb{margin:16px 0 0}
 @media (max-width:760px){.fm-stats{grid-template-columns:1fr}.fm-wrap{grid-template-columns:1fr}.fm-ring{position:static}.fm-done{margin-left:0}.fm-tab{font-size:.8rem}.fm-tab th,.fm-tab td{padding:7px}}
 @media print{body.fm-printing *{visibility:hidden}body.fm-printing #fmPrint,body.fm-printing #fmPrint *{visibility:visible}body.fm-printing #fmPrint{position:absolute;left:0;top:0;width:100%;margin:0}body.fm-printing .fm-pb{display:none}.fm-tab td{height:44px}}
-.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
-.f3c{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;color:var(--ink);transition:border-color .5s var(--calm),transform .5s var(--calm)}
-.f3c:hover{border-color:var(--gold-l);transform:translateY(-2px)}
-#why .f3c .n,.f3c .n{font-family:Fraunces,Georgia,serif;font-size:2rem;color:var(--green);margin:14px 0 4px;line-height:1}
-#why .f3c .l,.f3c .l{margin:0 0 14px;line-height:1.5;flex:1}
-.f3c .go{font-weight:600;color:var(--green2);font-size:.92rem}
-.dots100{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:150px}
-.dots100 i{display:block;aspect-ratio:1;border-radius:50%;background:#e9e4d6}
-.dots100 i.on{background:#e9e4d6;transition:background .6s var(--calm)}
-.dots100.lit i.on{background:var(--gold-d)}
-.dots100.lit i.on:nth-child(n+5){transition-delay:.15s}.dots100.lit i.on:nth-child(n+10){transition-delay:.3s}.dots100.lit i.on:nth-child(n+15){transition-delay:.45s}
-.f3big{font-family:Fraunces,Georgia,serif;font-size:2.6rem;color:var(--gold-d);line-height:1;min-height:50px;display:flex;align-items:flex-end;gap:6px}
-.f3big small{font-size:1rem;color:var(--muted);font-family:inherit;padding-bottom:6px}
-@media (max-width:860px){.f3{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.dots100 i.on{transition:none!important}}
 .f40{padding:26px 0 0}
 .f40in{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
 .f40in .n{margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(1.6rem,3.4vw,2.1rem);color:var(--green);line-height:1.1}

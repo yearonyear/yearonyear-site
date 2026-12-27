@@ -228,9 +228,10 @@
     var rt; root.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(years, 200); });
   }
 
+  function siteUrl(path) { var s = document.querySelector('script[src*="/js/gold.js"]'); var b = s ? s.src.replace(/js\/gold\.js.*$/, '') : '/'; return b + path; }
   wire(); all();
   if (!root.fetch) return;
-  root.fetch('/data/gold.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+  root.fetch(siteUrl('data/gold.json'), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(null, function () { return null; }).then(function (j) {
       if (!valid(j)) return;
       D = j;

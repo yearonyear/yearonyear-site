@@ -1,0 +1,500 @@
+{
+ "alerts": [
+  {
+   "id": "digital-arrest",
+   "cat": "calls",
+   "title": "The fake ‘digital arrest’ video call",
+   "start": "A caller says they are from the police, CBI, NCB or RBI, and that a parcel or a case is in your name.",
+   "trick": "They keep you on a video call, sometimes in a set made to look like a police station, until you pay to ‘clear’ your name.",
+   "do": [
+    "Hang up and don’t pay.",
+    "Check with your local police station yourself, and report the call on 1930."
+   ],
+   "src": "Ministry of Home Affairs alert on ‘digital arrest’ (PIB)",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2020570"
+  },
+  {
+   "id": "kyc-update",
+   "cat": "sms",
+   "title": "‘Update your KYC or your account closes’",
+   "start": "A call, SMS or email says your bank account will be frozen unless you update your KYC today.",
+   "trick": "The link or app it sends collects your login, card details or OTP, so they can get into your account.",
+   "do": [
+    "Don’t click. Ask your bank directly, on the number from its official website."
+   ],
+   "src": "RBI caution on frauds in the name of KYC updation",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57244"
+  },
+  {
+   "id": "screen-share-app",
+   "cat": "apps",
+   "title": "A stranger asks you to install an app",
+   "start": "A caller you don’t know asks you to download an app, saying it will help fix a problem.",
+   "trick": "Screen-sharing and SMS-forwarding apps let them see your screen and read your OTPs.",
+   "do": [
+    "Never install an app because an unknown person asks you to."
+   ],
+   "src": "NPCI UPI Safety Shield",
+   "url": "https://npci.org.in/what-we-do/upi/upi-safety-shield"
+  },
+  {
+   "id": "stock-tips-group",
+   "cat": "investment",
+   "title": "The stock tips group with big profits",
+   "start": "A link from an unknown number adds you to a WhatsApp group with a ‘professor’ and members posting profit screenshots.",
+   "trick": "Their trading app shows steady gains, but when you try to take money out, they ask you to pay more.",
+   "do": [
+    "Don’t invest through links from strangers.",
+    "Use only trading apps that show the verified badge on the Play Store."
+   ],
+   "src": "Department of Telecommunications, Sanchar Saathi: investment scam alert",
+   "url": "https://www.sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/InvestmentScam.pdf"
+  },
+  {
+   "id": "tax-refund-link",
+   "cat": "pension",
+   "title": "A tax refund message with a link",
+   "start": "An SMS or email says your income tax refund is ready and asks you to click a link to claim it.",
+   "trick": "The link opens a look-alike website, and attachments can carry harmful code.",
+   "do": [
+    "Check refunds only on incometax.gov.in, typed in yourself.",
+    "Forward the message to webmanager@incometax.gov.in, then delete it."
+   ],
+   "src": "Income Tax Department: phishing and fake refund emails",
+   "url": "https://www.incometaxindia.gov.in/report-phishing"
+  },
+  {
+   "id": "upi-pin-receive",
+   "cat": "bank",
+   "title": "You never need a PIN to receive money",
+   "start": "Someone says they are sending you money and asks you to enter your UPI PIN to ‘accept’ it.",
+   "trick": "Entering your UPI PIN only ever sends money out of your account.",
+   "do": [
+    "Enter your UPI PIN only when you are paying someone."
+   ],
+   "src": "NPCI UPI Safety Shield",
+   "url": "https://npci.org.in/what-we-do/upi/upi-safety-shield"
+  },
+  {
+   "id": "relative-custody",
+   "cat": "family",
+   "title": "‘Your relative is in police custody’",
+   "start": "A caller says someone in your family has been caught in a crime or an accident and is with them.",
+   "trick": "They ask for money at once to ‘settle’ the matter, before you have time to check.",
+   "do": [
+    "Hang up and call your family member on the number you have saved.",
+    "Report the call on 1930 or cybercrime.gov.in."
+   ],
+   "src": "Ministry of Home Affairs alert on ‘digital arrest’ (PIB)",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2020570"
+  },
+  {
+   "id": "task-job",
+   "cat": "jobs",
+   "title": "Paid to like videos, then asked to invest",
+   "start": "An ad or message offers ‘ghar baithe’ work: like videos or rate places on a map, and get paid for each.",
+   "trick": "They pay you a little at first, then ask you to deposit more for bigger tasks, and that money gets stuck.",
+   "do": [
+    "Never pay money to get work.",
+    "Report the number or handle at cybercrime.gov.in."
+   ],
+   "src": "Ministry of Home Affairs on task-based job frauds (PIB)",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1982936"
+  },
+  {
+   "id": "trai-disconnect",
+   "cat": "calls",
+   "title": "‘TRAI will cut off your number’",
+   "start": "A call or message says TRAI will disconnect your mobile number because it was used for illegal activity.",
+   "trick": "TRAI does not contact customers about disconnection, so the caller is after your money or your details.",
+   "do": [
+    "Ignore it. If worried, ask your own mobile company’s customer care.",
+    "Report the call on Chakshu."
+   ],
+   "src": "TRAI: beware of fraudulent calls impersonating TRAI",
+   "url": "https://trai.gov.in/sites/default/files/2025-04/PR_No.22of2025.pdf"
+  },
+  {
+   "id": "traffic-challan",
+   "cat": "sms",
+   "title": "A traffic fine link on WhatsApp",
+   "start": "A message says you have an unpaid traffic challan and must pay now through a link or an app file.",
+   "trick": "Traffic police never send payment links by SMS, WhatsApp or email, and the file can be a harmful app.",
+   "do": [
+    "Check fines yourself on the official e-Challan site or the mParivahan app.",
+    "Don’t download any file ending in .apk."
+   ],
+   "src": "Department of Telecommunications, Sanchar Saathi: fake traffic challans",
+   "url": "https://www.sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/FakeTrafficChallan.pdf"
+  },
+  {
+   "id": "search-helpline",
+   "cat": "apps",
+   "title": "Helpline numbers found on a search",
+   "start": "You search online for a bank, airline or courier helpline and call the first number you see.",
+   "trick": "Search results can show fake customer care numbers, and the person who answers wants your details.",
+   "do": [
+    "Take helpline numbers only from the company’s official website or app."
+   ],
+   "src": "Department of Financial Services, Ministry of Finance: cyber safety and financial fraud",
+   "url": "https://financialservices.gov.in/beta/page/csft"
+  },
+  {
+   "id": "famous-face-video",
+   "cat": "investment",
+   "title": "A famous face promising easy money",
+   "start": "A video on social media shows a minister or a well-known person backing an investment scheme.",
+   "trick": "The video is made with AI, and no such endorsement exists.",
+   "do": [
+    "Don’t invest because of a video. Check the claim on official sources first."
+   ],
+   "src": "PIB Fact Check on a fake AI video of the Finance Minister (News On AIR)",
+   "url": "https://newsonair.gov.in/govt-debunks-social-media-video-of-fm-promoting-investment-scheme/"
+  },
+  {
+   "id": "life-certificate-otp",
+   "cat": "pension",
+   "title": "A call to ‘update’ your life certificate",
+   "start": "A caller who already knows your PPO number and pension amount says your life certificate needs updating.",
+   "trick": "They ask for the OTP sent to your phone and use it to get into your pension account.",
+   "do": [
+    "Never share an OTP on a call.",
+    "Give your life certificate only through the official Jeevan Pramaan app, or in person."
+   ],
+   "src": "Indian Coast Guard Veteran Cell: cyber advisory for pensioners",
+   "url": "https://indiancoastguard.gov.in/Veteran/WriteReadData/News/202508051119102225236CYBERADVISORY.pdf"
+  },
+  {
+   "id": "jumped-deposit",
+   "cat": "bank",
+   "title": "A small deposit, then a ‘return it’ call",
+   "start": "A small amount lands in your account by UPI, and a caller says it was sent by mistake.",
+   "trick": "A request for a much bigger amount is waiting in your UPI app, and your PIN approves it.",
+   "do": [
+    "Read the amount on every request before you approve anything.",
+    "Never enter your UPI PIN to receive money."
+   ],
+   "src": "Department of Telecommunications, Sanchar Saathi: jump deposit fraud",
+   "url": "https://www.sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/JumpDepositFraud.pdf"
+  },
+  {
+   "id": "hacked-friend",
+   "cat": "family",
+   "title": "A friend’s WhatsApp asks for urgent money",
+   "start": "A message from a friend’s or relative’s number says they are in hospital and need money now.",
+   "trick": "Their WhatsApp has been taken over, and the same message is going to everyone they know.",
+   "do": [
+    "Call the person on their phone before you pay anything."
+   ],
+   "src": "I4C advisory on criminals hacking WhatsApp accounts (Puducherry Police)",
+   "url": "https://police.py.gov.in/I4C%20-%20Cyber%20crime%20Information%20%E2%80%93%20Cyber%20Criminals%20hacking%20Whatsapp%20accounts%20to%20defraud%20citizens%20-%202024.pdf"
+  },
+  {
+   "id": "job-fee",
+   "cat": "jobs",
+   "title": "A job offer that asks you to pay",
+   "start": "A caller or email offers a well-paid job, often from a free email address instead of a company one.",
+   "trick": "They ask for money or your bank details before you start, then disappear.",
+   "do": [
+    "Don’t pay to get a job.",
+    "If it sounds too good to be true, it’s likely a fraud."
+   ],
+   "src": "Department of Telecommunications, Sanchar Saathi: fake job calls",
+   "url": "https://www.sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/FakeJobCalls.pdf"
+  },
+  {
+   "id": "spoofed-number",
+   "cat": "calls",
+   "title": "An Indian number that’s really from abroad",
+   "start": "A call shows a normal +91 mobile number, and the caller says they are from the police or a government office.",
+   "trick": "Criminals abroad can fake the number shown on your screen, so the call looks local.",
+   "do": [
+    "Don’t trust a caller because the number looks Indian.",
+    "Report the call on Chakshu."
+   ],
+   "src": "Department of Telecommunications on spoofed calls (PIB)",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2062022"
+  },
+  {
+   "id": "india-post-address",
+   "cat": "sms",
+   "title": "‘Update your address or the parcel goes back’",
+   "start": "An SMS in India Post’s name says a parcel can’t be delivered and asks you to update your address through a link.",
+   "trick": "India Post does not send such messages, and the link is there to collect your details.",
+   "do": [
+    "Don’t click the link. Delete the message."
+   ],
+   "src": "PIB Fact Check on fake India Post SMS (News On AIR)",
+   "url": "https://www.newsonair.gov.in/govt-debunks-sms-from-india-post-asking-people-to-update-their-address"
+  },
+  {
+   "id": "reward-apk",
+   "cat": "apps",
+   "title": "Reward points that need an app file",
+   "start": "A message in a bank’s name says your reward points expire soon and asks you to install a file to redeem them.",
+   "trick": "The file is not from your bank, as SBI never sends links or app files by SMS or WhatsApp.",
+   "do": [
+    "Never install a file sent by SMS or WhatsApp.",
+    "Check reward points only in your bank’s own app."
+   ],
+   "src": "PIB Fact Check on fake reward-point app files",
+   "url": "https://t.me/PIB_FactCheck/2063"
+  },
+  {
+   "id": "foreign-markets",
+   "cat": "investment",
+   "title": "‘Recover your losses in foreign markets’",
+   "start": "A WhatsApp or Telegram group, sometimes run from +44 or +65 numbers, says it is a SEBI-registered firm.",
+   "trick": "They show fake SEBI letters and steer you to an ‘institutional account’ on an app that shows made-up profits.",
+   "do": [
+    "Check the firm on SEBI’s list of registered intermediaries before you pay.",
+    "Don’t send money to accounts given in a chat."
+   ],
+   "src": "SEBI caution on impersonation of registered intermediaries in social media groups",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795442195371.pdf"
+  },
+  {
+   "id": "pf-agents",
+   "cat": "pension",
+   "title": "Agents who charge to sort out your PF",
+   "start": "An agent, cyber cafe or app offers to file your PF claim, transfer or KYC for a fee.",
+   "trick": "All EPFO services are free, and handing your details to an agent can expose your money.",
+   "do": [
+    "Use EPFO’s own website, or ask at an EPFO office. It costs nothing."
+   ],
+   "src": "EPFO: avoid unauthorised agents, services are free (PIB)",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2136592"
+  },
+  {
+   "id": "qr-to-receive",
+   "cat": "bank",
+   "title": "A QR code to ‘receive’ money",
+   "start": "A buyer or caller sends a QR code and says scanning it will put money in your account.",
+   "trick": "Scanning a QR code and entering your PIN only ever pays money out.",
+   "do": [
+    "Scan a QR code only when you are paying."
+   ],
+   "src": "NPCI UPI Safety Shield",
+   "url": "https://npci.org.in/what-we-do/upi/upi-safety-shield"
+  },
+  {
+   "id": "familiar-voice",
+   "cat": "family",
+   "title": "A known voice from an unknown number",
+   "start": "A call from a new number sounds like your child or grandchild, upset and asking for money.",
+   "trick": "A voice alone doesn’t prove who is calling.",
+   "do": [
+    "Hang up and call them back on the number you already have."
+   ],
+   "src": "Department of Financial Services, Ministry of Finance: cyber safety and financial fraud",
+   "url": "https://financialservices.gov.in/beta/page/csft"
+  },
+  {
+   "id": "easy-loan",
+   "cat": "jobs",
+   "title": "A loan with very low interest, no checks",
+   "start": "A message offers a loan at very low interest with no credit checks, if you act fast.",
+   "trick": "The offer is the hook, and they push you to pay or share details before you can think.",
+   "do": [
+    "Borrow only from a bank or an RBI-registered lender."
+   ],
+   "src": "Department of Telecommunications, Sanchar Saathi: loan scam",
+   "url": "https://www.sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/LoanScam.pdf"
+  },
+  {
+   "id": "rbi-threat",
+   "cat": "calls",
+   "title": "A threatening call in RBI’s name",
+   "start": "A caller or IVR message says it is from RBI and your account will be blocked over money laundering.",
+   "trick": "RBI does not hold accounts for individuals, so the caller is really after your card details, PIN or OTP.",
+   "do": [
+    "Don’t share anything. Call your bank on its official number."
+   ],
+   "src": "RBI caution against fraudulent activities in its name",
+   "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58595"
+  },
+  {
+   "id": "power-cut-tonight",
+   "cat": "sms",
+   "title": "‘Your power will be cut tonight’",
+   "start": "A message says your electricity will be disconnected tonight unless you call an ‘officer’ about your bill.",
+   "trick": "The number in the message belongs to fraudsters, not your power company.",
+   "do": [
+    "Use only the helpline printed on your bill, and pay only on official websites or apps."
+   ],
+   "src": "Department of Financial Services, Ministry of Finance: cyber safety and financial fraud",
+   "url": "https://financialservices.gov.in/beta/page/csft"
+  },
+  {
+   "id": "pilgrim-booking",
+   "cat": "apps",
+   "title": "Cheap helicopter or guest house bookings",
+   "start": "An ad or social media page offers Kedarnath helicopter seats, temple guest houses or tour packages.",
+   "trick": "The website looks professional, but after you pay there is no booking and the phone is off.",
+   "do": [
+    "Book only on official websites, like heliyatra.irctc.co.in for Kedarnath helicopters."
+   ],
+   "src": "I4C alert on online booking scams for pilgrims and tourists (PIB)",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2122832"
+  },
+  {
+   "id": "no-risk-returns",
+   "cat": "investment",
+   "title": "High returns with ‘no risk’",
+   "start": "A friend, message or group talks about a scheme that pays high returns quickly, with little or no risk.",
+   "trick": "Early ‘profits’ on screen win your trust, so you keep putting money in until you try to take it out.",
+   "do": [
+    "Don’t send investment money to a personal bank account or UPI ID."
+   ],
+   "src": "Department of Telecommunications, Sanchar Saathi: investment scam alert",
+   "url": "https://www.sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/InvestmentScam.pdf"
+  },
+  {
+   "id": "sparsh-whatsapp",
+   "cat": "pension",
+   "title": "A WhatsApp number to fix your pension",
+   "start": "A social media post gives a WhatsApp number that can solve SPARSH or pension problems.",
+   "trick": "No WhatsApp numbers are authorised for SPARSH queries, so the person on the other end just collects your details.",
+   "do": [
+    "Use only the SPARSH portal or an authorised SPARSH service centre."
+   ],
+   "src": "Indian Coast Guard Veteran Cell: cyber advisory for pensioners",
+   "url": "https://indiancoastguard.gov.in/Veteran/WriteReadData/News/202508051119102225236CYBERADVISORY.pdf"
+  },
+  {
+   "id": "card-blocked-call",
+   "cat": "bank",
+   "title": "‘Your card is blocked, confirm your details’",
+   "start": "A caller says they are from your bank and that there is a problem with your card.",
+   "trick": "They ask for your card number, CVV, PIN or OTP, or send a link or form to fill.",
+   "do": [
+    "Hang up and call your bank on its official number."
+   ],
+   "src": "Department of Telecommunications, Sanchar Saathi: credit card scam",
+   "url": "https://www.sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/CreditCardScam.pdf"
+  },
+  {
+   "id": "jobs-abroad",
+   "cat": "jobs",
+   "title": "A high-paid job abroad, visa arranged",
+   "start": "An agent offers a well-paid ‘customer support’ or ‘digital marketing’ job in South-East Asia, with tickets and visa help.",
+   "trick": "Some people who go are held by gangs and forced into online scam work.",
+   "do": [
+    "Take a job abroad only through agents approved by the Ministry of External Affairs."
+   ],
+   "src": "Ministry of External Affairs advisory on fake job agents (News On AIR)",
+   "url": "https://www.newsonair.gov.in/government-issues-advisory-to-nationals-travelling-to-cambodia-for-jobs-to-be-wary-of-fake-agents"
+  },
+  {
+   "id": "stranger-video-call",
+   "cat": "calls",
+   "title": "A video call from a stranger online",
+   "start": "A friendly stranger on social media moves the chat to a video call.",
+   "trick": "They record private moments, then threaten to send them to your family unless you pay.",
+   "do": [
+    "Don’t pay. Demands keep coming after payment.",
+    "Save the messages and report at cybercrime.gov.in or 1930."
+   ],
+   "src": "Department of Telecommunications, Sanchar Saathi: sextortion alert",
+   "url": "https://www.sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/SextortionAlert.pdf"
+  },
+  {
+   "id": "prize-fee",
+   "cat": "sms",
+   "title": "‘You’ve won a prize, pay the fee’",
+   "start": "An email, SMS or letter on ‘RBI’ letterhead says you have won a lottery or money from abroad.",
+   "trick": "To release it, you must pay a processing or transfer fee, and there is no prize.",
+   "do": [
+    "Don’t reply or pay. RBI never sends messages about prizes."
+   ],
+   "src": "RBI caution about fictitious emails offering prizes",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=44392"
+  },
+  {
+   "id": "festive-deals",
+   "cat": "apps",
+   "title": "Festival deals that look too good",
+   "start": "A link offers huge Diwali discounts or cashback, if you pay right now.",
+   "trick": "Fake offer pages and payment links are set up to take your money and your details.",
+   "do": [
+    "Pause and check the website before you pay."
+   ],
+   "src": "PIB Fact Check on fake festive cashback links",
+   "url": "https://t.me/PIB_FactCheck/2031"
+  },
+  {
+   "id": "pay-to-account",
+   "cat": "investment",
+   "title": "Paying a ‘broker’ into an account from chat",
+   "start": "Someone selling an investment asks you to pay into a bank account or UPI ID sent in a chat.",
+   "trick": "The account belongs to someone who is not registered with SEBI.",
+   "do": [
+    "Check the account or UPI ID with SEBI Check on the SEBI website before you pay."
+   ],
+   "src": "SEBI caution on impersonation of registered intermediaries in social media groups",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795442195371.pdf"
+  },
+  {
+   "id": "ppo-update",
+   "cat": "pension",
+   "title": "A link to ‘update’ your PPO",
+   "start": "A call, SMS or WhatsApp in the name of Railway officials offers a PPO update, KYC check or extra pension.",
+   "trick": "Railways does not send links or messages to update PPO or service records.",
+   "do": [
+    "Don’t click or share details. Ask your pension office in person."
+   ],
+   "src": "Ministry of Railways alert to pensioners (News On AIR)",
+   "url": "https://www.newsonair.gov.in/ministry-of-railways-warns-pensioners-to-stay-alert-against-cyber-fraud"
+  },
+  {
+   "id": "refund-request",
+   "cat": "bank",
+   "title": "‘Pay this to receive your refund’",
+   "start": "You get a payment request or QR code that says you must approve it to get a refund.",
+   "trick": "Approving it with your PIN or sharing an OTP sends your money to the fraudster.",
+   "do": [
+    "Your UPI PIN is only for sending money. Decline the request."
+   ],
+   "src": "Department of Telecommunications, Sanchar Saathi: UPI fraud alert",
+   "url": "https://www.sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/UPIFraudAlert.pdf"
+  },
+  {
+   "id": "loan-app",
+   "cat": "jobs",
+   "title": "Loan apps that dig into your phone",
+   "start": "An app promises a quick, hassle-free loan in minutes.",
+   "trick": "Unauthorised apps charge hidden costs, misuse your phone data and recover money with threats.",
+   "do": [
+    "Check that the lender is a bank or an RBI-registered company first.",
+    "Report a suspicious app on RBI’s Sachet portal."
+   ],
+   "src": "RBI caution against unauthorised digital lending apps",
+   "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=50846"
+  },
+  {
+   "id": "dial-code",
+   "cat": "calls",
+   "title": "‘Dial this code to fix your line’",
+   "start": "A caller from a ‘courier’ or ‘phone company’ asks you to dial a code that starts with *21*.",
+   "trick": "That code forwards your calls to their number.",
+   "do": [
+    "Never dial a code a stranger gives you.",
+    "Dial *#21# to check forwarding, and ##002# to turn it off."
+   ],
+   "src": "Department of Telecommunications, Sanchar Saathi: call forwarding checks",
+   "url": "https://www.sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/UndeliverableParcelScam.pdf"
+  },
+  {
+   "id": "free-subsidy",
+   "cat": "sms",
+   "title": "Free money from a ‘government scheme’",
+   "start": "A WhatsApp forward says the government is giving every citizen ₹30,000 and shares a link to apply.",
+   "trick": "There is no such scheme, and the link collects your personal and bank details.",
+   "do": [
+    "Don’t click. Check schemes only on official government websites."
+   ],
+   "src": "PIB Fact Check on a fake ‘universal subsidy’ message",
+   "url": "https://t.me/PIB_FactCheck/2037"
+  }
+ ]
+}

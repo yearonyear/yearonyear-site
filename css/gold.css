@@ -1,0 +1,144 @@
+/* Gold today (/gold/). Every class starts gd-. Mobile first; 18px text, 48px tap targets. */
+/* the rate the person types */
+.gd-rin{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:14px;padding:18px 20px;margin:0 0 22px}
+.gd-rl{display:block;margin:0 0 10px;font-size:1.2rem;font-weight:700;color:var(--ink)}
+.gd-rin .gd-chips{display:inline-flex;margin:0 10px 10px 0}
+.gd-rbox{max-width:340px;min-height:56px;margin:4px 0 0}
+.gd-rbox input{font-family:Fraunces,Georgia,serif;font-size:1.6rem;width:100%;font-variant-numeric:tabular-nums}
+.gd-rst{margin:10px 0 0;font-size:1.125rem;line-height:1.5;color:#2c3a33}
+.gd-rst:empty{display:none}
+.gd-tag{display:inline-block;margin:0 0 6px;padding:6px 14px;border-radius:999px;background:#fbf4e2;border:1px solid #ead9ad;font-size:1.05rem;font-weight:700;color:#5e470f}
+.gd-top{display:grid;grid-template-columns:1fr;gap:12px;margin:8px 0 12px}
+.gd-card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--green);border-radius:14px;padding:18px 20px}
+.gd-card.gd-c2{border-top-color:var(--gold)}
+.gd-k{margin:0;font-size:1.125rem;font-weight:700;color:var(--ink)}
+.gd-k span{font-weight:500;color:#3d4a43}
+.gd-big{margin:4px 0 0;font-family:Fraunces,Georgia,serif;font-size:clamp(2.1rem,7vw,2.5rem);line-height:1.1;color:var(--green);font-variant-numeric:tabular-nums}
+.gd-c2 .gd-big{color:#6e5414}
+.gd-s{margin:2px 0 0;font-size:1rem;color:#3d4a43}
+.gd-with{margin:10px 0 0;font-size:1.125rem}
+.gd-with b{font-variant-numeric:tabular-nums}
+.gd-est{margin:0 0 8px;font-size:1.125rem;line-height:1.55;color:#2c3a33;max-width:760px}
+.gd-h{margin:44px 0 14px}
+
+/* the build-up, one row per layer */
+.gd-wf{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px 8px}
+.gd-wr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;margin:0 0 14px}
+.gd-wl{font-size:1.125rem}
+.gd-wr>b{font-size:1.125rem;font-variant-numeric:tabular-nums;text-align:right}
+.gd-wt{grid-column:1/-1;position:relative;height:16px;border-radius:4px;background:#f1eee6}
+.gd-wt i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--green);transition:left .7s var(--calm),width .7s var(--calm)}
+.gd-d .gd-wt i{background:repeating-linear-gradient(135deg,#b8892b 0 6px,#d9b467 6px 10px)}
+.gd-p .gd-wt i{background:#fff;border:2px dashed #c77a1e}
+.gd-g .gd-wt i{background:#cfe0d5;border:2px solid var(--green)}
+.gd-u .gd-wl,.gd-u>b{font-weight:700}
+.gd-u .gd-wt i{background:#fff;border:2px dashed var(--green)}
+.gd-tot{border-top:1px solid var(--line);padding-top:12px}
+.gd-tot .gd-wl,.gd-tot>b{font-weight:700}
+.gd-tot .gd-wt i{background:#fff;border:3px solid var(--green)}
+.gd-pn{margin:10px 0 0;font-size:1rem;color:#2c3a33;max-width:760px}
+.gd-pn:empty{display:none}
+.gd-src{margin:8px 0 0;font-size:1rem;color:#3d4a43;max-width:760px;line-height:1.5}
+
+/* of every 100 rupees: 100 small blocks */
+.gd-hund{margin:30px 0 0}
+.gd-hund h3{margin:0 0 12px;font-size:1.25rem}
+.gd-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:300px}
+.gd-grid i,.gd-key i{display:block;aspect-ratio:1;border-radius:3px}
+.gd-cw{background:var(--green)}
+.gd-cd{background:repeating-linear-gradient(135deg,#b8892b 0 4px,#d9b467 4px 7px)}
+.gd-cg{background:#fff;box-shadow:inset 0 0 0 2px var(--green)}
+.gd-key{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.gd-key li{display:flex;align-items:center;gap:10px;font-size:1.125rem}
+.gd-key i{width:22px;height:22px;flex:none}
+.gd-key b{font-family:Fraunces,Georgia,serif;font-size:1.5rem;min-width:52px;font-variant-numeric:tabular-nums}
+.gd-jw{margin:14px 0 0;font-size:1.125rem;max-width:620px;color:#2c3a33}
+
+/* duty callout */
+.gd-duty{display:flex;gap:18px;align-items:flex-start;margin:34px 0 0;padding:18px 20px;border-radius:14px;background:#fbf4e2;border:1px solid #ead9ad}
+.gd-dn{margin:0;font-family:Fraunces,Georgia,serif;font-size:2.4rem;line-height:1;color:#5e470f;flex:none}
+.gd-dt{margin:0;font-size:1.15rem}
+.gd-dd{margin:6px 0 0;font-size:1.125rem;color:#2c3a33}
+
+/* bill check */
+.gd-calc{display:grid;grid-template-columns:1fr;gap:18px}
+.gd-in,.gd-out{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.gd-f{margin:0 0 18px}
+.gd-f label,.gd-lab{display:block;margin:0 0 6px;font-size:1.125rem;font-weight:600;color:var(--ink)}
+.gd-opt{font-weight:400;color:#3d4a43}
+.gd-in .money{max-width:340px;min-height:52px}
+.gd-in .money input{font-size:1.15rem;width:100%}
+.gd-u{padding:0 14px 0 0!important;font-weight:500!important;white-space:nowrap;color:#3d4a43!important}
+.gd-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.gd-chips button{font:inherit;font-size:1.125rem;font-weight:600;min-height:48px;min-width:64px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer;transition:background .4s var(--calm),border-color .4s var(--calm)}
+.gd-chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.gd-chips button:focus-visible{outline:3px solid var(--gold-l);outline-offset:2px}
+.gd-qu{margin:10px 0 0}
+.gd-hint{margin:6px 0 0;font-size:1rem;color:#3d4a43}
+.gd-err{margin:0 0 10px;font-weight:600;font-size:1rem;color:#8a3a20}
+.gd-err:empty{display:none}
+.gd-safe{margin:4px 0 0;font-size:1rem;color:#3d4a43}
+.gd-ok{margin:0 0 12px;font-size:1.125rem;font-weight:600}
+.gd-sb{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:0 0 12px;background:#f1eee6}
+.gd-sb i{display:block;height:100%;transition:width .7s var(--calm)}
+.gd-sw{background:var(--green)}
+.gd-sm{background:repeating-linear-gradient(135deg,#b8892b 0 5px,#d9b467 5px 9px)}
+.gd-sh{background:#6e5414}
+.gd-sg{background:#cfe0d5;box-shadow:inset 0 0 0 2px var(--green)}
+.gd-bill{width:100%;border-collapse:collapse;font-size:1.125rem}
+.gd-bill th{text-align:left;font-weight:500;padding:9px 8px 9px 0;border-bottom:1px solid var(--line)}
+.gd-bill th i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.gd-bill td{text-align:right;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gd-bt th,.gd-bt td{font-weight:700;border-bottom:0;font-size:1.2rem;padding-top:12px}
+.gd-cmp{margin:14px 0 0;font-size:1.125rem;line-height:1.55}
+.gd-cmp span{display:block;margin-top:6px;font-size:1rem;color:#3d4a43}
+.gd-cmp:empty{display:none}
+
+/* what moves the price */
+.gd-mv{display:grid;grid-template-columns:1fr;gap:12px}
+.gd-m{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.gd-mk{margin:0;font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#3d4a43}
+.gd-mn{margin:4px 0 0;font-family:Fraunces,Georgia,serif;font-size:2.1rem;line-height:1.1;color:var(--green);font-variant-numeric:tabular-nums}
+.gd-mn small{font-size:1.1rem;color:#3d4a43;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.gd-mt{margin:6px 0 0;font-size:1.125rem;line-height:1.5}
+.gd-ms{margin:8px 0 0;font-size:1rem;color:#3d4a43}
+
+/* year by year */
+.gd-yr{margin-top:34px;padding:20px 16px}
+.gd-yl{margin:0 0 12px;font-size:1.125rem}
+.gd-ykey{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;font-size:1rem;color:#3d4a43}
+.gd-kb{display:inline-block;width:14px;height:14px;border-radius:2px;background:#5f8f74;margin-right:7px;vertical-align:-1px}
+.gd-kl{display:inline-block;width:22px;height:0;border-top:3px dashed var(--gold);margin-right:7px;vertical-align:middle}
+.gd-ykey [hidden]{display:none}
+.gd-vs{margin:12px 0 10px;font-size:1.125rem;line-height:1.5}
+.gd-yr details{font-size:1rem}
+.gd-ex{width:100%;max-width:640px;border-collapse:collapse;margin:6px 0 14px;font-size:1.05rem}
+.gd-ex th{text-align:left;font-weight:500;padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
+.gd-ex td{text-align:right;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap;vertical-align:top}
+.gd-ex .gd-bt th,.gd-ex .gd-bt td{font-weight:700}
+.gd-facts{margin:0;padding-left:22px;max-width:760px}
+.gd-facts li{margin:0 0 12px;font-size:1.125rem;line-height:1.55}
+.pbody .fnote p{font-size:1.125rem;line-height:1.6}
+
+@media (min-width:640px){.gd-top{grid-template-columns:1fr 1fr}.gd-mv{grid-template-columns:1fr 1fr}.gd-yr{padding:24px}}
+@media (min-width:900px){.gd-calc{grid-template-columns:1fr 1fr;align-items:start}.gd-mv{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:420px){.gd-duty{flex-direction:column;gap:8px}.gd-wf{padding:14px 14px 6px}.gd-in,.gd-out{padding:16px}}
+@media (prefers-reduced-motion:reduce){.gd-wt i,.gd-sb i,.gd-chips button{transition:none}}
+
+/* Today's rate, made prominent */
+.gd-hero{background:var(--green);color:#fff;border-radius:18px;padding:20px 20px 22px;margin:0 0 12px;box-shadow:0 18px 40px -24px rgba(20,76,48,.6)}
+.gd-hl{display:inline-block;margin:0 0 14px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#f3dc9a;font-weight:700;font-size:1rem}
+.gd-hrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gd-hc+.gd-hc{border-left:1px solid rgba(255,255,255,.22);padding-left:14px}
+.gd-hero .gd-k{color:#fff}.gd-hero .gd-k span{color:#cfdcd4}
+.gd-hero .gd-big{color:#fff;font-size:clamp(1.65rem,7.4vw,2.6rem)}
+.gd-hero .gd-s{color:#cfdcd4;font-size:.95rem}
+.gd-pg{margin:6px 0 0;font-size:1.05rem;color:#f3dc9a}.gd-pg b{font-variant-numeric:tabular-nums}
+.gd-hero .gd-with{margin:6px 0 0;font-size:.98rem;color:#fff}
+.gd-hact{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.gd-hact .btn{margin:0}
+.gd-hero .btn.alt{color:#fff;border-color:rgba(255,255,255,.6)}.gd-hero .btn.alt:hover{background:#fff;color:var(--green)}
+.gd-rh{margin:0 0 10px;font-weight:700;font-size:1.08rem;color:var(--ink)}
+#gdCalcH,#gdRin{scroll-margin-top:90px}
+#gdCalcH{display:inline-block;padding:6px 16px;border-radius:999px;background:#fbf4e2;border:1px solid #ead9ad;color:#5e470f}
+@media print{.gd-hero{background:#fff;color:#000;border:1px solid #999;box-shadow:none}.gd-hero *{color:#000!important}.gd-hact{display:none}}

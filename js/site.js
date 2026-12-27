@@ -100,7 +100,7 @@
     mm.className = 'mmenu'; mm.id = 'mmenu';
     var SAYS = { grow: 'Why saving feels slow at first, and what helps', goals: 'A home, education, retirement or a loan', spend: 'Spending from savings after you stop working',
       'time-machine': 'What \u20b91 lakh became since a year you pick', ready: 'Could your savings take a sudden big bill?', safe: 'Practise spotting scam calls and messages',
-      puzzles: 'Three quick money puzzles', play: 'Play a whole money life in two minutes', about: 'The two founders', disclaimer: 'What this site is and isn\u2019t' };
+      puzzles: 'Three quick money puzzles', play: 'Play a whole money life in two minutes', loan: 'Pay off the home loan early, or invest?', family: 'Would your family find everything?', 'financial-health': 'Six things that matter after 40, in a few minutes', gold: 'What today\u2019s gold rate is made of', calendar: 'All your money dates, with reminders', 'scam-alert': 'One new scam to know about, every day', about: 'The two founders', disclaimer: 'What this site is and isn\u2019t' };
     [].forEach.call(fl.querySelectorAll('a'), function (a) {
       var c = a.cloneNode(true), p = c.pathname.replace(/index\.html$/, ''), k = (p.match(/([a-z-]+)\/?$/) || [])[1];
       if (p === here) c.setAttribute('aria-current', 'page');

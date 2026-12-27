@@ -1,0 +1,70 @@
+/* Scam alert of the day (sa-). Calm green, soft orange only to mark "the trick". */
+.sa-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 28px;max-width:760px;box-shadow:0 6px 28px rgba(20,76,48,.06);font-size:1.15rem;line-height:1.6;color:var(--ink)}
+.sa-load,.sa-err{margin:0;font-size:1.1rem;color:var(--ink)}
+.sa-err{background:#fff7ef;border-left:5px solid #d9822b;padding:14px 16px;border-radius:10px;max-width:760px}
+.sa-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sa-day{margin:0;font-size:.9rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.sa-tag{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:#eef3ee;border:1px solid #c9dacd;color:var(--green);font-size:.95rem;font-weight:600}
+.sa-tag svg{width:20px;height:20px;flex:none}
+.sa-card h2{font-size:clamp(1.9rem,5vw,2.4rem);margin:0 0 20px}
+.sa-row{margin:0 0 16px;padding:0 0 0 16px;border-left:4px solid #c9dacd}
+.sa-row p,.sa-row ul{margin:0}
+.sa-row ul{padding-left:1.1em}
+.sa-row li{margin:2px 0}
+.sa-k{display:flex;align-items:center;gap:8px;font-size:.95rem!important;font-weight:700;color:var(--green);margin-bottom:2px!important}
+.sa-k i{display:inline-block;flex:none;width:14px;height:14px}
+.sa-r1 .sa-k i{border-radius:50%;background:var(--green)}
+.sa-r2{border-left-color:#e7a35c;background:#fff8f0;border-radius:0 10px 10px 0;padding:10px 14px 10px 16px}
+.sa-r2 .sa-k{color:#7a3e06}
+.sa-r2 .sa-k i{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid #d9822b}
+.sa-r3 .sa-k i{width:8px;height:14px;border:solid var(--green);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-2px,-2px);margin:0 4px 0 2px}
+.sa-src{margin:6px 0 0;font-size:.95rem;color:var(--ink)}
+.sa-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.sa-btns a,.sa-btns button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:12px;font:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;text-decoration:none;border:2px solid var(--green);background:#fff;color:var(--green);line-height:1.2}
+.sa-btns a.sa-wa{background:var(--green);color:#fff}
+.sa-btns a.sa-wa:hover{background:var(--green2);border-color:var(--green2)}
+.sa-btns button:hover{background:#f1f6f1}
+.sa-btns a:focus-visible,.sa-btns button:focus-visible,.sa-cats button:focus-visible,.sa-fold summary:focus-visible,.sa-practise:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sa-sm a,.sa-sm button{font-size:1rem;padding:8px 16px}
+.sa-ok{margin:8px 0 0;min-height:1.3em;font-size:.95rem;color:var(--green)}
+.sa-h{font-size:clamp(1.5rem,3.6vw,1.9rem);margin:52px 0 16px}
+.sa-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:960px}
+.sa-fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:1.125rem;color:var(--ink)}
+.sa-fact p{margin:0}
+.sa-fk{font-weight:700;color:var(--green);font-size:1rem}
+.sa-big{font-family:Fraunces,Georgia,serif;font-size:2.5rem;line-height:1.1;margin:6px 0!important}
+.sa-big a{color:var(--green);text-decoration:none;border-bottom:3px solid var(--gold-l)}
+.sa-mid{font-family:Fraunces,Georgia,serif;font-size:1.6rem;line-height:1.2;color:var(--green);margin:6px 0 8px!important}
+.sa-f1{border:2px solid var(--green)}
+.sa-past,.sa-list{display:grid;gap:10px;max-width:760px}
+.sa-fold{background:#fff;border:1px solid var(--line);border-radius:12px;font-size:1.125rem}
+.sa-fold summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 44px 14px 18px;min-height:48px;position:relative}
+.sa-fold summary::-webkit-details-marker{display:none}
+.sa-fold summary::after{content:"";position:absolute;right:20px;top:22px;width:10px;height:10px;border:solid var(--green);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .3s var(--calm)}
+.sa-fold[open] summary::after{transform:rotate(-135deg);top:26px}
+.sa-fold summary b{font-weight:600;color:var(--ink)}
+.sa-when{font-size:.9rem;font-weight:700;color:var(--green);min-width:7.5em}
+.sa-in{padding:4px 18px 16px}
+.sa-cats{display:flex;flex-wrap:wrap;gap:10px;max-width:960px;margin-bottom:16px}
+.sa-cats button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 16px;border-radius:999px;border:1.5px solid #c9dacd;background:#fff;color:var(--ink);font:inherit;font-size:1rem;font-weight:600;cursor:pointer;transition:background .4s var(--calm),border-color .4s var(--calm)}
+.sa-cats button svg{width:20px;height:20px;flex:none;color:var(--green)}
+.sa-cats button:hover{border-color:var(--green)}
+.sa-cats button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.sa-cats button[aria-pressed=true] svg{color:#fff}
+.sa-n{font-weight:400;opacity:.85}
+.sa-lh{margin:0;font-weight:700;color:var(--green);font-size:1.05rem}
+.sa-hint{margin:0;font-size:1.125rem;color:var(--ink)}
+.sa-practise{display:flex;gap:16px;align-items:center;max-width:760px;margin:48px 0 0;padding:20px 22px;border-radius:16px;background:var(--green);color:#fff;text-decoration:none;min-height:48px}
+.sa-practise:hover{background:var(--green2)}
+.sa-practise b{display:block;font-size:1.2rem;font-family:Fraunces,Georgia,serif}
+.sa-practise span span{display:block;font-size:1.125rem;opacity:.92;margin-top:2px}
+.sa-pi{flex:none;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
+.sa-pi svg{width:30px;height:30px}
+.sa-note{margin:24px 0 0;font-size:1.125rem;color:var(--ink);max-width:760px}
+@media (max-width:640px){
+  .sa-card{padding:20px 18px;border-radius:14px}
+  .sa-facts{grid-template-columns:1fr}
+  .sa-btns a,.sa-btns button{flex:1 1 140px}
+  .sa-when{min-width:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){.sa-fold summary::after,.sa-cats button{transition:none}}

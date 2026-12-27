@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money calendar | Year on Year</title>
+<link rel="preload" href="/assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<meta name="description" content="Never miss a money date: FD maturities, premiums, EMIs, card dues, tax dates and the yearly life certificate, with reminders.">
+<meta name="theme-color" content="#144c30">
+<link rel="canonical" href="https://yearonyear.in/calendar/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/yoy-icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/yoy-icon-192.png">
+<link rel="apple-touch-icon" href="/yoy-apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Year on Year LLP">
+<meta property="og:title" content="Money calendar">
+<meta property="og:description" content="Never miss a money date: FD maturities, premiums, EMIs, card dues, tax dates and the yearly life certificate, with reminders.">
+<meta property="og:url" content="https://yearonyear.in/calendar/">
+<meta property="og:image" content="https://yearonyear.in/assets/og-image-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Money calendar">
+<meta name="twitter:description" content="Never miss a money date: FD maturities, premiums, EMIs, card dues, tax dates and the yearly life certificate, with reminders.">
+<meta name="twitter:image" content="https://yearonyear.in/assets/og-image-v2.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/calendar.css">
+<script src="/js/track.js" defer></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/step.js" defer></script>
+<script src="/js/calendar.js" defer></script>
+</head>
+<body>
+<header id="hdr"><div class="wrap nav">
+<a class="brand" href="/" aria-label="Year on Year home"><img src="/assets/logo-mark.svg" alt="" width="38" height="38"><span>Year on Year</span></a>
+<nav aria-label="Main"><a href="/grow/">Grow</a><a href="/goals/">Goals</a><a href="/time-machine/" class="wide">Time machine</a><a href="/play/">Game</a><a href="/about/" class="wide">About</a></nav>
+</div></header>
+<main id="top">
+<section class="phead"><div class="wrap">
+<div class="eyebrow reveal">Money calendar</div>
+<h1 class="reveal">Never miss a money date.</h1>
+<p class="lead reveal">Put your FD, premium, EMI and fee dates in one place, and let your phone's calendar remind you.</p>
+<p class="mc-trust reveal">We never ask for bank details, OTPs, PAN or Aadhaar. We sell nothing.</p>
+</div></section>
+
+<section class="pbody"><div class="wrap mc-pg" id="mcApp">
+
+<div class="mc-top2">
+<div class="mc-next reveal" id="mcNext" aria-live="polite"></div>
+
+<form class="mc-form reveal" id="mcForm" novalidate>
+<h2 id="mcFormH">Add a date</h2>
+<div class="mc-f"><p class="mc-lab"><span class="mc-sn">1</span>What is it?</p><div class="mc-chips" id="mcType" role="group" aria-label="What the date is for"></div></div>
+<div class="mc-f"><label class="mc-lab" for="mcDate"><span class="mc-sn">2</span>When is it due?</label><input type="date" id="mcDate" class="mc-in" min="2000-01-01" max="2100-12-31"></div>
+<div class="mc-f"><p class="mc-lab"><span class="mc-sn">3</span>Does it repeat?</p><div class="mc-chips" id="mcRep" role="group" aria-label="How often it repeats"></div></div>
+<div class="mc-two">
+<div class="mc-f"><label class="mc-lab" for="mcNote">A short name <span class="mc-opt">(optional)</span></label><input id="mcNote" class="mc-in" maxlength="40" autocomplete="off" placeholder="e.g. SBI FD 2. No account numbers."></div>
+<div class="mc-f"><label class="mc-lab" for="mcAmt">Amount <span class="mc-opt">(optional)</span></label><div class="money"><span>&#8377;</span><input id="mcAmt" class="mc-in" inputmode="numeric" autocomplete="off"></div></div>
+</div>
+<p class="mc-err" id="mcErr" role="alert"></p>
+<p class="mc-row"><button type="submit" class="mc-btn" id="mcSave">Save this date</button> <button type="button" class="mc-btn mc-ghost" id="mcCancel" hidden>Cancel</button></p>
+</form>
+</div>
+
+<div class="mc-toast" id="mcToast" role="status" aria-live="polite" hidden></div>
+<p class="mc-warn" id="mcWarn" hidden>This browser isn't saving dates (private mode or storage is full). Add them to your calendar before you close the page.</p>
+
+<div class="mc-head reveal"><h2 id="mcListH">Coming up</h2>
+<div class="mc-chips mc-span" id="mcSpan" role="group" aria-label="How far ahead to show"><button type="button" class="mc-chip" data-v="30" aria-pressed="false">30 days</button><button type="button" class="mc-chip" data-v="90" aria-pressed="true">90 days</button><button type="button" class="mc-chip" data-v="0" aria-pressed="false">All</button></div></div>
+<div id="mcList" aria-live="polite"></div>
+<div class="mc-ics reveal" id="mcIcsBox" hidden>
+<p><button type="button" class="mc-btn" id="mcIcs">Download all as calendar file (.ics)</button></p>
+<p class="mc-sm">The file rings 3 days and 1 day before each date, and repeats what repeats. It opens on iPhone, Outlook and most calendar apps. If your phone can't open it, use "Add to Google Calendar" on each date.</p>
+</div>
+<p class="mc-sync">Saving across devices with Google sign-in is coming soon.</p>
+
+<h2 class="mc-h reveal">Dates many people forget</h2>
+<p class="mc-sub reveal">One tap adds them, with the next date already filled in.</p>
+<ul class="mc-common reveal" id="mcCommon"></ul>
+
+<div class="mc-cal reveal">
+<div class="mc-mbar"><button type="button" class="mc-btn mc-ghost mc-arw" id="mcPrev" aria-label="Previous month"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button><div><h2 id="mcMonT"></h2><p id="mcMonN" class="mc-sm"></p></div><button type="button" class="mc-btn mc-ghost mc-arw" id="mcNextM" aria-label="Next month"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div>
+<div class="mc-grid" id="mcGrid"></div>
+<div class="mc-dayp" id="mcDay" aria-live="polite"></div>
+</div>
+
+<div class="mc-yr reveal">
+<h2>The year ahead</h2>
+<p class="mc-sm" id="mcYearN"></p>
+<ol class="mc-bars" id="mcYear"></ol>
+<p class="mc-sm">Number of money dates in each of the next 12 months, starting this month.</p>
+</div>
+
+<p class="mc-why reveal">Why a reminder helps: in a study of borrowers in Uganda, a text message before the due date did about as much for paying on time as a 25% cut in the interest rate.</p>
+
+<details class="fnote reveal"><summary>How dates repeat</summary><p>A date on the 29th, 30th or 31st falls on the last day of a shorter month, then goes back to its own day. 29 February falls on 28 February in years that are not leap years. "Done for this time" moves a repeating date to its next one. Dates past their day stay on the list until you mark them done.</p></details>
+
+</div></section>
+
+<section class="nextup"><div class="wrap"><p class="eyebrow">Where to next</p><div class="nlinks"><a href="/family/" data-track="next_family"><b>Get your papers in order</b><span>Would your family find everything?</span></a><a href="/ready/" data-track="next_ready"><b>Check your cushion</b><span>Could your savings take a sudden hospital bill?</span></a><a href="/safe/" data-track="next_safe"><b>Spot a scam</b><span>Practise on real-looking calls and messages.</span></a></div></div></section>
+
+</main>
+
+<footer><div class="wrap">
+<div class="row"><div class="fb"><img src="/assets/logo-mark-reverse.svg" alt="" width="30" height="30"><span>&copy; 2026 Year on Year LLP</span></div><div><a href="mailto:info@yearonyear.in">info@yearonyear.in</a></div></div>
+<p class="social">Follow us: <a href="https://www.instagram.com/yearonyearllp/" target="_blank" rel="noopener" data-track="social_instagram" aria-label="Instagram: @yearonyearllp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.youtube.com/@yearonyearllp" target="_blank" rel="noopener" data-track="social_youtube" aria-label="YouTube: @yearonyearllp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg><span>YouTube</span></a><a href="https://x.com/yearonyearllp" target="_blank" rel="noopener" data-track="social_x" aria-label="X (Twitter): @yearonyearllp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span>X (Twitter)</span></a></p>
+<p class="links"><a href="/grow/">Grow your money</a><a href="/goals/">Plan a goal</a><a href="/spend/">Make savings last</a><a href="/time-machine/">Time machine</a><a href="/ready/">Surprise check</a><a href="/loan/">Home loan or invest</a><a href="/family/">Family papers</a><a href="/financial-health/">Financial health check-up</a><a href="/gold/">Gold today</a><a href="/calendar/">Money calendar</a><a href="/scam-alert/">Scam alert</a><a href="/safe/">Spot a scam</a><a href="/puzzles/">Puzzles</a><a href="/play/">Game</a><a href="/about/">About us</a><a href="/disclaimer/">Disclaimer</a></p>
+<!-- ADD AFTER INCORPORATION (LLP Act 2008, s21): full registered LLP name, LLPIN, registered office address, and "registered with limited liability". ADD AFTER ARN IS ISSUED: AMFI-registered Mutual Fund Distributor, ARN and validity. -->
+<p class="disc">Year on Year LLP shares general financial education only. Nothing on this site is investment advice. The projections, the money stories and the game replay India's past years: they show what happened, not what will happen. Rates in the puzzles are for the arithmetic. <a href="/disclaimer/">Read the full disclaimer</a>.</p>
+</div></footer>
+<script src="/js/share.js" defer></script>
+<script src="/js/keep.js" defer></script>
+</body>
+</html>

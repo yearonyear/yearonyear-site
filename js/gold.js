@@ -85,10 +85,11 @@
   }
   function load() {
     try { var s = JSON.parse(localStorage.getItem('yoy_gold') || 'null'); if (!s) return;
-      if (s.r) elR.value = s.r; if (s.rk === 24 || s.rk === 22) st.rk = s.rk; if (s.ru === 1 || s.ru === 10) st.ru = s.ru;
-      if (typeof s.rd === 'string') rd = s.rd;
+      /* a rate typed on an earlier day is out of date: start from today's estimate instead, keep the bill settings */
+      var same = typeof s.rd === 'string' && s.rd === today();
+      if (same && s.r) { elR.value = s.r; rd = s.rd; } if (s.rk === 24 || s.rk === 22) st.rk = s.rk; if (s.ru === 1 || s.ru === 10) st.ru = s.ru;
       if (s.g) elW.value = s.g; if (PUR[s.k]) st.k = +s.k; if (s.mode === 'pg' || s.mode === 'pct') st.mode = s.mode;
-      if (s.mk) elM.value = s.mk; if (s.q) elQ.value = s.q; if (s.qu === 1 || s.qu === 10) st.qu = s.qu; } catch (e) {}
+      if (s.mk) elM.value = s.mk; if (same && s.q) elQ.value = s.q; if (s.qu === 1 || s.qu === 10) st.qu = s.qu; } catch (e) {}
   }
 
   /* ---- the typed rate ---- */
@@ -104,7 +105,7 @@
     err.textContent = msg;
     mine = !!v && !bad; R24 = mine ? r : D.example.rate24Per10g;
     if (mine) once('r' + st.rk + '_' + st.ru, 'gold_rate', { k: String(st.rk), unit: st.ru === 1 ? 'gram' : '10g' });
-    var lab = $('gdRL'); lab.firstChild.nodeValue = 'Today\u2019s ' + st.rk + 'K rate you see, ' + (st.ru === 1 ? 'per gram' : 'per 10 g') + ', before GST';
+    var lab = $('gdRL'); lab.firstChild.nodeValue = 'Your jeweller\u2019s ' + st.rk + 'K rate, ' + (st.ru === 1 ? 'per gram' : 'per 10 g') + ', before GST';
     var t = $('gdRSt'), old = mine && rd && rd !== today();
     t.innerHTML = !mine ? (LV ? 'Until you type a rate, this page uses <b>today\u2019s estimate</b>: ' + esc(rsF(D.example.rate24Per10g)) + ' for 10 g of 24K. That is the world price (US$' + esc(Y.fmt.format(LV.usdPerOz)) + ' an ounce) at \u20b9' + esc(LV.usdInr.toFixed(2)) + ' to the dollar, plus ' + (D.bcdPct + D.aidcPct) + '% import duty. Shops\u2019 rates differ a little.' : 'Until you type a rate, this page uses an <b>example rate</b>: ' + esc(rsF(D.example.rate24Per10g)) + ' for 10 g of 24K, on ' + esc(exWhen()) + '.')
       : old ? 'You typed this rate on ' + esc(longDate(rd)) + '. Rates change every day, so type today\u2019s to update it.'
@@ -116,8 +117,8 @@
   function top() {
     $('gdTag').textContent = tag();
     var k24 = karat(R24, 24, D.gstPct), k22 = karat(R24, 22, D.gstPct), k18 = karat(R24, 18, D.gstPct);
-    Y.glide($('gd24'), k24.pre, rsF); Y.glide($('gd24g'), k24.withGst, rsF);
-    Y.glide($('gd22'), k22.pre, rsF); Y.glide($('gd22g'), k22.withGst, rsF);
+    Y.glide($('gd24'), k24.pre, rsF); Y.glide($('gd24g'), k24.withGst, rsF); Y.glide($('gd24pg'), k24.pre / 10, rsF);
+    Y.glide($('gd22'), k22.pre, rsF); Y.glide($('gd22g'), k22.withGst, rsF); Y.glide($('gd22pg'), k22.pre / 10, rsF);
     $('gd18').textContent = '18K at the same rate: about ' + rsF(k18.pre) + ' before GST.';
     [].forEach.call(d.querySelectorAll('.gd-gp'), function (el) { el.textContent = D.gstPct + '%'; });
   }
@@ -233,11 +234,12 @@
   if (!root.fetch) return;
   root.fetch(siteUrl('data/gold.json'), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(null, function () { return null; }).then(function (j) {
-      if (!valid(j)) return;
-      D = j;
-      var h = j.history && j.history.rbiYearly;
-      if (h && h.length > 5 && h.every(function (r) { return r && typeof r[0] === 'string' && ok(r[1]); })) hist = h;
-      all();
+      if (valid(j)) {
+        D = j;
+        var h = j.history && j.history.rbiYearly;
+        if (h && h.length > 5 && h.every(function (r) { return r && typeof r[0] === 'string' && ok(r[1]); })) hist = h;
+        all();
+      }
       return root.fetch('/api/gold').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (g) {
         if (!g || !g.ok || !ok(g.rate24Per10g) || g.rate24Per10g < LO) return;
         LV = g; D.example = { date: today(), rate24Per10g: g.rate24Per10g }; T('gold_live', { ok: 1 }); all();

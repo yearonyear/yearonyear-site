@@ -33,7 +33,7 @@
 <script src="../js/gold.js" defer></script>
 </head>
 <body>
-<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: money check, gold, calendar, scam alert. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
+<div style="background:#b8892b;color:#fff;text-align:center;padding:8px;font:600 14px system-ui">Preview: health check-up, gold, calendar, scam alert. Not live.</div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var u=a.getAttribute("href"),m=u.match(/^\/([^?#]*)(.*)$/),p=m[1];if(p===""||/\/$/.test(p))p+="index.html";location.href="../"+p+m[2]})</script>
 <header id="hdr"><div class="wrap nav">
 <a class="brand" href="../index.html" aria-label="Year on Year home"><img src="../assets/logo-mark.svg" alt="" width="38" height="38"><span>Year on Year</span></a>
 <nav aria-label="Main"><a href="../grow/index.html">Grow</a><a href="../goals/index.html">Goals</a><a href="../time-machine/index.html" class="wide">Time machine</a><a href="../play/index.html">Game</a><a href="../about/index.html" class="wide">About</a></nav>
@@ -46,8 +46,19 @@
 </div></section>
 
 <section class="pbody"><div class="wrap">
-<div class="gd-rin reveal">
-<label class="gd-rl" for="gdR" id="gdRL">Today's 24K rate you see, per 10 g, before GST</label>
+<div class="gd-hero reveal" aria-live="polite">
+<p class="gd-hl" id="gdTag">Example rate</p>
+<div class="gd-hrow">
+<div class="gd-hc"><p class="gd-k">24K <span>(999)</span></p><p class="gd-big" id="gd24">&mdash;</p><p class="gd-s">10 g, before GST</p><p class="gd-pg"><b id="gd24pg">&mdash;</b> a gram</p><p class="gd-with"><b id="gd24g">&mdash;</b> with <span class="gd-gp">3%</span> GST</p></div>
+<div class="gd-hc"><p class="gd-k">22K <span>(916)</span></p><p class="gd-big" id="gd22">&mdash;</p><p class="gd-s">10 g, before GST</p><p class="gd-pg"><b id="gd22pg">&mdash;</b> a gram</p><p class="gd-with"><b id="gd22g">&mdash;</b> with <span class="gd-gp">3%</span> GST</p></div>
+</div>
+<p class="gd-hact"><a class="btn gold sm" href="#gdCalcH" data-track="gold_jump_bill">Check a jeweller's bill</a><a class="btn alt sm" href="#gdRin" data-track="gold_jump_rate">Use your jeweller's rate</a></p>
+</div>
+<p class="gd-est reveal">22K is 91.6% of the 24K rate. <span id="gd18"></span></p>
+
+<div class="gd-rin reveal" id="gdRin">
+<p class="gd-rh">Your jeweller quotes a different rate? Type it here and the whole page uses it.</p>
+<label class="gd-rl" for="gdR" id="gdRL">Your jeweller's 24K rate, per 10 g, before GST</label>
 <div class="gd-chips" id="gdRk" role="group" aria-label="The rate you see is for"><button type="button" data-v="24" aria-pressed="true">24K</button><button type="button" data-v="22">22K</button></div>
 <div class="gd-chips" id="gdRu" role="group" aria-label="The rate you see is"><button type="button" data-v="10" aria-pressed="true">per 10 g</button><button type="button" data-v="1">per gram</button></div>
 <div class="money gd-rbox"><span>&#8377;</span><input class="nb" id="gdR" inputmode="decimal" value="" placeholder="type the rate" autocomplete="off" aria-describedby="gdRH gdRSt"></div>
@@ -56,12 +67,6 @@
 <p class="gd-rst" id="gdRSt" role="status"></p>
 </div>
 
-<p class="gd-tag reveal" id="gdTag">Example rate</p>
-<div class="gd-top reveal" aria-live="polite">
-<div class="gd-card"><p class="gd-k">24K <span>(999)</span></p><p class="gd-big" id="gd24">&mdash;</p><p class="gd-s">for 10 g, before GST</p><p class="gd-with"><b id="gd24g">&mdash;</b> with <span class="gd-gp">3%</span> GST</p></div>
-<div class="gd-card gd-c2"><p class="gd-k">22K <span>(916)</span></p><p class="gd-big" id="gd22">&mdash;</p><p class="gd-s">for 10 g, before GST</p><p class="gd-with"><b id="gd22g">&mdash;</b> with <span class="gd-gp">3%</span> GST</p></div>
-</div>
-<p class="gd-est reveal">22K is 91.6% of the 24K rate. <span id="gd18"></span></p>
 
 <h2 class="gd-h reveal">What your rate is made of</h2>
 <div class="gd-wf reveal" id="gdWf" role="img" aria-label="Bar chart of what the 24K rate for 10 grams is made of"></div>
@@ -87,7 +92,7 @@
 <div class="gd-f"><label for="gdQ">Rate on the jeweller's bill, before GST <span class="gd-opt">(if it differs from the rate at the top)</span></label><div class="money"><span>&#8377;</span><input class="nb" id="gdQ" inputmode="decimal" value="" placeholder="optional" autocomplete="off"></div>
 <div class="gd-chips gd-qu" id="gdQu" role="group" aria-label="The jeweller's rate is"><button type="button" data-v="10" aria-pressed="true">per 10 g</button><button type="button" data-v="1">per gram</button></div></div>
 <p class="gd-err" id="gdErr" role="alert"></p>
-<p class="gd-safe">We never ask for bank details, OTPs, PAN or Aadhaar. We sell nothing. What you type stays in this browser.</p>
+<p class="gd-safe">We never ask for bank details, OTPs, PAN or Aadhaar. We sell nothing.</p>
 </div>
 <div class="gd-out" aria-live="polite">
 <p class="gd-ok" id="gdRateL"></p>
@@ -124,7 +129,7 @@
 </ol>
 
 <details class="fnote reveal"><summary>How this is worked out</summary>
-<p>You type the rate you see. A 22K rate is turned into 24K by dividing by 0.916, and a rate per gram is multiplied by 10. Import duty is 10% basic customs duty and 5% Agriculture Infrastructure and Development Cess (AIDC). If duty were charged on the day's price, it would be 15 of every &#8377;115 of the rate before GST, so that is how the page splits your rate. What is left is the world price in rupees, with the Indian market's premium or discount on the day folded in. GST of 3% is added on top. The 3% IGST paid at import is left out, because the dealer gets it back as credit.</p>
+<p>Today's estimate takes the world gold price from gold-api.com, turns it into rupees at the European Central Bank's daily reference rate (Source: ECB statistics), and adds import duty. It refreshes about every 30 minutes. If you type a rate, the page uses yours. A 22K rate is turned into 24K by dividing by 0.916, and a rate per gram is multiplied by 10. Import duty is 10% basic customs duty and 5% Agriculture Infrastructure and Development Cess (AIDC). If duty were charged on the day's price, it would be 15 of every &#8377;115 of the rate before GST, so that is how the page splits your rate. What is left is the world price in rupees, with the Indian market's premium or discount on the day folded in. GST of 3% is added on top. The 3% IGST paid at import is left out, because the dealer gets it back as credit.</p>
 <p>The split is close, not exact. Customs does not charge duty on the day's price. It charges it on a "tariff value" that the government fixes about twice a month, in dollars per 10 g, at its own exchange rate for imports.</p>
 <p><b>A worked example, 24 Dec 2026, 10 g of 24K:</b></p>
 <table class="gd-ex">
@@ -139,18 +144,6 @@
 <p>That day, the estimate was &#8377;1,25,369. The Indian market rate that day was within about &#8377;100 of it, so the premium or discount was close to nil. The quick split above puts duty at &#8377;16,352 on this rate. The duty on the tariff value was &#8377;16,566, because the tariff value was a little above the day's world price.</p>
 <p>Yearly prices are RBI's. RBI notes that from 2000-01 they come from newspapers and the IBJA website. This page describes prices only. It is not a view on buying or selling gold.</p></details>
 
-<details class="sources reveal"><summary>Sources</summary><ol>
-<li><a href="https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23860" target="_blank" rel="noopener">RBI, Handbook of Statistics on the Indian Economy, Table 35</a>: average price of gold in Mumbai, &#8377; per 10 g, 2000-01 to 2025-26.</li>
-<li><a href="https://www.gold.org/goldhub/gold-focus/2026/05/india-gold-market-update-import-tightening" target="_blank" rel="noopener">World Gold Council, India gold market update, May 2026</a>: duty raised from 6% to 15% on 13 May 2026; prices up 4 to 6%; discount widened; April imports up more than 80%.</li>
-<li><a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-india-focus-q3-2026" target="_blank" rel="noopener">World Gold Council, Gold Demand Trends, India, Q3 2026</a>: rupee price up 45%, dollar price up 23%.</li>
-<li><a href="https://www.gold.org/goldhub/research/gold-outlook-2027" target="_blank" rel="noopener">World Gold Council, Gold Outlook 2027</a>: central banks bought 675 tonnes through Q3 2026; 10-year average 680 tonnes.</li>
-<li><a href="https://www.gold.org/sites/default/files/downloads/2019-02/Indian_premium-discount_methodology.pdf" target="_blank" rel="noopener">World Gold Council, Indian premium and discount method</a>: import cost from world price, rupee rate and duty on the tariff value, as in the worked example.</li>
-<li><a href="https://newsonair.gov.in/bis-raises-hallmarking-charges-for-gold-articles/" target="_blank" rel="noopener">All India Radio News</a>: BIS hallmark fee &#8377;75 per gold article, from &#8377;45.</li>
-<li><a href="https://ibjarates.com/" target="_blank" rel="noopener">IBJA</a>: purity grades 999, 916 and 750; its 916 rate is 91.6% of its 999 rate; its rates are without GST and making charges; its 999 rate of 24 Dec 2026, for the worked example.</li>
-<li>Today's estimate: world gold price from <a href="https://gold-api.com/" target="_blank" rel="noopener">gold-api.com</a> (free; it gives no guarantee of accuracy), turned into rupees at the <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">European Central Bank's daily reference rates</a> (Source: ECB statistics), plus import duty. Refreshed about every 30 minutes.</li>
-<li>For the worked example, 24 Dec 2026: <a href="https://www.bullionvault.com/gold-news/gold-price-news/gold-silver-christmas-dollar-122420261" target="_blank" rel="noopener">world price, the London gold auction at 10:30 am, as reported by BullionVault</a>; <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">rupee per dollar, worked out from the European Central Bank's euro reference rates</a> (Source: ECB statistics).</li>
-<li>Read through other sites, as the government pages could not be opened: <a href="https://taxguru.in/custom-duty/cbic-revises-customs-tariff-values-gold-silver-oils-areca-nuts-16-december-2026.html" target="_blank" rel="noopener">tariff value US$1,185 per 10 g from 16 Dec 2026</a> (Notification 107/2026-Customs (N.T.)); <a href="https://www.marketcalls.in/personal-finance/cbic-lifts-gold-tariff-to-1185-cuts-silver-to-1398.html" target="_blank" rel="noopener">10% basic duty, 5% AIDC, customs rate &#8377;93.20 per dollar</a>; <a href="https://taxgst.in/gst-gold-jewellery-purchase/" target="_blank" rel="noopener">GST 3% on the whole jewellery bill</a>.</li>
-</ol></details>
 </div></section>
 
 <section class="keep"><div class="wrap"><div class="kbox"><p class="eyebrow">One thing to keep</p><p class="krule">Ask for a bill that shows gold value, making, hallmark and GST on separate lines. GST is 3% on the whole bill.</p></div><div class="keepshare" data-from="gold" data-path="/gold/" data-title="Know someone buying gold soon?" data-why="See what today's gold rate is made of, and check a jeweller's bill in a minute." data-text="What is today's gold rate in India made of? World price, import duty and GST, for 10 grams. Free, nothing to sign up for."></div></div></section>
@@ -161,7 +154,7 @@
 <footer><div class="wrap">
 <div class="row"><div class="fb"><img src="../assets/logo-mark-reverse.svg" alt="" width="30" height="30"><span>&copy; 2026 Year on Year LLP</span></div><div><a href="mailto:info@yearonyear.in">info@yearonyear.in</a></div></div>
 <p class="social">Follow us: <a href="https://www.instagram.com/yearonyearllp/" target="_blank" rel="noopener" data-track="social_instagram" aria-label="Instagram: @yearonyearllp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.youtube.com/@yearonyearllp" target="_blank" rel="noopener" data-track="social_youtube" aria-label="YouTube: @yearonyearllp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg><span>YouTube</span></a><a href="https://x.com/yearonyearllp" target="_blank" rel="noopener" data-track="social_x" aria-label="X (Twitter): @yearonyearllp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span>X (Twitter)</span></a></p>
-<p class="links"><a href="../grow/index.html">Grow your money</a><a href="../goals/index.html">Plan a goal</a><a href="../spend/index.html">Make savings last</a><a href="../time-machine/index.html">Time machine</a><a href="../ready/index.html">Surprise check</a><a href="../loan/index.html">Home loan or invest</a><a href="../family/index.html">Family papers</a><a href="../check/index.html">Money check</a><a href="../gold/index.html">Gold today</a><a href="../calendar/index.html">Money calendar</a><a href="../scam-alert/index.html">Scam alert</a><a href="../safe/index.html">Spot a scam</a><a href="../puzzles/index.html">Puzzles</a><a href="../play/index.html">Game</a><a href="../about/index.html">About us</a><a href="../disclaimer/index.html">Disclaimer</a></p>
+<p class="links"><a href="../grow/index.html">Grow your money</a><a href="../goals/index.html">Plan a goal</a><a href="../spend/index.html">Make savings last</a><a href="../time-machine/index.html">Time machine</a><a href="../ready/index.html">Surprise check</a><a href="../loan/index.html">Home loan or invest</a><a href="../family/index.html">Family papers</a><a href="../financial-health/index.html">Financial health check-up</a><a href="../gold/index.html">Gold today</a><a href="../calendar/index.html">Money calendar</a><a href="../scam-alert/index.html">Scam alert</a><a href="../safe/index.html">Spot a scam</a><a href="../puzzles/index.html">Puzzles</a><a href="../play/index.html">Game</a><a href="../about/index.html">About us</a><a href="../disclaimer/index.html">Disclaimer</a></p>
 <!-- ADD AFTER INCORPORATION (LLP Act 2008, s21): full registered LLP name, LLPIN, registered office address, and "registered with limited liability". ADD AFTER ARN IS ISSUED: AMFI-registered Mutual Fund Distributor, ARN and validity. -->
 <p class="disc">Year on Year LLP shares general financial education only. Nothing on this site is investment advice. The projections, the money stories and the game replay India's past years: they show what happened, not what will happen. Rates in the puzzles are for the arithmetic. <a href="../disclaimer/index.html">Read the full disclaimer</a>.</p>
 </div></footer>

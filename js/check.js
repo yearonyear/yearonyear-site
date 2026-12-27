@@ -169,7 +169,7 @@
       'UID:check-' + stamp(d, t || '') + '-' + z.getTime() + '@yearonyear.in', 'DTSTAMP:' + utc];
     if (t) { L.push('DTSTART:' + stamp(d, t)); L.push('DTEND:' + stamp(d, plus30(t))); }
     else { L.push('DTSTART;VALUE=DATE:' + stamp(d)); L.push('DTEND;VALUE=DATE:' + stamp(addDays(d, 1))); }
-    L.push('SUMMARY:' + icsEsc(title), 'DESCRIPTION:' + icsEsc(details), 'URL:https://yearonyear.in/check/',
+    L.push('SUMMARY:' + icsEsc(title), 'DESCRIPTION:' + icsEsc(details), 'URL:https://yearonyear.in/financial-health/',
       'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(title), 'TRIGGER:' + (t ? '-PT30M' : 'PT9H'), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR');
     return L.map(fold).join('\r\n') + '\r\n';
   }
@@ -415,7 +415,7 @@
       h += '<p class="ck-hl2">Better than last time (' + nice(parse(rec.prev.date) || base) + ') in ' + up + ' of 6.</p>'; }
     h += '</div><ul class="ck-glance">';
     ord.forEach(function (k) { h += '<li><a href="#ck-' + k + '" class="ck-t' + r[k].s + '">' + shape(r[k].s) + '<b>' + NAME[k] + '</b><span>' + WORD[r[k].s] + '</span></a></li>'; });
-    h += '</ul><p class="ck-soon">Saving across devices with Google sign-in is coming soon. For now, this result stays on this phone.</p>';
+    h += '</ul><p class="ck-soon">Saving across devices with Google sign-in is coming soon.</p>';
     /* my one next step */
     var pick = rec.step && rec.step.k ? rec.step.k : pickDefault(r), when = rec.step && parse(rec.step.d) ? rec.step.d : iso(nextSunday(new Date())), tm = rec.step && rec.step.t ? rec.step.t : '11:00';
     h += '<section class="ck-my" id="ckMy" aria-labelledby="ckMyH"><p class="eyebrow">My one next step</p><h3 id="ckMyH">Pick one, and a day to do it</h3>';
@@ -431,7 +431,7 @@
     /* once a year */
     var yr = addMonths(base, 12);
     h += '<section class="ck-year"><h3>Do it again in a year</h3><p>Seeing what changed is the useful part. We\u2019ll show last time next to now.</p>';
-    h += '<p class="ck-acts"><a class="btn alt" id="ckYG" target="_blank" rel="noopener" href="' + esc(gcal('Redo my money check', 'About five minutes, on the same phone: https://yearonyear.in/check/', yr, '')) + '">Remind me on ' + nice(yr) + ' (Google)</a>';
+    h += '<p class="ck-acts"><a class="btn alt" id="ckYG" target="_blank" rel="noopener" href="' + esc(gcal('Redo my financial health check-up', 'About five minutes, on the same phone: https://yearonyear.in/financial-health/', yr, '')) + '">Remind me on ' + nice(yr) + ' (Google)</a>';
     h += '<button type="button" class="btn alt" id="ckYI">Remind me (.ics)</button></p></section>';
     h += '<p class="ck-acts ck-end"><button type="button" class="btn" id="ckPrint">Print or save as PDF</button><button type="button" class="btn alt" id="ckAgain">Do the check again</button></p>';
     h += '<p class="ck-trust1">We never ask for bank details, OTPs, PAN or Aadhaar. We sell nothing.</p>';
@@ -449,7 +449,7 @@
   }
   function stepText(r, c) {
     var s = r[c.k].step;
-    return { title: 'Money check: ' + s.t, details: s.t + (s.href ? '\nHelp: https://yearonyear.in' + s.href : '') + '\nFrom your money check: https://yearonyear.in/check/' };
+    return { title: 'Financial health check-up: ' + s.t, details: s.t + (s.href ? '\nHelp: https://yearonyear.in' + s.href : '') + '\nFrom your financial health check-up: https://yearonyear.in/financial-health/' };
   }
   function download(name, text) {
     try {
@@ -461,7 +461,7 @@
   function keep(mine) {
       var r = curR, c = chosen(), was = cur.step && cur.step.mine; cur.step = { k: c.k, d: iso(c.d), t: c.t, mine: !!(mine || was) }; save(cur);
       var st = stepText(r, c); $('ckGcal').href = gcal(st.title, st.details, c.d, c.t);
-      $('ckSaved').textContent = 'Saved on this phone: ' + NAME[c.k] + ', ' + nice(c.d) + ' at ' + c.t + '.';
+      $('ckSaved').textContent = 'Your step: ' + NAME[c.k] + ', ' + nice(c.d) + ' at ' + c.t + '.';
       var pn = $('ckPN'); if (pn) { pn.textContent = r[c.k].step.t; $('ckPD').textContent = nice(c.d) + ', ' + c.t; }
       return c;
   }
@@ -471,7 +471,7 @@
     $('ckGcal').addEventListener('click', function () { var c = keep(1); T('check_step_cal', { via: 'google', tile: c.k }); });
     $('ckIcs').addEventListener('click', function () { var c = keep(1), st = stepText(r, c); download('money-check-step.ics', ics(st.title, st.details, c.d, c.t)); T('check_step_cal', { via: 'ics', tile: c.k }); });
     $('ckYG').addEventListener('click', function () { T('check_redo_cal', { via: 'google' }); });
-    $('ckYI').addEventListener('click', function () { var yr = addMonths(parse(cur.date) || new Date(), 12); download('money-check-again.ics', ics('Redo my money check', 'About five minutes, on the same phone: https://yearonyear.in/check/', yr, '')); T('check_redo_cal', { via: 'ics' }); });
+    $('ckYI').addEventListener('click', function () { var yr = addMonths(parse(cur.date) || new Date(), 12); download('health-check-up-again.ics', ics('Redo my financial health check-up', 'About five minutes, on the same phone: https://yearonyear.in/financial-health/', yr, '')); T('check_redo_cal', { via: 'ics' }); });
     $('ckPrint').addEventListener('click', function () { keep(); T('check_print', {}); setTimeout(function () { w.print(); }, 50); });
     $('ckAgain').addEventListener('click', function () { T('check_again', {}); begin(true); });
   }
@@ -480,7 +480,7 @@
   function buildPrint(r, rec) {
     var p = $('ckPrint1'); if (!p) { p = d.createElement('div'); p.id = 'ckPrint1'; p.className = 'ck-print'; d.body.appendChild(p); }
     var base = parse(rec.date) || new Date(), c = rec.step || { k: pickDefault(r), d: iso(nextSunday(new Date())), t: '11:00' };
-    var h = '<div class="ck-ph"><img src="/assets/logo-mark.svg" alt="" width="34" height="34"><div><h1>My money check</h1><p>' + nice(base) + ' \u00b7 yearonyear.in/check</p></div></div>';
+    var h = '<div class="ck-ph"><img src="/assets/logo-mark.svg" alt="" width="34" height="34"><div><h1>My financial health check-up</h1><p>' + nice(base) + ' \u00b7 yearonyear.in/check</p></div></div>';
     h += '<p class="ck-phl">' + headline(r) + '</p><div class="ck-pg">';
     order(r).forEach(function (k) { h += '<div class="ck-pt"><p class="ck-pn">' + NAME[k] + '</p><p class="ck-pw">' + shape(r[k].s) + WORD[r[k].s] + '</p><p class="ck-pr">' + esc(r[k].why) + '</p></div>'; });
     h += '</div><div class="ck-pbx"><p class="ck-pk1">My one next step</p><p class="ck-pst" id="ckPN">' + esc(r[c.k].step.t) + '</p><p>When: <b id="ckPD">' + nice(parse(c.d) || base) + ', ' + esc(c.t) + '</b></p><p>Done on: ____________________</p></div>';

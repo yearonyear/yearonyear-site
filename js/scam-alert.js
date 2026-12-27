@@ -98,8 +98,9 @@
   }, true);
 
   function fail() { box.innerHTML = '<p class="sa-err">Today\u2019s alert didn\u2019t load. Please refresh the page. If you have lost money to a fraud, call <a href="tel:1930">1930</a> now.</p>'; }
+  function siteUrl(path) { var s = document.querySelector('script[src*="/js/scam-alert.js"]'); var b = s ? s.src.replace(/js\/scam-alert\.js.*$/, '') : '/'; return b + path; }
   var x = new XMLHttpRequest();
-  x.open('GET', '/data/scams.json');
+  x.open('GET', siteUrl('data/scams.json'));
   x.onload = function () {
     try { A = JSON.parse(x.responseText).alerts || []; } catch (e) { A = []; }
     if (x.status !== 200 || !A.length) { fail(); return; }

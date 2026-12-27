@@ -101,12 +101,24 @@
     var SAYS = { grow: 'Why saving feels slow at first, and what helps', goals: 'A home, education, retirement or a loan', spend: 'Spending from savings after you stop working',
       'time-machine': 'What \u20b91 lakh became since a year you pick', ready: 'Could your savings take a sudden big bill?', safe: 'Practise spotting scam calls and messages',
       puzzles: 'Three quick money puzzles', play: 'Play a whole money life in two minutes', loan: 'Pay off the home loan early, or invest?', family: 'Would your family find everything?', 'financial-health': 'Six things that matter after 40, in a few minutes', gold: 'What today\u2019s gold rate is made of', calendar: 'All your money dates, with reminders', 'scam-alert': 'One new scam to know about, every day', about: 'The two founders', disclaimer: 'What this site is and isn\u2019t' };
+    var got = {}, order = [];
     [].forEach.call(fl.querySelectorAll('a'), function (a) {
       var c = a.cloneNode(true), p = c.pathname.replace(/index\.html$/, ''), k = (p.match(/([a-z-]+)\/?$/) || [])[1];
       if (p === here) c.setAttribute('aria-current', 'page');
       c.innerHTML = '<b>' + c.innerHTML + '</b>' + (SAYS[k] ? '<span>' + SAYS[k] + '</span>' : '');
       c.setAttribute('data-track', 'menu_' + (k || 'home').replace(/-/g, '_'));
-      mm.appendChild(c);
+      got[k] = c; order.push(k);
+    });
+    /* the menu in groups, so each feature is easy to find; anything not listed goes in the last group */
+    var GR = [['Every day', ['gold', 'scam-alert', 'calendar']], ['Check where you stand', ['financial-health', 'ready', 'family']],
+      ['Plan ahead', ['goals', 'loan', 'spend', 'grow']], ['Learn and practise', ['time-machine', 'safe', 'puzzles', 'play']], ['About us', ['about', 'disclaimer']]];
+    var used = {};
+    GR.forEach(function (g, gi) {
+      var box = d.createElement('div'); box.className = 'mg';
+      var hd = d.createElement('p'); hd.className = 'mgh'; hd.textContent = g[0]; box.appendChild(hd);
+      var ks = g[1].slice(); if (gi === GR.length - 1) order.forEach(function (k) { if (!used[k] && ks.indexOf(k) < 0 && !GR.some(function (x) { return x[1].indexOf(k) >= 0; })) ks.push(k); });
+      ks.forEach(function (k) { if (got[k]) { box.appendChild(got[k]); used[k] = 1; } });
+      if (box.children.length > 1) mm.appendChild(box);
     });
     nav.appendChild(mb); h.appendChild(mm);
     function shut() { mm.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); }

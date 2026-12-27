@@ -315,7 +315,7 @@
     var sc = right;
     if (window.yoyShare) yoyShare.mount(box.querySelector('.tshare'), { from: 'safe', path: '/safe/', title: 'Send it to someone you look out for',
       why: 'Scam calls often reach parents and grandparents first. A few minutes here could save them a lot.',
-      result: 'Include my score', text: function (r) { return 'A practice phone with ten calls and messages. Some are scams catching people in India right now (fake challans, “digital arrest”, stock tip groups, part-time job tasks, cloned voices), some are real. Free, no sign-up, a few minutes. Can you tell which is which?' + (r ? ' I got ' + sc + ' of ' + S.length + ' right.' : ''); } });
+      result: 'Include my score', text: function (r) { return 'A practice phone with ten calls and messages. Some are scams catching people in India right now (fake challans, “digital arrest”, stock tip groups, part-time job tasks, cloned voices), some are real. Can you tell which is which?' + (r ? ' I got ' + sc + ' of ' + S.length + ' right.' : ''); } });
     box.querySelector('.tagain').addEventListener('click', function () { i = 0; right = 0; bal = START; res = []; show(); });
   }
   show();

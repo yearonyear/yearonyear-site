@@ -1247,3 +1247,4 @@ section{padding:68px 0}
 .mmenu .mg{display:flex;flex-direction:column}
 .mmenu .mgh{margin:10px 12px 2px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold-d)}
 @media(max-width:640px){.mmenu .mgh{margin:14px 22px 4px}.mmenu .mg a:nth-child(2){border-top:0}}
+.pv{max-width:760px}.pv h2{font-size:1.35rem;margin:34px 0 8px}.pv h2:first-child{margin-top:0}.pv p{line-height:1.7}

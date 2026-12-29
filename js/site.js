@@ -100,7 +100,7 @@
     mm.className = 'mmenu'; mm.id = 'mmenu';
     var SAYS = { grow: 'Why saving feels slow at first, and what helps', goals: 'A home, education, retirement or a loan', spend: 'Spending from savings after you stop working',
       'time-machine': 'What \u20b91 lakh became since a year you pick', ready: 'Could your savings take a sudden big bill?', safe: 'Practise spotting scam calls and messages',
-      puzzles: 'Three quick money puzzles', play: 'Play a whole money life in two minutes', loan: 'Pay off the home loan early, or invest?', family: 'Would your family find everything?', 'financial-health': 'Six things that matter after 40, in a few minutes', gold: 'What today\u2019s gold rate is made of', calendar: 'All your money dates, with reminders', 'scam-alert': 'One new scam to know about, every day', about: 'The two founders', disclaimer: 'What this site is and isn\u2019t', privacy: 'What we receive, and what we do with it' };
+      puzzles: 'Three quick money puzzles', play: 'Play a whole money life in two minutes', loan: 'Pay off the home loan early, or invest?', family: 'Would your family find everything?', 'financial-health': 'Six things that matter after 40, in a few minutes', gold: 'What today\u2019s gold rate is made of', calendar: 'All your money dates, with reminders', 'scam-alert': 'One new scam to know about, every day', about: 'The two founders', disclaimer: 'What this site is and isn\u2019t' };
     var got = {}, order = [];
     [].forEach.call(fl.querySelectorAll('a'), function (a) {
       var c = a.cloneNode(true), p = c.pathname.replace(/index\.html$/, ''), k = (p.match(/([a-z-]+)\/?$/) || [])[1];
@@ -111,7 +111,7 @@
     });
     /* the menu in groups, so each feature is easy to find; anything not listed goes in the last group */
     var GR = [['Every day', ['gold', 'scam-alert', 'calendar']], ['Check where you stand', ['financial-health', 'ready', 'family']],
-      ['Plan ahead', ['goals', 'loan', 'spend', 'grow']], ['Learn and practise', ['time-machine', 'safe', 'puzzles', 'play']], ['About us', ['about', 'disclaimer', 'privacy']]];
+      ['Plan ahead', ['goals', 'loan', 'spend', 'grow']], ['Learn and practise', ['time-machine', 'safe', 'puzzles', 'play']], ['About us', ['about', 'disclaimer']]];
     var used = {};
     GR.forEach(function (g, gi) {
       var box = d.createElement('div'); box.className = 'mg';

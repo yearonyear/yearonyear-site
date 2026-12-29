@@ -190,3 +190,11 @@
   .ck-print .ck-pa{margin:0 0 8px}
   .ck-print .ck-pf{font-size:10.5pt;margin:0;border-top:1px solid #000;padding-top:6px}
 }
+
+.ck-try{position:relative;display:flex;flex-direction:column;gap:4px;margin:18px 0 0;padding:18px 44px 18px 20px;border-radius:16px;background:var(--green);color:#fff;text-decoration:none}
+.ck-try .ck-nk{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#f3dc9a}
+.ck-try b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.3rem}
+.ck-try .ck-nt{color:#d8e3dc;font-size:.97rem;line-height:1.45}
+.ck-try i{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-style:normal;color:#f3dc9a;font-size:1.3rem}
+.ck-try:hover{background:var(--green2)}
+@media print{.ck-try,#ckShare{display:none}}

@@ -415,7 +415,11 @@
       h += '<p class="ck-hl2">Better than last time (' + nice(parse(rec.prev.date) || base) + ') in ' + up + ' of 6.</p>'; }
     h += '</div><ul class="ck-glance">';
     ord.forEach(function (k) { h += '<li><a href="#ck-' + k + '" class="ck-t' + r[k].s + '">' + shape(r[k].s) + '<b>' + NAME[k] + '</b><span>' + WORD[r[k].s] + '</span></a></li>'; });
-    h += '</ul><p class="ck-soon">Saving across devices with Google sign-in is coming soon.</p>';
+    h += '</ul>';
+    /* one tool to try next, for the weakest area (or the calendar when all six are strong), then a way to pass the check-up on */
+    var nk = pickDefault(r), allStrong = r[nk].s === 2, nx = allStrong ? { href: '/calendar/', l: 'Money calendar', t: 'Keep your FD, premium and tax dates in one place, with reminders on your phone.' } : r[nk].step;
+    if (nx && nx.href) h += '<a class="ck-try" href="' + nx.href + '" data-track="check_next_' + (allStrong ? 'calendar' : nk) + '"><span class="ck-nk">' + (allStrong ? 'Try this next' : 'Try this next, for ' + NAME[nk].toLowerCase()) + '</span><b>' + esc(nx.l) + '</b><span class="ck-nt">' + esc(nx.t) + '</span><i aria-hidden="true">\u2192</i></a>';
+    h += '<div id="ckShare"></div><p class="ck-soon">Saving across devices with Google sign-in is coming soon.</p>';
     /* my one next step */
     var pick = rec.step && rec.step.k ? rec.step.k : pickDefault(r), when = rec.step && parse(rec.step.d) ? rec.step.d : iso(nextSunday(new Date())), tm = rec.step && rec.step.t ? rec.step.t : '11:00';
     h += '<section class="ck-my" id="ckMy" aria-labelledby="ckMyH"><p class="eyebrow">My one next step</p><h3 id="ckMyH">Pick one, and a day to do it</h3>';
@@ -438,7 +442,14 @@
     $('ckRes').innerHTML = h; showOnly('ckRes'); toTop();
     var hl = $('ckHl'); if (hl) try { hl.focus({ preventScroll: true }); } catch (e) {}
     if (!reduce) [].forEach.call($('ckRes').querySelectorAll('.ck-glance li'), function (li, i) { li.style.animationDelay = (i * 150) + 'ms'; li.classList.add('ck-in'); });
-    wireStep(r); buildPrint(r, rec);
+    wireStep(r); buildPrint(r, rec); share();
+  }
+  function share(n) {
+    var el = $('ckShare'); if (!el) return;
+    if (!window.yoyShare) { if ((n || 0) < 20) setTimeout(function () { share((n || 0) + 1); }, 150); return; }
+    window.yoyShare.mount(el, { from: 'check', path: '/financial-health/', title: 'Send this to family',
+      why: 'Parents, brothers, sisters and friends over 40 can see where they stand in five minutes.',
+      text: function () { return 'I just did a five-minute financial health check-up. It looks at six things that matter after 40: cushion, debt, health cover, family protection, retirement and papers, and ends with one next step. Worth doing once a year.'; } });
   }
 
   function chosen() {
